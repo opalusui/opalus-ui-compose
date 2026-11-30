@@ -56,7 +56,7 @@ enum class NavDestination(val title: String, val badge: String) {
     LIQUID("Liquid Tab Bar", "HIG 27"),
     METABALL("Liquid Metaball", "iOS 27"),
     DIALOGS("Dialogs System", "Core"),
-    INSTALLATION("Installation", "v0.2.8")
+    INSTALLATION("Installation", "v0.2.9")
 }
 
 @Composable
@@ -294,7 +294,7 @@ private fun M3TopAppBar(
                         letterSpacing = (-0.5).sp
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.2.8", isPrimary = true)
+                    M3Badge("v0.2.9", isPrimary = true)
                 }
                 if (!isMobile) {
                     Text(
@@ -365,7 +365,7 @@ private fun M3SidebarContent(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.2.8", isPrimary = true)
+                    M3Badge("v0.2.9", isPrimary = true)
                 }
                 IconButton(onClick = onClose) {
                     M3CloseIcon(tint = MaterialTheme.colorScheme.onSurfaceVariant)
