@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun OverviewPage(
     onNavigateToLiquid: () -> Unit,
+    onNavigateToMetaball: () -> Unit,
     onNavigateToDialogs: () -> Unit
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -98,6 +99,17 @@ fun OverviewPage(
                             }
 
                             Button(
+                                onClick = onNavigateToMetaball,
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+                            ) {
+                                Text(
+                                    text = "Explore Liquid Metaball",
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                            }
+
+                            Button(
                                 onClick = onNavigateToDialogs,
                                 modifier = Modifier.fillMaxWidth(),
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
@@ -115,6 +127,16 @@ fun OverviewPage(
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                             ) {
                                 Text("Explore LiquidTabBar")
+                            }
+
+                            Button(
+                                onClick = onNavigateToMetaball,
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
+                            ) {
+                                Text(
+                                    text = "Explore Liquid Metaball",
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
                             }
 
                             Button(
@@ -214,9 +236,51 @@ fun OverviewPage(
                 }
             }
 
+            val metaballCardContent: @Composable () -> Unit = {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .clickable { onNavigateToMetaball() },
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
+                    Column(modifier = Modifier.padding(20.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Liquid Metaball Group",
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            M3Badge(text = "iOS 27", isPrimary = true)
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = "State & Modifier fluid droplet fusion aligned with SwiftUI GlassEffectContainer. Features order-independent SDF smooth-union, anti-bloat normal gating, and seamless LiquidTabBar merging.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            lineHeight = 22.sp
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            text = "View metaball demos →",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+
             if (isMobile) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     liquidCardContent()
+                    metaballCardContent()
                     coreCardContent()
                 }
             } else {
@@ -225,6 +289,7 @@ fun OverviewPage(
                     horizontalArrangement = Arrangement.spacedBy(20.dp)
                 ) {
                     Box(modifier = Modifier.weight(1f)) { liquidCardContent() }
+                    Box(modifier = Modifier.weight(1f)) { metaballCardContent() }
                     Box(modifier = Modifier.weight(1f)) { coreCardContent() }
                 }
             }

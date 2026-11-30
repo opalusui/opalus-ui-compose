@@ -483,13 +483,13 @@ internal class InterpolatedIndicatorShape private constructor(
 /**
  * 提取任意形状的边缘微弧度 (像素)。
  */
-private fun Shape.extractCurvaturePx(density: Density): Float =
+internal fun Shape.extractCurvaturePx(density: Density): Float =
     if (this is CurvedCapsule) with(density) { curvature.toPx() } else 0f
 
 /**
  * 提取任意形状的 4 角圆角半径。
  */
-private fun Shape.extractCornerRadii(
+internal fun Shape.extractCornerRadii(
     size: Size,
     layoutDirection: LayoutDirection,
     density: Density

@@ -49,9 +49,14 @@ internal fun LiquidSelectionIndicator(
     isLtr: Boolean,
     inactiveIndicatorShape: Shape,
     activeIndicatorShape: Shape,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    metaballGlassBackdrop: Backdrop? = null
 ) {
-    val combinedBackdrop = rememberCombinedBackdrop(backdrop, dockBackdrop, activeButtonsBackdrop)
+    val combinedBackdrop = if (metaballGlassBackdrop != null) {
+        rememberCombinedBackdrop(backdrop, metaballGlassBackdrop, dockBackdrop, activeButtonsBackdrop)
+    } else {
+        rememberCombinedBackdrop(backdrop, dockBackdrop, activeButtonsBackdrop)
+    }
     val lensSupported = activeIndicatorShape.supportsLiquidLens()
     val indicatorShapeTransition = rememberIndicatorShapeTransition(
         inactiveShape = inactiveIndicatorShape,

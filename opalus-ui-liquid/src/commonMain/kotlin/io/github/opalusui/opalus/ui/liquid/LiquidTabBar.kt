@@ -10,6 +10,8 @@ import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -60,6 +62,7 @@ fun <T> LiquidTabBar(
 
     val dockBackdrop = rememberLayerBackdrop()
     val activeButtonsBackdrop = rememberLayerBackdrop()
+    val metaballConfigState = remember { mutableStateOf<LiquidMetaballTargetConfig?>(null) }
 
     BoxWithConstraints(
         modifier = modifier.height(dimensions.containerHeight),
@@ -149,6 +152,7 @@ fun <T> LiquidTabBar(
                     barShape = barShape,
                     inactiveIndicatorShape = inactiveIndicatorShape,
                     activeIndicatorShape = activeIndicatorShape,
+                    metaballConfigState = metaballConfigState,
                     inactiveItem = inactiveItem
                 )
 
@@ -177,7 +181,8 @@ fun <T> LiquidTabBar(
                     tabsCount = items.size,
                     isLtr = isLtr,
                     inactiveIndicatorShape = inactiveIndicatorShape,
-                    activeIndicatorShape = activeIndicatorShape
+                    activeIndicatorShape = activeIndicatorShape,
+                    metaballGlassBackdrop = metaballConfigState.value?.takeIf { it.enabled }?.state?.hostGlassBackdrop
                 )
             }
         }

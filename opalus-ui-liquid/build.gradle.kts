@@ -42,6 +42,24 @@ kotlin {
             api(compose.ui)
             api(compose.components.resources)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+        val desktopMain by getting {
+            kotlin.srcDir("src/skikoMain/kotlin")
+        }
+        val iosArm64Main by getting {
+            kotlin.srcDir("src/skikoMain/kotlin")
+        }
+        val iosSimulatorArm64Main by getting {
+            kotlin.srcDir("src/skikoMain/kotlin")
+        }
+        val jsMain by getting {
+            kotlin.srcDir("src/skikoMain/kotlin")
+        }
+        val wasmJsMain by getting {
+            kotlin.srcDir("src/skikoMain/kotlin")
+        }
     }
 }
 

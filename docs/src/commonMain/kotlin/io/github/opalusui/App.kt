@@ -54,6 +54,7 @@ import kotlinx.coroutines.launch
 enum class NavDestination(val title: String, val badge: String) {
     OVERVIEW("Overview", "Start"),
     LIQUID("Liquid Tab Bar", "HIG 27"),
+    METABALL("Liquid Metaball", "iOS 27"),
     DIALOGS("Dialogs System", "Core"),
     INSTALLATION("Installation", "v0.2.8")
 }
@@ -124,9 +125,11 @@ fun App() {
                             when (currentNav) {
                                 NavDestination.OVERVIEW -> OverviewPage(
                                     onNavigateToLiquid = { currentNav = NavDestination.LIQUID },
+                                    onNavigateToMetaball = { currentNav = NavDestination.METABALL },
                                     onNavigateToDialogs = { currentNav = NavDestination.DIALOGS }
                                 )
                                 NavDestination.LIQUID -> LiquidDemoPage(isDarkTheme = isDarkTheme)
+                                NavDestination.METABALL -> LiquidMetaballDemoPage(isDarkTheme = isDarkTheme)
                                 NavDestination.DIALOGS -> DialogsDemoPage()
                                 NavDestination.INSTALLATION -> InstallationPage()
                             }

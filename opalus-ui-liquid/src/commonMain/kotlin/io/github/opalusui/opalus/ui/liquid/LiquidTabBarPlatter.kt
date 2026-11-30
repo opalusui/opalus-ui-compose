@@ -1,6 +1,5 @@
 package io.github.opalusui.opalus.ui.liquid
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -9,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,16 +17,20 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ClipOp
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.util.fastCoerceIn
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.modifier.ModifierLocalModifierNode
+import androidx.compose.ui.node.GlobalPositionAwareModifierNode
+import androidx.compose.ui.node.LayoutAwareModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.util.lerp
 import kotlin.math.abs
 import com.kyant.backdrop.Backdrop
@@ -56,51 +61,89 @@ internal fun <T> LiquidTabBarPlatter(
     inactiveIndicatorShape: Shape,
     activeIndicatorShape: Shape,
     modifier: Modifier = Modifier,
+    metaballConfigState: MutableState<LiquidMetaballTargetConfig?> = remember { mutableStateOf(null) },
     inactiveItem: @Composable (index: Int, item: T) -> Unit
 ) {
+    val isMetaballManaged = metaballConfigState.value?.enabled == true
+    val platterBorderPath = remember { Path() }
+
     Row(
         modifier = modifier
+            .platterMetaballBridge(
+                barShape = barShape,
+                tabBarState = state,
+                onConfigChanged = { metaballConfigState.value = it }
+            )
             .layerBackdrop(dockBackdrop)
             .drawBackdrop(
                 backdrop = backdrop,
                 shape = { barShape },
                 effects = {
-                    blur(optics.platterBlur.toPx())
-                    if (barShape.supportsLiquidLens()) {
-                        lens(
-                            refractionHeight = optics.platterRefractionHeight.toPx(),
-                            refractionAmount = optics.platterRefractionAmount.toPx(),
-                            depthEffect = true,
-                            chromaticAberration = optics.chromaticAberration
-                        )
+                    if (!isMetaballManaged) {
+                        blur(optics.platterBlur.toPx())
+                        if (barShape.supportsLiquidLens()) {
+                            lens(
+                                refractionHeight = optics.platterRefractionHeight.toPx(),
+                                refractionAmount = optics.platterRefractionAmount.toPx(),
+                                depthEffect = true,
+                                chromaticAberration = optics.chromaticAberration
+                            )
+                        }
                     }
                 },
                 highlight = {
-                    Highlight.Default.copy(alpha = optics.platterHighlightAlpha)
+                    Highlight.Default.copy(
+                        alpha = if (isMetaballManaged) 0f else optics.platterHighlightAlpha
+                    )
+                },
+                onDrawBackdrop = { drawBackdrop ->
+                    if (!isMetaballManaged) {
+                        drawBackdrop()
+                    }
                 },
                 onDrawSurface = {
-                    if (barShape is Capsule) {
-                        drawRoundRect(
-                            color = colors.platterColor,
-                            cornerRadius = CornerRadius(size.height / 2f, size.height / 2f)
-                        )
-                    } else {
-                        val surfaceOutline = barShape.createOutline(size, layoutDirection, this)
-                        val surfacePath = Path().apply {
-                            addOutline(surfaceOutline)
+                    if (!isMetaballManaged) {
+                        if (barShape is Capsule) {
+                            drawRoundRect(
+                                color = colors.platterColor,
+                                cornerRadius = CornerRadius(size.height / 2f, size.height / 2f)
+                            )
+                        } else {
+                            val surfaceOutline = barShape.createOutline(size, layoutDirection, this)
+                            val surfacePath = Path().apply {
+                                addOutline(surfaceOutline)
+                            }
+                            drawPath(
+                                path = surfacePath,
+                                color = colors.platterColor,
+                            )
                         }
-                        drawPath(
-                            path = surfacePath,
-                            color = colors.platterColor,
-                        )
                     }
                 }
             )
-            .border(
-                width = dimensions.borderWidth,
-                color = colors.platterBorderColor,
-                shape = barShape
-            )
+            .drawWithContent {
+                if (!isMetaballManaged) {
+                    val strokeW = dimensions.borderWidth.toPx()
+                    if (strokeW > 0f && colors.platterBorderColor.alpha > 0f) {
+                        val inset = strokeW * 0.5f
+                        val borderSize = Size(
+                            width = (size.width - strokeW).coerceAtLeast(0f),
+                            height = (size.height - strokeW).coerceAtLeast(0f)
+                        )
+                        platterBorderPath.reset()
+                        platterBorderPath.addOutline(
+                            barShape.createOutline(borderSize, layoutDirection, this)
+                        )
+                        platterBorderPath.translate(Offset(inset, inset))
+                        drawPath(
+                            path = platterBorderPath,
+                            color = colors.platterBorderColor,
+                            style = Stroke(width = strokeW)
+                        )
+                    }
+                }
+                drawContent()
+            }
             .height(dimensions.platterHeight)
             .fillMaxWidth()
             .padding(horizontal = dimensions.horizontalPadding),
@@ -282,5 +325,168 @@ internal fun <T> LiquidTabBarPlatter(
                 }
             }
         }
+    }
+}
+
+private fun Modifier.platterMetaballBridge(
+    barShape: Shape,
+    tabBarState: LiquidTabBarState,
+    onConfigChanged: (LiquidMetaballTargetConfig?) -> Unit
+): Modifier = this.then(
+    PlatterMetaballBridgeElement(
+        barShape = barShape,
+        tabBarState = tabBarState,
+        onConfigChanged = onConfigChanged
+    )
+)
+
+private data class PlatterMetaballBridgeElement(
+    val barShape: Shape,
+    val tabBarState: LiquidTabBarState,
+    val onConfigChanged: (LiquidMetaballTargetConfig?) -> Unit
+) : ModifierNodeElement<PlatterMetaballBridgeNode>() {
+    override fun create(): PlatterMetaballBridgeNode =
+        PlatterMetaballBridgeNode(barShape, tabBarState, onConfigChanged)
+
+    override fun update(node: PlatterMetaballBridgeNode) {
+        node.updateParams(barShape, tabBarState, onConfigChanged)
+    }
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "platterMetaballBridge"
+    }
+}
+
+private class PlatterMetaballBridgeNode(
+    private var barShape: Shape,
+    private var tabBarState: LiquidTabBarState,
+    private var onConfigChanged: (LiquidMetaballTargetConfig?) -> Unit
+) : Modifier.Node(),
+    ModifierLocalModifierNode,
+    LayoutAwareModifierNode,
+    GlobalPositionAwareModifierNode {
+
+    private var boundHandoff: LiquidMetaballBindingHandoff? = null
+    private var activeConfig: LiquidMetaballTargetConfig? = null
+    private var latestCoordinates: LayoutCoordinates? = null
+    private var platterConsumerRegistered = false
+
+    fun updateParams(
+        newBarShape: Shape,
+        newTabBarState: LiquidTabBarState,
+        newOnConfigChanged: (LiquidMetaballTargetConfig?) -> Unit
+    ) {
+        val shapeOrStateChanged = barShape != newBarShape || tabBarState !== newTabBarState
+        barShape = newBarShape
+        tabBarState = newTabBarState
+        onConfigChanged = newOnConfigChanged
+        if (isAttached) {
+            tryClaimIfNeeded()
+            if (shapeOrStateChanged && activeConfig != null) {
+                syncPlatterEntry()
+            }
+        }
+    }
+
+    override fun onAttach() {
+        tryClaimIfNeeded()
+    }
+
+    override fun onDetach() {
+        releaseClaim()
+        latestCoordinates = null
+    }
+
+    override fun onPlaced(coordinates: LayoutCoordinates) {
+        latestCoordinates = coordinates
+        tryClaimIfNeeded()
+        if (activeConfig != null) {
+            syncPlatterEntry()
+        }
+    }
+
+    override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
+        latestCoordinates = coordinates
+        if (activeConfig != null) {
+            syncPlatterEntry()
+        }
+    }
+
+    private fun tryClaimIfNeeded() {
+        if (!isAttached) return
+        val handoff = ModifierLocalLiquidMetaballBinding.current
+        if (handoff === boundHandoff && activeConfig != null) return
+
+        if (handoff !== boundHandoff) {
+            releaseClaim()
+        }
+        if (handoff != null) {
+            boundHandoff = handoff
+            val config = handoff.claimByPlatter(this) { updated ->
+                applyConfigUpdate(updated)
+            }
+            if (config != null) {
+                applyConfigUpdate(config)
+            }
+        }
+    }
+
+    private fun applyConfigUpdate(newConfig: LiquidMetaballTargetConfig) {
+        val prev = activeConfig
+        if (prev != null && (prev.state !== newConfig.state || prev.key != newConfig.key)) {
+            prev.state.removeEntry(prev.key)
+            if (platterConsumerRegistered) {
+                prev.state.unregisterPlatterConsumer()
+                platterConsumerRegistered = false
+            }
+        }
+        activeConfig = newConfig
+        onConfigChanged(newConfig)
+        if (!platterConsumerRegistered && newConfig.enabled) {
+            newConfig.state.registerPlatterConsumer()
+            platterConsumerRegistered = true
+        } else if (platterConsumerRegistered && !newConfig.enabled) {
+            newConfig.state.unregisterPlatterConsumer()
+            platterConsumerRegistered = false
+        }
+        syncPlatterEntry()
+    }
+
+    private fun syncPlatterEntry() {
+        val config = activeConfig ?: return
+        val entry = config.state.obtainEntry(config.key)
+        entry.unionId = config.unionId
+        entry.shape = config.shapeOverride ?: barShape
+        entry.tint = config.tint
+        entry.smoothnessScale = config.smoothnessScale
+        entry.zIndex = config.zIndex
+        entry.enabled = config.enabled
+        entry.offsetProvider = config.offsetProvider
+        entry.scaleProvider = config.scaleProvider
+        entry.alphaProvider = config.alphaProvider
+        // LiquidTabBarPlatter 位于外层 LiquidMetaballNode 与 scaleX/Y 图层内部，
+        // localBoundingBoxOf(latestCoordinates) 已包含外层位移与缩放，避免二次叠加。
+        entry.applyProvidersToBounds = false
+        entry.frameSnapshotObserver = {
+            tabBarState.scaleX
+            tabBarState.scaleY
+        }
+        entry.layoutCoordinates = latestCoordinates
+        config.state.bumpVersion()
+    }
+
+    private fun releaseClaim() {
+        val prev = activeConfig
+        if (prev != null) {
+            prev.state.removeEntry(prev.key)
+            if (platterConsumerRegistered) {
+                prev.state.unregisterPlatterConsumer()
+                platterConsumerRegistered = false
+            }
+        }
+        boundHandoff?.releasePlatterClaim(this)
+        boundHandoff = null
+        activeConfig = null
+        onConfigChanged(null)
     }
 }
