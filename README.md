@@ -37,3 +37,7 @@ Or direct dependency coordinates:
 implementation("io.github.opalusui:opalus-ui-core:0.2.10")
 implementation("io.github.opalusui:opalus-ui-liquid:0.2.10")
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
