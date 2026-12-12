@@ -37,7 +37,8 @@ data class LiquidMetaballOptics(
     val shadowOffsetY: Dp = 3.dp,
     val shadowAlpha: Float = 0.28f,
     val innerShadowRadius: Dp = 5.dp,
-    val innerShadowAlpha: Float = 0.18f
+    val innerShadowAlpha: Float = 0.18f,
+    val adaptiveLuminance: Boolean = true
 )
 
 /**
@@ -120,7 +121,8 @@ object LiquidMetaballDefaults {
         shadowOffsetY: Dp = 3.dp,
         shadowAlpha: Float = if (!isDark) 0.18f else 0.42f,
         innerShadowRadius: Dp = 5.dp,
-        innerShadowAlpha: Float = if (!isDark) 0.10f else 0.24f
+        innerShadowAlpha: Float = if (!isDark) 0.10f else 0.24f,
+        adaptiveLuminance: Boolean = true
     ): LiquidMetaballOptics = LiquidMetaballOptics(
         blurRadius = blurRadius,
         refractionHeight = refractionHeight,
@@ -137,7 +139,8 @@ object LiquidMetaballDefaults {
         shadowOffsetY = shadowOffsetY,
         shadowAlpha = shadowAlpha,
         innerShadowRadius = innerShadowRadius,
-        innerShadowAlpha = innerShadowAlpha
+        innerShadowAlpha = innerShadowAlpha,
+        adaptiveLuminance = adaptiveLuminance
     )
 
     fun physics(

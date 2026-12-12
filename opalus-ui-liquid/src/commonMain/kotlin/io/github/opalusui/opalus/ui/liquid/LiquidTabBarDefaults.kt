@@ -14,7 +14,7 @@ import com.kyant.shapes.Capsule
 data class LiquidTabBarShapes(
     val barShape: Shape = Capsule(),
     val inactiveIndicatorShape: Shape = Capsule(),
-    val activeIndicatorShape: Shape = CurvedCapsule()
+    val activeIndicatorShape: Shape = Capsule()
 )
 
 /**
@@ -70,7 +70,8 @@ data class LiquidTabBarOptics(
     val indicatorShadowAlpha: Float = 0.45f,
     val indicatorInnerShadowRadius: Dp = 4.dp,
     val indicatorInnerShadowAlpha: Float = 0.28f,
-    val chromaticAberration: Boolean = false
+    val chromaticAberration: Boolean = false,
+    val adaptiveLuminance: Boolean = true
 )
 
 /**
@@ -192,7 +193,8 @@ object LiquidTabBarDefaults {
         indicatorShadowAlpha: Float = if (!isDark) 0.45f else 0.55f,
         indicatorInnerShadowRadius: Dp = 4.dp,
         indicatorInnerShadowAlpha: Float = 0.28f,
-        chromaticAberration: Boolean = false
+        chromaticAberration: Boolean = false,
+        adaptiveLuminance: Boolean = true
     ): LiquidTabBarOptics = LiquidTabBarOptics(
         platterBlur = platterBlur,
         platterRefractionHeight = platterRefractionHeight,
@@ -207,7 +209,8 @@ object LiquidTabBarDefaults {
         indicatorShadowAlpha = indicatorShadowAlpha,
         indicatorInnerShadowRadius = indicatorInnerShadowRadius,
         indicatorInnerShadowAlpha = indicatorInnerShadowAlpha,
-        chromaticAberration = chromaticAberration
+        chromaticAberration = chromaticAberration,
+        adaptiveLuminance = adaptiveLuminance
     )
 
     /**
@@ -274,14 +277,14 @@ object LiquidTabBarDefaults {
     /**
      * 导航栏与水滴形状配置工厂
      *
-     * 默认激活态水滴形状为 [CurvedCapsule]，在保持两端饱满半圆的同时，上下边缘具有极其微妙自然的微弧度，
-     * 完美贴合真实流体水珠在表面张力下的微饱满质感。
+     * 默认激活态与非激活态水滴均为标准胶囊 [Capsule]，配合真实视觉高度的等比几何布局，
+     * 呈现与 iOS 液态玻璃一致的饱满圆润半圆端面与均匀透镜折射边缘（亦可选用 [CurvedCapsule]）。
      */
     fun shapes(
         barShape: Shape = Capsule(),
         indicatorShape: Shape = Capsule(),
         inactiveIndicatorShape: Shape = indicatorShape,
-        activeIndicatorShape: Shape = if (indicatorShape is Capsule) CurvedCapsule() else indicatorShape
+        activeIndicatorShape: Shape = indicatorShape
     ): LiquidTabBarShapes = LiquidTabBarShapes(
         barShape = barShape,
         inactiveIndicatorShape = inactiveIndicatorShape,

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -28,6 +29,7 @@ import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballDefaults
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballGroupState
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBar
+import io.github.opalusui.opalus.ui.liquid.LiquidTabBarDefaults
 import io.github.opalusui.opalus.ui.liquid.LiquidTabItem
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
@@ -405,5 +407,208 @@ class LiquidMetaballRenderSmokeTest {
         } finally {
             capsuleScene.close()
         }
+    }
+
+    @Test
+    fun threeDropletPocketFillsWithoutVoronoiTearAndSaddleRimHasNoWhiteFang() {
+        lateinit var triState: LiquidMetaballGroupState
+        val triScene = ImageComposeScene(
+            width = 420,
+            height = 300,
+            density = Density(1f)
+        ) {
+            MaterialTheme {
+                val colors = remember { LiquidMetaballDefaults.colors(isDark = true) }
+                val optics = remember {
+                    LiquidMetaballDefaults.optics(isDark = true, shadowAlpha = 0f)
+                }
+                val groupState = rememberLiquidMetaballGroupState(
+                    spacing = 28.dp,
+                    colors = colors,
+                    optics = optics
+                )
+                triState = groupState
+                LiquidMetaballContainer(
+                    state = groupState,
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    // Drop: center=(170, 128), size=64x64 -> [138..202] x [96..160]
+                    Box(
+                        modifier = Modifier
+                            .offset(x = 138.dp, y = 96.dp)
+                            .size(64.dp)
+                            .liquidMetaball(groupState, key = "drop", shape = CircleShape)
+                    )
+                    // Cyan: center=(258, 124), size=92x48 -> [212..304] x [100..148]
+                    Box(
+                        modifier = Modifier
+                            .offset(x = 212.dp, y = 100.dp)
+                            .size(width = 92.dp, height = 48.dp)
+                            .liquidMetaball(
+                                state = groupState,
+                                key = "cyan",
+                                shape = RoundedCornerShape(16.dp),
+                                tint = Color(0xFF0EA5E9).copy(alpha = 0.34f)
+                            )
+                    )
+                    // Alpha Pill: center=(232, 184), size=124x56 -> [170..294] x [156..212]
+                    Box(
+                        modifier = Modifier
+                            .offset(x = 170.dp, y = 156.dp)
+                            .size(width = 124.dp, height = 56.dp)
+                            .liquidMetaball(groupState, key = "pill", shape = Capsule())
+                    )
+                }
+            }
+        }
+        try {
+            val triImg = triScene.render(16_000_000L)
+            assertEquals(1, triState.clusterCount)
+            val triBmp = Bitmap.makeFromImage(triImg)
+            // 三球围合中心三角口袋区域 (204..216, 148..155) 必须被连续液体平滑填充，无 Voronoi 撕裂空洞
+            for (x in 205..215 step 2) {
+                for (y in 148..154 step 2) {
+                    val pocketAlpha = triBmp.getAlphaf(x, y)
+                    assertTrue(
+                        pocketAlpha > 0.25f,
+                        "Expected 3-droplet central pocket filled smoothly without tear hole at ($x,$y), alpha=$pocketAlpha"
+                    )
+                }
+            }
+        } finally {
+            triScene.close()
+        }
+
+        // 验证双球拉伸液桥鞍点中心不会因梯度抵消出现白色边缘高光向内三角刺入
+        val neckScene = ImageComposeScene(
+            width = 480,
+            height = 320,
+            density = Density(1f)
+        ) {
+            MaterialTheme {
+                val colors = remember { LiquidMetaballDefaults.colors(isDark = true) }
+                val optics = remember {
+                    LiquidMetaballDefaults.optics(
+                        isDark = true,
+                        shadowAlpha = 0f,
+                        highlightAlpha = 0.85f
+                    )
+                }
+                val groupState = rememberLiquidMetaballGroupState(
+                    spacing = 28.dp,
+                    colors = colors,
+                    optics = optics
+                )
+                LiquidMetaballContainer(
+                    state = groupState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(64.dp)
+                                .liquidMetaball(groupState, key = "drop", shape = CircleShape)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .size(width = 92.dp, height = 48.dp)
+                                .liquidMetaball(
+                                    state = groupState,
+                                    key = "cyan",
+                                    shape = RoundedCornerShape(16.dp)
+                                )
+                        )
+                    }
+                }
+            }
+        }
+        try {
+            val neckImg = neckScene.render(16_000_000L)
+            val neckBmp = Bitmap.makeFromImage(neckImg)
+            // 总宽 = 64 + 14 + 92 = 170 -> drop=[155..219], gap=[219..233], mid=(226, 160)
+            val midAlpha = neckBmp.getAlphaf(226, 160)
+            assertTrue(midAlpha > 0.25f, "Expected connected bridge at gap=14dp, alpha=$midAlpha")
+            val argb = neckBmp.getColor(226, 160)
+            val red = (argb shr 16) and 0xFF
+            assertTrue(
+                red < 90,
+                "Expected dark glass interior at bridge saddle center without white rim highlight bleed, red=$red"
+            )
+        } finally {
+            neckScene.close()
+        }
+    }
+
+    @Test
+    fun adaptiveLuminanceAdaptsGlassSurfaceToBrightAndDarkBackdrops() {
+        assertTrue(LiquidTabBarDefaults.optics().adaptiveLuminance)
+        assertTrue(LiquidMetaballDefaults.optics().adaptiveLuminance)
+
+        fun renderDropletCenterLuma(bgColor: Color, adaptive: Boolean): Int {
+            val scene = ImageComposeScene(width = 200, height = 200, density = Density(1f)) {
+                MaterialTheme {
+                    val backdrop = rememberLayerBackdrop()
+                    val groupState = rememberLiquidMetaballGroupState(
+                        spacing = 24.dp,
+                        colors = LiquidMetaballDefaults.colors(isDark = true),
+                        optics = LiquidMetaballDefaults.optics(
+                            isDark = true,
+                            adaptiveLuminance = adaptive,
+                            shadowAlpha = 0f
+                        )
+                    )
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .layerBackdrop(backdrop)
+                                .background(bgColor)
+                        )
+                        LiquidMetaballContainer(
+                            state = groupState,
+                            backdrop = backdrop,
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(80.dp)
+                                    .liquidMetaball(groupState, key = "orb", shape = CircleShape)
+                            )
+                        }
+                    }
+                }
+            }
+            return try {
+                scene.render(16_000_000L)
+                val img = scene.render(32_000_000L)
+                val bmp = Bitmap.makeFromImage(img)
+                val c = bmp.getColor(100, 100)
+                val r = (c shr 16) and 0xFF
+                val g = (c shr 8) and 0xFF
+                val b = c and 0xFF
+                (r + g + b) / 3
+            } finally {
+                scene.close()
+            }
+        }
+
+        val onWhiteAdaptive = renderDropletCenterLuma(Color.White, adaptive = true)
+        val onWhiteStatic = renderDropletCenterLuma(Color.White, adaptive = false)
+        val onDarkAdaptive = renderDropletCenterLuma(Color(0xFF0A0E17), adaptive = true)
+
+        // 同样传入 dark 配色时，开启明暗自适应在纯白背景下应比关闭时明显更亮通透，且远高于暗背景亮度
+        assertTrue(
+            onWhiteAdaptive > onWhiteStatic + 30,
+            "Expected adaptiveLuminance=true to brighten glass on white backdrop: adaptive=$onWhiteAdaptive vs static=$onWhiteStatic"
+        )
+        assertTrue(
+            onWhiteAdaptive > onDarkAdaptive + 140,
+            "Expected strong bright-vs-dark luminance adaptation: white=$onWhiteAdaptive vs dark=$onDarkAdaptive"
+        )
     }
 }

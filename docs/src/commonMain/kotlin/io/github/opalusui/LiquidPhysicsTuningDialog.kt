@@ -385,6 +385,16 @@ private val opticsParamDocs = mapOf(
         decreaseEffect = "关闭（false）：纯透镜折射无彩虹边缘，画面更克制纯净。",
         recommendation = "建议开启（true）。"
     ),
+    "adaptiveLuminance" to TuningParamInfo(
+        id = "adaptiveLuminance",
+        name = "adaptiveLuminance",
+        label = "明暗自适应与鲜活度开关",
+        category = "SelectionIndicator 水滴光学透镜",
+        explanation = "启用 AndroidLiquidGlass 的 vibrancy 背景鲜活度增强与 Highlight.Ambient 环境高光自适应，使流体玻璃在亮/暗背景上均保持通透对比。",
+        increaseEffect = "开启（true）：自动增强背景色彩通透感并采用环境光边缘高光，避免纯白或纯黑背景下发灰。",
+        decreaseEffect = "关闭（false）：退回静态默认高光与原始背板采样。",
+        recommendation = "默认开启（true）。"
+    ),
     "indicatorShadowRadius" to TuningParamInfo(
         id = "indicatorShadowRadius",
         name = "indicatorShadowRadius",
@@ -1486,6 +1496,19 @@ fun LiquidPhysicsTuningDialog(
                             onHover = { activeParamId = "chromaticAberration" },
                             onCheckedChange = {
                                 onOpticsChange(currentOptics.copy(chromaticAberration = it))
+                            }
+                        )
+
+                        ParamSwitchItem(
+                            id = "adaptiveLuminance",
+                            name = "adaptiveLuminance",
+                            label = "明暗自适应开关 (Vibrancy + 环境高光)",
+                            checked = currentOptics.adaptiveLuminance,
+                            recommendation = "默认开启 (true)，自动适配亮暗背景对比度",
+                            isActive = activeParamId == "adaptiveLuminance",
+                            onHover = { activeParamId = "adaptiveLuminance" },
+                            onCheckedChange = {
+                                onOpticsChange(currentOptics.copy(adaptiveLuminance = it))
                             }
                         )
 

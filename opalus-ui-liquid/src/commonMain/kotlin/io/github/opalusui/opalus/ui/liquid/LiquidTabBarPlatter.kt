@@ -39,6 +39,7 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.shapes.Capsule
 
@@ -80,6 +81,9 @@ internal fun <T> LiquidTabBarPlatter(
                 shape = { barShape },
                 effects = {
                     if (!isMetaballManaged) {
+                        if (optics.adaptiveLuminance) {
+                            vibrancy()
+                        }
                         blur(optics.platterBlur.toPx())
                         if (barShape.supportsLiquidLens()) {
                             lens(
@@ -92,7 +96,8 @@ internal fun <T> LiquidTabBarPlatter(
                     }
                 },
                 highlight = {
-                    Highlight.Default.copy(
+                    val baseHighlight = if (optics.adaptiveLuminance) Highlight.Ambient else Highlight.Default
+                    baseHighlight.copy(
                         alpha = if (isMetaballManaged) 0f else optics.platterHighlightAlpha
                     )
                 },
@@ -170,7 +175,7 @@ internal fun <T> LiquidTabBarPlatter(
                     val scale = lerp(1f, physics.indicatorActiveScale, visualProgress)
                     val widthScale = lerp(1f, dimensions.indicatorActiveWidthScale, visualProgress)
                     var scaleX = scale * widthScale
-                    var scaleY = 1f
+                    var scaleY = scale
 
                     if (elasticProgress < 0f) {
                         val bottomBounce = elasticProgress * physics.dropletElasticity
@@ -183,6 +188,7 @@ internal fun <T> LiquidTabBarPlatter(
                         val stretch = (speed * physics.velocityHorizontalFactor)
                             .coerceIn(0f, physics.maxVelocityCoerce)
                         scaleX *= (1f + stretch)
+                        scaleY *= (1f - stretch * physics.velocityVerticalFactor).coerceAtLeast(0.7f)
                     }
 
                     val dropletX = if (isLtr) {

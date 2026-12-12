@@ -82,11 +82,13 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
     var bridgeStrength by remember { mutableStateOf(0.74f) }
     var overlapDamping by remember { mutableStateOf(true) }
     var chromaticAberration by remember { mutableStateOf(false) }
+    var adaptiveLuminance by remember { mutableStateOf(true) }
 
     val sharedColors = LiquidMetaballDefaults.colors(isDark = isDarkTheme)
     val sharedOptics = LiquidMetaballDefaults.optics(
         isDark = isDarkTheme,
-        chromaticAberration = chromaticAberration
+        chromaticAberration = chromaticAberration,
+        adaptiveLuminance = adaptiveLuminance
     )
     val sharedPhysics = LiquidMetaballDefaults.physics(
         bridgeStrength = bridgeStrength,
@@ -211,6 +213,18 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                                 Switch(
                                     checked = chromaticAberration,
                                     onCheckedChange = { chromaticAberration = it }
+                                )
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    text = "Adaptive Luminance",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Switch(
+                                    checked = adaptiveLuminance,
+                                    onCheckedChange = { adaptiveLuminance = it }
                                 )
                             }
                         }
@@ -672,12 +686,12 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
             val burstProgress by animateFloatAsState(
                 targetValue = if (menuExpanded) 1f else 0f,
                 animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = 220f
+                    dampingRatio = 0.72f,
+                    stiffness = 110f
                 )
             )
             val menuGroupState = rememberLiquidMetaballGroupState(
-                spacing = 26.dp,
+                spacing = 32.dp,
                 colors = sharedColors,
                 optics = sharedOptics,
                 physics = sharedPhysics

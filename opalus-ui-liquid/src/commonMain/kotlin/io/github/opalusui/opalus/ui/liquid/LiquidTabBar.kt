@@ -47,7 +47,7 @@ fun <T> LiquidTabBar(
     barShape: Shape = shapes.barShape,
     indicatorShape: Shape = Capsule(),
     inactiveIndicatorShape: Shape = if (barShape != shapes.barShape || indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape,
-    activeIndicatorShape: Shape = if (barShape != shapes.barShape || indicatorShape !is Capsule) (if (indicatorShape is Capsule) CurvedCapsule() else indicatorShape) else shapes.activeIndicatorShape
+    activeIndicatorShape: Shape = if (barShape != shapes.barShape || indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape
 ) {
     if (items.isEmpty()) return
 

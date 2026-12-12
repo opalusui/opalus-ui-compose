@@ -339,6 +339,52 @@ internal class InterpolatedIndicatorShape private constructor(
             return
         }
 
+        // 对称满高胶囊态（如 Capsule <-> CurvedCapsule 插值）采用严格的 4-圆弧 G1 切线连续凸几何模型，
+        // 确保顶/底微弧与左右端半圆在 4 个衔接点处切线严格共线，彻底消除左上/右上/左下/右下 4 个小折角。
+        val isFullCapsule = kotlin.math.abs(rTL - rTR) < 0.25f &&
+                kotlin.math.abs(rTL - rBR) < 0.25f &&
+                kotlin.math.abs(rTL - rBL) < 0.25f &&
+                (rTL + rBL) >= (h - 2f * clampedC - 0.5f)
+        if (isFullCapsule) {
+            val rCap = minOf((h / 2f - clampedC).coerceAtLeast(0.001f), w / 2f)
+            val dx = (w / 2f - rCap).coerceAtLeast(0f)
+            if (dx > 0.001f) {
+                val midX = left + w / 2f
+                val midY = top + h / 2f
+                val rTop = (dx * dx) / (2f * clampedC) + (h - clampedC) / 2f
+                val d = (dx * dx + clampedC * clampedC) / (2f * clampedC)
+                val sinTheta = (dx / d).coerceIn(0f, 1f)
+                val thetaDeg = (kotlin.math.asin(sinTheta) * 180.0 / kotlin.math.PI).toFloat()
+
+                path.arcTo(
+                    rect = Rect(midX - rTop, top, midX + rTop, top + 2f * rTop),
+                    startAngleDegrees = -90f - thetaDeg,
+                    sweepAngleDegrees = 2f * thetaDeg,
+                    forceMoveTo = true
+                )
+                path.arcTo(
+                    rect = Rect(right - 2f * rCap, midY - rCap, right, midY + rCap),
+                    startAngleDegrees = -90f + thetaDeg,
+                    sweepAngleDegrees = 180f - 2f * thetaDeg,
+                    forceMoveTo = false
+                )
+                path.arcTo(
+                    rect = Rect(midX - rTop, bottom - 2f * rTop, midX + rTop, bottom),
+                    startAngleDegrees = 90f - thetaDeg,
+                    sweepAngleDegrees = 2f * thetaDeg,
+                    forceMoveTo = false
+                )
+                path.arcTo(
+                    rect = Rect(left, midY - rCap, left + 2f * rCap, midY + rCap),
+                    startAngleDegrees = 90f + thetaDeg,
+                    sweepAngleDegrees = 180f - 2f * thetaDeg,
+                    forceMoveTo = false
+                )
+                path.close()
+                return
+            }
+        }
+
         val dxTop = wTop / 2f
         val midXTop = left + rTL + dxTop
         val rTop = (dxTop * dxTop + clampedC * clampedC) / (2f * clampedC)

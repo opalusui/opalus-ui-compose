@@ -69,7 +69,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
     var selectedTab3 by remember { mutableStateOf(0) }
     val tabs3 = remember { listOf("Home", "Search", "Profile") }
     var useRoundedInactiveIndicatorDemo by remember { mutableStateOf(true) }
-    var activeIndicatorShapeMode by remember { mutableStateOf(0) } // 0: CurvedCapsule, 1: Capsule, 2: RoundedRectangle
+    var activeIndicatorShapeMode by remember { mutableStateOf(0) } // 0: Capsule, 1: CurvedCapsule, 2: RoundedRectangle
     val eventLogState = remember { mutableStateOf("Ready (Idle)") }
     val eventLogWriter = rememberDemoEventLogWriter(eventLogState)
 
@@ -132,6 +132,19 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
+                                        text = "Adaptive Luminance",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Switch(
+                                        checked = optics.adaptiveLuminance,
+                                        onCheckedChange = { optics = optics.copy(adaptiveLuminance = it) }
+                                    )
+                                }
+
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
                                         text = "Chromatic Aberration",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurface
@@ -182,6 +195,19 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = "Adaptive Luminance",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Switch(
+                                        checked = optics.adaptiveLuminance,
+                                        onCheckedChange = { optics = optics.copy(adaptiveLuminance = it) }
+                                    )
+                                }
+
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
                                         text = "Chromatic Aberration",
@@ -529,7 +555,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                                 onClick = { activeIndicatorShapeMode = 1 },
                                 shape = RoundedCornerShape(10.dp)
                             ) {
-                                Text("Active: CurvedCapsule (Default)")
+                                Text("Active: Capsule (Default)")
                             }
                         }
                         1 -> {
@@ -537,7 +563,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                                 onClick = { activeIndicatorShapeMode = 2 },
                                 shape = RoundedCornerShape(10.dp)
                             ) {
-                                Text("Active: Straight Capsule")
+                                Text("Active: CurvedCapsule")
                             }
                         }
                         else -> {
@@ -580,8 +606,8 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                                 Capsule()
                             },
                             activeIndicatorShape = when (activeIndicatorShapeMode) {
-                                0 -> CurvedCapsule()
-                                1 -> Capsule()
+                                0 -> Capsule()
+                                1 -> CurvedCapsule()
                                 else -> RoundedCornerShape(16.dp)
                             },
                             modifier = Modifier
@@ -864,9 +890,10 @@ val customOptics = LiquidTabBarDefaults.optics(
     val indicatorShadowAlpha: Float = 0.45f,
     val indicatorInnerShadowRadius: Dp = 4.dp,
     val indicatorInnerShadowAlpha: Float = 0.28f,
-    val chromaticAberration: Boolean = false
+    val chromaticAberration: Boolean = false,
+    val adaptiveLuminance: Boolean = true
 )""",
-            description = "Configures SkSL hardware-accelerated shader properties. Controls background Gaussian blur, 3D convex lens meniscus curvature, specular rim light, and RGB chromatic aberration wavelength dispersion.",
+            description = "Configures SkSL hardware-accelerated shader properties. Controls background Gaussian blur, 3D convex lens meniscus curvature, specular/ambient rim light, vibrancy luminance adaptation, and RGB chromatic aberration wavelength dispersion.",
             parameters = listOf(
                 ParamItem("platterBlur", "Dp", "1.dp", "Gaussian blur radius applied to the dock base platter."),
                 ParamItem("platterRefractionHeight", "Dp", "14.dp", "Virtual depth for platter 3D optical lens distortion."),
@@ -877,7 +904,8 @@ val customOptics = LiquidTabBarDefaults.optics(
                 ParamItem("indicatorHighlightAlpha", "Float", "0.16f / 0.10f", "Specular edge highlight intensity on the droplet."),
                 ParamItem("indicatorShadowRadius / Offset", "Dp", "8.dp / 2.5.dp", "Drop shadow radius and Y offset casting underneath the droplet."),
                 ParamItem("indicatorInnerShadowRadius", "Dp", "4.dp", "Inner shadow radius creating 3D volume depth."),
-                ParamItem("chromaticAberration", "Boolean", "false", "Enables optical dispersion splitting RGB channels at lens edges.")
+                ParamItem("chromaticAberration", "Boolean", "false", "Enables optical dispersion splitting RGB channels at lens edges."),
+                ParamItem("adaptiveLuminance", "Boolean", "true", "Enables AndroidLiquidGlass vibrancy and ambient rim adaptation to keep fluid glass crisp across light and dark backdrops.")
             ),
             codeExample = """val highContrastOptics = LiquidTabBarDefaults.optics(
     chromaticAberration = true,

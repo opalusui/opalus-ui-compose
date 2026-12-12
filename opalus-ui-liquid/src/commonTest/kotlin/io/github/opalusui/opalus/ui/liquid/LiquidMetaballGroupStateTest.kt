@@ -211,7 +211,10 @@ class LiquidMetaballGroupStateTest {
             assertTrue(src.contains("uSmoothK"))
             assertTrue(src.contains("uBreakGap"))
             assertTrue(src.contains("uOverlapDamping"))
+            assertTrue(src.contains("uAdaptiveLuminance"))
         }
+        assertTrue(LiquidTabBarDefaults.optics().adaptiveLuminance)
+        assertTrue(LiquidMetaballDefaults.optics().adaptiveLuminance)
         assertTrue(LiquidMetaballShader.BACKDROP_SHADER_STRING.contains("uniform shader content"))
         assertFalse(LiquidMetaballShader.STANDALONE_SHADER_STRING.contains("uniform shader content"))
     }

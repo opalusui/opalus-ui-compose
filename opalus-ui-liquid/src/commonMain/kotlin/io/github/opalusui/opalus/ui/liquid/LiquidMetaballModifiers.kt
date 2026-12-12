@@ -10,6 +10,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
@@ -187,6 +188,7 @@ private class MetaballGlassBackdrop(
 ) : Backdrop {
     var hostCoordinates: LayoutCoordinates? = null
     private val layerScope = MetaballGraphicsLayerScope()
+    private val hostToTargetMatrix = Matrix()
 
     override val isCoordinatesDependent: Boolean get() = true
 
@@ -199,10 +201,20 @@ private class MetaballGlassBackdrop(
         val targetCoords = coordinates ?: return
         if (!hostCoords.isAttached || !targetCoords.isAttached) return
 
-        val offset = try {
-            hostCoords.localPositionOf(targetCoords, Offset.Zero)
+        // Use the full host -> target transform matrix so parent scaleX/scaleY
+        // (e.g. LiquidTabBar's 1.03x active press scale) is compensated with
+        // sub-pixel accuracy, keeping top and bottom lens refraction 100% centered.
+        hostToTargetMatrix.reset()
+        val hasMatrix = try {
+            targetCoords.transformFrom(hostCoords, hostToTargetMatrix)
+            true
         } catch (_: Throwable) {
+            false
+        }
+        val fallbackOffset = if (!hasMatrix) {
             targetCoords.positionInWindow() - hostCoords.positionInWindow()
+        } else {
+            Offset.Zero
         }
 
         withTransform({
@@ -221,7 +233,11 @@ private class MetaballGlassBackdrop(
                     rotate(-layerScope.rotationZ, Offset(pivotX, pivotY))
                 }
             }
-            translate(-offset.x, -offset.y)
+            if (hasMatrix) {
+                transform(hostToTargetMatrix)
+            } else {
+                translate(-fallbackOffset.x, -fallbackOffset.y)
+            }
         }) {
             drawLayer(graphicsLayer)
         }
@@ -261,6 +277,8 @@ private class LiquidMetaballHostNode(
     private val tintsBuffer = FloatArray(LiquidMetaballShader.MAX_DROPLETS * 4)
     private val bridgeLoBuffer = FloatArray(LiquidMetaballShader.MAX_DROPLETS * 4)
     private val bridgeHiBuffer = FloatArray(LiquidMetaballShader.MAX_DROPLETS * 4)
+    private val orderedIndices = IntArray(LiquidMetaballShader.MAX_DROPLETS)
+    private val visitedMask = BooleanArray(LiquidMetaballShader.MAX_DROPLETS)
 
     private var settleFrameScheduled = false
     private val hostStartTimeMark = TimeSource.Monotonic.markNow()
@@ -488,6 +506,11 @@ private class LiquidMetaballHostNode(
         currentState.updateStats(activeScratch.size, clustersScratch.size, spacingPx)
 
         val needPlatterBackdrop = currentState.platterConsumerCount > 0
+        val effectiveOptics = if (needPlatterBackdrop) {
+            optics.copy(shadowAlpha = 0f)
+        } else {
+            optics
+        }
         val targetGlassLayer = if (needPlatterBackdrop) {
             ensureHostGlassBackdrop()
             hostGlassBackdrop?.hostCoordinates = coords
@@ -545,7 +568,7 @@ private class LiquidMetaballHostNode(
                                 breakGapPx = spacingPx,
                                 overlapDamping = physics.overlapDamping,
                                 colors = colors,
-                                optics = optics,
+                                optics = effectiveOptics,
                                 densityPx = hostDensity.density
                             )
                             val renderEffect = createMetaballBackdropRenderEffect(
@@ -596,7 +619,7 @@ private class LiquidMetaballHostNode(
                             breakGapPx = spacingPx,
                             overlapDamping = physics.overlapDamping,
                             colors = colors,
-                            optics = optics,
+                            optics = effectiveOptics,
                             densityPx = hostDensity.density
                         )
                         translate(originX, originY) {
@@ -657,11 +680,51 @@ private class LiquidMetaballHostNode(
         colors: LiquidMetaballColors,
         physics: LiquidMetaballPhysics
     ) {
+        for (idx in 0 until count) {
+            visitedMask[idx] = false
+        }
+        if (count > 0) {
+            orderedIndices[0] = 0
+            visitedMask[0] = true
+            for (step in 1 until count) {
+                var chosen = -1
+                var bestW = -1f
+                for (cand in 0 until count) {
+                    if (visitedMask[cand]) continue
+                    val candKey = cluster.members[cand].key
+                    var maxConn = 0f
+                    for (prev in 0 until step) {
+                        val prevKey = cluster.members[orderedIndices[prev]].key
+                        val w = state.pairBridgeWeight(candKey, prevKey)
+                        if (w > maxConn) maxConn = w
+                    }
+                    if (maxConn >= 0.5f) {
+                        chosen = cand
+                        break
+                    }
+                    if (maxConn > bestW) {
+                        bestW = maxConn
+                        chosen = cand
+                    }
+                }
+                if (chosen < 0) {
+                    for (cand in 0 until count) {
+                        if (!visitedMask[cand]) {
+                            chosen = cand
+                            break
+                        }
+                    }
+                }
+                orderedIndices[step] = chosen
+                visitedMask[chosen] = true
+            }
+        }
+
         val defaultSrgb = colors.surfaceColor.convert(ColorSpaces.Srgb)
         for (i in 0 until LiquidMetaballShader.MAX_DROPLETS) {
             val base = i * 4
             if (i < count) {
-                val m = cluster.members[i]
+                val m = cluster.members[orderedIndices[i]]
                 val hw = m.effectiveHalfWidth(physics)
                 val hh = m.effectiveHalfHeight(physics)
                 rectsBuffer[base] = m.centerX
@@ -687,7 +750,7 @@ private class LiquidMetaballHostNode(
 
                 for (j in 0 until LiquidMetaballShader.MAX_DROPLETS) {
                     val w = if (j < count) {
-                        if (i == j) 1f else state.pairBridgeWeight(m.key, cluster.members[j].key)
+                        if (i == j) 1f else state.pairBridgeWeight(m.key, cluster.members[orderedIndices[j]].key)
                     } else {
                         0f
                     }

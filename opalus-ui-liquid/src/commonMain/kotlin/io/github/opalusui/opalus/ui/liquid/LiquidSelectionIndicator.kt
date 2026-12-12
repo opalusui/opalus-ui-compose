@@ -1,14 +1,11 @@
 package io.github.opalusui.opalus.ui.liquid
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -17,15 +14,18 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
@@ -69,10 +69,38 @@ internal fun LiquidSelectionIndicator(
         .graphicsLayer {
             translationX =
                 if (isLtr) state.animatedValue * tabWidth
-                else size.width - (state.animatedValue + 1f) * tabWidth
+                else tabsCount * tabWidth - (state.animatedValue + 1f) * tabWidth
         }
-        .height(dimensions.indicatorIdleHeight)
-        .fillMaxWidth(1f / tabsCount)
+        .layout { measurable, constraints ->
+            // Dynamically size the indicator to its true visual width & height in the layout
+            // phase (no recomposition) so Capsule / CurvedCapsule end-caps stay true circular
+            // semicircles (r = height / 2) and the Backdrop lens SDF is never non-uniformly
+            // stretched vertically into pinched elliptical corners.
+            val rawProgress = state.pressProgress
+            val visualProgress = rawProgress.coerceIn(0f, 1f)
+            val elasticProgress = rawProgress.coerceIn(-0.45f, 1f)
+
+            val idleHeightPx = dimensions.indicatorIdleHeight.toPx()
+            val activeHeightPx = dimensions.indicatorActiveHeight.toPx()
+            val currentHeightPx = lerp(
+                idleHeightPx,
+                activeHeightPx,
+                elasticProgress.coerceIn(0f, 1f)
+            ).roundToInt().coerceAtLeast(1)
+
+            val baseWidthPx = constraints.maxWidth.toFloat() / tabsCount
+            val widthScale = lerp(1f, dimensions.indicatorActiveWidthScale, visualProgress)
+            val currentWidthPx = (baseWidthPx * widthScale).roundToInt().coerceAtLeast(1)
+
+            val placeable = measurable.measure(
+                Constraints.fixed(currentWidthPx, currentHeightPx)
+            )
+            val layoutWidth = baseWidthPx.roundToInt().coerceAtLeast(1)
+            layout(layoutWidth, currentHeightPx) {
+                val xOffset = ((layoutWidth - currentWidthPx) / 2f).roundToInt()
+                placeable.place(xOffset, 0)
+            }
+        }
 
     Box(
         modifier = indicatorModifier
@@ -83,6 +111,9 @@ internal fun LiquidSelectionIndicator(
                 },
                 effects = {
                     val visualProgress = state.pressProgress.coerceIn(0f, 1f)
+                    if (optics.adaptiveLuminance) {
+                        vibrancy()
+                    }
                     // Keep a tiny non-zero refractionAmount (0.004f) when idle so
                     // Skia/DirectX compiles and attaches the lens RenderEffect
                     // once during window initialization. This prevents a ~0.5s EDT
@@ -102,7 +133,8 @@ internal fun LiquidSelectionIndicator(
                 },
                 highlight = {
                     val visualProgress = state.pressProgress.coerceIn(0f, 1f)
-                    Highlight.Default.copy(
+                    val baseHighlight = if (optics.adaptiveLuminance) Highlight.Ambient else Highlight.Default
+                    baseHighlight.copy(
                         alpha = (optics.indicatorHighlightAlpha * visualProgress).coerceAtLeast(0.004f)
                     )
                 },
@@ -122,6 +154,7 @@ internal fun LiquidSelectionIndicator(
                     // the inner shadow blur effect on window load.
                     InnerShadow(
                         radius = optics.indicatorInnerShadowRadius,
+                        offset = DpOffset.Zero,
                         alpha = (optics.indicatorInnerShadowAlpha * visualProgress).coerceAtLeast(0.004f)
                     )
                 },
@@ -130,14 +163,8 @@ internal fun LiquidSelectionIndicator(
                     val visualProgress = rawProgress.coerceIn(0f, 1f)
                     val elasticProgress = rawProgress.coerceIn(-0.45f, 1f)
                     val scale = lerp(1f, physics.indicatorActiveScale, visualProgress)
-                    val widthScale = lerp(1f, dimensions.indicatorActiveWidthScale, visualProgress)
-                    val heightScale = lerp(
-                        1f,
-                        dimensions.indicatorActiveHeightScale,
-                        elasticProgress.coerceIn(0f, 1f)
-                    )
-                    var sX = scale * widthScale
-                    var sY = scale * heightScale
+                    var sX = scale
+                    var sY = scale
 
                     // 触底微弹处理：当 elasticProgress < 0f 时，水滴触底微压扁回弹（严格不向外过量膨胀）
                     if (elasticProgress < 0f) {

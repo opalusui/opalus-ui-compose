@@ -117,6 +117,7 @@ fun getModifiedParamsCount(
     if (optics.indicatorInnerShadowRadius.differsFrom(defOpt.indicatorInnerShadowRadius)) count++
     if (optics.indicatorInnerShadowAlpha.differsFrom(defOpt.indicatorInnerShadowAlpha)) count++
     if (optics.chromaticAberration != defOpt.chromaticAberration) count++
+    if (optics.adaptiveLuminance != defOpt.adaptiveLuminance) count++
 
     return count
 }
@@ -213,6 +214,7 @@ fun buildDiffConfigJson(
     addDp(optEntries, "indicatorInnerShadowRadius", optics.indicatorInnerShadowRadius, defOpt.indicatorInnerShadowRadius)
     addFloat(optEntries, "indicatorInnerShadowAlpha", optics.indicatorInnerShadowAlpha, defOpt.indicatorInnerShadowAlpha)
     addBool(optEntries, "chromaticAberration", optics.chromaticAberration, defOpt.chromaticAberration)
+    addBool(optEntries, "adaptiveLuminance", optics.adaptiveLuminance, defOpt.adaptiveLuminance)
 
     if (physEntries.isEmpty() && dimEntries.isEmpty() && optEntries.isEmpty()) {
         return "{\n  \"message\": \"所有参数均与系统默认值一致 (All parameters match defaults)\"\n}"

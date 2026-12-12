@@ -35,6 +35,7 @@ uniform float4 uOptics;
 uniform float4 uHighlightParams;
 uniform float4 uShadowParams;
 uniform float uChromaticAberration;
+uniform float uAdaptiveLuminance;
 
 float radiusAt(float2 p, float4 radii) {
     if (p.x >= 0.0) {
@@ -54,22 +55,6 @@ float sdRoundedBox(float2 p, float2 halfSize, float4 radii, float curvature) {
         sd -= curvature * (1.0 - nx * nx) * 0.45;
     }
     return sd;
-}
-
-float2 gradRoundedBox(float2 p, float2 halfSize, float4 radii) {
-    float maxR = min(halfSize.x, halfSize.y);
-    float r = clamp(radiusAt(p, radii), 0.0, maxR);
-    float2 q = abs(p) - (halfSize - float2(r));
-    float2 s = float2(p.x >= 0.0 ? 1.0 : -1.0, p.y >= 0.0 ? 1.0 : -1.0);
-    if (q.x >= 0.0 || q.y >= 0.0) {
-        float2 m = max(q, 0.0);
-        float len = length(m);
-        if (len > 0.0001) {
-            return s * (m / len);
-        }
-    }
-    float gx = step(q.y, q.x);
-    return s * float2(gx, 1.0 - gx);
 }
 
 float pairEdgeGap(float4 rA, float4 radA, float4 rB, float4 radB) {
@@ -99,15 +84,34 @@ float pickWeight(float4 lo, float4 hi, int idx) {
     return hi.w;
 }
 
+float sminCubic(float a, float b, float k) {
+    if (k <= 0.05) return min(a, b);
+    float h = max(k - abs(a - b), 0.0) / k;
+    return min(a, b) - (k / 6.0) * h * h * h;
+}
+
+float computePairK(
+    float4 rA, float4 radA, float smoothA,
+    float4 rB, float4 radB, float smoothB,
+    float bridgeW, float kContact
+) {
+    if (bridgeW <= 0.001) return 0.0;
+    float pairGap = pairEdgeGap(rA, radA, rB, radB);
+    float minSpan = 2.0 * min(min(rA.z, rA.w), min(rB.z, rB.w));
+    float overlapDepth = (pairGap < 0.0) ? clamp(-pairGap / max(minSpan, 1.0), 0.0, 1.0) : 0.0;
+    float nestDamp = 1.0 - uOverlapDamping * smoothstep(0.35, 0.90, overlapDepth);
+
+    float effGap = clamp(pairGap, 0.0, uBreakGap);
+    float tGap = (uBreakGap > 0.5) ? clamp(effGap / uBreakGap, 0.0, 1.0) : 0.0;
+    float overGap = clamp(pairGap - uBreakGap, 0.0, uBreakGap * 0.85);
+    float kBreak = uBreakGap * 3.12 + 4.0 + overGap * 1.35;
+    float baseK = mix(kContact, max(kContact, kBreak), tGap) * sqrt(max(smoothA * smoothB, 0.0001));
+    return baseK * nestDamp * sqrt(clamp(bridgeW, 0.0, 1.1));
+}
+
 float evalMetaballSd(float2 p) {
     float d[8];
     float minSd = 1e6;
-    int minIdx = 0;
-    float4 minRect = float4(0.0);
-    float4 minRadii = float4(0.0);
-    float minSmooth = 1.0;
-    float4 minWLo = float4(0.0);
-    float4 minWHi = float4(0.0);
 
     for (int i = 0; i < MAX_DROPLETS; i++) {
         if (float(i) >= uCount) {
@@ -122,12 +126,6 @@ float evalMetaballSd(float2 p) {
         d[i] = sd;
         if (sd < minSd) {
             minSd = sd;
-            minIdx = i;
-            minRect = rect;
-            minRadii = radii;
-            minSmooth = prm.y;
-            minWLo = uBridgeLo[i];
-            minWHi = uBridgeHi[i];
         }
     }
 
@@ -135,38 +133,51 @@ float evalMetaballSd(float2 p) {
         return minSd;
     }
 
-    float2 minGrad = gradRoundedBox(p - minRect.xy, minRect.zw, minRadii);
     float kContact = max(uSmoothK, 0.001);
-    float sumPullSq = 0.0;
 
-    for (int i = 0; i < MAX_DROPLETS; i++) {
-        if (float(i) >= uCount) break;
-        if (i == minIdx) continue;
-        float bridgeW = clamp(pickWeight(minWLo, minWHi, i), 0.0, 1.1);
-        if (bridgeW <= 0.001) continue;
-
-        float4 rect = uRects[i];
-        float4 radii = uRadii[i];
-        float4 prm = uParams[i];
-        float pairGap = pairEdgeGap(minRect, minRadii, rect, radii);
-        float effGap = clamp(pairGap, 0.0, uBreakGap);
-        float gapFloor = (effGap > 0.0) ? (effGap * 3.30 + max(kContact * 0.35, 8.0)) : 0.0;
-        float baseK = max(kContact, gapFloor) * sqrt(max(minSmooth * prm.y, 0.0001));
-        float kPair = baseK * (0.45 + 0.55 * bridgeW);
-        if (kPair <= 0.05) continue;
-
-        float diff = d[i] - minSd;
-        if (diff < kPair) {
-            float h = (kPair - diff) / kPair;
-            float2 gi = gradRoundedBox(p - rect.xy, rect.zw, radii);
-            float alignment = dot(minGrad, gi);
-            float creaseGate = mix(1.0, 1.0 - smoothstep(0.55, 0.96, alignment), uOverlapDamping);
-            float pull = bridgeW * creaseGate * (kPair / 6.0) * h * h * h;
-            sumPullSq += pull * pull;
-        }
+    if (uCount <= 2.5) {
+        float k01 = computePairK(
+            uRects[0], uRadii[0], uParams[0].y,
+            uRects[1], uRadii[1], uParams[1].y,
+            uBridgeLo[0].y, kContact
+        );
+        return sminCubic(d[0], d[1], k01);
     }
 
-    return minSd - sqrt(sumPullSq);
+    float acc = d[0];
+    for (int i = 1; i < MAX_DROPLETS; i++) {
+        if (float(i) >= uCount) break;
+        float4 rectI = uRects[i];
+        float4 radI = uRadii[i];
+        float smoothI = uParams[i].y;
+        float4 wLoI = uBridgeLo[i];
+        float4 wHiI = uBridgeHi[i];
+
+        float minPrevD = 1e6;
+        for (int j = 0; j < MAX_DROPLETS; j++) {
+            if (j >= i) break;
+            if (d[j] < minPrevD) minPrevD = d[j];
+        }
+
+        float sumWK = 0.0;
+        float sumW = 0.0;
+        for (int j = 0; j < MAX_DROPLETS; j++) {
+            if (j >= i) break;
+            float wij = pickWeight(wLoI, wHiI, j);
+            float kji = computePairK(
+                uRects[j], uRadii[j], uParams[j].y,
+                rectI, radI, smoothI,
+                wij, kContact
+            );
+            float wProx = exp(-max(d[j] - minPrevD, 0.0) / 8.0);
+            sumWK += wProx * kji;
+            sumW += wProx;
+        }
+        float ki = (sumW > 1e-5) ? (sumWK / sumW) : 0.0;
+        acc = sminCubic(acc, d[i], ki);
+    }
+
+    return acc;
 }
 
 float4 evalBlendedSurfaceColor(float2 p) {
@@ -177,12 +188,9 @@ float4 evalBlendedSurfaceColor(float2 p) {
         return uSurfaceColor;
     }
 
-    float kTint = max(uSmoothK * 0.95, 10.0);
     float d[8];
     float minSd = 1e6;
-    int minIdx = 0;
-    float4 minWLo = float4(0.0);
-    float4 minWHi = float4(0.0);
+    float clusterMaxW = 0.0;
     for (int i = 0; i < MAX_DROPLETS; i++) {
         if (float(i) >= uCount) {
             d[i] = 1e6;
@@ -191,25 +199,26 @@ float4 evalBlendedSurfaceColor(float2 p) {
         float4 rect = uRects[i];
         float sd = sdRoundedBox(p - rect.xy, rect.zw, uRadii[i], uParams[i].z);
         d[i] = sd;
-        if (sd < minSd) {
-            minSd = sd;
-            minIdx = i;
-            minWLo = uBridgeLo[i];
-            minWHi = uBridgeHi[i];
+        if (sd < minSd) minSd = sd;
+
+        float4 wLo = uBridgeLo[i];
+        float4 wHi = uBridgeHi[i];
+        for (int j = 0; j < MAX_DROPLETS; j++) {
+            if (float(j) >= uCount) break;
+            if (j == i) continue;
+            clusterMaxW = max(clusterMaxW, pickWeight(wLo, wHi, j));
         }
     }
 
+    float sigma = max(max(uSmoothK * 0.55, uBreakGap * 0.60) * clamp(clusterMaxW, 0.05, 1.0), 1.0);
     float4 accColor = float4(0.0);
     float totalW = 0.0;
     for (int i = 0; i < MAX_DROPLETS; i++) {
         if (float(i) >= uCount) break;
-        float bridgeW = (i == minIdx) ? 1.0 : clamp(pickWeight(minWLo, minWHi, i), 0.0, 1.0);
-        if (bridgeW <= 0.001) continue;
-        float diff = d[i] - minSd;
-        if (diff < kTint) {
+        float diff = max(d[i] - minSd, 0.0);
+        if (diff < sigma * 6.5) {
             float4 prm = uParams[i];
-            float h = (kTint - diff) / kTint;
-            float w = bridgeW * h * h * clamp(prm.x, 0.05, 1.0);
+            float w = exp(-diff / sigma) * clamp(prm.x, 0.05, 1.0);
             float4 c = (prm.w > 0.5) ? uTints[i] : uSurfaceColor;
             accColor += c * w;
             totalW += w;
@@ -220,8 +229,6 @@ float4 evalBlendedSurfaceColor(float2 p) {
 """
 
     private const val LIGHTING_AND_COMPOSITE_TAIL = """
-    float bodyMask = smoothstep(0.75, -0.75, sd);
-
     // 外部投影 (基于位移后整体融球 SDF 解析衰减)
     float shadowR = max(uShadowParams.x, 0.001);
     float shadowSd = evalMetaballSd(p - uShadowParams.yz);
@@ -229,17 +236,26 @@ float4 evalBlendedSurfaceColor(float2 p) {
     float shAlpha = uShadowColor.a * shFalloff * shFalloff;
     float4 shadowPremul = float4(uShadowColor.rgb * shAlpha, shAlpha);
 
-    if (bodyMask <= 0.001) {
+    if (sd > 1.0) {
         return half4(shadowPremul);
     }
 
-    // 4-tap 有限差分法线，保障液桥曲率高光与透镜折射连续无接缝
+    // 4-tap 有限差分法线与梯度模长距离校正，消除液桥鞍点处高光/描边向内三角形白尖与折射撕裂
     float eps = 0.75;
     float sdX1 = evalMetaballSd(p + float2(eps, 0.0));
     float sdX0 = evalMetaballSd(p - float2(eps, 0.0));
     float sdY1 = evalMetaballSd(p + float2(0.0, eps));
     float sdY0 = evalMetaballSd(p - float2(0.0, eps));
-    float2 grad = normalize(float2(sdX1 - sdX0, sdY1 - sdY0) + float2(1e-5, 0.0));
+    float2 rawGrad = float2(sdX1 - sdX0, sdY1 - sdY0) / (2.0 * eps);
+    float gradLen = length(rawGrad);
+
+    float distPx = sd / clamp(gradLen, 0.25, 1.25);
+    float bodyMask = smoothstep(0.75, -0.75, distPx);
+    if (bodyMask <= 0.001) {
+        return half4(shadowPremul);
+    }
+
+    float2 smoothNormal = rawGrad / max(gradLen, 0.45);
 
     float4 surfCol = evalBlendedSurfaceColor(p);
     float3 glassRgb = float3(0.0);
@@ -250,19 +266,19 @@ float4 evalBlendedSurfaceColor(float2 p) {
 uniform shader content;
 $COMMON_UNIFORMS_AND_SDF
 
-float4 sampleRefractedBackdrop(float2 coord, float sd, float2 grad) {
+float4 sampleRefractedBackdrop(float2 coord, float distPx, float2 smoothNormal) {
     float refractH = uOptics.x;
     float refractAmt = uOptics.y;
     float depthEff = uOptics.z;
 
-    if (refractH <= 0.01 || refractAmt <= 0.01 || -sd >= refractH) {
+    if (refractH <= 0.01 || refractAmt <= 0.01 || -distPx >= refractH) {
         return float4(content.eval(coord));
     }
 
-    float clampedSd = min(sd, 0.0);
+    float clampedSd = min(distPx, 0.0);
     float normDist = clamp(1.0 - (-clampedSd / refractH), 0.0, 1.0);
     float d = (1.0 - sqrt(max(1.0 - normDist * normDist, 0.0))) * refractAmt;
-    float2 dir = normalize(grad + depthEff * grad * 0.25);
+    float2 dir = smoothNormal * (1.0 + depthEff * 0.20);
     float2 refractedCoord = coord - d * dir;
 
     if (uChromaticAberration <= 0.001) {
@@ -287,7 +303,23 @@ half4 main(float2 coord) {
 
 $LIGHTING_AND_COMPOSITE_TAIL
 
-    float4 bg = sampleRefractedBackdrop(coord, sd, grad);
+    float4 bg = sampleRefractedBackdrop(coord, distPx, smoothNormal);
+    float lightAdapt = 0.0;
+    if (uAdaptiveLuminance > 0.5 && bg.a > 0.001) {
+        float3 bgStraight = clamp(bg.rgb / max(bg.a, 0.001), 0.0, 1.0);
+        float bgLuma = dot(bgStraight, float3(0.2126, 0.7152, 0.0722));
+        // Vibrancy: 还原 AndroidLiquidGlass vibrancy() 色彩鲜活度
+        bgStraight = clamp(mix(float3(bgLuma), bgStraight, 1.35), 0.0, 1.0);
+        bg.rgb = bgStraight * bg.a;
+
+        // 明暗自适应表面与对比度插值（保留彩色 tint 本色，仅自适应中性液态玻璃）
+        lightAdapt = smoothstep(0.32, 0.72, bgLuma) * bg.a;
+        float chroma = max(surfCol.r, max(surfCol.g, surfCol.b)) - min(surfCol.r, min(surfCol.g, surfCol.b));
+        float neutralMask = 1.0 - smoothstep(0.06, 0.20, chroma);
+        float3 adaptiveSurf = mix(float3(0.11, 0.12, 0.14), float3(0.96, 0.97, 0.99), lightAdapt);
+        surfCol.rgb = mix(surfCol.rgb, adaptiveSurf, neutralMask * 0.58);
+    }
+
     float sA = surfCol.a;
     glassRgb = bg.rgb * (1.0 - sA) + surfCol.rgb * sA;
     glassA = bg.a * (1.0 - sA) + sA;
@@ -295,27 +327,30 @@ $LIGHTING_AND_COMPOSITE_TAIL
     // 内阴影：在玻璃边缘内侧形成立体曲率凹陷深度感
     float innerR = uShadowParams.w;
     if (innerR > 0.01 && uInnerShadowColor.a > 0.001) {
-        float innerT = clamp(1.0 - (-min(sd, 0.0) / innerR), 0.0, 1.0);
+        float innerT = clamp(1.0 - (-min(distPx, 0.0) / innerR), 0.0, 1.0);
         float inAmt = clamp(uInnerShadowColor.a * innerT * innerT, 0.0, 1.0);
         glassRgb = glassRgb * (1.0 - inAmt) + uInnerShadowColor.rgb * inAmt * glassA;
     }
 
-    // 统一边缘镜面高光 (沿着融合后的完整曲面法线顺滑流淌)
+    // 统一边缘镜面高光 (沿着融合后的完整曲面法线顺滑流淌，亮背景自动柔化眩光)
     float hlWidth = max(uHighlightParams.w, 0.5);
-    float rimMask = smoothstep(hlWidth, 0.0, abs(sd + hlWidth * 0.32));
+    float rimMask = smoothstep(hlWidth, 0.0, abs(distPx + hlWidth * 0.32));
     float2 lightDir = uHighlightParams.xy;
-    float ndl = dot(grad, lightDir);
-    float spec = pow(abs(ndl), uHighlightParams.z) * (0.32 + 0.68 * step(0.0, ndl));
-    float hlAmt = clamp(uHighlightColor.a * spec * rimMask, 0.0, 1.0);
+    float ndl = dot(smoothNormal, lightDir);
+    float spec = pow(clamp(abs(ndl), 0.0, 1.0), uHighlightParams.z) * (0.32 + 0.68 * step(0.0, ndl));
+    float hlGain = mix(1.0, 0.72, lightAdapt);
+    float hlAmt = clamp(uHighlightColor.a * hlGain * spec * rimMask, 0.0, 1.0);
     glassRgb = glassRgb * (1.0 - hlAmt * 0.25) + uHighlightColor.rgb * hlAmt;
     glassA = clamp(glassA + hlAmt * (1.0 - glassA), 0.0, 1.0);
 
-    // 精细外圈玻璃描边
+    // 精细外圈玻璃描边（亮背景自动增强冷深描边对比度）
     float borderW = uOptics.w;
     if (borderW > 0.01 && uBorderColor.a > 0.001) {
-        float bMask = smoothstep(borderW, 0.0, abs(sd + borderW * 0.45));
-        float bAmt = clamp(uBorderColor.a * bMask, 0.0, 1.0);
-        glassRgb = glassRgb * (1.0 - bAmt) + uBorderColor.rgb * bAmt;
+        float bMask = smoothstep(borderW, 0.0, abs(distPx + borderW * 0.45));
+        float3 borderRgb = mix(uBorderColor.rgb, float3(0.08, 0.10, 0.14), lightAdapt * 0.45);
+        float borderAlpha = clamp(uBorderColor.a * mix(1.0, 1.25, lightAdapt), 0.0, 1.0);
+        float bAmt = clamp(borderAlpha * bMask, 0.0, 1.0);
+        glassRgb = glassRgb * (1.0 - bAmt) + borderRgb * bAmt;
         glassA = clamp(glassA + bAmt * (1.0 - glassA), 0.0, 1.0);
     }
 
@@ -345,23 +380,23 @@ $LIGHTING_AND_COMPOSITE_TAIL
 
     float innerR = uShadowParams.w;
     if (innerR > 0.01 && uInnerShadowColor.a > 0.001) {
-        float innerT = clamp(1.0 - (-min(sd, 0.0) / innerR), 0.0, 1.0);
+        float innerT = clamp(1.0 - (-min(distPx, 0.0) / innerR), 0.0, 1.0);
         float inAmt = clamp(uInnerShadowColor.a * innerT * innerT, 0.0, 1.0);
         glassRgb = glassRgb * (1.0 - inAmt) + uInnerShadowColor.rgb * inAmt * glassA;
     }
 
     float hlWidth = max(uHighlightParams.w, 0.5);
-    float rimMask = smoothstep(hlWidth, 0.0, abs(sd + hlWidth * 0.32));
+    float rimMask = smoothstep(hlWidth, 0.0, abs(distPx + hlWidth * 0.32));
     float2 lightDir = uHighlightParams.xy;
-    float ndl = dot(grad, lightDir);
-    float spec = pow(abs(ndl), uHighlightParams.z) * (0.32 + 0.68 * step(0.0, ndl));
+    float ndl = dot(smoothNormal, lightDir);
+    float spec = pow(clamp(abs(ndl), 0.0, 1.0), uHighlightParams.z) * (0.32 + 0.68 * step(0.0, ndl));
     float hlAmt = clamp(uHighlightColor.a * spec * rimMask, 0.0, 1.0);
     glassRgb = glassRgb * (1.0 - hlAmt * 0.25) + uHighlightColor.rgb * hlAmt;
     glassA = clamp(glassA + hlAmt * (1.0 - glassA), 0.0, 1.0);
 
     float borderW = uOptics.w;
     if (borderW > 0.01 && uBorderColor.a > 0.001) {
-        float bMask = smoothstep(borderW, 0.0, abs(sd + borderW * 0.45));
+        float bMask = smoothstep(borderW, 0.0, abs(distPx + borderW * 0.45));
         float bAmt = clamp(uBorderColor.a * bMask, 0.0, 1.0);
         glassRgb = glassRgb * (1.0 - bAmt) + uBorderColor.rgb * bAmt;
         glassA = clamp(glassA + bAmt * (1.0 - glassA), 0.0, 1.0);
@@ -451,6 +486,10 @@ $LIGHTING_AND_COMPOSITE_TAIL
         shader.setFloatUniform(
             "uChromaticAberration",
             if (optics.chromaticAberration) optics.chromaticAberrationAmount else 0f
+        )
+        shader.setFloatUniform(
+            "uAdaptiveLuminance",
+            if (optics.adaptiveLuminance) 1f else 0f
         )
     }
 }
