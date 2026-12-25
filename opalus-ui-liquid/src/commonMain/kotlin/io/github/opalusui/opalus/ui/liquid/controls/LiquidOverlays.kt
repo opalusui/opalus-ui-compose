@@ -350,6 +350,12 @@ fun LiquidAlert(
                 )
                 val cancelTextColor = if (!isDark) Color(0xFF1C1C1E).copy(alpha = 0.84f) else Color.White.copy(alpha = 0.86f)
                 val neutralActionStyle = if (isSolidAlert) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass
+                val alertButtonPhysics = remember {
+                    LiquidButtonDefaults.physics(
+                        highlightSheenAlpha = 0f,
+                        dragDeformationEnabled = false
+                    )
+                }
 
                 if (actions.size == 2) {
                     Row(
@@ -392,6 +398,7 @@ fun LiquidAlert(
                                     )
                                 },
                                 optics = if (!isProminent) cancelButtonOptics else LiquidButtonDefaults.optics(isDark = isDark),
+                                physics = alertButtonPhysics,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(
@@ -444,6 +451,7 @@ fun LiquidAlert(
                                     )
                                 },
                                 optics = if (!isProminent) cancelButtonOptics else LiquidButtonDefaults.optics(isDark = isDark),
+                                physics = alertButtonPhysics,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(

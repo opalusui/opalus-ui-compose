@@ -1,5 +1,5 @@
 group = "io.github.opalusui"
-version = "0.3.2"
+version = "0.3.3"
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
