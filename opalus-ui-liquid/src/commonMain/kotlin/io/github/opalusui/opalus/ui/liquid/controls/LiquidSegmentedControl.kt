@@ -192,6 +192,7 @@ fun <T> LiquidSegmentedControl(
     onSelectedIndexChange: (index: Int, item: T) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    solidSurface: Boolean = false,
     onSegmentCrossed: ((index: Int, item: T) -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     colors: LiquidSegmentedControlColors = LiquidSegmentedControlDefaults.colors(),
@@ -246,17 +247,20 @@ fun <T> LiquidSegmentedControl(
     }
 
     val isDarkTheme = LiquidTheme.isDark
-    val effectiveContainerColor = if (accessibility.reduceTransparency) {
+    val useSolid = solidSurface || accessibility.reduceTransparency
+    val effectiveContainerColor = if (useSolid) {
         if (!isDarkTheme) Color(0xFFE5E5EA) else Color(0xFF2C2C2E)
     } else {
         colors.containerColor
     }
     val effectiveContainerBorder = if (accessibility.increaseContrast) {
         if (!isDarkTheme) Color.Black else Color.White
+    } else if (solidSurface) {
+        if (!isDarkTheme) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)
     } else {
         colors.containerBorderColor
     }
-    val effectiveSelectedPillColor = if (accessibility.reduceTransparency) {
+    val effectiveSelectedPillColor = if (useSolid) {
         if (!isDarkTheme) Color.White else Color(0xFF48484A)
     } else {
         colors.selectedPillColor
@@ -361,7 +365,7 @@ fun <T> LiquidSegmentedControl(
                         )
                         .layerBackdrop(dockBackdrop)
                         .then(
-                            if (accessibility.reduceTransparency && !isMetaballManaged) {
+                            if (useSolid && !isMetaballManaged) {
                                 Modifier
                                     .background(effectiveContainerColor, shapes.containerShape)
                                     .border(
@@ -790,6 +794,7 @@ fun LiquidSegmentedControl(
     onSelectedIndexChange: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    solidSurface: Boolean = false,
     onSegmentCrossed: ((index: Int) -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     colors: LiquidSegmentedControlColors = LiquidSegmentedControlDefaults.colors(),
@@ -804,6 +809,7 @@ fun LiquidSegmentedControl(
         onSelectedIndexChange = { index, _ -> onSelectedIndexChange(index) },
         modifier = modifier,
         enabled = enabled,
+        solidSurface = solidSurface,
         onSegmentCrossed = onSegmentCrossed?.let { cb -> { index, _ -> cb(index) } },
         backdrop = backdrop,
         colors = colors,

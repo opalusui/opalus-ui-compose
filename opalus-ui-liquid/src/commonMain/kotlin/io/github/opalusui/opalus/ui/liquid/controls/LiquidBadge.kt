@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
@@ -95,6 +96,7 @@ fun LiquidChip(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     tint: Color = Color.Unspecified,
+    surfaceStyle: LiquidGlassStyle? = null,
     shape: Shape = Capsule(),
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     physics: LiquidButtonPhysics = LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f),
@@ -109,7 +111,9 @@ fun LiquidChip(
     val pressState = rememberLiquidPressState()
     val interactionSource = remember { MutableInteractionSource() }
 
-    val glassStyle = if (selected) {
+    val glassStyle = if (surfaceStyle != null && !selected) {
+        surfaceStyle
+    } else if (selected) {
         LiquidGlassDefaults.prominent(
             isDark = isDark,
             accentColor = resolvedTint,

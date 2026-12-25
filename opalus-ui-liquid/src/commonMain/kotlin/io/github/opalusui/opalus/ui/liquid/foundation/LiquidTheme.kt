@@ -32,6 +32,9 @@ enum class LiquidGlassVariant {
     /** High-transparency variant for compact controls resting over rich media. */
     Clear,
 
+    /** 100% opaque native iOS solid surface (e.g. content-layer grouped lists, forms, or solid sheets). */
+    Solid,
+
     /** Visually transparent pass-through variant for conditional disabling. */
     Identity
 }
@@ -104,7 +107,7 @@ object LiquidColorSchemeDefaults {
         glassSurface: Color = Color.White.copy(alpha = 0.28f),
         glassClearSurface: Color = Color.White.copy(alpha = 0.10f),
         glassProminentSurface: Color = accent.copy(alpha = 0.96f),
-        glassSolidFallback: Color = Color(0xFFF2F2F7).copy(alpha = 0.98f),
+        glassSolidFallback: Color = Color.White,
         glassBorder: Color = Color.White.copy(alpha = 0.24f),
         glassHighlight: Color = Color.White.copy(alpha = 0.82f),
         onGlass: Color = Color.Black.copy(alpha = 0.90f),
@@ -139,7 +142,7 @@ object LiquidColorSchemeDefaults {
         glassSurface: Color = Color.White.copy(alpha = 0.13f),
         glassClearSurface: Color = Color.White.copy(alpha = 0.08f),
         glassProminentSurface: Color = accent.copy(alpha = 0.96f),
-        glassSolidFallback: Color = Color(0xFF1C1C1E).copy(alpha = 0.98f),
+        glassSolidFallback: Color = Color(0xFF1C1C1E),
         glassBorder: Color = Color.White.copy(alpha = 0.14f),
         glassHighlight: Color = Color.White.copy(alpha = 0.56f),
         onGlass: Color = Color.White.copy(alpha = 0.96f),

@@ -65,7 +65,10 @@ enum class LiquidTextFieldStyle {
     RoundedBorder,
 
     /** High-transparency Clear glass field over vivid media. */
-    Clear
+    Clear,
+
+    /** 100% opaque native iOS solid form field (`Color(.secondarySystemGroupedBackground)`). */
+    Solid
 }
 
 /**
@@ -118,7 +121,7 @@ fun LiquidTextField(
 
     val fieldShape = when (style) {
         LiquidTextFieldStyle.Capsule -> if (singleLine) Capsule() else RoundedRectangle(18.dp)
-        LiquidTextFieldStyle.RoundedBorder -> RoundedRectangle(14.dp)
+        LiquidTextFieldStyle.RoundedBorder, LiquidTextFieldStyle.Solid -> RoundedRectangle(14.dp)
         LiquidTextFieldStyle.Clear -> Capsule()
     }
 
@@ -127,6 +130,10 @@ fun LiquidTextField(
             isDark = isDark,
             interactive = true,
             borderColor = animatedBorder
+        )
+        LiquidTextFieldStyle.Solid -> LiquidGlassDefaults.solid(
+            isDark = isDark,
+            borderColor = if (hasError || isFocused) animatedBorder else if (!isDark) Color.Black.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.14f)
         )
         else -> LiquidGlassDefaults.regular(
             isDark = isDark,

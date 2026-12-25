@@ -279,7 +279,7 @@ fun LiquidSegmentedControlStoryPage(isDarkTheme: Boolean) {
             badge = l10n("Inputs", "选择与输入", "入力", "입력")
         )
 
-        StoryPlaygroundShell(isDarkTheme = isDarkTheme, showRgbPicker = false, statusText = status) { _ ->
+        StoryPlaygroundShell(isDarkTheme = isDarkTheme, showRgbPicker = false, statusText = status) { env ->
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 LiquidSegmentedControl(
                     items = listOf("Day", "Week", "Month", "Year"),
@@ -288,6 +288,7 @@ fun LiquidSegmentedControlStoryPage(isDarkTheme: Boolean) {
                         periodIdx = it
                         status = "Period committed = ${listOf("Day", "Week", "Month", "Year")[it]}"
                     },
+                    solidSurface = env.isSolid,
                     onSegmentCrossed = { crossed ->
                         status = "Mid-drag segment crossed (Haptic Selection) → ${listOf("Day", "Week", "Month", "Year")[crossed]}"
                     },
@@ -300,6 +301,7 @@ fun LiquidSegmentedControlStoryPage(isDarkTheme: Boolean) {
                         mediaIdx = it
                         status = "Media = ${listOf("Photos", "Videos")[it]}"
                     },
+                    solidSurface = env.isSolid,
                     modifier = Modifier.width(210.dp)
                 )
             }
@@ -379,7 +381,8 @@ fun LiquidStepperStoryPage(isDarkTheme: Boolean) {
                         valueRange = 0..10,
                         onIncrement = { status = "Incremented → $count" },
                         onDecrement = { status = "Decremented → $count" },
-                        onEditingChanged = { editing -> if (editing) status = "Stepper pressed..." }
+                        onEditingChanged = { editing -> if (editing) status = "Stepper pressed..." },
+                        surfaceStyle = env.surfaceStyle
                     )
                     Text("Clamped (0..10): $count", color = if (env.isDark) Color.White else Color(0xFF111827), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }
@@ -392,7 +395,8 @@ fun LiquidStepperStoryPage(isDarkTheme: Boolean) {
                             status = "Wrapped → $it"
                         },
                         valueRange = 0..4,
-                        wraps = true
+                        wraps = true,
+                        surfaceStyle = env.surfaceStyle
                     )
                     Text("Wraps (0..4): $wrapCount", color = if (env.isDark) Color.White else Color(0xFF111827), fontSize = 13.sp, fontWeight = FontWeight.Medium)
                 }

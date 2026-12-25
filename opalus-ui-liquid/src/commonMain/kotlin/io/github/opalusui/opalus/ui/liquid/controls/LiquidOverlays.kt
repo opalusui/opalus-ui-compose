@@ -46,7 +46,9 @@ import com.kyant.shapes.Capsule
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -86,6 +88,7 @@ fun LiquidSheet(
     title: String? = null,
     detent: LiquidSheetDetent = LiquidSheetDetent.Medium,
     showDragIndicator: Boolean = true,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -100,7 +103,7 @@ fun LiquidSheet(
         if (visible) dragOffsetY.snapTo(0f)
     }
 
-    val sheetStyle = LiquidGlassDefaults.regular(
+    val sheetStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
         interactive = true,
         surfaceColor = if (!isDark) Color.White.copy(alpha = 0.42f) else Color(0xFF1C1C1E).copy(alpha = 0.38f),
@@ -214,7 +217,7 @@ fun LiquidSheet(
                         )
                         LiquidButton(
                             onClick = onDismissRequest,
-                            style = LiquidButtonStyle.Glass,
+                            style = if (sheetStyle.variant == LiquidGlassVariant.Solid) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
                             size = LiquidButtonSize.Small,
                             backdrop = backdrop
                         ) {
@@ -254,6 +257,7 @@ fun LiquidAlert(
     message: String? = null,
     actions: List<LiquidAlertAction> = emptyList(),
     tint: Color = Color.Unspecified,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val isDark = LiquidTheme.isDark
@@ -261,7 +265,7 @@ fun LiquidAlert(
     val accessibility = LocalLiquidAccessibility.current
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
 
-    val alertStyle = LiquidGlassDefaults.regular(
+    val alertStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
         interactive = true,
         surfaceColor = if (!isDark) Color.White.copy(alpha = 0.44f) else Color(0xFF1C1C1E).copy(alpha = 0.42f),
@@ -335,6 +339,7 @@ fun LiquidAlert(
                     )
                 }
 
+                val isSolidAlert = alertStyle.variant == LiquidGlassVariant.Solid
                 val cancelButtonColors = LiquidButtonDefaults.colors(
                     isDark = isDark,
                     glassSurface = if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.58f) else Color(0xFF3A3A3C).copy(alpha = 0.54f)
@@ -343,6 +348,7 @@ fun LiquidAlert(
                     blurRadius = 16.dp
                 )
                 val cancelTextColor = if (!isDark) Color(0xFF1C1C1E).copy(alpha = 0.84f) else Color.White.copy(alpha = 0.86f)
+                val neutralActionStyle = if (isSolidAlert) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass
 
                 if (actions.size == 2) {
                     Row(
@@ -354,7 +360,7 @@ fun LiquidAlert(
                         actions.forEach { action ->
                             val isDestructive = action.role == LiquidButtonRole.Destructive
                             val isProminent = action.prominent || action.role == LiquidButtonRole.Confirm || isDestructive
-                            val btnStyle = if (isProminent) LiquidButtonStyle.GlassProminent else LiquidButtonStyle.Glass
+                            val btnStyle = if (isProminent) LiquidButtonStyle.GlassProminent else neutralActionStyle
                             // Never override Destructive red or neutral Cancel with the blue accent tint
                             val actionTint = if (isDestructive || action.role == LiquidButtonRole.Cancel || !isProminent) {
                                 Color.Unspecified
@@ -408,7 +414,7 @@ fun LiquidAlert(
                         actions.forEach { action ->
                             val isDestructive = action.role == LiquidButtonRole.Destructive
                             val isProminent = action.prominent || action.role == LiquidButtonRole.Confirm || isDestructive
-                            val btnStyle = if (isProminent) LiquidButtonStyle.GlassProminent else LiquidButtonStyle.Glass
+                            val btnStyle = if (isProminent) LiquidButtonStyle.GlassProminent else neutralActionStyle
                             val actionTint = if (isDestructive || action.role == LiquidButtonRole.Cancel || !isProminent) {
                                 Color.Unspecified
                             } else {
@@ -471,6 +477,7 @@ fun LiquidConfirmationDialog(
     modifier: Modifier = Modifier,
     message: String? = null,
     cancelTitle: String = "Cancel",
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val isDark = LiquidTheme.isDark
@@ -508,7 +515,7 @@ fun LiquidConfirmationDialog(
                 modifier = Modifier.fillMaxWidth(),
                 backdrop = backdrop,
                 shape = RoundedRectangle(24.dp),
-                style = LiquidGlassDefaults.regular(
+                style = surfaceStyle ?: LiquidGlassDefaults.regular(
                     isDark = isDark,
                     interactive = true,
                     surfaceColor = if (!isDark) Color.White.copy(alpha = 0.42f) else Color(0xFF1C1C1E).copy(alpha = 0.40f),
@@ -606,9 +613,14 @@ fun LiquidConfirmationDialog(
                 }
             }
 
+            val isSolidOverlay = surfaceStyle?.variant == LiquidGlassVariant.Solid
             val cancelButtonColors = LiquidButtonDefaults.colors(
                 isDark = isDark,
-                glassSurface = if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.58f) else Color(0xFF3A3A3C).copy(alpha = 0.54f)
+                glassSurface = if (isSolidOverlay) {
+                    if (!isDark) Color.White else Color(0xFF2C2C2E)
+                } else {
+                    if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.58f) else Color(0xFF3A3A3C).copy(alpha = 0.54f)
+                }
             )
             val cancelButtonOptics = LiquidButtonDefaults.optics(isDark = isDark).copy(
                 blurRadius = 16.dp
@@ -620,9 +632,13 @@ fun LiquidConfirmationDialog(
                     sensoryFeedback(LiquidSensoryFeedback.Selection)
                     onDismissRequest()
                 },
-                style = LiquidButtonStyle.Glass,
+                style = if (isSolidOverlay) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
                 role = LiquidButtonRole.Cancel,
-                tint = Color.Unspecified,
+                tint = if (isSolidOverlay) {
+                    if (!isDark) Color.White else Color(0xFF2C2C2E)
+                } else {
+                    Color.Unspecified
+                },
                 backdrop = backdrop,
                 colors = cancelButtonColors,
                 optics = cancelButtonOptics,
@@ -650,6 +666,7 @@ suspend fun SurfaceController.showLiquidAlert(
     actions: List<LiquidAlertAction>,
     isDark: Boolean = true,
     tint: Color = Color.Unspecified,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop? = null
 ): Int? = show(
     Surface.create<Int> { state ->
@@ -691,6 +708,7 @@ suspend fun SurfaceController.showLiquidAlert(
                     title = title,
                     message = message,
                     tint = tint,
+                    surfaceStyle = surfaceStyle,
                     actions = actions.mapIndexed { idx, action ->
                         action.copy(onClick = {
                             action.onClick()
@@ -713,6 +731,7 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
     message: String? = null,
     cancelTitle: String = "Cancel",
     isDark: Boolean = true,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop? = null
 ): Int? = show(
     Surface.create<Int> { state ->
@@ -754,6 +773,7 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
                     title = title,
                     message = message,
                     cancelTitle = cancelTitle,
+                    surfaceStyle = surfaceStyle,
                     actions = actions.mapIndexed { idx, action ->
                         action.copy(onClick = {
                             action.onClick()
@@ -774,6 +794,7 @@ suspend fun SurfaceController.showLiquidSheet(
     detent: LiquidSheetDetent = LiquidSheetDetent.Medium,
     showDragIndicator: Boolean = true,
     isDark: Boolean = true,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop? = null,
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit
 ): Unit? = show(
@@ -816,6 +837,7 @@ suspend fun SurfaceController.showLiquidSheet(
                     title = title,
                     detent = detent,
                     showDragIndicator = showDragIndicator,
+                    surfaceStyle = surfaceStyle,
                     modifier = Modifier.widthIn(max = 520.dp)
                 ) {
                     content { dismiss() }

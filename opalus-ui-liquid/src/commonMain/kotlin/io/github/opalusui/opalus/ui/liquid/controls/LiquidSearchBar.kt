@@ -68,7 +68,9 @@ import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -164,6 +166,7 @@ fun LiquidSearchBar(
     onCancel: (() -> Unit)? = null,
     height: Dp = 44.dp,
     tint: Color = Color.Unspecified,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val isDark = LiquidTheme.isDark
@@ -211,7 +214,8 @@ fun LiquidSearchBar(
     val finalGap = 20.dp
     val metaballSpacing = 18.dp // connectGap ≈ 14.8dp, breakGap = 18dp; finalGap = 20dp snaps cleanly apart
 
-    val glassStyle = LiquidGlassDefaults.regular(
+    val isSolidMode = surfaceStyle?.variant == LiquidGlassVariant.Solid
+    val glassStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
         interactive = true,
         borderColor = if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.16f)
@@ -223,8 +227,10 @@ fun LiquidSearchBar(
         physics = LiquidMetaballDefaults.physics(bridgeStrength = 1.0f),
         colors = LiquidMetaballDefaults.colors(
             isDark = isDark,
-            surfaceColor = if (accessibility.reduceTransparency) {
-                if (!isDark) Color(0xFFF2F2F7) else Color(0xFF2C2C2E)
+            surfaceColor = if (isSolidMode) {
+                surfaceStyle.surfaceColor.copy(alpha = 1f)
+            } else if (accessibility.reduceTransparency) {
+                if (!isDark) Color.White else Color(0xFF1C1C1E)
             } else {
                 val baseAlpha = if (opticsOverride != null && !opticsOverride.surfaceAlpha.isNaN()) {
                     opticsOverride.surfaceAlpha.coerceIn(0f, 1f)
@@ -233,7 +239,9 @@ fun LiquidSearchBar(
                 }
                 Color.White.copy(alpha = baseAlpha)
             },
-            borderColor = if (!isDark) {
+            borderColor = if (isSolidMode) {
+                surfaceStyle.borderColor
+            } else if (!isDark) {
                 Color.White.copy(alpha = if (isFocused) 0.36f else 0.26f)
             } else {
                 Color.White.copy(alpha = if (isFocused) 0.22f else 0.15f)
@@ -241,14 +249,14 @@ fun LiquidSearchBar(
         ),
         optics = LiquidMetaballDefaults.optics(
             isDark = isDark,
-            blurRadius = if (accessibility.reduceTransparency) 0.dp else (opticsOverride?.blurRadius ?: 6.dp),
-            refractionHeight = opticsOverride?.refractionHeight ?: 14.dp,
-            refractionAmount = opticsOverride?.refractionAmount ?: 14.dp,
-            chromaticAberration = opticsOverride?.chromaticAberration ?: false,
-            adaptiveLuminance = opticsOverride?.adaptiveLuminance ?: true,
-            highlightAlpha = if (accessibility.reduceTransparency) 0f else (opticsOverride?.highlightAlpha ?: 0.45f),
+            blurRadius = if (isSolidMode || accessibility.reduceTransparency) 0.dp else (opticsOverride?.blurRadius ?: 6.dp),
+            refractionHeight = if (isSolidMode) 0.dp else (opticsOverride?.refractionHeight ?: 14.dp),
+            refractionAmount = if (isSolidMode) 0.dp else (opticsOverride?.refractionAmount ?: 14.dp),
+            chromaticAberration = if (isSolidMode) false else (opticsOverride?.chromaticAberration ?: false),
+            adaptiveLuminance = if (isSolidMode) false else (opticsOverride?.adaptiveLuminance ?: true),
+            highlightAlpha = if (isSolidMode || accessibility.reduceTransparency) 0f else (opticsOverride?.highlightAlpha ?: 0.45f),
             shadowAlpha = opticsOverride?.shadowAlpha ?: (if (!isDark) 0.08f else 0.18f),
-            innerShadowAlpha = if (accessibility.reduceTransparency) 0f else 0.04f
+            innerShadowAlpha = if (isSolidMode || accessibility.reduceTransparency) 0f else 0.04f
         )
     )
 
@@ -570,6 +578,7 @@ fun LiquidSearchBar(
                     sensoryFeedback(LiquidSensoryFeedback.Selection)
                     onScopeSelected?.invoke(idx)
                 },
+                solidSurface = isSolidMode,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -602,7 +611,7 @@ fun LiquidSearchBar(
                 modifier = Modifier.fillMaxWidth(),
                 backdrop = backdrop,
                 shape = RoundedRectangle(20.dp),
-                style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
+                style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
                 contentColor = scheme.onGlass,
                 accessibility = accessibility
             ) {

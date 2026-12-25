@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
@@ -88,6 +89,7 @@ fun LiquidProgressView(
     circularSize: Dp = 36.dp,
     strokeWidth: Dp = 3.5.dp,
     inGlassPlatter: Boolean = false,
+    surfaceStyle: LiquidGlassStyle? = null,
     label: (@Composable () -> Unit)? = null,
     currentValueLabel: (@Composable () -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current
@@ -250,7 +252,7 @@ fun LiquidProgressView(
             modifier = modifier.then(semanticsMod),
             backdrop = backdrop,
             shape = platterShape,
-            style = LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)
+            style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)
         ) {
             Box(
                 modifier = Modifier.padding(

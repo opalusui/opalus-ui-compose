@@ -79,6 +79,7 @@ enum class LiquidButtonStyle {
     Glass,
     GlassProminent,
     Secondary,
+    Solid,
     Clear,
     Tinted,
     Plain
@@ -325,6 +326,24 @@ internal fun resolveButtonGlassStyle(
         borderColor = Color.Transparent,
         solidFallbackColor = if (!isDark) Color(0xFFE5E5EA) else Color(0xFF2C2C2E)
     )
+    LiquidButtonStyle.Solid -> LiquidGlassDefaults.solid(
+        isDark = isDark,
+        surfaceColor = when {
+            tint != Color.Unspecified -> tint.copy(alpha = 1f)
+            else -> if (!isDark) Color(0xFFE5E5EA) else Color(0xFF2C2C2E)
+        },
+        borderColor = if (tint != Color.Unspecified) Color.Transparent else if (!isDark) Color.Black.copy(alpha = 0.05f) else Color.White.copy(alpha = 0.08f),
+        optics = optics.copy(
+            blurRadius = 0.dp,
+            refractionAmount = 0.dp,
+            adaptiveLuminance = false,
+            highlightAlpha = 0f,
+            shadowRadius = 4.dp,
+            shadowAlpha = if (!isDark) 0.04f else 0.16f,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        )
+    )
     LiquidButtonStyle.Clear -> LiquidGlassDefaults.clear(
         isDark = isDark,
         tint = if (tint != Color.Unspecified) tint.copy(alpha = 0.14f) else Color.Unspecified,
@@ -371,6 +390,8 @@ internal fun resolveButtonContentColor(
     tint: Color = Color.Unspecified
 ): Color = when {
     style == LiquidButtonStyle.GlassProminent -> colors.prominentContentColor
+    style == LiquidButtonStyle.Solid && tint != Color.Unspecified -> colors.prominentContentColor
+    style == LiquidButtonStyle.Solid -> colors.contentColor
     style == LiquidButtonStyle.Tinted || style == LiquidButtonStyle.Plain -> colors.tintedContentColor
     role == LiquidButtonRole.Destructive -> colors.tintedContentColor
     tint != Color.Unspecified -> colors.tintedContentColor

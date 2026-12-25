@@ -31,6 +31,7 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.Capsule
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -70,6 +71,7 @@ fun LiquidGauge(
     size: Dp = 68.dp,
     strokeWidth: Dp = 7.dp,
     inGlassPlatter: Boolean = true,
+    surfaceStyle: LiquidGlassStyle? = null,
     label: (@Composable () -> Unit)? = null,
     currentValueLabel: (@Composable () -> Unit)? = null,
     minimumValueLabel: (@Composable () -> Unit)? = null,
@@ -259,7 +261,7 @@ fun LiquidGauge(
             modifier = modifier,
             backdrop = backdrop,
             shape = platterShape,
-            style = LiquidGlassDefaults.regular(isDark = isDark, interactive = false),
+            style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark, interactive = false),
             contentColor = scheme.onGlass,
             accessibility = accessibility
         ) {

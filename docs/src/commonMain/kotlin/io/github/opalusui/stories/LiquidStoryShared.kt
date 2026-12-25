@@ -44,7 +44,9 @@ import io.github.opalusui.i18n.pick
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidBackdropBox
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorSchemeDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import kotlin.math.roundToInt
 
@@ -85,6 +87,8 @@ data class StoryEnvironment(
     val accent: Color,
     val reduceTransparency: Boolean,
     val increaseContrast: Boolean,
+    val isSolid: Boolean,
+    val surfaceStyle: LiquidGlassStyle?,
     val backdrop: Backdrop
 )
 
@@ -105,6 +109,7 @@ fun StoryPlaygroundShell(
     var accentB by remember { mutableFloatStateOf(255f) }
     var reduceTransparency by remember { mutableStateOf(false) }
     var increaseContrast by remember { mutableStateOf(false) }
+    var solidMode by remember { mutableStateOf(false) }
     var customOpticsEnabled by remember { mutableStateOf(false) }
     var surfaceOpacity by remember { mutableFloatStateOf(0.24f) }
     var blurDp by remember { mutableFloatStateOf(8f) }
@@ -164,6 +169,27 @@ fun StoryPlaygroundShell(
                                 label = { Text(preset.localizedLabel(lang)) }
                             )
                         }
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            l10n("Surface:", "材质:", "サーフェス:", "표면:"),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FilterChip(
+                            selected = !solidMode,
+                            onClick = { solidMode = false },
+                            label = { Text(l10n("Glass", "玻璃", "ガラス", "글래스")) }
+                        )
+                        FilterChip(
+                            selected = solidMode,
+                            onClick = { solidMode = true },
+                            label = { Text(l10n("Solid (100%)", "不透明 (100%)", "不透明 (100%)", "불투명 (100%)")) }
+                        )
                     }
 
                     Row(
@@ -357,6 +383,8 @@ fun StoryPlaygroundShell(
                                 accent = activeAccent,
                                 reduceTransparency = reduceTransparency,
                                 increaseContrast = increaseContrast,
+                                isSolid = solidMode,
+                                surfaceStyle = if (solidMode) LiquidGlassDefaults.solid(isDark = glassIsDark) else null,
                                 backdrop = backdrop
                             )
                         )

@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -64,7 +65,9 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -152,6 +155,7 @@ fun LiquidMenu(
     triggerSize: LiquidButtonSize = LiquidButtonSize.Medium,
     triggerRole: LiquidButtonRole = LiquidButtonRole.Default,
     tint: Color = Color.Unspecified,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     trigger: @Composable () -> Unit
 ) {
@@ -201,34 +205,93 @@ fun LiquidMenu(
     val cornerRadius = lerp(22f, 26f, p).dp
     val morphShape = RoundedRectangle(cornerRadius)
     val isRestingButton = !expanded && p <= 0.01f
-    val elevatedOptics = LiquidGlassOptics(
-        // Lighter blur + strong convex lens refraction + chromatic aberration for authentic thick liquid glass
-        blurRadius = lerp(5f, 7.5f, p).dp,
-        refractionHeight = lerp(14f, 24f, p).dp,
-        refractionAmount = lerp(14f, 28f, p).dp,
-        depthEffect = true,
-        chromaticAberration = true,
-        highlightAlpha = if (!isDark) lerp(0.48f, 0.62f, p) else lerp(0.30f, 0.44f, p),
-        // Soft, airy unclipped floating drop shadow as the glass lifts into an elevated menu
-        shadowRadius = lerp(10f, 26f, p).dp,
-        shadowOffsetY = lerp(2.5f, 10f, p).dp,
-        shadowAlpha = if (!isDark) lerp(0.07f, 0.14f, p) else lerp(0.20f, 0.34f, p),
+
+    // Resolve the exact resting button style and expanded menu style so EVERY optical & color property
+    // (surfaceColor, alpha, tint, blurRadius, refraction, highlight, shadow, border, text color)
+    // interpolates continuously across p in [0f, 1f] with ZERO abrupt snaps.
+    val effectiveTriggerStyle = when {
+        triggerRole == LiquidButtonRole.Confirm && triggerStyle == LiquidButtonStyle.Glass -> LiquidButtonStyle.GlassProminent
+        triggerRole == LiquidButtonRole.Cancel && triggerStyle == LiquidButtonStyle.GlassProminent -> LiquidButtonStyle.Glass
+        else -> triggerStyle
+    }
+    val effectiveTriggerTint = when {
+        tint != Color.Unspecified -> tint
+        triggerRole == LiquidButtonRole.Destructive -> scheme.destructive
+        else -> Color.Unspecified
+    }
+    val triggerColors = LiquidButtonDefaults.colors(
+        isDark = isDark,
+        accentColor = if (effectiveTriggerTint != Color.Unspecified) effectiveTriggerTint else scheme.accent
+    )
+    val startStyle = resolveButtonGlassStyle(
+        style = effectiveTriggerStyle,
+        isDark = isDark,
+        colors = triggerColors,
+        optics = LiquidButtonDefaults.optics(isDark = isDark),
+        tint = effectiveTriggerTint
+    )
+    val endStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
+        isDark = isDark,
+        tint = if (tint != Color.Unspecified) tint.copy(alpha = 0.04f) else Color.Unspecified,
+        interactive = true,
+        optics = LiquidGlassOptics(
+            blurRadius = 7.5.dp,
+            refractionHeight = 24.dp,
+            refractionAmount = 28.dp,
+            depthEffect = true,
+            chromaticAberration = true,
+            highlightAlpha = if (!isDark) 0.62f else 0.44f,
+            shadowRadius = 26.dp,
+            shadowOffsetY = 10.dp,
+            shadowAlpha = if (!isDark) 0.14f else 0.34f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        ),
+        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.11f),
+        borderColor = if (!isDark) Color.White.copy(alpha = 0.26f) else Color.White.copy(alpha = 0.16f)
+    )
+    val startTint = if (startStyle.tint == Color.Unspecified) Color.Transparent else startStyle.tint
+    val endTint = if (endStyle.tint == Color.Unspecified) Color.Transparent else endStyle.tint
+    val morphedTint = lerpColor(startTint, endTint, p)
+    val bothSolid = startStyle.variant == LiquidGlassVariant.Solid && endStyle.variant == LiquidGlassVariant.Solid
+    val morphedVariant = when {
+        bothSolid -> LiquidGlassVariant.Solid
+        p >= 0.99f && endStyle.variant == LiquidGlassVariant.Solid -> LiquidGlassVariant.Solid
+        else -> LiquidGlassVariant.Regular
+    }
+    val morphedOptics = LiquidGlassOptics(
+        blurRadius = lerp(startStyle.optics.blurRadius.value, endStyle.optics.blurRadius.value, p).dp,
+        refractionHeight = lerp(startStyle.optics.refractionHeight.value, endStyle.optics.refractionHeight.value, p).dp,
+        refractionAmount = lerp(startStyle.optics.refractionAmount.value, endStyle.optics.refractionAmount.value, p).dp,
+        depthEffect = endStyle.optics.depthEffect || startStyle.optics.depthEffect,
+        chromaticAberration = !bothSolid && (endStyle.optics.chromaticAberration || startStyle.optics.chromaticAberration),
+        adaptiveLuminance = !bothSolid && (endStyle.optics.adaptiveLuminance || startStyle.optics.adaptiveLuminance),
+        highlightAlpha = lerp(startStyle.optics.highlightAlpha, endStyle.optics.highlightAlpha, p),
+        shadowRadius = lerp(startStyle.optics.shadowRadius.value, endStyle.optics.shadowRadius.value, p).dp,
+        shadowOffsetY = lerp(startStyle.optics.shadowOffsetY.value, endStyle.optics.shadowOffsetY.value, p).dp,
+        shadowAlpha = lerp(startStyle.optics.shadowAlpha, endStyle.optics.shadowAlpha, p),
         innerShadowRadius = 0.dp,
         innerShadowAlpha = 0f,
-        borderWidth = 0.5.dp
+        borderWidth = lerp(startStyle.optics.borderWidth.value, endStyle.optics.borderWidth.value, p).dp
     )
-    val resolvedTint = if (tint != Color.Unspecified) tint.copy(alpha = lerp(0.14f, 0.04f, p)) else Color.Unspecified
     val glassStyle = if (isRestingButton) {
         // Hand off 100% cleanly to the real LiquidButton trigger at rest (zero double-glass / double-border)
         LiquidGlassDefaults.identity()
     } else {
-        LiquidGlassDefaults.regular(
-            isDark = isDark,
-            tint = resolvedTint,
+        LiquidGlassStyle(
+            variant = morphedVariant,
+            surfaceColor = lerpColor(startStyle.surfaceColor, endStyle.surfaceColor, p),
+            tint = if (morphedTint.alpha <= 0.001f) Color.Unspecified else morphedTint,
+            borderColor = lerpColor(startStyle.borderColor, endStyle.borderColor, p),
+            optics = morphedOptics,
             interactive = true,
-            optics = elevatedOptics,
-            surfaceColor = if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.11f),
-            borderColor = if (!isDark) Color.White.copy(alpha = 0.26f) else Color.White.copy(alpha = 0.16f)
+            dimmingScrim = false,
+            solidFallbackColor = lerpColor(
+                if (startStyle.solidFallbackColor != Color.Unspecified) startStyle.solidFallbackColor else startStyle.surfaceColor.copy(alpha = 1f),
+                if (endStyle.solidFallbackColor != Color.Unspecified) endStyle.solidFallbackColor else endStyle.surfaceColor.copy(alpha = 1f),
+                p
+            )
         )
     }
 
@@ -301,17 +364,20 @@ fun LiquidMenu(
             modifier = Modifier
                 .then(if (isRestingButton) Modifier else Modifier.clip(morphShape))
                 .drawBehind {
-                    if (!isRestingButton) {
-                        // Subtle internal liquid caustic sheen along top-left glass meniscus
-                        drawRect(
-                            brush = Brush.linearGradient(
-                                0.0f to Color.White.copy(alpha = if (!isDark) 0.14f else 0.08f),
-                                0.38f to Color.Transparent,
-                                1.0f to Color.White.copy(alpha = if (!isDark) 0.05f else 0.03f),
-                                start = Offset.Zero,
-                                end = Offset(size.width, size.height)
+                    if (!isRestingButton && !bothSolid) {
+                        val sheenFactor = if (endStyle.variant == LiquidGlassVariant.Solid) (1f - p) else 1f
+                        if (sheenFactor > 0.01f) {
+                            // Subtle internal liquid caustic sheen along top-left glass meniscus
+                            drawRect(
+                                brush = Brush.linearGradient(
+                                    0.0f to Color.White.copy(alpha = (if (!isDark) 0.14f else 0.08f) * sheenFactor),
+                                    0.38f to Color.Transparent,
+                                    1.0f to Color.White.copy(alpha = (if (!isDark) 0.05f else 0.03f) * sheenFactor),
+                                    start = Offset.Zero,
+                                    end = Offset(size.width, size.height)
+                                )
                             )
-                        )
+                        }
                     }
                 }
         ) {
@@ -362,11 +428,16 @@ fun LiquidMenu(
                         }
                     } else {
                         val triggerDims = LiquidButtonDefaults.dimensions(triggerSize)
-                        val triggerContentColor = resolveButtonContentColor(
-                            style = triggerStyle,
-                            colors = LiquidButtonDefaults.colors(isDark = isDark),
+                        val startTextColor = resolveButtonContentColor(
+                            style = effectiveTriggerStyle,
+                            colors = triggerColors,
                             role = triggerRole,
-                            tint = tint
+                            tint = effectiveTriggerTint
+                        )
+                        val triggerContentColor = lerpColor(
+                            startTextColor,
+                            scheme.onGlass,
+                            (p / 0.35f).coerceIn(0f, 1f)
                         )
                         Box(
                             modifier = Modifier

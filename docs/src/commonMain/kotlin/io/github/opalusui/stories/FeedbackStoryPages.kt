@@ -43,6 +43,7 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidSearchSuggestion
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSearchToken
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSegmentedControl
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSlider
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -58,6 +59,7 @@ fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
     var query by remember { mutableStateOf("") }
     var isPresented by remember { mutableStateOf(false) }
     var cancelSideIdx by remember { mutableStateOf(0) }
+    var searchSurfaceIdx by remember { mutableStateOf(0) }
     var selectedScope by remember { mutableStateOf(0) }
     var tokens by remember { mutableStateOf<List<LiquidSearchToken>>(emptyList()) }
     val cancelPos = if (cancelSideIdx == 0) LiquidSearchCancelPosition.End else LiquidSearchCancelPosition.Start
@@ -119,6 +121,12 @@ fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
                     onSelectedIndexChange = { cancelSideIdx = it },
                     modifier = Modifier.width(230.dp)
                 )
+                LiquidSegmentedControl(
+                    items = listOf("Glass", "Solid (100%)"),
+                    selectedIndex = searchSurfaceIdx,
+                    onSelectedIndexChange = { searchSurfaceIdx = it },
+                    modifier = Modifier.width(210.dp)
+                )
                 LiquidButton(
                     onClick = {
                         isPresented = !isPresented
@@ -167,6 +175,7 @@ fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
                 },
                 onVoiceClick = { status = "Voice / Dictation triggered" },
                 tint = env.accent,
+                surfaceStyle = if (searchSurfaceIdx == 1 || env.isSolid) LiquidGlassDefaults.solid(isDark = env.isDark) else null,
                 onFocusChanged = { focused -> if (focused) status = "Focused (Cancel droplet split)" },
                 onSubmit = { submitted -> status = "Submitted: \"$submitted\" [${scopes[selectedScope]}]" },
                 onCancel = {
@@ -278,13 +287,13 @@ fun LiquidProgressViewStoryPage(isDarkTheme: Boolean) {
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.width(260.dp)) {
                     Text("Linear Determinate (${(progress * 100).roundToInt()}%)", fontSize = 12.sp, color = if (env.isDark) Color.White else Color(0xFF1F2937))
-                    LiquidProgressView(progress = progress, tint = env.accent, inGlassPlatter = true)
+                    LiquidProgressView(progress = progress, tint = env.accent, inGlassPlatter = true, surfaceStyle = env.surfaceStyle)
                     Text("Linear Indeterminate", fontSize = 12.sp, color = if (env.isDark) Color.White else Color(0xFF1F2937))
                     LiquidProgressView(progress = null, tint = env.accent)
                 }
 
-                LiquidProgressView(progress = progress, style = LiquidProgressStyle.Circular, tint = env.accent, inGlassPlatter = true)
-                LiquidProgressView(progress = null, style = LiquidProgressStyle.Circular, tint = env.accent, inGlassPlatter = true)
+                LiquidProgressView(progress = progress, style = LiquidProgressStyle.Circular, tint = env.accent, inGlassPlatter = true, surfaceStyle = env.surfaceStyle)
+                LiquidProgressView(progress = null, style = LiquidProgressStyle.Circular, tint = env.accent, inGlassPlatter = true, surfaceStyle = env.surfaceStyle)
             }
 
             LiquidSlider(
@@ -376,6 +385,7 @@ fun LiquidBadgeChipStoryPage(isDarkTheme: Boolean) {
                             status = "Chip selected: $tag"
                         },
                         tint = env.accent,
+                        surfaceStyle = env.surfaceStyle,
                         trailingContent = if (tag == "Favorites") {
                             { LiquidBadge(count = 12, tint = env.accent) }
                         } else null
@@ -459,6 +469,7 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
     var sortOption by remember { mutableStateOf("Date Modified") }
     var keepOpen by remember { mutableStateOf(false) }
     var showHidden by remember { mutableStateOf(false) }
+    var menuSurfaceIdx by remember { mutableStateOf(0) }
 
     Column(
         modifier = Modifier
@@ -490,6 +501,12 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
                     onSelectedIndexChange = { keepOpen = it == 1 },
                     modifier = Modifier.width(230.dp)
                 )
+                LiquidSegmentedControl(
+                    items = listOf("Glass", "Solid (100%)"),
+                    selectedIndex = menuSurfaceIdx,
+                    onSelectedIndexChange = { menuSurfaceIdx = it },
+                    modifier = Modifier.width(210.dp)
+                )
             }
 
             // Extra breathing room around the morphing glass so the elevated floating shadow is showcased
@@ -504,6 +521,8 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
                         LiquidMenuActionDismissBehavior.Automatic
                     },
                     tint = env.accent,
+                    triggerStyle = if (menuSurfaceIdx == 1 || env.isSolid) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
+                    surfaceStyle = if (menuSurfaceIdx == 1 || env.isSolid) LiquidGlassDefaults.solid(isDark = env.isDark) else null,
                     items = listOf(
                         LiquidMenuItem(
                             title = "Date Modified",

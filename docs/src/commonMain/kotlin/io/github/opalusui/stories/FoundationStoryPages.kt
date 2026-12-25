@@ -208,6 +208,18 @@ fun LiquidGlassSurfaceStoryPage(isDarkTheme: Boolean) {
                 LiquidGlassSurface(
                     modifier = Modifier.size(148.dp, 80.dp),
                     shape = RoundedCornerShape(24.dp),
+                    style = LiquidGlassDefaults.frosted(isDark = env.isDark)
+                ) { Text("Frosted", fontWeight = FontWeight.SemiBold) }
+
+                LiquidGlassSurface(
+                    modifier = Modifier.size(148.dp, 80.dp),
+                    shape = RoundedCornerShape(24.dp),
+                    style = LiquidGlassDefaults.solid(isDark = env.isDark)
+                ) { Text("Solid (100%)", fontWeight = FontWeight.SemiBold) }
+
+                LiquidGlassSurface(
+                    modifier = Modifier.size(148.dp, 80.dp),
+                    shape = RoundedCornerShape(24.dp),
                     style = LiquidGlassDefaults.identity()
                 ) { Text("Identity", fontWeight = FontWeight.SemiBold, color = if (env.isDark) Color.White else Color.Black) }
             }
@@ -242,7 +254,7 @@ LiquidGlassSurface(
             signature = "LiquidGlassStyle(variant, surfaceColor, tint, borderColor, optics, interactive, dimmingScrim, solidFallbackColor) · LiquidGlassOptics · LiquidGlassVariant",
             description = "Low-level material and optical lens parameters powering every `LiquidGlassSurface` and control.",
             parameters = listOf(
-                ParamItem("LiquidGlassVariant", "Enum", "Regular", "`Regular` (adaptive translucent), `Clear` (high transparency), `Identity` (pass-through)."),
+                ParamItem("LiquidGlassVariant", "Enum", "Regular", "`Regular` (adaptive translucent), `Clear` (high transparency), `Solid` (100% opaque content surface), `Identity` (pass-through)."),
                 ParamItem("LiquidGlassOptics", "Data Class", "blur=10.dp, refract=12/10.dp", "Controls `blurRadius`, `refractionHeight`, `refractionAmount`, `depthEffect`, `chromaticAberration`, `highlightAlpha`, `shadow*`, and `borderWidth`."),
                 ParamItem("solidFallbackColor", "Color", "Unspecified", "Explicit opaque surface color rendered when `accessibility.reduceTransparency` is enabled.")
             )

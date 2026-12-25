@@ -40,6 +40,7 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonStyle
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidControlGroup
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidIconButton
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSlider
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
 import kotlin.math.roundToInt
@@ -92,6 +93,7 @@ fun LiquidButtonStoryPage(isDarkTheme: Boolean) {
                 LiquidButton(onClick = { status = "Tinted" }, style = LiquidButtonStyle.Tinted, tint = env.accent) { Text("Tinted", fontWeight = FontWeight.SemiBold) }
                 LiquidButton(onClick = { status = "Clear" }, style = LiquidButtonStyle.Clear, tint = env.accent) { Text("Clear", fontWeight = FontWeight.SemiBold) }
                 LiquidButton(onClick = { status = "Secondary" }, style = LiquidButtonStyle.Secondary) { Text("Secondary", fontWeight = FontWeight.SemiBold) }
+                LiquidButton(onClick = { status = "Solid (100%)" }, style = LiquidButtonStyle.Solid) { Text("Solid", fontWeight = FontWeight.SemiBold) }
                 LiquidButton(onClick = { status = "Plain" }, style = LiquidButtonStyle.Plain, tint = env.accent) { Text("Plain", fontWeight = FontWeight.SemiBold) }
             }
 
@@ -220,8 +222,8 @@ fun LiquidIconButtonStoryPage(isDarkTheme: Boolean) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
-                LiquidIconButton(onClick = { status = "Glass Orb +" }) { Text("+", fontSize = 22.sp) }
-                LiquidIconButton(onClick = { status = "Prominent Orb" }, style = LiquidButtonStyle.GlassProminent, tint = env.accent) { Text("✦", fontSize = 20.sp) }
+                LiquidIconButton(onClick = { status = "Glass Orb +" }, style = if (env.isSolid) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass) { Text("+", fontSize = 22.sp) }
+                LiquidIconButton(onClick = { status = "Prominent Orb" }, style = if (env.isSolid) LiquidButtonStyle.Solid else LiquidButtonStyle.GlassProminent, tint = env.accent) { Text("✦", fontSize = 20.sp) }
                 LiquidIconButton(onClick = { status = "Tinted Orb" }, style = LiquidButtonStyle.Tinted, tint = env.accent) { Text("♥", fontSize = 18.sp) }
                 LiquidIconButton(onClick = { status = "Destructive Orb" }, role = LiquidButtonRole.Destructive) { Text("×", fontSize = 22.sp) }
                 LiquidIconButton(onClick = { status = "Clear Orb" }, style = LiquidButtonStyle.Clear, tint = env.accent) { Text("★", fontSize = 18.sp) }
@@ -315,8 +317,10 @@ fun LiquidControlGroupStoryPage(isDarkTheme: Boolean) {
             badge = l10n("Actions", "操作按钮", "アクション", "액션")
         )
 
-        StoryPlaygroundShell(isDarkTheme = isDarkTheme, showRgbPicker = false, statusText = status) { _ ->
-            LiquidControlGroup {
+        StoryPlaygroundShell(isDarkTheme = isDarkTheme, showRgbPicker = false, statusText = status) { env ->
+            LiquidControlGroup(
+                style = env.surfaceStyle ?: LiquidGlassDefaults.regular(isDark = env.isDark, interactive = true)
+            ) {
                 Item(onClick = { status = "Copy" }) { Text("Copy", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
                 Divider()
                 Item(onClick = { status = "Share" }) { Text("Share", fontSize = 13.sp, fontWeight = FontWeight.Medium) }

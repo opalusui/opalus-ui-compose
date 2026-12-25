@@ -58,6 +58,7 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidTextFieldStyle
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidToggle
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidToolbarItem
 import io.github.opalusui.opalus.ui.liquid.controls.showLiquidAlert
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.surface.useSurface
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -107,6 +108,7 @@ fun LiquidTextFieldStoryPage(isDarkTheme: Boolean) {
                     },
                     label = "APPLE ID",
                     placeholder = "name@icloud.com",
+                    style = if (env.isSolid) LiquidTextFieldStyle.Solid else LiquidTextFieldStyle.Capsule,
                     errorText = if (showError && username.isBlank()) "Email is required" else null,
                     tint = env.accent,
                     onSubmit = { status = "Submitted username: $it" }
@@ -120,6 +122,7 @@ fun LiquidTextFieldStoryPage(isDarkTheme: Boolean) {
                     },
                     label = "PASSWORD",
                     placeholder = "Enter password",
+                    style = if (env.isSolid) LiquidTextFieldStyle.Solid else LiquidTextFieldStyle.Capsule,
                     tint = env.accent,
                     onSubmit = { status = "Submitted password" }
                 )
@@ -129,7 +132,7 @@ fun LiquidTextFieldStoryPage(isDarkTheme: Boolean) {
                     onValueChange = { bio = it },
                     label = "NOTES (ROUNDED BORDER)",
                     placeholder = "Multi-line rounded border field...",
-                    style = LiquidTextFieldStyle.RoundedBorder,
+                    style = if (env.isSolid) LiquidTextFieldStyle.Solid else LiquidTextFieldStyle.RoundedBorder,
                     singleLine = false,
                     maxLines = 3,
                     tint = env.accent
@@ -238,6 +241,7 @@ fun LiquidGaugeStoryPage(isDarkTheme: Boolean) {
                     value = gaugeValue,
                     style = LiquidGaugeStyle.AccessoryCircular,
                     gradientColors = listOf(Color(0xFF34C759), Color(0xFFFFCC00), Color(0xFFFF3B30)),
+                    surfaceStyle = env.surfaceStyle,
                     label = { Text("CPU", fontSize = 10.sp, color = if (env.isDark) Color.White.copy(alpha = 0.72f) else Color(0xFF475569)) }
                 )
 
@@ -245,6 +249,7 @@ fun LiquidGaugeStoryPage(isDarkTheme: Boolean) {
                     value = gaugeValue,
                     style = LiquidGaugeStyle.AccessoryCircularCapacity,
                     tint = env.accent,
+                    surfaceStyle = env.surfaceStyle,
                     label = { Text("BAT", fontSize = 10.sp, color = if (env.isDark) Color.White.copy(alpha = 0.72f) else Color(0xFF475569)) }
                 )
 
@@ -252,6 +257,7 @@ fun LiquidGaugeStoryPage(isDarkTheme: Boolean) {
                     value = gaugeValue,
                     style = LiquidGaugeStyle.LinearCapacity,
                     gradientColors = listOf(Color(0xFF32ADE6), env.accent, Color(0xFFAF52DE)),
+                    surfaceStyle = env.surfaceStyle,
                     label = { Text("Storage", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = if (env.isDark) Color.White else Color(0xFF0F172A)) },
                     currentValueLabel = { Text("${(gaugeValue * 256).roundToInt()} GB", fontSize = 12.sp, color = if (env.isDark) Color.White.copy(alpha = 0.78f) else Color(0xFF475569)) },
                     minimumValueLabel = { Text("0 GB", fontSize = 10.sp, color = if (env.isDark) Color.White.copy(alpha = 0.65f) else Color(0xFF64748B)) },
@@ -344,6 +350,7 @@ fun LiquidBarsStoryPage(isDarkTheme: Boolean) {
                 title = "Liquid Gallery",
                 subtitle = "iOS 26 HIG",
                 titleMode = if (largeMode) LiquidNavigationTitleMode.Large else LiquidNavigationTitleMode.Inline,
+                surfaceStyle = env.surfaceStyle,
                 leading = {
                     LiquidIconButton(onClick = { status = "Back tapped" }, size = 38.dp) {
                         val iconColor = LocalContentColor.current
@@ -384,6 +391,7 @@ fun LiquidBarsStoryPage(isDarkTheme: Boolean) {
 
             LiquidFloatingToolbar(
                 tint = env.accent,
+                surfaceStyle = env.surfaceStyle,
                 items = listOf(
                     LiquidToolbarItem("filter", "Filter", onClick = { status = "Toolbar: Filter" }),
                     LiquidToolbarItem("inbox", "Inbox", badgeCount = 3, onClick = { status = "Toolbar: Inbox (3)" }),
@@ -456,6 +464,7 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
     var showAlert by remember { mutableStateOf(false) }
     var showConfirm by remember { mutableStateOf(false) }
     var detentIdx by remember { mutableStateOf(1) }
+    var overlaySurfaceIdx by remember { mutableStateOf(0) }
     val surfaceController = useSurface()
     val scope = rememberCoroutineScope()
     val detent = when (detentIdx) {
@@ -483,27 +492,43 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
         )
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
+            val useSolidOverlay = overlaySurfaceIdx == 1 || env.isSolid
+            val overlaySurfaceStyle = if (useSolidOverlay) {
+                LiquidGlassDefaults.solid(isDark = env.isDark)
+            } else {
+                null
+            }
+            val triggerBaseStyle = if (useSolidOverlay) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass
+
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
+                LiquidSegmentedControl(
+                    items = listOf("Frosted Glass", "Solid (100%)"),
+                    selectedIndex = if (useSolidOverlay) 1 else 0,
+                    onSelectedIndexChange = { overlaySurfaceIdx = it },
+                    solidSurface = useSolidOverlay,
+                    modifier = Modifier.width(240.dp)
+                )
+
                 LiquidButton(
                     onClick = { showSheet = !showSheet; showAlert = false; showConfirm = false },
-                    style = if (showSheet) LiquidButtonStyle.GlassProminent else LiquidButtonStyle.Glass,
-                    tint = env.accent
+                    style = if (showSheet) LiquidButtonStyle.GlassProminent else triggerBaseStyle,
+                    tint = if (showSheet || !useSolidOverlay) env.accent else Color.Unspecified
                 ) { Text("Toggle Sheet", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
 
                 LiquidButton(
                     onClick = { showAlert = !showAlert; showSheet = false; showConfirm = false },
-                    style = if (showAlert) LiquidButtonStyle.GlassProminent else LiquidButtonStyle.Glass,
-                    tint = env.accent
+                    style = if (showAlert) LiquidButtonStyle.GlassProminent else triggerBaseStyle,
+                    tint = if (showAlert || !useSolidOverlay) env.accent else Color.Unspecified
                 ) { Text("Toggle Alert", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
 
                 LiquidButton(
                     onClick = { showConfirm = !showConfirm; showSheet = false; showAlert = false },
-                    style = if (showConfirm) LiquidButtonStyle.GlassProminent else LiquidButtonStyle.Glass,
-                    tint = env.accent
+                    style = if (showConfirm) LiquidButtonStyle.GlassProminent else triggerBaseStyle,
+                    tint = if (showConfirm || !useSolidOverlay) env.accent else Color.Unspecified
                 ) { Text("Toggle Action Sheet", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
 
                 LiquidButton(
@@ -514,6 +539,7 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
                                 message = "Presented via Opalus Core SurfaceHost.",
                                 isDark = env.isDark,
                                 tint = env.accent,
+                                surfaceStyle = overlaySurfaceStyle,
                                 backdrop = env.backdrop,
                                 actions = listOf(
                                     LiquidAlertAction("Cancel", role = LiquidButtonRole.Cancel) {},
@@ -523,8 +549,8 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
                             status = "SurfaceHost Alert result = ${when (idx) { 0 -> "Cancel"; 1 -> "Delete"; else -> "Dismissed" }}"
                         }
                     },
-                    style = LiquidButtonStyle.Glass,
-                    tint = env.accent
+                    style = triggerBaseStyle,
+                    tint = if (!useSolidOverlay) env.accent else Color.Unspecified
                 ) { Text("Show via SurfaceHost", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
             }
 
@@ -546,6 +572,7 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
                     },
                     title = "Inspector Sheet",
                     detent = detent,
+                    surfaceStyle = overlaySurfaceStyle,
                     modifier = Modifier.width(420.dp)
                 ) {
                     Text(
@@ -566,6 +593,7 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
                     title = "Delete Recording?",
                     message = "This item will be permanently removed from iCloud across all devices.",
                     tint = env.accent,
+                    surfaceStyle = overlaySurfaceStyle,
                     actions = listOf(
                         LiquidAlertAction("Cancel", role = LiquidButtonRole.Cancel) { status = "Alert: Cancelled" },
                         LiquidAlertAction("Delete", role = LiquidButtonRole.Destructive) { status = "Alert: Deleted" }
@@ -577,6 +605,7 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
                     onDismissRequest = { showConfirm = false },
                     title = "Export Project",
                     message = "Choose a destination format.",
+                    surfaceStyle = overlaySurfaceStyle,
                     actions = listOf(
                         LiquidAlertAction("Export as PDF") { status = "ActionSheet: PDF" },
                         LiquidAlertAction("Duplicate Workspace") { status = "ActionSheet: Duplicated" },
@@ -673,6 +702,7 @@ fun LiquidContainersStoryPage(isDarkTheme: Boolean) {
     var status by remember(defaultStatus) { mutableStateOf(defaultStatus) }
     var disclosureExpanded by remember { mutableStateOf(true) }
     var icloudSync by remember { mutableStateOf(true) }
+    var containerSurfaceIdx by remember { mutableStateOf(0) }
 
     Column(
         modifier = Modifier
@@ -693,13 +723,27 @@ fun LiquidContainersStoryPage(isDarkTheme: Boolean) {
         )
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
+            val containerStyle = when (containerSurfaceIdx) {
+                1 -> LiquidGlassDefaults.regular(isDark = env.isDark)
+                2 -> LiquidGlassDefaults.frosted(isDark = env.isDark)
+                else -> LiquidGlassDefaults.solid(isDark = env.isDark)
+            }
+
+            LiquidSegmentedControl(
+                items = listOf("Solid (100%)", "Glass", "Frosted"),
+                selectedIndex = containerSurfaceIdx,
+                onSelectedIndexChange = { containerSurfaceIdx = it },
+                modifier = Modifier.width(300.dp)
+            )
+
             Column(
                 modifier = Modifier.width(420.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 LiquidList(
                     header = "GENERAL",
-                    footer = "Settings rows use concentric 22dp → 16dp glass highlights and hairline dividers.",
+                    footer = "Defaults to 100% opaque Solid matching SwiftUI iOS 26 content-layer List; switch to Glass/Frosted via surfaceStyle.",
+                    surfaceStyle = containerStyle,
                     rows = listOf(
                         LiquidListRow(
                             title = "Appearance",
@@ -729,7 +773,8 @@ fun LiquidContainersStoryPage(isDarkTheme: Boolean) {
                     onExpandedChange = {
                         disclosureExpanded = it
                         status = "DisclosureGroup expanded = $it"
-                    }
+                    },
+                    surfaceStyle = containerStyle
                 ) {
                     Text(
                         "Chromatic aberration, convex bevel refraction, and adaptive luminance are enabled automatically.",
@@ -743,11 +788,12 @@ fun LiquidContainersStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidList",
             kind = "Composable",
-            signature = "fun LiquidList(rows: List<LiquidListRow>, header: String?, footer: String?, backdrop)",
-            description = "Inset-grouped Liquid Glass list card matching SwiftUI `List { Section(header, footer) }`.",
+            signature = "fun LiquidList(rows: List<LiquidListRow>, header: String?, footer: String?, surfaceStyle: LiquidGlassStyle = LiquidGlassDefaults.solid(), backdrop)",
+            description = "Inset-grouped list card matching SwiftUI `List { Section(header, footer) }`. Defaults to 100% opaque `LiquidGlassDefaults.solid()` per Apple iOS 26 content-layer HIG; pass `LiquidGlassDefaults.regular()` for floating glass.",
             parameters = listOf(
                 ParamItem("rows", "List<LiquidListRow>", "—", "Ordered list rows separated by subtle hairline dividers."),
-                ParamItem("header / footer", "String? / String?", "null", "Optional uppercase section header and caption footer.")
+                ParamItem("header / footer", "String? / String?", "null", "Optional uppercase section header and caption footer."),
+                ParamItem("surfaceStyle", "LiquidGlassStyle", "LiquidGlassDefaults.solid()", "100% opaque `solid()`, `regular()`, `frosted()`, or custom `LiquidGlassStyle`.")
             )
         )
 

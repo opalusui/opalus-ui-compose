@@ -13,6 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -187,6 +188,73 @@ object LiquidGlassDefaults {
         solidFallbackColor = solidFallbackColor
     )
 
+    fun frosted(
+        isDark: Boolean = false,
+        tint: Color = Color.Unspecified,
+        interactive: Boolean = false,
+        optics: LiquidGlassOptics = LiquidGlassOptics(
+            blurRadius = 20.dp,
+            refractionHeight = 18.dp,
+            refractionAmount = 20.dp,
+            depthEffect = true,
+            chromaticAberration = true,
+            highlightAlpha = if (!isDark) 0.56f else 0.36f,
+            shadowRadius = 24.dp,
+            shadowOffsetY = 8.dp,
+            shadowAlpha = if (!isDark) 0.14f else 0.34f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        ),
+        surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f),
+        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f),
+        solidFallbackColor: Color = if (!isDark) Color.White else Color(0xFF1C1C1E)
+    ): LiquidGlassStyle = LiquidGlassStyle(
+        variant = LiquidGlassVariant.Regular,
+        surfaceColor = surfaceColor,
+        tint = tint,
+        borderColor = borderColor,
+        optics = optics,
+        interactive = interactive,
+        dimmingScrim = false,
+        solidFallbackColor = solidFallbackColor
+    )
+
+    /**
+     * 100% opaque solid surface aligned with Apple iOS 26 HIG content-layer surfaces
+     * (`List` / `Form` / `DisclosureGroup` / `.presentationBackground(Color(.systemBackground))`).
+     * Skips backdrop blur/refraction shaders completely for crisp legibility and zero GPU sampling cost.
+     */
+    fun solid(
+        isDark: Boolean = false,
+        surfaceColor: Color = if (!isDark) Color.White else Color(0xFF1C1C1E),
+        borderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f),
+        optics: LiquidGlassOptics = LiquidGlassOptics(
+            blurRadius = 0.dp,
+            refractionHeight = 0.dp,
+            refractionAmount = 0.dp,
+            depthEffect = false,
+            chromaticAberration = false,
+            adaptiveLuminance = false,
+            highlightAlpha = 0f,
+            shadowRadius = 10.dp,
+            shadowOffsetY = 2.dp,
+            shadowAlpha = if (!isDark) 0.06f else 0.24f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        )
+    ): LiquidGlassStyle = LiquidGlassStyle(
+        variant = LiquidGlassVariant.Solid,
+        surfaceColor = surfaceColor.copy(alpha = 1f),
+        tint = Color.Unspecified,
+        borderColor = borderColor,
+        optics = optics,
+        interactive = false,
+        dimmingScrim = false,
+        solidFallbackColor = surfaceColor.copy(alpha = 1f)
+    )
+
     fun identity(): LiquidGlassStyle = LiquidGlassStyle(
         variant = LiquidGlassVariant.Identity,
         surfaceColor = Color.Transparent,
@@ -227,12 +295,13 @@ fun Modifier.liquidGlass(
         return this
     }
 
-    if (accessibility.reduceTransparency) {
+    if (style.variant == LiquidGlassVariant.Solid || accessibility.reduceTransparency) {
         val baseSolid = when {
-            style.solidFallbackColor != Color.Unspecified -> style.solidFallbackColor
-            style.surfaceColor.alpha >= 0.7f -> style.surfaceColor.copy(alpha = 0.98f)
-            style.tint != Color.Unspecified && style.tint.alpha > 0f -> style.tint.copy(alpha = 0.94f)
-            else -> style.surfaceColor.copy(alpha = 0.96f)
+            style.variant == LiquidGlassVariant.Solid -> style.surfaceColor.copy(alpha = 1f)
+            style.solidFallbackColor != Color.Unspecified -> style.solidFallbackColor.copy(alpha = 1f)
+            style.surfaceColor.alpha >= 0.7f -> style.surfaceColor.copy(alpha = 1f)
+            style.tint != Color.Unspecified && style.tint.alpha > 0f -> style.tint.copy(alpha = 1f)
+            else -> style.surfaceColor.copy(alpha = 1f)
         }
         val borderStroke = if (accessibility.increaseContrast) {
             style.optics.borderWidth.coerceAtLeast(1.5.dp)
@@ -245,7 +314,26 @@ fun Modifier.liquidGlass(
         } else {
             style.borderColor
         }
+        val shadowElev = if (style.optics.shadowAlpha > 0.001f && style.optics.shadowRadius > 0.dp) {
+            (style.optics.shadowRadius * 0.45f).coerceAtMost(12.dp)
+        } else {
+            0.dp
+        }
         return this
+            .then(
+                if (shadowElev > 0.dp) {
+                    val shadowTint = Color.Black.copy(alpha = style.optics.shadowAlpha.coerceIn(0f, 1f))
+                    Modifier.shadow(
+                        elevation = shadowElev,
+                        shape = shape,
+                        clip = false,
+                        ambientColor = shadowTint,
+                        spotColor = shadowTint
+                    )
+                } else {
+                    Modifier
+                }
+            )
             .background(color = baseSolid, shape = shape)
             .then(
                 if (borderStroke > 0.dp && fallbackBorder.alpha > 0f) {
@@ -494,7 +582,7 @@ fun LiquidGlassSurface(
     val metaballConfigState = remember { mutableStateOf<LiquidMetaballTargetConfig?>(null) }
     val isMetaballManaged = metaballConfigState.value?.enabled == true
     val opticsOverride = LocalLiquidGlassOpticsOverride.current
-    val resolvedStyle = if (opticsOverride != null && style.variant != LiquidGlassVariant.Identity) {
+    val resolvedStyle = if (opticsOverride != null && style.variant != LiquidGlassVariant.Identity && style.variant != LiquidGlassVariant.Solid) {
         style.copy(optics = opticsOverride)
     } else {
         style

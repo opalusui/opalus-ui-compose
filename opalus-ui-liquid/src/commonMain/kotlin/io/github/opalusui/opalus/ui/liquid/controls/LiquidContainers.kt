@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
@@ -70,6 +71,7 @@ fun LiquidList(
     modifier: Modifier = Modifier,
     header: String? = null,
     footer: String? = null,
+    surfaceStyle: LiquidGlassStyle = LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark),
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val isDark = LiquidTheme.isDark
@@ -97,7 +99,7 @@ fun LiquidList(
             modifier = Modifier.fillMaxWidth(),
             backdrop = backdrop,
             shape = RoundedRectangle(22.dp),
-            style = LiquidGlassDefaults.regular(isDark = isDark, interactive = false),
+            style = surfaceStyle,
             contentColor = scheme.onGlass,
             accessibility = accessibility
         ) {
@@ -224,6 +226,7 @@ fun LiquidDisclosureGroup(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     leading: (@Composable () -> Unit)? = null,
+    surfaceStyle: LiquidGlassStyle = LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark),
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -243,7 +246,7 @@ fun LiquidDisclosureGroup(
         modifier = modifier.fillMaxWidth(),
         backdrop = backdrop,
         shape = RoundedRectangle(20.dp),
-        style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
+        style = surfaceStyle,
         contentColor = scheme.onGlass,
         accessibility = accessibility
     ) {

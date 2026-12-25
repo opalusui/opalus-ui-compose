@@ -36,6 +36,7 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
@@ -148,6 +149,7 @@ fun LiquidStepper(
     onIncrement: (() -> Unit)? = null,
     onDecrement: (() -> Unit)? = null,
     onEditingChanged: ((Boolean) -> Unit)? = null,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     shape: Shape = Capsule(),
     colors: LiquidStepperColors = LiquidStepperDefaults.colors(),
@@ -202,7 +204,7 @@ fun LiquidStepper(
             .liquidPressTracker(pressState = outerPressState, enabled = enabled, physics = outerPhysics),
         backdrop = backdrop,
         shape = shape,
-        style = LiquidGlassDefaults.regular(
+        style = surfaceStyle ?: LiquidGlassDefaults.regular(
             isDark = isDark,
             interactive = true,
             optics = optics,

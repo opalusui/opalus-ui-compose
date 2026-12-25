@@ -21,6 +21,7 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.Capsule
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -51,6 +52,7 @@ fun LiquidNavigationBar(
     titleMode: LiquidNavigationTitleMode = LiquidNavigationTitleMode.Inline,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val isDark = LiquidTheme.isDark
@@ -67,7 +69,7 @@ fun LiquidNavigationBar(
                 .heightIn(min = 52.dp),
             backdrop = backdrop,
             shape = RoundedRectangle(26.dp),
-            style = LiquidGlassDefaults.regular(isDark = isDark, interactive = false),
+            style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark, interactive = false),
             contentColor = scheme.onGlass,
             accessibility = accessibility
         ) {
@@ -160,6 +162,7 @@ fun LiquidFloatingToolbar(
     items: List<LiquidToolbarItem>,
     modifier: Modifier = Modifier,
     tint: Color = Color.Unspecified,
+    surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val isDark = LiquidTheme.isDark
@@ -170,7 +173,7 @@ fun LiquidFloatingToolbar(
         modifier = modifier,
         backdrop = backdrop,
         shape = Capsule(),
-        style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
+        style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
         contentColor = scheme.onGlass,
         accessibility = accessibility
     ) {
