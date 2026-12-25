@@ -178,7 +178,13 @@ class LiquidMetaballGroupState(
         var weight: Float,
         var startWeight: Float,
         var startNanos: Long,
-        var durationNanos: Long
+        var durationNanos: Long,
+        /**
+         * 处于迟滞拉伸区 (connectGapPx < gap <= breakGapPx) 的起始时间戳 (ns)。
+         * 模拟流体表面张力：短暂拉丝保持，但若持续停留在稳定融合阈值之外，则在约 140ms 后自然崩断还原，
+         * 避免按压膨胀临时拉丝后在松手回弹时被永久锁死在融合态。
+         */
+        var overstretchedSinceNanos: Long = -1L
     )
 
     private val pairMergedStates = HashMap<Pair<Any, Any>, Boolean>()
@@ -291,11 +297,33 @@ class LiquidMetaballGroupState(
                 val gap = computeEdgeGapPx(a, b)
                 val existing = pairAnims[pairKey]
                 val wasBridged = existing?.targetBridged ?: false
+                val overstretchHoldNanos = 140_000_000L
                 val nowBridged = if (breakGapPx <= 0.5f) {
                     gap <= 0.5f
                 } else if (wasBridged) {
-                    gap <= breakGapPx
+                    val state = existing
+                    if (gap > breakGapPx) {
+                        state.overstretchedSinceNanos = -1L
+                        false
+                    } else if (gap > connectGapPx && nowNanos >= 0L) {
+                        val since = state.overstretchedSinceNanos
+                        if (since < 0L) {
+                            state.overstretchedSinceNanos = nowNanos
+                            anyAnimating = true
+                            true
+                        } else if (nowNanos - since >= overstretchHoldNanos) {
+                            state.overstretchedSinceNanos = -1L
+                            false
+                        } else {
+                            anyAnimating = true
+                            true
+                        }
+                    } else {
+                        state.overstretchedSinceNanos = -1L
+                        true
+                    }
                 } else {
+                    existing?.overstretchedSinceNanos = -1L
                     gap <= connectGapPx
                 }
 

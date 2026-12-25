@@ -49,6 +49,7 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.CurvedCapsule
+import io.github.opalusui.i18n.l10n
 import io.github.opalusui.opalus.ui.liquid.LiquidBoundaryEdge
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBar
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBarDefaults
@@ -96,8 +97,18 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
         ) {
             // Section Header
             M3SectionHeader(
-                title = "LiquidTabBar Component",
-                subtitle = "iOS 27 HIG-compliant suspended fluid glass tab bar featuring optical refraction lens, triple-backdrop sampling, and anti-ghosting difference cutout.",
+                title = l10n(
+                    en = "LiquidTabBar Component",
+                    zh = "LiquidTabBar 悬浮流体标签栏",
+                    ja = "LiquidTabBar コンポーネント",
+                    ko = "LiquidTabBar 컴포넌트"
+                ),
+                subtitle = l10n(
+                    en = "iOS 27 HIG-compliant suspended fluid glass tab bar featuring optical refraction lens, triple-backdrop sampling, and anti-ghosting difference cutout.",
+                    zh = "遵循 iOS 27 HIG 的悬浮流体玻璃标签栏，集成光学折射透镜、三重背景物理采样与零重影几何差集裁切。",
+                    ja = "iOS 27 HIG 準拠のフローティング流体ガラスタブバー。光学屈折レンズ、トリプル背景サンプリング、ゴースト防止カットアウトを搭載。",
+                    ko = "iOS 27 HIG 기반 플로팅 리퀴드 글래스 탭 바. 광학 굴절 렌즈, 트리플 백드롭 샘플링 및 잔상 방지 컷아웃을 지원합니다."
+                ),
                 badge = "opalus-ui-liquid"
             )
 
@@ -644,9 +655,19 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
 
         // Section: Exhaustive Class-by-Class API Documentation
         M3SectionHeader(
-            title = "Class & Component API Reference",
-            subtitle = "Detailed documentation for every class, factory, design token, state machine, and architectural layer in opalus-ui-liquid.",
-            badge = "HIG 27 Specification"
+            title = l10n(
+                en = "Class & Component API Reference",
+                zh = "类与组件 API 参考文档",
+                ja = "クラス＆コンポーネント API リファレンス",
+                ko = "클래스 및 컴포넌트 API 레퍼런스"
+            ),
+            subtitle = l10n(
+                en = "Detailed documentation for every class, factory, design token, state machine, and architectural layer in opalus-ui-liquid.",
+                zh = "opalus-ui-liquid 标签栏引擎的每个核心类、工厂对象、设计令牌与状态机详细说明。",
+                ja = "opalus-ui-liquid の全クラス・ファクトリ・デザイントークン・ステートマシンの詳細仕様。",
+                ko = "opalus-ui-liquid의 모든 클래스, 팩토리, 디자인 토큰 및 상태 머신에 대한 상세 문서."
+            ),
+            badge = l10n("HIG 27 Specification", "HIG 27 规范", "HIG 27 仕様", "HIG 27 사양")
         )
 
         // 1. LiquidTabBar

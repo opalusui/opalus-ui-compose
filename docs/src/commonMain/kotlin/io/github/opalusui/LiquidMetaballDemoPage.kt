@@ -60,6 +60,7 @@ import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.CurvedCapsule
+import io.github.opalusui.i18n.l10n
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballDefaults
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballEvents
@@ -107,9 +108,19 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
             verticalArrangement = Arrangement.spacedBy(if (isMobile) 20.dp else 28.dp)
         ) {
             M3SectionHeader(
-                title = "Liquid Metaball Group",
-                subtitle = "iOS 27 GlassEffectContainer-aligned fluid droplet fusion via State & Modifier registration. Supports order-independent SDF smooth-union, anti-bloat normal gating, optical refraction across liquid bridges, and seamless LiquidTabBar integration.",
-                badge = "iOS 27 Metaball"
+                title = l10n(
+                    en = "Liquid Metaball Group",
+                    zh = "Liquid Metaball 流体融球引擎",
+                    ja = "Liquid Metaball グループ",
+                    ko = "Liquid Metaball 그룹"
+                ),
+                subtitle = l10n(
+                    en = "iOS 27 GlassEffectContainer-aligned fluid droplet fusion via State & Modifier registration. Supports order-independent SDF smooth-union, anti-bloat normal gating, optical refraction across liquid bridges, and seamless LiquidTabBar integration.",
+                    zh = "对齐 iOS 27 GlassEffectContainer 的流体液滴融合引擎，通过 State & Modifier 注册实现顺序无关 SDF 平滑并集、液桥光学折射与无缝融球集成。",
+                    ja = "iOS 27 GlassEffectContainer 準拠の液滴融合エンジン。State＆Modifier 登録で順序非依存 SDF スムーズ合成と液橋屈折を実現。",
+                    ko = "iOS 27 GlassEffectContainer 기준의 액적 융합 엔진. State & Modifier 등록으로 순서 독립적 SDF 스무스 유니온과 브릿지 굴절을 구현합니다."
+                ),
+                badge = l10n("iOS 27 Metaball", "iOS 27 融球", "iOS 27 メタボール", "iOS 27 메타볼")
             )
 
             // =========================================================================

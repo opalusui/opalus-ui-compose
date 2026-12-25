@@ -69,12 +69,16 @@ import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.CurvedCapsule
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBarDefaults
+import io.github.opalusui.opalus.ui.liquid.LiquidTabBarEvents
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBarPhysics
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballTargetConfig
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidGlassMetaballBridge
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidTabBarState
 import io.github.opalusui.opalus.ui.liquid.supportsLiquidLens
@@ -97,7 +101,7 @@ data class LiquidSegmentedControlDimensions(
     val containerHeight: Dp = 46.dp,
     val platterHeight: Dp = 36.dp,
     val indicatorIdleHeight: Dp = 30.dp,
-    val indicatorActiveHeightScale: Float = 1.24f,
+    val indicatorActiveHeightScale: Float = 1.44f,
     val indicatorActiveWidthScale: Float = 1.0f,
     val horizontalPadding: Dp = 3.dp,
     val borderWidth: Dp = 0.5.dp,
@@ -110,16 +114,16 @@ data class LiquidSegmentedControlOptics(
     val platterRefractionHeight: Dp = 10.dp,
     val platterRefractionAmount: Dp = 6.dp,
     val platterHighlightAlpha: Float = 0.42f,
-    val indicatorRefractionHeightMin: Dp = 4.dp,
-    val indicatorRefractionHeightMax: Dp = 11.dp,
-    val indicatorRefractionAmount: Dp = 9.dp,
-    val indicatorHighlightAlpha: Float = 0.68f,
+    val indicatorRefractionHeightMin: Dp = 3.dp,
+    val indicatorRefractionHeightMax: Dp = 8.dp,
+    val indicatorRefractionAmount: Dp = 5.5.dp,
+    val indicatorHighlightAlpha: Float = 0.56f,
     val indicatorShadowRadius: Dp = 8.dp,
     val indicatorShadowOffsetY: Dp = 2.dp,
-    val indicatorShadowAlpha: Float = 0.20f,
-    val indicatorInnerShadowRadius: Dp = 3.dp,
-    val indicatorInnerShadowAlpha: Float = 0.08f,
-    val chromaticAberration: Boolean = false,
+    val indicatorShadowAlpha: Float = 0.16f,
+    val indicatorInnerShadowRadius: Dp = 0.dp,
+    val indicatorInnerShadowAlpha: Float = 0f,
+    val chromaticAberration: Boolean = true,
     val adaptiveLuminance: Boolean = true
 )
 
@@ -136,7 +140,7 @@ object LiquidSegmentedControlDefaults {
         isDark: Boolean = LiquidTheme.isDark,
         containerColor: Color = if (!isDark) Color(0xFF767680).copy(alpha = 0.12f) else Color(0xFF767680).copy(alpha = 0.24f),
         containerBorderColor: Color = Color.Transparent,
-        selectedPillColor: Color = if (!isDark) Color.White.copy(alpha = 0.94f) else Color.White.copy(alpha = 0.22f),
+        selectedPillColor: Color = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
         selectedActiveTint: Color = Color.White.copy(alpha = 0.06f),
         selectedBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.22f),
         selectedContentColor: Color = if (!isDark) Color.Black else Color.White,
@@ -163,8 +167,8 @@ object LiquidSegmentedControlDefaults {
         maxOverhang = 8.dp,
         platterActiveScaleX = 1.02f,
         platterActiveScaleY = 1.02f,
-        activeItemScale = 1.06f,
-        itemActiveScale = 1.02f
+        activeItemScale = 1.0f,
+        itemActiveScale = 1.0f
     )
 
     fun shapes(
@@ -188,6 +192,7 @@ fun <T> LiquidSegmentedControl(
     onSelectedIndexChange: (index: Int, item: T) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onSegmentCrossed: ((index: Int, item: T) -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     colors: LiquidSegmentedControlColors = LiquidSegmentedControlDefaults.colors(),
     dimensions: LiquidSegmentedControlDimensions = LiquidSegmentedControlDefaults.dimensions(),
@@ -198,15 +203,31 @@ fun <T> LiquidSegmentedControl(
 ) {
     if (items.isEmpty()) return
     val accessibility = LocalLiquidAccessibility.current
+    val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val safeSelectedIndex = selectedIndex.coerceIn(0, items.lastIndex)
+    var lastCrossedIndex = remember { safeSelectedIndex }
+    val segmentEvents = remember(items, sensoryFeedback, onSegmentCrossed) {
+        LiquidTabBarEvents(
+            onTabCrossed = { _, toIndex ->
+                lastCrossedIndex = toIndex
+                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                items.getOrNull(toIndex)?.let { onSegmentCrossed?.invoke(toIndex, it) }
+            },
+            onBoundaryReached = {
+                sensoryFeedback(LiquidSensoryFeedback.Impact)
+            }
+        )
+    }
     val state = rememberLiquidTabBarState(
         selectedTabIndex = { safeSelectedIndex },
         tabsCount = items.size,
-        physics = physics
+        physics = physics,
+        events = segmentEvents
     )
 
     SideEffect {
         state.updatePhysics(physics)
+        state.updateEvents(segmentEvents)
     }
 
     LaunchedEffect(state) {
@@ -251,6 +272,9 @@ fun <T> LiquidSegmentedControl(
         colors.unselectedContentColor
     }
 
+    val opticsOverride = LocalLiquidGlassOpticsOverride.current
+    val effectiveAdaptiveLuminance = opticsOverride?.adaptiveLuminance ?: optics.adaptiveLuminance
+    val effectiveChromatic = opticsOverride?.chromaticAberration ?: optics.chromaticAberration
     val lensSupported = shapes.indicatorShape.supportsLiquidLens()
     val platterBorderPath = remember { Path() }
     val dropletCutoutPath = remember { Path() }
@@ -312,6 +336,10 @@ fun <T> LiquidSegmentedControl(
                                     padHorizontalPx = padHorizontalPx,
                                     isLtr = isLtr,
                                     onTabSelected = { targetIndex ->
+                                        if (targetIndex != safeSelectedIndex && targetIndex != lastCrossedIndex) {
+                                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                        }
+                                        lastCrossedIndex = targetIndex
                                         onSelectedIndexChange(targetIndex, items[targetIndex])
                                     }
                                 )
@@ -481,7 +509,7 @@ fun <T> LiquidSegmentedControl(
                             .fillMaxSize()
                             .drawWithContent {
                                 val visualProgress = state.pressProgress.coerceIn(0f, 1f)
-                                if (visualProgress <= 0.005f || accessibility.reduceTransparency) {
+                                if (visualProgress < 0.14f || accessibility.reduceTransparency) {
                                     drawContent()
                                 } else {
                                     val dropletHeightPx = lerp(
@@ -541,9 +569,12 @@ fun <T> LiquidSegmentedControl(
                                         .weight(1f)
                                         .fillMaxHeight()
                                         .graphicsLayer {
+                                            // Counter-scale text against platter float so only the outer platter swells while font size stays rock-solid
+                                            val invX = if (state.scaleX > 0.01f) 1f / state.scaleX else 1f
+                                            val invY = if (state.scaleY > 0.01f) 1f / state.scaleY else 1f
                                             val scale = lerp(1f, physics.itemActiveScale, state.pressProgress.coerceIn(0f, 1f))
-                                            scaleX = scale
-                                            scaleY = scale
+                                            scaleX = scale * invX
+                                            scaleY = scale * invY
                                         },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -620,23 +651,24 @@ fun <T> LiquidSegmentedControl(
                                 shape = { shapes.indicatorShape },
                                 effects = {
                                     val visualProgress = state.pressProgress.coerceIn(0f, 1f)
-                                    if (optics.adaptiveLuminance) vibrancy()
+                                    if (effectiveAdaptiveLuminance) vibrancy()
                                     if (lensSupported) {
                                         lens(
                                             refractionHeight = lerp(
                                                 optics.indicatorRefractionHeightMin.toPx(),
-                                                optics.indicatorRefractionHeightMax.toPx(),
+                                                (opticsOverride?.refractionHeight ?: optics.indicatorRefractionHeightMax).toPx(),
                                                 visualProgress
                                             ),
-                                            refractionAmount = optics.indicatorRefractionAmount.toPx() * visualProgress.coerceAtLeast(0.004f),
+                                            refractionAmount = (opticsOverride?.refractionAmount ?: optics.indicatorRefractionAmount).toPx() * visualProgress.coerceAtLeast(0.004f),
                                             depthEffect = true,
-                                            chromaticAberration = optics.chromaticAberration
+                                            chromaticAberration = effectiveChromatic
                                         )
                                     }
                                 },
                                 highlight = {
                                     val visualProgress = state.pressProgress.coerceIn(0f, 1f)
-                                    Highlight.Default.copy(alpha = (optics.indicatorHighlightAlpha * visualProgress).coerceAtLeast(0.004f))
+                                    val baseHighlight = if (effectiveAdaptiveLuminance) Highlight.Ambient else Highlight.Default
+                                    baseHighlight.copy(alpha = ((opticsOverride?.highlightAlpha ?: optics.indicatorHighlightAlpha) * visualProgress).coerceAtLeast(0.004f))
                                 },
                                 shadow = {
                                     val visualProgress = state.pressProgress.coerceIn(0f, 1f)
@@ -670,7 +702,7 @@ fun <T> LiquidSegmentedControl(
                                     }
                                     scaleX = sX
                                     scaleY = sY
-                                    alpha = if (visualProgress > 0.002f) 1f else 0f
+                                    alpha = ((visualProgress - 0.01f) / 0.13f).coerceIn(0f, 1f)
                                 },
                                 onDrawSurface = {
                                     val visualProgress = state.pressProgress.coerceIn(0f, 1f)
@@ -758,6 +790,7 @@ fun LiquidSegmentedControl(
     onSelectedIndexChange: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    onSegmentCrossed: ((index: Int) -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     colors: LiquidSegmentedControlColors = LiquidSegmentedControlDefaults.colors(),
     dimensions: LiquidSegmentedControlDimensions = LiquidSegmentedControlDefaults.dimensions(),
@@ -771,19 +804,24 @@ fun LiquidSegmentedControl(
         onSelectedIndexChange = { index, _ -> onSelectedIndexChange(index) },
         modifier = modifier,
         enabled = enabled,
+        onSegmentCrossed = onSegmentCrossed?.let { cb -> { index, _ -> cb(index) } },
         backdrop = backdrop,
         colors = colors,
         dimensions = dimensions,
         optics = optics,
         physics = physics,
         shapes = shapes
-    ) { _, label, selected ->
+    ) { _, label, _ ->
+        // Keep constant FontWeight across selected/unselected states so glyph advance width
+        // never shifts or triggers ellipsis jitter during state transitions (contrast is driven by color).
         Text(
             text = label,
             fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            fontWeight = FontWeight.Medium,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 3.dp)
         )
     }
 }

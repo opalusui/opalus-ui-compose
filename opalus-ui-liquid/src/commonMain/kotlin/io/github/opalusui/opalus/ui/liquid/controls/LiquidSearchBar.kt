@@ -1,0 +1,670 @@
+package io.github.opalusui.opalus.ui.liquid.controls
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kyant.backdrop.Backdrop
+import com.kyant.shapes.Capsule
+import com.kyant.shapes.RoundedRectangle
+import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
+import io.github.opalusui.opalus.ui.liquid.LiquidMetaballDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.liquidMetaball
+import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
+import kotlin.math.pow
+
+/**
+ * Placement side for the Cancel pill that buds off [LiquidSearchBar].
+ */
+enum class LiquidSearchCancelPosition {
+    /** Standard iOS trailing side (right in LTR). */
+    End,
+
+    /** Leading side (left in LTR). */
+    Start
+}
+
+/**
+ * Mirrors SwiftUI `SearchScopeActivation` controlling when [LiquidSearchBar] reveals scope pills.
+ */
+enum class LiquidSearchScopeActivation {
+    /** Reveal scopes whenever search is presented/focused or has text/tokens. */
+    OnSearchPresentation,
+
+    /** Reveal scopes only once text or tokens are present. */
+    OnTextEntry,
+
+    /** Always keep scopes visible beneath the search bar. */
+    Always
+}
+
+/**
+ * Mirrors SwiftUI `.searchable(text:tokens:)` discrete removable filter token inside the search bar.
+ */
+@Immutable
+data class LiquidSearchToken(
+    val id: String,
+    val label: String,
+    val tint: Color = Color.Unspecified
+)
+
+/**
+ * Mirrors SwiftUI `.searchSuggestions` + `.searchCompletion(_:)`.
+ */
+@Immutable
+data class LiquidSearchSuggestion(
+    val title: String,
+    val subtitle: String? = null,
+    val completionText: String = title,
+    val token: LiquidSearchToken? = null
+)
+
+/**
+ * Floating Liquid Glass search bar aligned with SwiftUI `.searchable` on iOS 26/27.
+ *
+ * Supports:
+ * - Programmatic presentation (`isPresented` / `onPresentedChange`, matching `.searchable(isPresented:)`)
+ * - Two-way water-droplet liquid bridge (拉丝) on both **split** and **merge** for the Cancel pill
+ *   on either [LiquidSearchCancelPosition.End] or [LiquidSearchCancelPosition.Start]
+ * - Inline removable [LiquidSearchToken] pills (matching `.searchable(text:tokens:)`)
+ * - Integrated scope picker via [LiquidSegmentedControl] (matching `.searchScopes(_:activation:)`)
+ * - Floating Liquid Glass suggestion popover (matching `.searchSuggestions` + `.searchCompletion`)
+ * - Optional dictation / voice trigger ([onVoiceClick]) that swaps with the clear button when typing
+ */
+@Composable
+fun LiquidSearchBar(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String = "Search",
+    enabled: Boolean = true,
+    isPresented: Boolean? = null,
+    onPresentedChange: ((Boolean) -> Unit)? = null,
+    showCancelButton: Boolean = true,
+    cancelText: String = "Cancel",
+    cancelPosition: LiquidSearchCancelPosition = LiquidSearchCancelPosition.End,
+    tokens: List<LiquidSearchToken> = emptyList(),
+    onTokenRemove: ((LiquidSearchToken) -> Unit)? = null,
+    scopes: List<String> = emptyList(),
+    selectedScopeIndex: Int = 0,
+    onScopeSelected: ((Int) -> Unit)? = null,
+    scopeActivation: LiquidSearchScopeActivation = LiquidSearchScopeActivation.OnSearchPresentation,
+    suggestions: List<LiquidSearchSuggestion> = emptyList(),
+    onSuggestionSelected: ((LiquidSearchSuggestion) -> Unit)? = null,
+    onVoiceClick: (() -> Unit)? = null,
+    onSubmit: ((String) -> Unit)? = null,
+    onFocusChanged: ((Boolean) -> Unit)? = null,
+    onCancel: (() -> Unit)? = null,
+    height: Dp = 44.dp,
+    tint: Color = Color.Unspecified,
+    backdrop: Backdrop = LocalLiquidBackdrop.current
+) {
+    val isDark = LiquidTheme.isDark
+    val scheme = LocalLiquidColorScheme.current
+    val accessibility = LocalLiquidAccessibility.current
+    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val focusManager = LocalFocusManager.current
+    val focusRequester = remember { FocusRequester() }
+    val activeTint = if (tint != Color.Unspecified) tint else scheme.accent
+    var isFocused by remember { mutableStateOf(false) }
+
+    // Sync programmatic `isPresented` binding with actual TextField focus
+    LaunchedEffect(isPresented) {
+        when (isPresented) {
+            true -> if (!isFocused && enabled) {
+                runCatching { focusRequester.requestFocus() }
+            }
+            false -> if (isFocused) {
+                focusManager.clearFocus()
+            }
+            null -> Unit
+        }
+    }
+
+    val isSearching = when (isPresented) {
+        true -> true
+        false -> false
+        null -> isFocused || query.isNotEmpty() || tokens.isNotEmpty()
+    }
+    val cancelExpanded = showCancelButton && isSearching
+
+    // Gentler liquid spring + nonlinear shrink curve so BOTH split (0->1) and merge (1->0)
+    // dwell visibly in the 0..18dp metaball bridge zone for authentic two-way 拉丝!
+    val splitProgress by animateFloatAsState(
+        targetValue = if (cancelExpanded) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.78f, stiffness = 98f, visibilityThreshold = 0.0005f),
+        label = "LiquidSearchDropletSplit"
+    )
+    val clampedP = splitProgress.coerceIn(0f, 1f)
+    // Fast-out field shrink: by p = 0.48 the field edge separates from the Cancel pill (gap = 0dp),
+    // leaving p in [0.48..0.84] purely inside the 0..18dp liquid bridge zone in both directions!
+    val shrinkP = 1f - (1f - clampedP).pow(2.4f)
+
+    val cancelWidth = 78.dp
+    val finalGap = 20.dp
+    val metaballSpacing = 18.dp // connectGap ≈ 14.8dp, breakGap = 18dp; finalGap = 20dp snaps cleanly apart
+
+    val glassStyle = LiquidGlassDefaults.regular(
+        isDark = isDark,
+        interactive = true,
+        borderColor = if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.16f)
+    )
+
+    val opticsOverride = LocalLiquidGlassOpticsOverride.current
+    val metaballState = rememberLiquidMetaballGroupState(
+        spacing = metaballSpacing,
+        physics = LiquidMetaballDefaults.physics(bridgeStrength = 1.0f),
+        colors = LiquidMetaballDefaults.colors(
+            isDark = isDark,
+            surfaceColor = if (accessibility.reduceTransparency) {
+                if (!isDark) Color(0xFFF2F2F7) else Color(0xFF2C2C2E)
+            } else {
+                val baseAlpha = if (opticsOverride != null && !opticsOverride.surfaceAlpha.isNaN()) {
+                    opticsOverride.surfaceAlpha.coerceIn(0f, 1f)
+                } else {
+                    if (!isDark) 0.28f else 0.16f
+                }
+                Color.White.copy(alpha = baseAlpha)
+            },
+            borderColor = if (!isDark) {
+                Color.White.copy(alpha = if (isFocused) 0.36f else 0.26f)
+            } else {
+                Color.White.copy(alpha = if (isFocused) 0.22f else 0.15f)
+            }
+        ),
+        optics = LiquidMetaballDefaults.optics(
+            isDark = isDark,
+            blurRadius = if (accessibility.reduceTransparency) 0.dp else (opticsOverride?.blurRadius ?: 6.dp),
+            refractionHeight = opticsOverride?.refractionHeight ?: 14.dp,
+            refractionAmount = opticsOverride?.refractionAmount ?: 14.dp,
+            chromaticAberration = opticsOverride?.chromaticAberration ?: false,
+            adaptiveLuminance = opticsOverride?.adaptiveLuminance ?: true,
+            highlightAlpha = if (accessibility.reduceTransparency) 0f else (opticsOverride?.highlightAlpha ?: 0.45f),
+            shadowAlpha = opticsOverride?.shadowAlpha ?: (if (!isDark) 0.08f else 0.18f),
+            innerShadowAlpha = if (accessibility.reduceTransparency) 0f else 0.04f
+        )
+    )
+
+    val showScopes = scopes.isNotEmpty() && when (scopeActivation) {
+        LiquidSearchScopeActivation.Always -> true
+        LiquidSearchScopeActivation.OnSearchPresentation -> isSearching
+        LiquidSearchScopeActivation.OnTextEntry -> query.isNotEmpty() || tokens.isNotEmpty()
+    }
+    val showSuggestions = isSearching && suggestions.isNotEmpty()
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        LiquidMetaballContainer(
+            state = metaballState,
+            backdrop = backdrop,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            BoxWithConstraints(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(height)
+            ) {
+                val totalW = maxWidth
+                val reserved = (cancelWidth + finalGap) * shrinkP
+                val fieldWidth = (totalW - reserved).coerceAtLeast(120.dp)
+                val fieldOffsetX = if (cancelPosition == LiquidSearchCancelPosition.Start) reserved else 0.dp
+
+                // Anchor Cancel at its target side so as fieldWidth shrinks/expands,
+                // the gap glides smoothly through -20dp -> 0dp -> 14.8dp -> 18dp -> 20dp in both directions.
+                val cancelX = if (cancelPosition == LiquidSearchCancelPosition.End) {
+                    (totalW - cancelWidth).coerceAtLeast(0.dp)
+                } else {
+                    0.dp
+                }
+
+                if (clampedP > 0.02f) {
+                    // Reach full opacity by p = 0.28 (before gap crosses 0dp at p = 0.48)
+                    // so the glass droplet is solid throughout the entire split & merge bridge!
+                    val cancelAlpha = ((clampedP - 0.04f) / 0.24f).coerceIn(0f, 1f)
+                    LiquidButton(
+                        onClick = {
+                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                            onQueryChange("")
+                            focusManager.clearFocus()
+                            onPresentedChange?.invoke(false)
+                            onCancel?.invoke()
+                        },
+                        style = LiquidButtonStyle.Glass,
+                        size = LiquidButtonSize.Medium,
+                        role = LiquidButtonRole.Cancel,
+                        backdrop = backdrop,
+                        modifier = Modifier
+                            .offset(x = cancelX)
+                            .width(cancelWidth)
+                            .height(height)
+                            .liquidMetaball(
+                                state = metaballState,
+                                key = "searchCancel",
+                                unionId = "searchBarCluster",
+                                alpha = { cancelAlpha }
+                            )
+                            .alpha(cancelAlpha)
+                    ) {
+                        Text(
+                            text = cancelText,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1
+                        )
+                    }
+                }
+
+                LiquidGlassSurface(
+                    modifier = Modifier
+                        .offset(x = fieldOffsetX)
+                        .width(fieldWidth)
+                        .height(height)
+                        .liquidMetaball(
+                            state = metaballState,
+                            key = "searchField",
+                            unionId = "searchBarCluster"
+                        ),
+                    backdrop = backdrop,
+                    shape = Capsule(),
+                    style = glassStyle,
+                    contentColor = scheme.onGlass,
+                    accessibility = accessibility,
+                    contentAlignment = Alignment.CenterStart,
+                    scaleObserver = {
+                        // Observe animation state so metaball host re-samples bounds every frame
+                        if (clampedP < -1f) Unit
+                    }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        // Leading magnifying glass icon
+                        Canvas(modifier = Modifier.size(16.dp)) {
+                            val stroke = 1.8.dp.toPx()
+                            val r = size.minDimension * 0.34f
+                            val c = Offset(size.width * 0.42f, size.height * 0.42f)
+                            val iconColor = if (isFocused) activeTint else scheme.onGlassSecondary
+                            drawCircle(
+                                color = iconColor,
+                                radius = r,
+                                center = c,
+                                style = Stroke(width = stroke)
+                            )
+                            drawLine(
+                                color = iconColor,
+                                start = Offset(c.x + r * 0.72f, c.y + r * 0.72f),
+                                end = Offset(size.width * 0.90f, size.height * 0.90f),
+                                strokeWidth = stroke,
+                                cap = StrokeCap.Round
+                            )
+                        }
+
+                        // Inline SwiftUI-style Search Tokens
+                        if (tokens.isNotEmpty()) {
+                            Row(
+                                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                tokens.forEach { token ->
+                                    val tokenColor = if (token.tint != Color.Unspecified) token.tint else activeTint
+                                    val tokenFg = if (tokenColor.luminance() > 0.62f) Color(0xFF0A0A0A) else Color.White
+                                    Row(
+                                        modifier = Modifier
+                                            .clip(Capsule())
+                                            .background(tokenColor.copy(alpha = 0.85f))
+                                            .clickable(
+                                                enabled = enabled && onTokenRemove != null,
+                                                interactionSource = remember { MutableInteractionSource() },
+                                                indication = null
+                                            ) {
+                                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                                onTokenRemove?.invoke(token)
+                                            }
+                                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Text(
+                                            text = token.label,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Medium,
+                                            color = tokenFg,
+                                            maxLines = 1
+                                        )
+                                        if (onTokenRemove != null) {
+                                            Text(
+                                                text = "×",
+                                                fontSize = 12.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = tokenFg.copy(alpha = 0.8f)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        Box(
+                            modifier = Modifier.weight(1f),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            if (query.isEmpty() && tokens.isEmpty()) {
+                                Text(
+                                    text = placeholder,
+                                    fontSize = 15.sp,
+                                    color = scheme.onGlassSecondary.copy(alpha = 0.72f),
+                                    maxLines = 1
+                                )
+                            }
+                            BasicTextField(
+                                value = query,
+                                onValueChange = onQueryChange,
+                                enabled = enabled,
+                                singleLine = true,
+                                textStyle = TextStyle(
+                                    color = scheme.onGlass,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Normal
+                                ),
+                                cursorBrush = SolidColor(activeTint),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                                keyboardActions = KeyboardActions(onSearch = {
+                                    sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                    onSubmit?.invoke(query)
+                                }),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .focusRequester(focusRequester)
+                                    .onFocusChanged { state ->
+                                        isFocused = state.isFocused
+                                        onFocusChanged?.invoke(state.isFocused)
+                                        if (state.isFocused) {
+                                            onPresentedChange?.invoke(true)
+                                        }
+                                    }
+                            )
+                        }
+
+                        // Trailing clear button OR optional iOS dictation mic
+                        if (query.isNotEmpty() && enabled) {
+                            Box(
+                                modifier = Modifier
+                                    .size(20.dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        if (isDark) Color.White.copy(alpha = 0.22f)
+                                        else Color.Black.copy(alpha = 0.14f)
+                                    )
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null,
+                                        onClick = {
+                                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                            onQueryChange("")
+                                        }
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Canvas(modifier = Modifier.size(8.dp)) {
+                                    val stroke = 1.6.dp.toPx()
+                                    drawLine(
+                                        color = scheme.onGlass,
+                                        start = Offset(0f, 0f),
+                                        end = Offset(size.width, size.height),
+                                        strokeWidth = stroke,
+                                        cap = StrokeCap.Round
+                                    )
+                                    drawLine(
+                                        color = scheme.onGlass,
+                                        start = Offset(size.width, 0f),
+                                        end = Offset(0f, size.height),
+                                        strokeWidth = stroke,
+                                        cap = StrokeCap.Round
+                                    )
+                                }
+                            }
+                        } else if (onVoiceClick != null && enabled) {
+                            Box(
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .clip(CircleShape)
+                                    .clickable(
+                                        interactionSource = remember { MutableInteractionSource() },
+                                        indication = null,
+                                        onClick = {
+                                            sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                            onVoiceClick()
+                                        }
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Canvas(modifier = Modifier.size(14.dp)) {
+                                    val color = scheme.onGlassSecondary
+                                    val stroke = 1.5.dp.toPx()
+                                    // Mic capsule body
+                                    val bodyW = size.width * 0.42f
+                                    val bodyH = size.height * 0.56f
+                                    drawRoundRect(
+                                        color = color,
+                                        topLeft = Offset((size.width - bodyW) * 0.5f, size.height * 0.06f),
+                                        size = Size(bodyW, bodyH),
+                                        cornerRadius = CornerRadius(bodyW * 0.5f, bodyW * 0.5f),
+                                        style = Stroke(width = stroke)
+                                    )
+                                    // Mic cradle arc
+                                    drawArc(
+                                        color = color,
+                                        startAngle = 0f,
+                                        sweepAngle = 180f,
+                                        useCenter = false,
+                                        topLeft = Offset(size.width * 0.16f, size.height * 0.24f),
+                                        size = Size(size.width * 0.68f, size.height * 0.54f),
+                                        style = Stroke(width = stroke, cap = StrokeCap.Round)
+                                    )
+                                    // Mic stem
+                                    drawLine(
+                                        color = color,
+                                        start = Offset(size.width * 0.5f, size.height * 0.78f),
+                                        end = Offset(size.width * 0.5f, size.height * 0.96f),
+                                        strokeWidth = stroke,
+                                        cap = StrokeCap.Round
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // SwiftUI `.searchScopes(_:activation:_:)`
+        AnimatedVisibility(
+            visible = showScopes,
+            enter = fadeIn(spring(stiffness = 380f)) + expandVertically(
+                animationSpec = spring(dampingRatio = 0.78f, stiffness = 340f),
+                expandFrom = Alignment.Top
+            ),
+            exit = fadeOut(spring(stiffness = 420f)) + shrinkVertically(
+                animationSpec = spring(dampingRatio = 0.85f, stiffness = 420f),
+                shrinkTowards = Alignment.Top
+            )
+        ) {
+            LiquidSegmentedControl(
+                items = scopes,
+                selectedIndex = selectedScopeIndex.coerceIn(0, (scopes.size - 1).coerceAtLeast(0)),
+                onSelectedIndexChange = { idx ->
+                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                    onScopeSelected?.invoke(idx)
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        // SwiftUI `.searchSuggestions` + `.searchCompletion(_:)` floating Liquid Glass popover
+        AnimatedVisibility(
+            visible = showSuggestions,
+            enter = fadeIn(spring(stiffness = 420f)) +
+                expandVertically(
+                    animationSpec = spring(dampingRatio = 0.76f, stiffness = 320f),
+                    expandFrom = Alignment.Top
+                ) +
+                scaleIn(
+                    initialScale = 0.94f,
+                    transformOrigin = TransformOrigin(0.5f, 0f),
+                    animationSpec = spring(dampingRatio = 0.74f, stiffness = 320f)
+                ),
+            exit = fadeOut(spring(stiffness = 460f)) +
+                shrinkVertically(
+                    animationSpec = spring(dampingRatio = 0.85f, stiffness = 440f),
+                    shrinkTowards = Alignment.Top
+                ) +
+                scaleOut(
+                    targetScale = 0.95f,
+                    transformOrigin = TransformOrigin(0.5f, 0f),
+                    animationSpec = spring(stiffness = 440f)
+                )
+        ) {
+            LiquidGlassSurface(
+                modifier = Modifier.fillMaxWidth(),
+                backdrop = backdrop,
+                shape = RoundedRectangle(20.dp),
+                style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
+                contentColor = scheme.onGlass,
+                accessibility = accessibility
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    suggestions.forEach { suggestion ->
+                        val itemShape = RoundedCornerShape(14.dp)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(itemShape)
+                                .liquidInteractivePress(
+                                    enabled = enabled,
+                                    physics = LiquidButtonDefaults.physics(),
+                                    shape = itemShape
+                                )
+                                .clickable(
+                                    enabled = enabled,
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = null
+                                ) {
+                                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                    if (suggestion.token == null) {
+                                        onQueryChange(suggestion.completionText)
+                                    }
+                                    onSuggestionSelected?.invoke(suggestion)
+                                }
+                                .padding(horizontal = 12.dp, vertical = 9.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = suggestion.title,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = scheme.onGlass
+                                )
+                                if (suggestion.subtitle != null) {
+                                    Text(
+                                        text = suggestion.subtitle,
+                                        fontSize = 11.sp,
+                                        color = scheme.onGlassSecondary
+                                    )
+                                }
+                            }
+                            if (suggestion.token != null) {
+                                Text(
+                                    text = "+ Token",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = activeTint
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

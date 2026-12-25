@@ -343,12 +343,12 @@ $LIGHTING_AND_COMPOSITE_TAIL
     glassRgb = glassRgb * (1.0 - hlAmt * 0.25) + uHighlightColor.rgb * hlAmt;
     glassA = clamp(glassA + hlAmt * (1.0 - glassA), 0.0, 1.0);
 
-    // 精细外圈玻璃描边（亮背景自动增强冷深描边对比度）
+    // 精细外圈玻璃描边（保持通透玻璃光泽，避免亮背景发黑变脏）
     float borderW = uOptics.w;
     if (borderW > 0.01 && uBorderColor.a > 0.001) {
         float bMask = smoothstep(borderW, 0.0, abs(distPx + borderW * 0.45));
-        float3 borderRgb = mix(uBorderColor.rgb, float3(0.08, 0.10, 0.14), lightAdapt * 0.45);
-        float borderAlpha = clamp(uBorderColor.a * mix(1.0, 1.25, lightAdapt), 0.0, 1.0);
+        float3 borderRgb = uBorderColor.rgb;
+        float borderAlpha = clamp(uBorderColor.a * mix(1.0, 0.88, lightAdapt), 0.0, 1.0);
         float bAmt = clamp(borderAlpha * bMask, 0.0, 1.0);
         glassRgb = glassRgb * (1.0 - bAmt) + borderRgb * bAmt;
         glassA = clamp(glassA + bAmt * (1.0 - glassA), 0.0, 1.0);

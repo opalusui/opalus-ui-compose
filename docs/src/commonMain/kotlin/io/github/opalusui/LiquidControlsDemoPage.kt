@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,9 +41,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opalusui.i18n.l10n
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballDefaults
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButton
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonDefaults
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonSize
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonStyle
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidControlGroup
@@ -54,6 +57,7 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidToggle
 import io.github.opalusui.opalus.ui.liquid.foundation.ConcentricRoundedShape
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidBackdropBox
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorSchemeDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidScrollEdgeStyle
@@ -70,11 +74,36 @@ private enum class ControlsBgPreset(val label: String) {
     NIGHT("Night")
 }
 
+private enum class ControlsAccentPreset(val label: String, val lightColor: Color, val darkColor: Color) {
+    BLUE("Blue", Color(0xFF0088FF), Color(0xFF0A84FF)),
+    PURPLE("Purple", Color(0xFFAF52DE), Color(0xFFBF5AF2)),
+    PINK("Pink", Color(0xFFFF2D55), Color(0xFFFF375F)),
+    GREEN("Green", Color(0xFF34C759), Color(0xFF30D158)),
+    ORANGE("Orange", Color(0xFFFF9500), Color(0xFFFF9F0A)),
+    RED("Red", Color(0xFFFF3B30), Color(0xFFFF453A))
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
     var bgPreset by remember(isDarkTheme) {
         mutableStateOf(if (isDarkTheme) ControlsBgPreset.VIBRANT else ControlsBgPreset.MESH)
+    }
+    var accentR by remember { mutableFloatStateOf(10f) }
+    var accentG by remember { mutableFloatStateOf(132f) }
+    var accentB by remember { mutableFloatStateOf(255f) }
+    val activeAccent = Color(
+        red = (accentR / 255f).coerceIn(0f, 1f),
+        green = (accentG / 255f).coerceIn(0f, 1f),
+        blue = (accentB / 255f).coerceIn(0f, 1f)
+    )
+    val hexAccent = buildString {
+        append("#")
+        listOf(accentR.roundToInt(), accentG.roundToInt(), accentB.roundToInt()).forEach { v ->
+            val h = v.coerceIn(0, 255).toString(16).uppercase()
+            if (h.length == 1) append('0')
+            append(h)
+        }
     }
     var reduceTransparency by remember { mutableStateOf(false) }
     var increaseContrast by remember { mutableStateOf(false) }
@@ -84,7 +113,7 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
     var toggleB by remember { mutableStateOf(false) }
     var sliderContinuous by remember { mutableFloatStateOf(0.55f) }
     var sliderStepped by remember { mutableFloatStateOf(0.5f) }
-    var fusionGap by remember { mutableFloatStateOf(10f) }
+    var fusionGap by remember { mutableFloatStateOf(19f) }
     var selectedSegment by remember { mutableIntStateOf(1) }
     var selectedPeriod by remember { mutableIntStateOf(0) }
     var stepperCount by remember { mutableIntStateOf(3) }
@@ -93,8 +122,8 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
 
     val glassIsDark = when (bgPreset) {
         ControlsBgPreset.NIGHT, ControlsBgPreset.VIBRANT -> true
-        ControlsBgPreset.MESH -> isDarkTheme
-        ControlsBgPreset.LIGHT -> false
+        ControlsBgPreset.MESH -> false
+        ControlsBgPreset.LIGHT -> isDarkTheme
     }
 
     Column(
@@ -121,13 +150,23 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
                 ) {
                     Column {
                         Text(
-                            text = "Liquid Glass Controls",
+                            text = l10n(
+                                en = "Liquid Glass Controls",
+                                zh = "流体玻璃全组件演练场",
+                                ja = "流体ガラス コントロール実験場",
+                                ko = "리퀴드 글래스 전체 컨트롤 플레이그라운드"
+                            ),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Black,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Phase 0 Foundation Primitives & Phase 1 Interactive Controls",
+                            text = l10n(
+                                en = "Phase 0 Foundation Primitives & Phase 1 Interactive Controls",
+                                zh = "Phase 0 光学基元与 Phase 1 交互控件综合展示",
+                                ja = "Phase 0 基盤プリミティブ & Phase 1 インタラクティブコントロール",
+                                ko = "Phase 0 기반 프리미티브 및 Phase 1 인터랙티브 컨트롤"
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -148,6 +187,47 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
                                 onClick = { bgPreset = preset },
                                 label = { Text(preset.label) }
                             )
+                        }
+                    }
+
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Accent RGB:", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Box(
+                            modifier = Modifier
+                                .size(22.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(activeAccent)
+                        )
+                        Text(hexAccent, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                        ControlsAccentPreset.entries.forEach { preset ->
+                            val c = if (glassIsDark) preset.darkColor else preset.lightColor
+                            androidx.compose.material3.FilterChip(
+                                selected = false,
+                                onClick = {
+                                    accentR = c.red * 255f
+                                    accentG = c.green * 255f
+                                    accentB = c.blue * 255f
+                                },
+                                label = { Text(preset.label) }
+                            )
+                        }
+                    }
+
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("R ${accentR.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(38.dp))
+                            Slider(value = accentR, onValueChange = { accentR = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("G ${accentG.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(38.dp))
+                            Slider(value = accentG, onValueChange = { accentG = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("B ${accentB.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(38.dp))
+                            Slider(value = accentB, onValueChange = { accentB = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
                         }
                     }
 
@@ -175,6 +255,11 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
         DisableSelection {
         LiquidTheme(
             isDark = glassIsDark,
+            colorScheme = if (glassIsDark) {
+                LiquidColorSchemeDefaults.dark(accent = activeAccent)
+            } else {
+                LiquidColorSchemeDefaults.light(accent = activeAccent)
+            },
             accessibility = LiquidAccessibility(
                 reduceTransparency = reduceTransparency,
                 increaseContrast = increaseContrast
@@ -185,7 +270,7 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(28.dp)),
                 background = {
-                    DemoWallpaperBackground(preset = bgPreset, modifier = Modifier.matchParentSize())
+                    DemoWallpaperBackground(preset = bgPreset, isDarkTheme = isDarkTheme, modifier = Modifier.matchParentSize())
                 }
             ) { backdrop ->
                 Column(
@@ -196,8 +281,18 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
                 ) {
                     // PHASE 0: Glass Surfaces & Concentric Geometry
                     SectionHeader(
-                        title = "Phase 0 · Foundation Primitives",
-                        subtitle = "LiquidGlassSurface variants, ConcentricRoundedShape, and ScrollEdgeEffect",
+                        title = l10n(
+                            en = "Phase 0 · Foundation Primitives",
+                            zh = "Phase 0 · 基础光学原语",
+                            ja = "Phase 0 · 基盤プリミティブ",
+                            ko = "Phase 0 · 기반 프리미티브"
+                        ),
+                        subtitle = l10n(
+                            en = "LiquidGlassSurface variants, ConcentricRoundedShape, and ScrollEdgeEffect",
+                            zh = "LiquidGlassSurface 材质变体、同心圆角与滚动边缘羽化",
+                            ja = "LiquidGlassSurface 変種、同心角丸、スクロール端溶解",
+                            ko = "LiquidGlassSurface 변형, 동심 모서리 및 스크롤 엣지 효과"
+                        ),
                         isDark = glassIsDark
                     )
 
@@ -231,7 +326,7 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
                         LiquidGlassSurface(
                             modifier = Modifier.size(width = 148.dp, height = 72.dp),
                             shape = RoundedCornerShape(24.dp),
-                            style = LiquidGlassDefaults.prominent(isDark = glassIsDark),
+                            style = LiquidGlassDefaults.prominent(isDark = glassIsDark, accentColor = activeAccent),
                             contentColor = Color.White
                         ) {
                             Text("Prominent", fontWeight = FontWeight.SemiBold)
@@ -324,8 +419,18 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
 
                     // PHASE 1: Buttons & Metaball Fusion
                     SectionHeader(
-                        title = "Phase 1 · Buttons, ControlGroup & Metaball Fusion",
-                        subtitle = "SwiftUI .glass / .glassProminent styles with touch-tracking sheen",
+                        title = l10n(
+                            en = "Phase 1 · Buttons, ControlGroup & Metaball Fusion",
+                            zh = "Phase 1 · 按钮、控件组与流体融球",
+                            ja = "Phase 1 · ボタン・コントロールグループ・メタボール融合",
+                            ko = "Phase 1 · 버튼, 컨트롤 그룹 및 메타볼 융합"
+                        ),
+                        subtitle = l10n(
+                            en = "SwiftUI .glass / .glassProminent styles with touch-tracking sheen",
+                            zh = "SwiftUI .glass / .glassProminent 样式与指尖跟随液态高光",
+                            ja = "SwiftUI .glass / .glassProminent スタイルとタッチ追従ハイライト",
+                            ko = "SwiftUI .glass / .glassProminent 스타일 및 터치 추적 광택"
+                        ),
                         isDark = glassIsDark
                     )
 
@@ -361,6 +466,20 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
                         LiquidIconButton(onClick = { lastAction = "Clicked Icon +" }) {
                             Text("+", fontSize = 22.sp, fontWeight = FontWeight.Medium)
                         }
+                        LiquidButton(
+                            onClick = { lastAction = "Clicked Destructive" },
+                            style = LiquidButtonStyle.GlassProminent,
+                            colors = LiquidButtonDefaults.colors(accentColor = if (glassIsDark) Color(0xFFFF453A) else Color(0xFFFF3B30))
+                        ) {
+                            Text("Delete", fontWeight = FontWeight.SemiBold)
+                        }
+                        LiquidButton(
+                            onClick = { lastAction = "Clicked Emerald Tinted" },
+                            style = LiquidButtonStyle.Tinted,
+                            colors = LiquidButtonDefaults.colors(accentColor = if (glassIsDark) Color(0xFF30D158) else Color(0xFF34C759))
+                        ) {
+                            Text("Save", fontWeight = FontWeight.SemiBold)
+                        }
                     }
 
                     FlowRow(
@@ -378,18 +497,27 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
 
                         // Live button metaball fusion
                         val buttonGroupState = rememberLiquidMetaballGroupState(
-                            spacing = 26.dp,
+                            spacing = 18.dp,
+                            physics = LiquidMetaballDefaults.physics(bridgeStrength = 1.0f),
                             colors = LiquidMetaballDefaults.colors(
                                 isDark = glassIsDark,
-                                surfaceColor = if (!glassIsDark) Color.White.copy(alpha = 0.56f) else Color.White.copy(alpha = 0.24f),
-                                borderColor = if (!glassIsDark) Color.White.copy(alpha = 0.72f) else Color.White.copy(alpha = 0.45f)
+                                surfaceColor = if (reduceTransparency) {
+                                    if (!glassIsDark) Color(0xFFF2F2F7) else Color(0xFF2C2C2E)
+                                } else {
+                                    if (!glassIsDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.24f)
+                                },
+                                borderColor = if (increaseContrast) {
+                                    if (!glassIsDark) Color.Black else Color.White
+                                } else {
+                                    if (!glassIsDark) Color.White.copy(alpha = 0.72f) else Color.White.copy(alpha = 0.45f)
+                                }
                             ),
                             optics = LiquidMetaballDefaults.optics(
                                 isDark = glassIsDark,
-                                blurRadius = 4.dp,
-                                highlightAlpha = 0.70f,
+                                blurRadius = if (reduceTransparency) 0.dp else 4.dp,
+                                highlightAlpha = if (reduceTransparency) 0f else 0.70f,
                                 shadowAlpha = if (!glassIsDark) 0.14f else 0.22f,
-                                innerShadowAlpha = 0.05f
+                                innerShadowAlpha = if (reduceTransparency) 0f else 0.05f
                             )
                         )
                         LiquidMetaballContainer(
@@ -444,8 +572,18 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
 
                     // PHASE 1: Selection & Adjustment Controls
                     SectionHeader(
-                        title = "Phase 1 · Toggle, Slider, Segmented & Stepper",
-                        subtitle = "Press and drag toggles, sliders, and segments to see active refractive glass droplets",
+                        title = l10n(
+                            en = "Phase 1 · Toggle, Slider, Segmented & Stepper",
+                            zh = "Phase 1 · 开关、滑块、分段器与步进器",
+                            ja = "Phase 1 · トグル・スライダー・セグメント・ステッパー",
+                            ko = "Phase 1 · 토글, 슬라이더, 세그먼트 및 스테퍼"
+                        ),
+                        subtitle = l10n(
+                            en = "Press and drag toggles, sliders, and segments to see active refractive glass droplets",
+                            zh = "按下并拖动开关、滑块或分段器，感受激活态透明水滴透镜与物理惯性",
+                            ja = "トグル・スライダー・セグメントを押してドラッグし、屈折液滴を体験",
+                            ko = "토글, 슬라이더, 세그먼트를 눌러 드래그하며 굴절 액적을 체험하세요"
+                        ),
                         isDark = glassIsDark
                     )
 
@@ -608,6 +746,7 @@ private fun SectionHeader(
 @Composable
 private fun DemoWallpaperBackground(
     preset: ControlsBgPreset,
+    isDarkTheme: Boolean,
     modifier: Modifier = Modifier
 ) {
     when (preset) {
@@ -663,34 +802,69 @@ private fun DemoWallpaperBackground(
         }
         ControlsBgPreset.LIGHT -> {
             Canvas(modifier = modifier) {
-                drawRect(
-                    brush = Brush.verticalGradient(
-                        colors = listOf(Color(0xFFF1F5F9), Color(0xFFE0ECFF), Color(0xFFFCE7F3))
+                if (isDarkTheme) {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color(0xFF111318), Color(0xFF171B24), Color(0xFF13161E))
+                        )
                     )
-                )
-                drawCircle(
-                    color = Color(0xFF93C5FD).copy(alpha = 0.42f),
-                    radius = size.minDimension * 0.42f,
-                    center = Offset(size.width * 0.18f, size.height * 0.24f)
-                )
-                drawCircle(
-                    color = Color(0xFFF9A8D4).copy(alpha = 0.36f),
-                    radius = size.minDimension * 0.38f,
-                    center = Offset(size.width * 0.82f, size.height * 0.56f)
-                )
-                drawCircle(
-                    color = Color(0xFF6EE7B7).copy(alpha = 0.30f),
-                    radius = size.minDimension * 0.32f,
-                    center = Offset(size.width * 0.38f, size.height * 0.88f)
-                )
-                for (i in 0..10) {
-                    val y = size.height * (i / 10f)
-                    drawLine(
-                        color = Color(0xFF64748B).copy(alpha = 0.16f),
-                        start = Offset(0f, y),
-                        end = Offset(size.width, y),
-                        strokeWidth = 1.5f
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0xFF38BDF8).copy(alpha = 0.16f), Color.Transparent),
+                            center = Offset(size.width * 0.18f, size.height * 0.24f),
+                            radius = size.minDimension * 0.55f
+                        ),
+                        radius = size.minDimension * 0.55f,
+                        center = Offset(size.width * 0.18f, size.height * 0.24f)
                     )
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(Color(0xFF818CF8).copy(alpha = 0.14f), Color.Transparent),
+                            center = Offset(size.width * 0.82f, size.height * 0.62f),
+                            radius = size.minDimension * 0.52f
+                        ),
+                        radius = size.minDimension * 0.52f,
+                        center = Offset(size.width * 0.82f, size.height * 0.62f)
+                    )
+                    for (i in 0..10) {
+                        val y = size.height * (i / 10f)
+                        drawLine(
+                            color = Color.White.copy(alpha = 0.06f),
+                            start = Offset(0f, y),
+                            end = Offset(size.width, y),
+                            strokeWidth = 1f
+                        )
+                    }
+                } else {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(Color(0xFFF1F5F9), Color(0xFFE0ECFF), Color(0xFFFCE7F3))
+                        )
+                    )
+                    drawCircle(
+                        color = Color(0xFF93C5FD).copy(alpha = 0.42f),
+                        radius = size.minDimension * 0.42f,
+                        center = Offset(size.width * 0.18f, size.height * 0.24f)
+                    )
+                    drawCircle(
+                        color = Color(0xFFF9A8D4).copy(alpha = 0.36f),
+                        radius = size.minDimension * 0.38f,
+                        center = Offset(size.width * 0.82f, size.height * 0.56f)
+                    )
+                    drawCircle(
+                        color = Color(0xFF6EE7B7).copy(alpha = 0.30f),
+                        radius = size.minDimension * 0.32f,
+                        center = Offset(size.width * 0.38f, size.height * 0.88f)
+                    )
+                    for (i in 0..10) {
+                        val y = size.height * (i / 10f)
+                        drawLine(
+                            color = Color(0xFF64748B).copy(alpha = 0.16f),
+                            start = Offset(0f, y),
+                            end = Offset(size.width, y),
+                            strokeWidth = 1.5f
+                        )
+                    }
                 }
             }
         }

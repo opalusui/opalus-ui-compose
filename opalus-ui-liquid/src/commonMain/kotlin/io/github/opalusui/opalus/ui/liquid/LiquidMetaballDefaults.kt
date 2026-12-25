@@ -92,7 +92,7 @@ object LiquidMetaballDefaults {
     fun colors(
         isDark: Boolean = false,
         surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f),
-        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.16f),
+        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f),
         highlightColor: Color = Color.White,
         shadowColor: Color = Color.Black,
         innerShadowColor: Color = Color.Black
@@ -112,16 +112,16 @@ object LiquidMetaballDefaults {
         depthEffect: Float = 0.35f,
         chromaticAberration: Boolean = false,
         chromaticAberrationAmount: Float = 0.45f,
-        highlightAlpha: Float = if (!isDark) 0.42f else 0.34f,
+        highlightAlpha: Float = if (!isDark) 0.34f else 0.30f,
         highlightAngleDegrees: Float = -55f,
         highlightFalloff: Float = 2.6f,
-        highlightWidth: Dp = 1.6.dp,
-        borderWidth: Dp = 0.75.dp,
+        highlightWidth: Dp = 1.0.dp,
+        borderWidth: Dp = 0.5.dp,
         shadowRadius: Dp = 10.dp,
         shadowOffsetY: Dp = 3.dp,
-        shadowAlpha: Float = if (!isDark) 0.18f else 0.42f,
-        innerShadowRadius: Dp = 5.dp,
-        innerShadowAlpha: Float = if (!isDark) 0.10f else 0.24f,
+        shadowAlpha: Float = if (!isDark) 0.12f else 0.30f,
+        innerShadowRadius: Dp = 0.dp,
+        innerShadowAlpha: Float = 0f,
         adaptiveLuminance: Boolean = true
     ): LiquidMetaballOptics = LiquidMetaballOptics(
         blurRadius = blurRadius,

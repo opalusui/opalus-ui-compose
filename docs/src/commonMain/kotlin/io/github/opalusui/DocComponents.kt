@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opalusui.i18n.l10n
 
 data class ParamItem(
     val name: String,
@@ -149,7 +150,11 @@ fun M3CodeBlock(
                             .padding(horizontal = 10.dp, vertical = 4.dp)
                     ) {
                         Text(
-                            text = if (isCopied) "Copied!" else "Copy",
+                            text = if (isCopied) {
+                                l10n("Copied!", "已复制!", "コピー済み!", "복사됨!")
+                            } else {
+                                l10n("Copy", "复制", "コピー", "복사")
+                            },
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isCopied) Color(0xFF10B981) else MaterialTheme.colorScheme.primary
@@ -197,7 +202,7 @@ fun M3ClassDocCard(
     signature: String,
     description: String,
     parameters: List<ParamItem>,
-    codeExample: String,
+    codeExample: String = "",
     tips: String? = null,
     modifier: Modifier = Modifier
 ) {
@@ -288,10 +293,12 @@ fun M3ClassDocCard(
             }
 
             // Code snippet showing usage
-            M3CodeBlock(
-                title = "$className Usage Example",
-                code = codeExample
-            )
+            if (codeExample.isNotBlank()) {
+                M3CodeBlock(
+                    title = "$className ${l10n("Usage Example", "使用示例", "使用例", "사용 예제")}",
+                    code = codeExample
+                )
+            }
         }
     }
 }
@@ -312,7 +319,7 @@ fun M3ParameterTable(
                 val isCompact = maxWidth < 640.dp
                 Column {
                     Text(
-                        text = "Parameters Reference",
+                        text = l10n("Parameters Reference", "参数参考", "パラメータリファレンス", "매개변수 참조"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -379,28 +386,28 @@ fun M3ParameterTable(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Name",
+                                text = l10n("Name", "参数名", "名前", "이름"),
                                 modifier = Modifier.weight(1.3f),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Type",
+                                text = l10n("Type", "类型", "型", "타입"),
                                 modifier = Modifier.weight(1.8f),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Default",
+                                text = l10n("Default", "默认值", "デフォルト", "기본값"),
                                 modifier = Modifier.weight(1.2f),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "Description",
+                                text = l10n("Description", "说明", "説明", "설명"),
                                 modifier = Modifier.weight(3.5f),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
@@ -491,7 +498,9 @@ fun M3Badge(
             text = text,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold,
-            color = col
+            color = col,
+            maxLines = 1,
+            softWrap = false
         )
     }
 }

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
@@ -30,11 +31,33 @@ import androidx.compose.ui.scene.ComposeScenePointer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidAlert
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidAlertAction
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidBadge
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidConfirmationDialog
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidDisclosureGroup
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidFloatingToolbar
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidGauge
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidGaugeStyle
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidList
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidListRow
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidNavigationBar
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidSecureField
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidSheet
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidTextField
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidToolbarItem
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButton
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonRole
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonSize
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonStyle
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidChip
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidControlGroup
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidIconButton
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenu
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenuItem
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidProgressStyle
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidProgressView
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidSearchBar
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSegmentedControl
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSlider
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidStepper
@@ -359,6 +382,299 @@ class LiquidControlsRenderSmokeTest {
                 !(sR > 235 && sG > 235 && sB > 235),
                 "Expected active Slider droplet to refract track, not opaque white ($sR,$sG,$sB)"
             )
+        } finally {
+            scene.close()
+        }
+    }
+
+    @Test
+    fun darkModeReduceTransparencyMaintainsLegibleDarkSurface() {
+        val scene = ImageComposeScene(width = 320, height = 140, density = Density(1f)) {
+            MaterialTheme {
+                LiquidTheme(
+                    isDark = true,
+                    accessibility = LiquidAccessibility(reduceTransparency = true)
+                ) {
+                    LiquidBackdropBox(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                        background = {
+                            Box(Modifier.fillMaxSize().background(Color(0xFF1E3A8A)))
+                        }
+                    ) { _ ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            LiquidGlassSurface(
+                                modifier = Modifier.size(120.dp, 64.dp),
+                                shape = RoundedCornerShape(20.dp),
+                                style = LiquidGlassDefaults.regular(isDark = true)
+                            ) { Text("Regular") }
+                            LiquidGlassSurface(
+                                modifier = Modifier.size(120.dp, 64.dp),
+                                shape = RoundedCornerShape(20.dp),
+                                style = LiquidGlassDefaults.clear(isDark = true)
+                            ) { Text("Clear") }
+                        }
+                    }
+                }
+            }
+        }
+        try {
+            val bitmap = Bitmap.makeFromImage(scene.render(0L))
+            // Sample corners of both Regular and Clear surfaces (away from centered text)
+            for ((label, pt) in listOf("Regular" to (48 to 48), "Clear" to (180 to 48))) {
+                val c = bitmap.getColor(pt.first, pt.second)
+                val r = (c ushr 16) and 0xFF
+                val g = (c ushr 8) and 0xFF
+                val b = c and 0xFF
+                val luma = (r * 2126 + g * 7152 + b * 722) / 10000
+                assertTrue(
+                    luma < 90,
+                    "Expected dark solid fallback for dark-mode $label with ReduceTransparency, got luma=$luma ($r,$g,$b)"
+                )
+            }
+        } finally {
+            scene.close()
+        }
+    }
+
+    @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+    @Test
+    fun liquidToggleDragDecidesStateByReleasePosition() {
+        val density = 2f
+        val checkedState = mutableStateOf(false)
+        var toggleBounds = androidx.compose.ui.geometry.Rect.Zero
+        val scene = ImageComposeScene(
+            width = (240 * density).toInt(),
+            height = (120 * density).toInt(),
+            density = Density(density)
+        ) {
+            MaterialTheme {
+                LiquidTheme(isDark = false) {
+                    LiquidBackdropBox(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                        background = { Box(Modifier.fillMaxSize().background(Color(0xFFF2F2F7))) }
+                    ) { _ ->
+                        LiquidToggle(
+                            checked = checkedState.value,
+                            onCheckedChange = { checkedState.value = it },
+                            modifier = Modifier.onGloballyPositioned { toggleBounds = it.boundsInRoot() }
+                        )
+                    }
+                }
+            }
+        }
+        try {
+            scene.render(0L)
+            val startLeft = Offset(toggleBounds.left + 16f * density, toggleBounds.center.y)
+            val spanPx = 22f * density
+
+            // 1. OFF -> drag only 25% right (past threshold, < 50%) -> release -> stays OFF
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Press,
+                pointers = listOf(ComposeScenePointer(PointerId(1L), startLeft, pressed = true, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = true)
+            )
+            scene.render(16_000_000L)
+            val quarterRight = Offset(startLeft.x + spanPx * 0.25f, startLeft.y)
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Move,
+                pointers = listOf(ComposeScenePointer(PointerId(1L), quarterRight, pressed = true, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = true)
+            )
+            scene.render(32_000_000L)
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Release,
+                pointers = listOf(ComposeScenePointer(PointerId(1L), quarterRight, pressed = false, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = false)
+            )
+            scene.render(48_000_000L)
+            assertTrue(!checkedState.value, "Expected toggle to remain OFF when released at 25% drag")
+
+            // 2. OFF -> drag 85% right (> 50%) -> release -> turns ON
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Press,
+                pointers = listOf(ComposeScenePointer(PointerId(2L), startLeft, pressed = true, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = true)
+            )
+            scene.render(64_000_000L)
+            val pastHalf = Offset(startLeft.x + spanPx * 0.85f, startLeft.y)
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Move,
+                pointers = listOf(ComposeScenePointer(PointerId(2L), pastHalf, pressed = true, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = true)
+            )
+            scene.render(80_000_000L)
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Release,
+                pointers = listOf(ComposeScenePointer(PointerId(2L), pastHalf, pressed = false, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = false)
+            )
+            scene.render(96_000_000L)
+            assertTrue(checkedState.value, "Expected toggle to switch ON when released at 85% drag")
+
+            // Let settle to 1.0f
+            for (i in 7..25) scene.render(i * 16_000_000L)
+
+            // 3. ON -> drag 80% left (to ~20%) -> release -> turns OFF
+            val startRight = Offset(toggleBounds.right - 16f * density, toggleBounds.center.y)
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Press,
+                pointers = listOf(ComposeScenePointer(PointerId(3L), startRight, pressed = true, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = true)
+            )
+            scene.render(26 * 16_000_000L)
+            val backLeft = Offset(startRight.x - spanPx * 0.80f, startRight.y)
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Move,
+                pointers = listOf(ComposeScenePointer(PointerId(3L), backLeft, pressed = true, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = true)
+            )
+            scene.render(27 * 16_000_000L)
+            scene.sendPointerEvent(
+                eventType = PointerEventType.Release,
+                pointers = listOf(ComposeScenePointer(PointerId(3L), backLeft, pressed = false, type = PointerType.Touch)),
+                buttons = PointerButtons(isPrimaryPressed = false)
+            )
+            scene.render(28 * 16_000_000L)
+            assertTrue(!checkedState.value, "Expected toggle to switch OFF when dragged back to 20% and released")
+        } finally {
+            scene.close()
+        }
+    }
+
+    @Test
+    fun phase2SwiftUiComponentsAndButtonRolesRenderCleanly() {
+        val scene = ImageComposeScene(width = 720, height = 520, density = Density(1f)) {
+            MaterialTheme {
+                LiquidTheme(isDark = true) {
+                    LiquidBackdropBox(
+                        modifier = Modifier.fillMaxSize(),
+                        background = {
+                            Box(
+                                Modifier
+                                    .fillMaxSize()
+                                    .background(Brush.linearGradient(listOf(Color(0xFF0F172A), Color(0xFF1D4ED8), Color(0xFF7C3AED))))
+                            )
+                        }
+                    ) { _ ->
+                        Column(
+                            modifier = Modifier.fillMaxSize().padding(20.dp),
+                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                LiquidButton(onClick = {}, role = LiquidButtonRole.Confirm, tint = Color(0xFFFFE600)) { Text("Confirm") }
+                                LiquidButton(onClick = {}, style = LiquidButtonStyle.Glass, role = LiquidButtonRole.Destructive) { Text("Delete") }
+                                LiquidButton(onClick = {}, role = LiquidButtonRole.Cancel) { Text("Cancel") }
+                                LiquidButton(onClick = {}, style = LiquidButtonStyle.Glass, tint = Color(0xFFBF5AF2)) { Text("RGB Glass") }
+                            }
+                            LiquidSearchBar(query = "Liquid", onQueryChange = {}, modifier = Modifier.width(360.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                                LiquidProgressView(progress = 0.65f, tint = Color(0xFF30D158), inGlassPlatter = true, modifier = Modifier.width(180.dp))
+                                LiquidProgressView(progress = 0.75f, style = LiquidProgressStyle.Circular, inGlassPlatter = true)
+                                LiquidProgressView(progress = null, style = LiquidProgressStyle.Circular)
+                                LiquidBadge(count = 128)
+                                LiquidChip(selected = true, onClick = {}, tint = Color(0xFFFF375F)) { Text("Featured") }
+                            }
+                            LiquidMenu(
+                                expanded = true,
+                                onDismissRequest = {},
+                                header = "ACTIONS",
+                                items = listOf(
+                                    LiquidMenuItem("Sort by Date", selected = true, onClick = {}),
+                                    LiquidMenuItem("Remove", destructive = true, onClick = {})
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        try {
+            val bitmap = Bitmap.makeFromImage(scene.render(0L))
+            assertTrue(bitmap.width == 720 && bitmap.height == 520)
+            assertTrue((bitmap.getColor(360, 260) ushr 24) > 0)
+        } finally {
+            scene.close()
+        }
+    }
+
+    @Test
+    fun extendedSwiftUiComponentsRenderCleanly() {
+        val scene = ImageComposeScene(width = 760, height = 640, density = Density(1f)) {
+            LiquidTheme(isDark = true) {
+                Box(modifier = Modifier.fillMaxSize().background(Color(0xFF0A0F1E))) {
+                    LiquidBackdropBox(
+                        modifier = Modifier.fillMaxSize(),
+                        background = {
+                            Box(
+                                Modifier
+                                    .fillMaxSize()
+                                    .background(Brush.linearGradient(listOf(Color(0xFF0F172A), Color(0xFF1D4ED8), Color(0xFF7C3AED))))
+                            )
+                        }
+                    ) { _ ->
+                        Column(
+                            modifier = Modifier.fillMaxSize().padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            LiquidNavigationBar(title = "Gallery", subtitle = "iOS 26")
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                LiquidTextField(value = "hello", onValueChange = {}, placeholder = "Email", modifier = Modifier.width(200.dp))
+                                LiquidSecureField(value = "secret", onValueChange = {}, modifier = Modifier.width(200.dp))
+                                LiquidGauge(value = 0.72f, style = LiquidGaugeStyle.AccessoryCircular)
+                            }
+                            LiquidFloatingToolbar(
+                                items = listOf(
+                                    LiquidToolbarItem("a", "Filter", onClick = {}),
+                                    LiquidToolbarItem("b", "Share", prominent = true, badgeCount = 2, onClick = {})
+                                )
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                LiquidList(
+                                    header = "SETTINGS",
+                                    rows = listOf(LiquidListRow("Appearance", valueText = "Dark", showChevron = true)),
+                                    modifier = Modifier.width(240.dp)
+                                )
+                                LiquidDisclosureGroup(
+                                    title = "Optics",
+                                    expanded = true,
+                                    onExpandedChange = {},
+                                    modifier = Modifier.width(220.dp)
+                                ) {
+                                    Text("Enabled")
+                                }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                LiquidAlert(
+                                    visible = true,
+                                    onDismissRequest = {},
+                                    title = "Confirm",
+                                    message = "Continue?",
+                                    actions = listOf(
+                                        LiquidAlertAction("Cancel", role = LiquidButtonRole.Cancel) {},
+                                        LiquidAlertAction("OK", role = LiquidButtonRole.Confirm) {}
+                                    )
+                                )
+                                LiquidSheet(visible = true, onDismissRequest = {}, title = "Inspector", modifier = Modifier.width(220.dp)) {
+                                    Text("Sheet content")
+                                }
+                                LiquidConfirmationDialog(
+                                    visible = true,
+                                    onDismissRequest = {},
+                                    title = "Export",
+                                    actions = listOf(LiquidAlertAction("PDF") {})
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        try {
+            val bitmap = Bitmap.makeFromImage(scene.render(0L))
+            assertTrue(bitmap.width == 760 && bitmap.height == 640)
+            assertTrue((bitmap.getColor(380, 320) ushr 24) > 0)
         } finally {
             scene.close()
         }

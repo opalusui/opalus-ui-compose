@@ -6,8 +6,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,9 +18,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -53,12 +59,20 @@ import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.Capsule
+import io.github.opalusui.opalus.ui.liquid.LiquidBoundaryEdge
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 import kotlin.math.tanh
 
 @Immutable
@@ -80,38 +94,43 @@ data class LiquidSliderColors(
 data class LiquidSliderDimensions(
     val height: Dp = 40.dp,
     val trackHeight: Dp = 5.dp,
-    val activeTrackScaleY: Float = 1.25f,
+    val activeTrackScaleY: Float = 1.20f,
     val thumbIdleWidth: Dp = 38.dp,
     val thumbIdleHeight: Dp = 24.dp,
-    val thumbActiveWidthScale: Float = 1.32f,
-    val thumbActiveHeightScale: Float = 1.18f,
+    val thumbActiveWidthScale: Float = 1.18f,
+    val thumbActiveHeightScale: Float = 1.28f,
     val tickTopGap: Dp = 3.dp
 )
 
 @Immutable
 data class LiquidSliderOptics(
-    val refractionHeightMin: Dp = 5.dp,
-    val refractionHeightMax: Dp = 11.dp,
-    val refractionAmount: Dp = 9.dp,
-    val highlightAlpha: Float = 0.78f,
-    val shadowRadius: Dp = 6.dp,
-    val shadowOffsetY: Dp = 2.dp,
-    val shadowAlpha: Float = 0.13f,
-    val innerShadowRadius: Dp = 2.5.dp,
-    val innerShadowAlpha: Float = 0.04f,
-    val chromaticAberration: Boolean = false,
+    val refractionHeightMin: Dp = 3.dp,
+    val refractionHeightMax: Dp = 6.5.dp,
+    val refractionAmount: Dp = 3.8.dp,
+    val highlightAlpha: Float = 0.58f,
+    val shadowRadius: Dp = 5.dp,
+    val shadowOffsetY: Dp = 1.5.dp,
+    val shadowAlpha: Float = 0.10f,
+    val innerShadowRadius: Dp = 2.dp,
+    val innerShadowAlpha: Float = 0.03f,
+    val chromaticAberration: Boolean = true,
     val adaptiveLuminance: Boolean = true
 )
 
 @Immutable
 data class LiquidSliderPhysics(
-    val maxOverhang: Dp = 10.dp,
-    val growDampingRatio: Float = 0.48f,
-    val growStiffness: Float = 1020f,
-    val shrinkDampingRatio: Float = 0.62f,
-    val shrinkStiffness: Float = 360f,
-    val overhangReturnDampingRatio: Float = 0.58f,
-    val overhangReturnStiffness: Float = 420f
+    val maxOverhang: Dp = 14.dp,
+    val growDampingRatio: Float = 0.46f,
+    val growStiffness: Float = 1280f,
+    val shrinkDampingRatio: Float = 0.46f,
+    val shrinkStiffness: Float = 115f,
+    val overhangReturnDampingRatio: Float = 0.96f,
+    val overhangReturnStiffness: Float = 320f,
+    val dragStiffness: Float = 95f,
+    val dragDampingRatio: Float = 0.52f,
+    val velocityHorizontalFactor: Float = 0.16f,
+    val velocityVerticalFactor: Float = 0.30f,
+    val maxVelocityStretch: Float = 0.08f
 )
 
 object LiquidSliderDefaults {
@@ -137,9 +156,9 @@ object LiquidSliderDefaults {
     fun dimensions(): LiquidSliderDimensions = LiquidSliderDimensions()
 
     fun optics(isDark: Boolean = false): LiquidSliderOptics = LiquidSliderOptics(
-        shadowAlpha = if (!isDark) 0.13f else 0.28f,
-        highlightAlpha = if (!isDark) 0.78f else 0.62f,
-        innerShadowAlpha = if (!isDark) 0.04f else 0.08f
+        shadowAlpha = if (!isDark) 0.10f else 0.22f,
+        highlightAlpha = if (!isDark) 0.58f else 0.44f,
+        innerShadowAlpha = if (!isDark) 0.03f else 0.06f
     )
 
     fun physics(): LiquidSliderPhysics = LiquidSliderPhysics()
@@ -197,42 +216,84 @@ fun LiquidSlider(
     enabled: Boolean = true,
     valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
     steps: Int = 0,
+    tint: Color = Color.Unspecified,
+    onEditingChanged: ((Boolean) -> Unit)? = null,
     onValueChangeFinished: (() -> Unit)? = null,
+    onStepCrossed: ((stepIndex: Int) -> Unit)? = null,
+    onBoundaryReached: ((LiquidBoundaryEdge) -> Unit)? = null,
+    minimumValueLabel: (@Composable () -> Unit)? = null,
+    maximumValueLabel: (@Composable () -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    colors: LiquidSliderColors = LiquidSliderDefaults.colors(),
+    colors: LiquidSliderColors = LiquidSliderDefaults.colors(
+        activeTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent
+    ),
     dimensions: LiquidSliderDimensions = LiquidSliderDefaults.dimensions(),
     optics: LiquidSliderOptics = LiquidSliderDefaults.optics(isDark = LiquidTheme.isDark),
     physics: LiquidSliderPhysics = LiquidSliderDefaults.physics()
 ) {
     val accessibility = LocalLiquidAccessibility.current
+    val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val currentValueRange by rememberUpdatedState(valueRange)
     val currentOnValueChange by rememberUpdatedState(onValueChange)
+    val currentOnEditingChanged by rememberUpdatedState(onEditingChanged)
     val currentOnFinished by rememberUpdatedState(onValueChangeFinished)
+    val currentOnStepCrossed by rememberUpdatedState(onStepCrossed)
+    val currentOnBoundaryReached by rememberUpdatedState(onBoundaryReached)
     val currentSteps by rememberUpdatedState(steps)
 
     val pressAnim = remember { Animatable(0f, 0.001f) }
     val overhangAnim = remember { Animatable(0f, 0.001f) }
+    val velocityAnim = remember { Animatable(0f, 0.05f) }
     val fraction = sliderValueToFraction(value, valueRange)
+    val visualFractionAnim = remember { Animatable(fraction, 0.0005f) }
+    var simFraction by remember { mutableFloatStateOf(fraction) }
+    var simVelocity by remember { mutableFloatStateOf(0f) }
+    var dragTargetFraction by remember { mutableFloatStateOf(fraction) }
+    var isSimulatingDrag by remember { mutableStateOf(false) }
+    val dragJobHolder = remember { arrayOf<Job?>(null) }
 
     val trackBackdrop = rememberLayerBackdrop()
     val combinedBackdrop = rememberCombinedBackdrop(backdrop, trackBackdrop)
     val thumbShape = remember { Capsule() }
     val containerHeight = if (steps > 0) (dimensions.height + 10.dp) else dimensions.height
 
+    LaunchedEffect(fraction) {
+        if (!isSimulatingDrag) {
+            visualFractionAnim.animateTo(
+                targetValue = fraction,
+                animationSpec = spring(
+                    dampingRatio = if (currentSteps > 0) 0.96f else physics.overhangReturnDampingRatio,
+                    stiffness = if (currentSteps > 0) 320f else physics.overhangReturnStiffness,
+                    visibilityThreshold = 0.0005f
+                )
+            )
+        }
+    }
+
     LaunchedEffect(enabled) {
         if (!enabled) {
+            dragJobHolder[0]?.cancel()
+            isSimulatingDrag = false
             pressAnim.snapTo(0f)
             overhangAnim.snapTo(0f)
+            velocityAnim.snapTo(0f)
+            visualFractionAnim.snapTo(fraction)
         }
     }
 
     DisableSelection {
-        BoxWithConstraints(
-            modifier = modifier
-                .fillMaxWidth()
-                .height(containerHeight)
+        Row(
+            modifier = modifier,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            minimumValueLabel?.invoke()
+            BoxWithConstraints(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(containerHeight)
                 .alpha(if (enabled) 1f else 0.45f)
                 .semantics {
                     progressBarRangeInfo = ProgressBarRangeInfo(
@@ -261,21 +322,115 @@ fun LiquidSlider(
             // Keep track Y center anchored to dimensions.height/2 so Continuous & Stepped sliders align identically
             val trackCenterYPx = with(density) { (dimensions.height / 2f).toPx() }
 
+            fun startDragSpringIfNeeded() {
+                val existing = dragJobHolder[0]
+                if (existing != null && existing.isActive) return
+                dragJobHolder[0] = scope.launch {
+                    var lastNanos = 0L
+                    var pos = simFraction
+                    var vel = simVelocity
+                    while (isActive && isSimulatingDrag) {
+                        val now = withFrameNanos { it }
+                        if (lastNanos == 0L) {
+                            lastNanos = now
+                            continue
+                        }
+                        val dt = ((now - lastNanos) / 1_000_000_000.0).toFloat().coerceIn(0.001f, 0.05f)
+                        lastNanos = now
+
+                        val subSteps = 4
+                        val subDt = dt / subSteps
+                        val target = dragTargetFraction
+                        // Stepped sliders lock magnetically onto discrete ticks (critically damped, zero overshoot)
+                        // while velocity still drives the droplet's organic shape stretch during hops.
+                        val isStepped = currentSteps > 0
+                        val k = if (isStepped) 260f else physics.dragStiffness
+                        val damping = if (isStepped) 0.96f else physics.dragDampingRatio
+                        val c = 2f * damping * sqrt(k)
+                        for (i in 0 until subSteps) {
+                            val a = k * (target - pos) - c * vel
+                            vel += a * subDt
+                            pos += vel * subDt
+                            if (pos < 0f) {
+                                pos = 0f
+                                if (vel < 0f) vel = 0f
+                            } else if (pos > 1f) {
+                                pos = 1f
+                                if (vel > 0f) vel = 0f
+                            }
+                        }
+                        simFraction = pos
+                        simVelocity = vel
+                    }
+                }
+            }
+
             val gestureModifier = Modifier.pointerInput(enabled, totalWidthPx, thumbIdleWidthPx, maxOverhangRatio, physics) {
                 if (!enabled) return@pointerInput
 
-                fun updateFromX(x: Float) {
+                var lastStepIndex = -1
+                var startBoundaryHit = false
+                var endBoundaryHit = false
+
+                fun updateFromX(x: Float, fireHaptics: Boolean) {
                     val raw = (x - thumbIdleWidthPx / 2f) / trackUsableSpanPx
                     val snapped = snapSliderFraction(raw, currentSteps)
+                    dragTargetFraction = snapped
                     val nextVal = sliderFractionToValue(snapped, currentValueRange)
                     currentOnValueChange(nextVal)
+
+                    if (fireHaptics) {
+                        if (currentSteps > 0) {
+                            val stepIdx = (snapped * (currentSteps + 1)).roundToInt()
+                            if (stepIdx != lastStepIndex) {
+                                lastStepIndex = stepIdx
+                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                currentOnStepCrossed?.invoke(stepIdx)
+                            }
+                        } else {
+                            if (raw <= 0f) {
+                                if (!startBoundaryHit) {
+                                    startBoundaryHit = true
+                                    sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                    currentOnBoundaryReached?.invoke(LiquidBoundaryEdge.Start)
+                                }
+                            } else if (raw > 0.04f) {
+                                startBoundaryHit = false
+                            }
+                            if (raw >= 1f) {
+                                if (!endBoundaryHit) {
+                                    endBoundaryHit = true
+                                    sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                    currentOnBoundaryReached?.invoke(LiquidBoundaryEdge.End)
+                                }
+                            } else if (raw < 0.96f) {
+                                endBoundaryHit = false
+                            }
+                        }
+                    }
+
                     val overhang = computeSliderOverhang(raw, maxOverhangRatio)
-                    scope.launch { overhangAnim.snapTo(overhang) }
+                    scope.launch {
+                        overhangAnim.animateTo(
+                            overhang,
+                            spring(dampingRatio = 0.62f, stiffness = 240f, visibilityThreshold = 0.001f)
+                        )
+                    }
                 }
 
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     down.consume()
+                    dragJobHolder[0]?.cancel()
+                    simFraction = visualFractionAnim.value.coerceIn(0f, 1f)
+                    simVelocity = 0f
+                    lastStepIndex = if (currentSteps > 0) (simFraction * (currentSteps + 1)).roundToInt() else -1
+                    startBoundaryHit = simFraction <= 0.001f
+                    endBoundaryHit = simFraction >= 0.999f
+                    isSimulatingDrag = true
+                    currentOnEditingChanged?.invoke(true)
+                    startDragSpringIfNeeded()
+
                     scope.launch {
                         pressAnim.animateTo(
                             1f,
@@ -286,7 +441,7 @@ fun LiquidSlider(
                             )
                         )
                     }
-                    updateFromX(down.position.x)
+                    updateFromX(down.position.x, fireHaptics = true)
 
                     try {
                         while (true) {
@@ -294,29 +449,60 @@ fun LiquidSlider(
                             val change = event.changes.firstOrNull { it.id == down.id }
                             if (change == null || !change.pressed) break
                             change.consume()
-                            updateFromX(change.position.x)
+                            updateFromX(change.position.x, fireHaptics = true)
                         }
                     } finally {
+                        dragJobHolder[0]?.cancel()
+                        val releasePos = simFraction
+                        val releaseVel = simVelocity
+                        val settleTarget = dragTargetFraction
+                        isSimulatingDrag = false
+
                         scope.launch {
-                            pressAnim.animateTo(
-                                0f,
-                                spring(
-                                    dampingRatio = physics.shrinkDampingRatio,
-                                    stiffness = physics.shrinkStiffness,
-                                    visibilityThreshold = 0.001f
+                            visualFractionAnim.snapTo(releasePos)
+                            velocityAnim.snapTo(releaseVel)
+                            launch {
+                                velocityAnim.animateTo(
+                                    0f,
+                                    spring(
+                                        dampingRatio = 0.50f,
+                                        stiffness = 180f,
+                                        visibilityThreshold = 0.05f
+                                    )
                                 )
-                            )
-                        }
-                        scope.launch {
-                            overhangAnim.animateTo(
-                                0f,
-                                spring(
-                                    dampingRatio = physics.overhangReturnDampingRatio,
-                                    stiffness = physics.overhangReturnStiffness,
-                                    visibilityThreshold = 0.001f
+                            }
+                            launch {
+                                visualFractionAnim.animateTo(
+                                    targetValue = settleTarget,
+                                    animationSpec = spring(
+                                        dampingRatio = physics.overhangReturnDampingRatio,
+                                        stiffness = physics.overhangReturnStiffness,
+                                        visibilityThreshold = 0.0005f
+                                    )
                                 )
-                            )
+                            }
+                            launch {
+                                pressAnim.animateTo(
+                                    0f,
+                                    spring(
+                                        dampingRatio = physics.shrinkDampingRatio,
+                                        stiffness = physics.shrinkStiffness,
+                                        visibilityThreshold = 0.001f
+                                    )
+                                )
+                            }
+                            launch {
+                                overhangAnim.animateTo(
+                                    0f,
+                                    spring(
+                                        dampingRatio = physics.overhangReturnDampingRatio,
+                                        stiffness = physics.overhangReturnStiffness,
+                                        visibilityThreshold = 0.001f
+                                    )
+                                )
+                            }
                         }
+                        currentOnEditingChanged?.invoke(false)
                         currentOnFinished?.invoke()
                     }
                 }
@@ -350,10 +536,10 @@ fun LiquidSlider(
                                 cornerRadius = corner
                             )
 
-                            // Active leading fill
-                            val thumbCenterX = thumbIdleWidthPx / 2f +
-                                (fraction + overhangAnim.value * 0.45f).coerceIn(0f, 1f) * trackUsableSpanPx
-                            val fillW = (thumbCenterX - startX).coerceIn(0f, railW)
+                            // Active leading fill — maps 0..1 cleanly to 0..railW so 0% is empty and 100% reaches the full right edge
+                            val displayFrac = (if (isSimulatingDrag) simFraction else visualFractionAnim.value).coerceIn(0f, 1f)
+                            val fillFrac = (displayFrac + overhangAnim.value * 0.45f).coerceIn(0f, 1f)
+                            val fillW = (railW * fillFrac).coerceIn(0f, railW)
                             if (fillW > 0.5f) {
                                 drawRoundRect(
                                     color = colors.activeTrackColor,
@@ -393,7 +579,8 @@ fun LiquidSlider(
                     val hPx = lerp(idleH, idleH * dimensions.thumbActiveHeightScale, p).roundToInt().coerceAtLeast(1)
                     val placeable = measurable.measure(Constraints.fixed(wPx, hPx))
 
-                    val centerX = idleW / 2f + fraction * trackUsableSpanPx + overhangAnim.value * totalWidthPx
+                    val displayFrac = (if (isSimulatingDrag) simFraction else visualFractionAnim.value).coerceIn(0f, 1f)
+                    val centerX = idleW / 2f + displayFrac * trackUsableSpanPx + overhangAnim.value * totalWidthPx
                     val xPx = (centerX - wPx / 2f).roundToInt()
                     val yPx = (trackCenterYPx - hPx / 2f).roundToInt()
                     layout(boxConstraints.maxWidth, boxConstraints.maxHeight) {
@@ -412,6 +599,9 @@ fun LiquidSlider(
                             )
                     )
                 } else {
+                    val opticsOverride = LocalLiquidGlassOpticsOverride.current
+                    val effectiveAdaptiveLuminance = opticsOverride?.adaptiveLuminance ?: optics.adaptiveLuminance
+                    val effectiveChromatic = opticsOverride?.chromaticAberration ?: optics.chromaticAberration
                     Box(
                         modifier = thumbModifier
                             .drawBackdrop(
@@ -419,21 +609,22 @@ fun LiquidSlider(
                                 shape = { thumbShape },
                                 effects = {
                                     val p = pressAnim.value.coerceIn(0f, 1f)
-                                    if (optics.adaptiveLuminance) vibrancy()
+                                    if (effectiveAdaptiveLuminance) vibrancy()
                                     lens(
                                         refractionHeight = lerp(
                                             optics.refractionHeightMin.toPx(),
-                                            optics.refractionHeightMax.toPx(),
+                                            (opticsOverride?.refractionHeight ?: optics.refractionHeightMax).toPx(),
                                             p
                                         ),
-                                        refractionAmount = optics.refractionAmount.toPx() * p.coerceAtLeast(0.004f),
+                                        refractionAmount = (opticsOverride?.refractionAmount ?: optics.refractionAmount).toPx() * p.coerceAtLeast(0.004f),
                                         depthEffect = true,
-                                        chromaticAberration = optics.chromaticAberration
+                                        chromaticAberration = effectiveChromatic
                                     )
                                 },
                                 highlight = {
                                     val p = pressAnim.value.coerceIn(0f, 1f)
-                                    Highlight.Default.copy(alpha = (optics.highlightAlpha * p).coerceAtLeast(0.004f))
+                                    val baseHighlight = if (effectiveAdaptiveLuminance) Highlight.Ambient else Highlight.Default
+                                    baseHighlight.copy(alpha = ((opticsOverride?.highlightAlpha ?: optics.highlightAlpha) * p).coerceAtLeast(0.004f))
                                 },
                                 shadow = {
                                     val p = pressAnim.value.coerceIn(0f, 1f)
@@ -452,6 +643,20 @@ fun LiquidSlider(
                                         color = Color.Black.copy(alpha = (optics.innerShadowAlpha * p).coerceAtLeast(0.004f)),
                                         alpha = 1f
                                     )
+                                },
+                                layerBlock = {
+                                    val p = pressAnim.value.coerceIn(0f, 1f)
+                                    val vel = if (isSimulatingDrag) simVelocity else velocityAnim.value
+                                    if (p > 0.001f) {
+                                        val speed = (abs(vel) / 2.2f) * p
+                                        val stretch = (speed * physics.velocityHorizontalFactor)
+                                            .coerceIn(0f, physics.maxVelocityStretch)
+                                        scaleX = 1f + stretch
+                                        scaleY = (1f - stretch * physics.velocityVerticalFactor).coerceAtLeast(0.76f)
+                                    } else {
+                                        scaleX = 1f
+                                        scaleY = 1f
+                                    }
                                 },
                                 onDrawSurface = {
                                     val p = pressAnim.value.coerceIn(0f, 1f)
@@ -476,14 +681,14 @@ fun LiquidSlider(
                                 if (p > 0.05f) {
                                     drawRoundRect(
                                         brush = Brush.linearGradient(
-                                            0.0f to Color.White.copy(alpha = 0.90f * p),
-                                            0.4f to Color.White.copy(alpha = 0.16f * p),
-                                            1.0f to Color.White.copy(alpha = 0.52f * p),
+                                            0.0f to Color.White.copy(alpha = 0.62f * p),
+                                            0.4f to Color.White.copy(alpha = 0.10f * p),
+                                            1.0f to Color.White.copy(alpha = 0.34f * p),
                                             start = Offset.Zero,
                                             end = Offset(size.width, size.height)
                                         ),
                                         cornerRadius = corner,
-                                        style = Stroke(width = 1.1.dp.toPx())
+                                        style = Stroke(width = 0.75.dp.toPx())
                                     )
                                 } else {
                                     drawRoundRect(
@@ -496,6 +701,8 @@ fun LiquidSlider(
                     )
                 }
             }
+        }
+            maximumValueLabel?.invoke()
         }
     }
 }

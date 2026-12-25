@@ -196,6 +196,47 @@ class LiquidMetaballGroupStateTest {
     }
 
     @Test
+    fun transientPressBridgeInHysteresisZonePinchesOffAfterRelease() {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        val state = LiquidMetaballGroupState(
+            animationScope = scope,
+            initialSpacing = 16.dp,
+            initialPhysics = LiquidMetaballDefaults.physics(bridgeStrength = 0.70f)
+        )
+        // spacingPx = 16f, connectGapPx = 16 * (0.62 + 0.14) = 12.16f
+        val a = makeEntry("a", cx = 100f, cy = 100f, w = 60f, h = 44f, r = 22f)
+        val b = makeEntry("b", cx = 174f, cy = 100f, w = 60f, h = 44f, r = 22f) // resting gap = 14f
+        val list = listOf(a, b)
+
+        // 1. 静止 14px (> 12.16px)：未融合
+        state.evaluatePairwiseEvents(list, spacingPx = 16f, nowNanos = 0L)
+        assertFalse(state.isPairBridged("a", "b"))
+
+        // 2. 按下膨胀使间距缩至 11px (<= 12.16px)：触发拉丝融合
+        b.centerX = 171f
+        state.evaluatePairwiseEvents(list, spacingPx = 16f, nowNanos = 10_000_000L)
+        assertTrue(state.isPairBridged("a", "b"))
+        state.evaluatePairwiseEvents(list, spacingPx = 16f, nowNanos = 260_000_000L)
+        assertEquals(1f, state.pairBridgeWeight("a", "b"), absoluteTolerance = 0.001f)
+
+        // 3. 松手回弹回静止 14px (处于迟滞拉伸区 12.16..16px)：短暂拉丝保持，且保持帧循环驱动
+        b.centerX = 174f
+        state.evaluatePairwiseEvents(list, spacingPx = 16f, nowNanos = 300_000_000L)
+        assertTrue(state.isPairBridged("a", "b"))
+        assertTrue(state.hasActiveBridgeAnimations)
+
+        // 4. 超过 ~140ms 表面张力保持时间后自动崩断，再经 ~260ms 平滑回弹还原
+        state.evaluatePairwiseEvents(list, spacingPx = 16f, nowNanos = 450_000_000L)
+        assertFalse(state.isPairBridged("a", "b"))
+        assertTrue(state.hasActiveBridgeAnimations)
+
+        state.evaluatePairwiseEvents(list, spacingPx = 16f, nowNanos = 750_000_000L)
+        assertEquals(0f, state.pairBridgeWeight("a", "b"), absoluteTolerance = 0.001f)
+        assertFalse(state.isPairAnimActive("a", "b"))
+        assertFalse(state.hasActiveBridgeAnimations)
+    }
+
+    @Test
     fun shaderSourcesContainExpectedUniforms() {
         listOf(
             LiquidMetaballShader.BACKDROP_SHADER_STRING,

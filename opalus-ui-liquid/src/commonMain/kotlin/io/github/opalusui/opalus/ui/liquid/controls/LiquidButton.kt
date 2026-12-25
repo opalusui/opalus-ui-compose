@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -23,36 +24,52 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp as lerpColor
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlin.math.abs
+import kotlin.math.tanh
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.Capsule
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidControlSize
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidControlSize
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 import kotlinx.coroutines.launch
 
 /**
@@ -68,12 +85,66 @@ enum class LiquidButtonStyle {
 }
 
 /**
- * Preset sizing tokens for [LiquidButton].
+ * Semantic button role aligned with SwiftUI `ButtonRole` (including iOS 26 `.confirm`).
+ */
+enum class LiquidButtonRole {
+    /** Standard action button using the current theme or explicit tint. */
+    Default,
+
+    /** Destructive action (delete/remove) automatically tinted with system red. */
+    Destructive,
+
+    /** Dismissal/cancel action with neutral subdued emphasis. */
+    Cancel,
+
+    /** Confirmation action (SwiftUI iOS 26 `.confirm`) with high-emphasis accent styling. */
+    Confirm
+}
+
+/**
+ * Preset sizing tokens for [LiquidButton] aligned with SwiftUI `.controlSize(_:)`.
  */
 enum class LiquidButtonSize {
+    Mini,
     Small,
     Medium,
-    Large
+    Large,
+    ExtraLarge
+}
+
+/**
+ * Container boundary shape aligned with SwiftUI `.buttonBorderShape(_:)`.
+ */
+@Immutable
+sealed interface LiquidButtonBorderShape {
+    data object Automatic : LiquidButtonBorderShape
+    data object Capsule : LiquidButtonBorderShape
+    data object Circle : LiquidButtonBorderShape
+    data class RoundedRectangle(val cornerRadius: Dp = 14.dp) : LiquidButtonBorderShape
+}
+
+/**
+ * Long-press repeat policy aligned with SwiftUI `.buttonRepeatBehavior(_:)`.
+ */
+enum class LiquidButtonRepeatBehavior {
+    Automatic,
+    Enabled,
+    Disabled
+}
+
+internal fun LiquidButtonBorderShape.toComposeShape(defaultShape: Shape): Shape = when (this) {
+    LiquidButtonBorderShape.Automatic -> defaultShape
+    LiquidButtonBorderShape.Capsule -> Capsule()
+    LiquidButtonBorderShape.Circle -> CircleShape
+    is LiquidButtonBorderShape.RoundedRectangle -> RoundedCornerShape(cornerRadius)
+}
+
+internal fun LiquidControlSize.toButtonSize(): LiquidButtonSize = when (this) {
+    LiquidControlSize.Mini -> LiquidButtonSize.Mini
+    LiquidControlSize.Small -> LiquidButtonSize.Small
+    LiquidControlSize.Regular -> LiquidButtonSize.Medium
+    LiquidControlSize.Large -> LiquidButtonSize.Large
+    LiquidControlSize.ExtraLarge -> LiquidButtonSize.ExtraLarge
 }
 
 @Immutable
@@ -100,10 +171,14 @@ data class LiquidButtonDimensions(
 
 @Immutable
 data class LiquidButtonPhysics(
-    val pressedScale: Float = 0.96f,
-    val pressDampingRatio: Float = 0.55f,
-    val pressStiffness: Float = 650f,
-    val highlightSheenAlpha: Float = 0.24f
+    val pressedScale: Float = 1.032f,
+    val pressDampingRatio: Float = 0.44f,
+    val pressStiffness: Float = 500f,
+    val highlightSheenAlpha: Float = 0.32f,
+    val releaseDampingRatio: Float = 0.36f,
+    val releaseStiffness: Float = 260f,
+    val maxPullOffsetDp: Float = 1.8f,
+    val maxStretchRatio: Float = 0.045f
 )
 
 object LiquidButtonDefaults {
@@ -116,12 +191,16 @@ object LiquidButtonDefaults {
         prominentSurface: Color = accentColor.copy(alpha = 0.96f),
         secondarySurface: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D),
         clearSurface: Color = LocalLiquidColorScheme.current.glassClearSurface,
-        tintedSurface: Color = if (!isDark) accentColor.copy(alpha = 0.15f) else Color(0xFF0A84FF).copy(alpha = 0.22f),
+        tintedSurface: Color = if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f),
         borderColor: Color = LocalLiquidColorScheme.current.glassBorder,
         prominentBorderColor: Color = Color.White.copy(alpha = 0.28f),
         contentColor: Color = LocalLiquidColorScheme.current.onGlass,
-        prominentContentColor: Color = LocalLiquidColorScheme.current.onProminent,
-        tintedContentColor: Color = if (!isDark) Color(0xFF007AFF) else Color(0xFF409CFF)
+        prominentContentColor: Color = if (accentColor.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White,
+        tintedContentColor: Color = if (!isDark) {
+            if (accentColor.luminance() > 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor
+        } else {
+            if (accentColor.luminance() < 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)
+        }
     ): LiquidButtonColors = LiquidButtonColors(
         glassSurface = glassSurface,
         prominentSurface = prominentSurface,
@@ -137,6 +216,12 @@ object LiquidButtonDefaults {
 
     fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDimensions =
         when (size) {
+            LiquidButtonSize.Mini -> LiquidButtonDimensions(
+                minHeight = 28.dp,
+                minWidth = 44.dp,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                spacing = 4.dp
+            )
             LiquidButtonSize.Small -> LiquidButtonDimensions(
                 minHeight = 34.dp,
                 minWidth = 56.dp,
@@ -155,31 +240,45 @@ object LiquidButtonDefaults {
                 contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
                 spacing = 10.dp
             )
+            LiquidButtonSize.ExtraLarge -> LiquidButtonDimensions(
+                minHeight = 58.dp,
+                minWidth = 116.dp,
+                contentPadding = PaddingValues(horizontal = 28.dp, vertical = 14.dp),
+                spacing = 12.dp
+            )
         }
 
     fun optics(isDark: Boolean = false): LiquidGlassOptics = LiquidGlassOptics(
         blurRadius = 8.dp,
         refractionHeight = 12.dp,
         refractionAmount = 10.dp,
-        highlightAlpha = if (!isDark) 0.72f else 0.42f,
-        shadowRadius = 10.dp,
-        shadowOffsetY = 2.5.dp,
-        shadowAlpha = if (!isDark) 0.10f else 0.30f,
-        innerShadowRadius = 3.dp,
-        innerShadowAlpha = if (!isDark) 0.04f else 0.10f,
+        highlightAlpha = if (!isDark) 0.48f else 0.30f,
+        shadowRadius = 9.dp,
+        shadowOffsetY = 2.dp,
+        shadowAlpha = if (!isDark) 0.07f else 0.20f,
+        innerShadowRadius = 0.dp,
+        innerShadowAlpha = 0f,
         borderWidth = 0.5.dp
     )
 
     fun physics(
-        pressedScale: Float = 0.96f,
-        pressDampingRatio: Float = 0.55f,
-        pressStiffness: Float = 650f,
-        highlightSheenAlpha: Float = 0.24f
+        pressedScale: Float = 1.032f,
+        pressDampingRatio: Float = 0.44f,
+        pressStiffness: Float = 500f,
+        highlightSheenAlpha: Float = 0.32f,
+        releaseDampingRatio: Float = 0.36f,
+        releaseStiffness: Float = 260f,
+        maxPullOffsetDp: Float = 1.8f,
+        maxStretchRatio: Float = 0.045f
     ): LiquidButtonPhysics = LiquidButtonPhysics(
         pressedScale = pressedScale,
         pressDampingRatio = pressDampingRatio,
         pressStiffness = pressStiffness,
-        highlightSheenAlpha = highlightSheenAlpha
+        highlightSheenAlpha = highlightSheenAlpha,
+        releaseDampingRatio = releaseDampingRatio,
+        releaseStiffness = releaseStiffness,
+        maxPullOffsetDp = maxPullOffsetDp,
+        maxStretchRatio = maxStretchRatio
     )
 }
 
@@ -187,14 +286,21 @@ internal fun resolveButtonGlassStyle(
     style: LiquidButtonStyle,
     isDark: Boolean,
     colors: LiquidButtonColors,
-    optics: LiquidGlassOptics
+    optics: LiquidGlassOptics,
+    tint: Color = Color.Unspecified
 ): LiquidGlassStyle = when (style) {
     LiquidButtonStyle.Glass -> LiquidGlassDefaults.regular(
         isDark = isDark,
+        tint = if (tint != Color.Unspecified) tint.copy(alpha = if (!isDark) 0.16f else 0.24f) else Color.Unspecified,
         interactive = true,
         optics = optics,
         surfaceColor = colors.glassSurface,
-        borderColor = colors.borderColor
+        borderColor = colors.borderColor,
+        solidFallbackColor = if (tint != Color.Unspecified) {
+            lerpColor(if (!isDark) Color(0xFFF2F2F7) else Color(0xFF2C2C2E), tint.copy(alpha = 1f), 0.22f)
+        } else {
+            if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)
+        }
     )
     LiquidButtonStyle.GlassProminent -> LiquidGlassDefaults.prominent(
         isDark = isDark,
@@ -209,27 +315,30 @@ internal fun resolveButtonGlassStyle(
         optics = optics.copy(
             blurRadius = 0.dp,
             refractionAmount = 0.dp,
-            adaptiveLuminance = false,
+            adaptiveLuminance = true,
             highlightAlpha = 0f,
             shadowAlpha = 0f,
             innerShadowAlpha = 0f,
             borderWidth = 0.dp
         ),
         surfaceColor = colors.secondarySurface,
-        borderColor = Color.Transparent
+        borderColor = Color.Transparent,
+        solidFallbackColor = if (!isDark) Color(0xFFE5E5EA) else Color(0xFF2C2C2E)
     )
     LiquidButtonStyle.Clear -> LiquidGlassDefaults.clear(
         isDark = isDark,
+        tint = if (tint != Color.Unspecified) tint.copy(alpha = 0.14f) else Color.Unspecified,
         interactive = true,
         optics = optics.copy(
             blurRadius = 4.dp,
             refractionHeight = 14.dp,
             refractionAmount = 14.dp,
-            highlightAlpha = if (!isDark) 0.85f else 0.72f,
-            shadowAlpha = if (!isDark) 0.10f else 0.28f
+            adaptiveLuminance = true,
+            highlightAlpha = if (!isDark) 0.44f else 0.36f,
+            shadowAlpha = if (!isDark) 0.06f else 0.18f
         ),
         surfaceColor = colors.clearSurface,
-        borderColor = if (!isDark) Color.White.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.24f)
+        borderColor = if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)
     )
     LiquidButtonStyle.Tinted -> LiquidGlassDefaults.regular(
         isDark = isDark,
@@ -238,37 +347,52 @@ internal fun resolveButtonGlassStyle(
         optics = optics.copy(
             blurRadius = 0.dp,
             refractionAmount = 0.dp,
-            adaptiveLuminance = false,
+            adaptiveLuminance = true,
             highlightAlpha = 0f,
             shadowAlpha = 0f,
             innerShadowAlpha = 0f,
             borderWidth = 0.dp
         ),
         surfaceColor = colors.tintedSurface,
-        borderColor = Color.Transparent
+        borderColor = Color.Transparent,
+        solidFallbackColor = lerpColor(
+            if (!isDark) Color(0xFFF2F2F7) else Color(0xFF1C1C1E),
+            colors.tintedSurface.copy(alpha = 1f),
+            if (!isDark) 0.18f else 0.26f
+        )
     )
     LiquidButtonStyle.Plain -> LiquidGlassDefaults.identity()
 }
 
 internal fun resolveButtonContentColor(
     style: LiquidButtonStyle,
-    colors: LiquidButtonColors
-): Color = when (style) {
-    LiquidButtonStyle.GlassProminent -> colors.prominentContentColor
-    LiquidButtonStyle.Tinted, LiquidButtonStyle.Plain -> colors.tintedContentColor
+    colors: LiquidButtonColors,
+    role: LiquidButtonRole = LiquidButtonRole.Default,
+    tint: Color = Color.Unspecified
+): Color = when {
+    style == LiquidButtonStyle.GlassProminent -> colors.prominentContentColor
+    style == LiquidButtonStyle.Tinted || style == LiquidButtonStyle.Plain -> colors.tintedContentColor
+    role == LiquidButtonRole.Destructive -> colors.tintedContentColor
+    tint != Color.Unspecified -> colors.tintedContentColor
     else -> colors.contentColor
 }
 
 @Stable
 internal class LiquidPressState {
     val pressAnim = Animatable(0f, 0.001f)
-    var touchPos by mutableStateOf(Offset.Unspecified)
+    val hoverAnim = Animatable(0f, 0.001f)
+    val pullXAnim = Animatable(0f, 0.001f)
+    val pullYAnim = Animatable(0f, 0.001f)
+    val sheenXAnim = Animatable(0.5f, 0.001f)
+    val sheenYAnim = Animatable(0.5f, 0.001f)
+    var isMetaballManaged by mutableStateOf(false)
     val progress: Float get() = pressAnim.value
 }
 
 /**
- * Tracks pointer press on [PointerEventPass.Initial] without consuming events and applies
- * spring scale bounce WITHOUT clipping outer drop shadows.
+ * Tracks pointer press & subtle finger-pull on [PointerEventPass.Initial] without consuming
+ * events, producing authentic iOS 26 Liquid Glass swell-on-press, elastic pull-follow,
+ * volume-preserving fluid stretch/squash, and inertia-driven flowing caustic sheen.
  */
 @Composable
 internal fun rememberLiquidPressState(): LiquidPressState = remember { LiquidPressState() }
@@ -276,28 +400,81 @@ internal fun rememberLiquidPressState(): LiquidPressState = remember { LiquidPre
 internal fun Modifier.liquidPressTracker(
     pressState: LiquidPressState,
     enabled: Boolean,
-    physics: LiquidButtonPhysics
+    physics: LiquidButtonPhysics,
+    repeatBehavior: LiquidButtonRepeatBehavior = LiquidButtonRepeatBehavior.Automatic,
+    onRepeatTick: (() -> Unit)? = null
 ): Modifier = composed {
     val scope = rememberCoroutineScope()
+    val currentRepeatTick by rememberUpdatedState(onRepeatTick)
     this
         .graphicsLayer {
-            val p = pressState.pressAnim.value.coerceIn(0f, 1.25f)
-            val s = 1f + (physics.pressedScale - 1f) * p
-            scaleX = s
-            scaleY = s
+            val p = pressState.pressAnim.value.coerceIn(-0.15f, 1.35f)
+            val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
+            val px = pressState.pullXAnim.value
+            val py = pressState.pullYAnim.value
+            val hoverScale = 1f + 0.012f * h
+            val baseScale = (1f + (physics.pressedScale - 1f) * p) * hoverScale
+            val absX = abs(px)
+            val absY = abs(py)
+            // Volume-preserving liquid deformation along the pull axis
+            val stretchX = (absX * physics.maxStretchRatio) - (absY * physics.maxStretchRatio * 0.45f)
+            val stretchY = (absY * physics.maxStretchRatio) - (absX * physics.maxStretchRatio * 0.45f)
+            scaleX = (baseScale * (1f + stretchX)).coerceAtLeast(0.85f)
+            scaleY = (baseScale * (1f + stretchY)).coerceAtLeast(0.85f)
+            val maxPullPx = physics.maxPullOffsetDp * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
+            translationX = px * maxPullPx
+            translationY = py * maxPullPx
         }
-        .pointerInput(enabled, physics, pressState) {
+        .pointerInput(enabled, physics, pressState, repeatBehavior) {
             if (!enabled) {
-                scope.launch { pressState.pressAnim.snapTo(0f) }
+                scope.launch {
+                    pressState.pressAnim.snapTo(0f)
+                    pressState.hoverAnim.snapTo(0f)
+                    pressState.pullXAnim.snapTo(0f)
+                    pressState.pullYAnim.snapTo(0f)
+                }
                 return@pointerInput
             }
+            val pullScalePx = 56f * density
             awaitPointerEventScope {
+                var wasPressed = false
+                var downPos = Offset.Zero
+                var repeatJob: Job? = null
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
+                    if (event.type == PointerEventType.Enter) {
+                        scope.launch {
+                            pressState.hoverAnim.animateTo(1f, spring(dampingRatio = 0.82f, stiffness = 520f))
+                        }
+                    } else if (event.type == PointerEventType.Exit) {
+                        scope.launch {
+                            pressState.hoverAnim.animateTo(0f, spring(dampingRatio = 0.85f, stiffness = 460f))
+                        }
+                    }
                     val active = event.changes.firstOrNull { it.pressed }
                     if (active != null) {
-                        pressState.touchPos = active.position
-                        if (pressState.pressAnim.targetValue < 0.99f) {
+                        val w = size.width.toFloat().coerceAtLeast(1f)
+                        val h = size.height.toFloat().coerceAtLeast(1f)
+                        val normSheenX = (active.position.x / w).coerceIn(-0.15f, 1.15f)
+                        val normSheenY = (active.position.y / h).coerceIn(-0.15f, 1.15f)
+
+                        if (!wasPressed) {
+                            wasPressed = true
+                            downPos = active.position
+                            if (repeatBehavior == LiquidButtonRepeatBehavior.Enabled && currentRepeatTick != null) {
+                                repeatJob?.cancel()
+                                repeatJob = scope.launch {
+                                    delay(450L)
+                                    while (isActive) {
+                                        currentRepeatTick?.invoke()
+                                        delay(110L)
+                                    }
+                                }
+                            }
+                            scope.launch {
+                                pressState.sheenXAnim.snapTo(normSheenX)
+                                pressState.sheenYAnim.snapTo(normSheenY)
+                            }
                             scope.launch {
                                 pressState.pressAnim.animateTo(
                                     1f,
@@ -308,16 +485,61 @@ internal fun Modifier.liquidPressTracker(
                                     )
                                 )
                             }
+                        } else {
+                            val dx = active.position.x - downPos.x
+                            val dy = active.position.y - downPos.y
+                            val normPullX = tanh((dx / pullScalePx).toDouble()).toFloat()
+                            val normPullY = tanh((dy / pullScalePx).toDouble()).toFloat()
+                            scope.launch {
+                                pressState.pullXAnim.animateTo(
+                                    normPullX,
+                                    spring(dampingRatio = 0.50f, stiffness = 230f, visibilityThreshold = 0.001f)
+                                )
+                            }
+                            scope.launch {
+                                pressState.pullYAnim.animateTo(
+                                    normPullY,
+                                    spring(dampingRatio = 0.50f, stiffness = 230f, visibilityThreshold = 0.001f)
+                                )
+                            }
+                            // Caustic sheen trails finger with smooth liquid inertia
+                            scope.launch {
+                                pressState.sheenXAnim.animateTo(
+                                    normSheenX,
+                                    spring(dampingRatio = 0.62f, stiffness = 240f, visibilityThreshold = 0.001f)
+                                )
+                            }
+                            scope.launch {
+                                pressState.sheenYAnim.animateTo(
+                                    normSheenY,
+                                    spring(dampingRatio = 0.62f, stiffness = 240f, visibilityThreshold = 0.001f)
+                                )
+                            }
                         }
-                    } else if (pressState.pressAnim.targetValue > 0.01f) {
+                    } else if (wasPressed) {
+                        wasPressed = false
+                        repeatJob?.cancel()
+                        repeatJob = null
                         scope.launch {
                             pressState.pressAnim.animateTo(
                                 0f,
                                 spring(
-                                    dampingRatio = physics.pressDampingRatio,
-                                    stiffness = physics.pressStiffness,
+                                    dampingRatio = physics.releaseDampingRatio,
+                                    stiffness = physics.releaseStiffness,
                                     visibilityThreshold = 0.001f
                                 )
+                            )
+                        }
+                        scope.launch {
+                            pressState.pullXAnim.animateTo(
+                                0f,
+                                spring(dampingRatio = 0.34f, stiffness = 210f, visibilityThreshold = 0.001f)
+                            )
+                        }
+                        scope.launch {
+                            pressState.pullYAnim.animateTo(
+                                0f,
+                                spring(dampingRatio = 0.34f, stiffness = 210f, visibilityThreshold = 0.001f)
                             )
                         }
                     }
@@ -327,8 +549,8 @@ internal fun Modifier.liquidPressTracker(
 }
 
 /**
- * Draws the touch-tracking radial sheen clipped strictly to [shape] via `clipPath`,
- * so outer drop shadows on the parent `drawBackdrop` modifier remain 100% unclipped.
+ * Draws the flowing liquid caustic glow & dynamic finger-lit specular rim clipped strictly
+ * to [shape] via `clipPath`, keeping outer drop shadows 100% unclipped.
  */
 internal fun Modifier.liquidPressSheenOverlay(
     pressState: LiquidPressState,
@@ -339,46 +561,121 @@ internal fun Modifier.liquidPressSheenOverlay(
     return this.drawWithContent {
         drawContent()
         val p = pressState.pressAnim.value.coerceIn(0f, 1f)
-        if (p > 0.005f && physics.highlightSheenAlpha > 0f) {
-            val center = if (pressState.touchPos == Offset.Unspecified) {
-                Offset(size.width / 2f, size.height / 2f)
-            } else {
-                pressState.touchPos
-            }
-            val radius = size.maxDimension.coerceAtLeast(1f) * 0.95f
+        val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
+        if ((p > 0.005f || h > 0.005f) && physics.highlightSheenAlpha > 0f && !pressState.isMetaballManaged) {
             sheenPath.reset()
             sheenPath.addOutline(shape.createOutline(size, layoutDirection, this))
-            clipPath(sheenPath) {
-                drawRect(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            Color.White.copy(alpha = physics.highlightSheenAlpha * p),
-                            Color.White.copy(alpha = physics.highlightSheenAlpha * 0.28f * p),
-                            Color.Transparent
-                        ),
-                        center = center,
-                        radius = radius
-                    ),
-                    blendMode = BlendMode.Plus
+            if (h > 0.005f) {
+                clipPath(sheenPath) {
+                    drawRect(color = Color.White.copy(alpha = 0.07f * h), blendMode = BlendMode.Plus)
+                }
+            }
+            if (p > 0.005f) {
+                val center = Offset(
+                    x = pressState.sheenXAnim.value * size.width,
+                    y = pressState.sheenYAnim.value * size.height
                 )
+                val radius = size.maxDimension.coerceAtLeast(1f) * 1.05f
+                clipPath(sheenPath) {
+                    // Flowing internal liquid caustic illumination (never projects onto outer border)
+                    drawRect(
+                        brush = Brush.radialGradient(
+                            0.0f to Color.White.copy(alpha = physics.highlightSheenAlpha * p),
+                            0.45f to Color.White.copy(alpha = physics.highlightSheenAlpha * 0.34f * p),
+                            1.0f to Color.Transparent,
+                            center = center,
+                            radius = radius
+                        ),
+                        blendMode = BlendMode.Plus
+                    )
+                }
             }
         }
     }
 }
 
 /**
- * Combined press-scale + unclipped radial sheen helper for segment items inside containers
- * (e.g. [LiquidControlGroup] items and [LiquidStepper] halves).
+ * Authentic iOS 26 inset-pill press feedback for segment items inside unified glass capsules
+ * (e.g. [LiquidControlGroup] items and [LiquidStepper] halves). Draws a soft inset highlight
+ * inside the parent capsule with zero double-rim overlap or child overflow.
  */
 internal fun Modifier.liquidInteractivePress(
     enabled: Boolean,
     physics: LiquidButtonPhysics,
     shape: Shape = Capsule()
 ): Modifier = composed {
-    val pressState = rememberLiquidPressState()
+    val isDark = LiquidTheme.isDark
+    val scope = rememberCoroutineScope()
+    val pressAnim = remember { Animatable(0f, 0.001f) }
+    var touchPos by remember { mutableStateOf(Offset.Unspecified) }
+
     this
-        .liquidPressTracker(pressState = pressState, enabled = enabled, physics = physics)
-        .liquidPressSheenOverlay(pressState = pressState, physics = physics, shape = shape)
+        .pointerInput(enabled) {
+            if (!enabled) {
+                scope.launch { pressAnim.snapTo(0f) }
+                return@pointerInput
+            }
+            awaitPointerEventScope {
+                var wasPressed = false
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                    val active = event.changes.firstOrNull { it.pressed }
+                    if (active != null) {
+                        touchPos = active.position
+                        if (!wasPressed) {
+                            wasPressed = true
+                            scope.launch {
+                                pressAnim.animateTo(
+                                    1f,
+                                    spring(dampingRatio = 0.75f, stiffness = 780f, visibilityThreshold = 0.001f)
+                                )
+                            }
+                        }
+                    } else if (wasPressed) {
+                        wasPressed = false
+                        scope.launch {
+                            pressAnim.animateTo(
+                                0f,
+                                spring(dampingRatio = 0.75f, stiffness = 360f, visibilityThreshold = 0.001f)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        .drawWithContent {
+            val p = pressAnim.value.coerceIn(0f, 1f)
+            if (p > 0.005f) {
+                val highlightPath = Path().apply {
+                    addOutline(shape.createOutline(size, layoutDirection, this@drawWithContent))
+                }
+                val baseFill = if (isDark) {
+                    Color.White.copy(alpha = 0.16f * p)
+                } else {
+                    Color.Black.copy(alpha = 0.08f * p)
+                }
+                clipPath(highlightPath) {
+                    drawRect(color = baseFill)
+                    val center = if (touchPos == Offset.Unspecified) {
+                        Offset(size.width / 2f, size.height / 2f)
+                    } else {
+                        Offset(
+                            x = touchPos.x.coerceIn(0f, size.width),
+                            y = touchPos.y.coerceIn(0f, size.height)
+                        )
+                    }
+                    drawRect(
+                        brush = Brush.radialGradient(
+                            0.0f to Color.White.copy(alpha = (if (isDark) 0.16f else 0.24f) * p),
+                            1.0f to Color.Transparent,
+                            center = center,
+                            radius = size.maxDimension.coerceAtLeast(1f) * 0.85f
+                        )
+                    )
+                }
+            }
+            drawContent()
+        }
 }
 
 /**
@@ -391,10 +688,20 @@ fun LiquidButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     style: LiquidButtonStyle = LiquidButtonStyle.Glass,
-    size: LiquidButtonSize = LiquidButtonSize.Medium,
-    shape: Shape = Capsule(),
+    size: LiquidButtonSize = LocalLiquidControlSize.current.toButtonSize(),
+    role: LiquidButtonRole = LiquidButtonRole.Default,
+    tint: Color = Color.Unspecified,
+    borderShape: LiquidButtonBorderShape = LiquidButtonBorderShape.Automatic,
+    repeatBehavior: LiquidButtonRepeatBehavior = LiquidButtonRepeatBehavior.Automatic,
+    shape: Shape = borderShape.toComposeShape(Capsule()),
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    colors: LiquidButtonColors = LiquidButtonDefaults.colors(),
+    colors: LiquidButtonColors = LiquidButtonDefaults.colors(
+        accentColor = when {
+            tint != Color.Unspecified -> tint
+            role == LiquidButtonRole.Destructive -> LocalLiquidColorScheme.current.destructive
+            else -> LocalLiquidColorScheme.current.accent
+        }
+    ),
     dimensions: LiquidButtonDimensions = LiquidButtonDefaults.dimensions(size),
     optics: LiquidGlassOptics = LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark),
     physics: LiquidButtonPhysics = LiquidButtonDefaults.physics(),
@@ -402,21 +709,45 @@ fun LiquidButton(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    val glassStyle = resolveButtonGlassStyle(style, isDark, colors, optics)
-    val contentColor = resolveButtonContentColor(style, colors)
+    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val effectiveStyle = when {
+        role == LiquidButtonRole.Confirm && style == LiquidButtonStyle.Glass -> LiquidButtonStyle.GlassProminent
+        role == LiquidButtonRole.Cancel && style == LiquidButtonStyle.GlassProminent -> LiquidButtonStyle.Glass
+        else -> style
+    }
+    val effectiveTint = when {
+        tint != Color.Unspecified -> tint
+        role == LiquidButtonRole.Destructive -> LocalLiquidColorScheme.current.destructive
+        else -> Color.Unspecified
+    }
+    val glassStyle = resolveButtonGlassStyle(effectiveStyle, isDark, colors, optics, tint = effectiveTint)
+    val contentColor = resolveButtonContentColor(effectiveStyle, colors, role = role, tint = effectiveTint)
     val interactionSource = remember { MutableInteractionSource() }
     val pressState = rememberLiquidPressState()
+    val triggerClick = {
+        sensoryFeedback(
+            if (role == LiquidButtonRole.Destructive) LiquidSensoryFeedback.Warning
+            else LiquidSensoryFeedback.Impact
+        )
+        onClick()
+    }
 
     LiquidGlassSurface(
         modifier = modifier
             .alpha(if (enabled) 1f else 0.45f)
-            .liquidPressTracker(pressState = pressState, enabled = enabled, physics = physics)
+            .liquidPressTracker(
+                pressState = pressState,
+                enabled = enabled,
+                physics = physics,
+                repeatBehavior = repeatBehavior,
+                onRepeatTick = triggerClick
+            )
             .clickable(
                 enabled = enabled,
                 role = Role.Button,
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClick
+                onClick = triggerClick
             )
             .defaultMinSize(minWidth = dimensions.minWidth, minHeight = dimensions.minHeight),
         backdrop = backdrop,
@@ -424,7 +755,12 @@ fun LiquidButton(
         style = glassStyle,
         contentColor = contentColor,
         accessibility = accessibility,
-        scaleObserver = { pressState.progress },
+        scaleObserver = {
+            pressState.progress
+            pressState.pullXAnim.value
+            pressState.pullYAnim.value
+        },
+        onMetaballManagedChanged = { pressState.isMetaballManaged = it },
         overlayModifier = Modifier.liquidPressSheenOverlay(
             pressState = pressState,
             physics = physics,
@@ -453,18 +789,37 @@ fun LiquidIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     style: LiquidButtonStyle = LiquidButtonStyle.Glass,
+    role: LiquidButtonRole = LiquidButtonRole.Default,
+    tint: Color = Color.Unspecified,
     shape: Shape = CircleShape,
     size: Dp = 44.dp,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    colors: LiquidButtonColors = LiquidButtonDefaults.colors(),
+    colors: LiquidButtonColors = LiquidButtonDefaults.colors(
+        accentColor = when {
+            tint != Color.Unspecified -> tint
+            role == LiquidButtonRole.Destructive -> LocalLiquidColorScheme.current.destructive
+            else -> LocalLiquidColorScheme.current.accent
+        }
+    ),
     optics: LiquidGlassOptics = LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark),
     physics: LiquidButtonPhysics = LiquidButtonDefaults.physics(),
     content: @Composable BoxScope.() -> Unit
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    val glassStyle = resolveButtonGlassStyle(style, isDark, colors, optics)
-    val contentColor = resolveButtonContentColor(style, colors)
+    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val effectiveStyle = when {
+        role == LiquidButtonRole.Confirm && style == LiquidButtonStyle.Glass -> LiquidButtonStyle.GlassProminent
+        role == LiquidButtonRole.Cancel && style == LiquidButtonStyle.GlassProminent -> LiquidButtonStyle.Glass
+        else -> style
+    }
+    val effectiveTint = when {
+        tint != Color.Unspecified -> tint
+        role == LiquidButtonRole.Destructive -> LocalLiquidColorScheme.current.destructive
+        else -> Color.Unspecified
+    }
+    val glassStyle = resolveButtonGlassStyle(effectiveStyle, isDark, colors, optics, tint = effectiveTint)
+    val contentColor = resolveButtonContentColor(effectiveStyle, colors, role = role, tint = effectiveTint)
     val interactionSource = remember { MutableInteractionSource() }
     val pressState = rememberLiquidPressState()
 
@@ -478,7 +833,13 @@ fun LiquidIconButton(
                 role = Role.Button,
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onClick
+                onClick = {
+                    sensoryFeedback(
+                        if (role == LiquidButtonRole.Destructive) LiquidSensoryFeedback.Warning
+                        else LiquidSensoryFeedback.Impact
+                    )
+                    onClick()
+                }
             ),
         backdrop = backdrop,
         shape = shape,
@@ -486,7 +847,12 @@ fun LiquidIconButton(
         contentColor = contentColor,
         accessibility = accessibility,
         contentAlignment = Alignment.Center,
-        scaleObserver = { pressState.progress },
+        scaleObserver = {
+            pressState.progress
+            pressState.pullXAnim.value
+            pressState.pullYAnim.value
+        },
+        onMetaballManagedChanged = { pressState.isMetaballManaged = it },
         overlayModifier = Modifier.liquidPressSheenOverlay(
             pressState = pressState,
             physics = physics,

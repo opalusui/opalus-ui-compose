@@ -23,6 +23,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
@@ -34,6 +36,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,21 +51,81 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.opalusui.i18n.DocsLanguage
+import io.github.opalusui.i18n.LocalDocsLanguage
+import io.github.opalusui.i18n.l10n
+import io.github.opalusui.i18n.localizedBadge
+import io.github.opalusui.i18n.localizedTitle
 import io.github.opalusui.opalus.ui.surface.SurfaceHost
+import io.github.opalusui.stories.LiquidBadgeChipStoryPage
+import io.github.opalusui.stories.LiquidBarsStoryPage
+import io.github.opalusui.stories.LiquidButtonStoryPage
+import io.github.opalusui.stories.LiquidContainersStoryPage
+import io.github.opalusui.stories.LiquidControlGroupStoryPage
+import io.github.opalusui.stories.LiquidGaugeStoryPage
+import io.github.opalusui.stories.LiquidGlassSurfaceStoryPage
+import io.github.opalusui.stories.LiquidIconButtonStoryPage
+import io.github.opalusui.stories.LiquidLayoutEffectsStoryPage
+import io.github.opalusui.stories.LiquidMenuStoryPage
+import io.github.opalusui.stories.LiquidOverlaysStoryPage
+import io.github.opalusui.stories.LiquidProgressViewStoryPage
+import io.github.opalusui.stories.LiquidSearchBarStoryPage
+import io.github.opalusui.stories.LiquidSegmentedControlStoryPage
+import io.github.opalusui.stories.LiquidSliderStoryPage
+import io.github.opalusui.stories.LiquidStepperStoryPage
+import io.github.opalusui.stories.LiquidTextFieldStoryPage
+import io.github.opalusui.stories.LiquidThemeStoryPage
+import io.github.opalusui.stories.LiquidToggleStoryPage
 import kotlinx.coroutines.launch
 
-enum class NavDestination(val title: String, val badge: String) {
-    OVERVIEW("Overview", "Start"),
-    CONTROLS("Liquid Controls", "Phase 0-1"),
-    LIQUID("Liquid Tab Bar", "HIG 27"),
-    METABALL("Liquid Metaball", "iOS 27"),
-    DIALOGS("Dialogs System", "Core"),
-    INSTALLATION("Installation", "v0.2.10")
+enum class NavSection(val title: String) {
+    GETTING_STARTED("GETTING STARTED"),
+    FOUNDATION("FOUNDATION · PHASE 0"),
+    ACTIONS("ACTIONS & BUTTONS"),
+    INPUTS("SELECTION & INPUTS"),
+    FEEDBACK("SEARCH, FEEDBACK & MENUS"),
+    BARS_OVERLAYS("BARS, OVERLAYS & LISTS"),
+    NAVIGATION_CORE("NAVIGATION & CORE")
+}
+
+enum class NavDestination(val title: String, val badge: String, val section: NavSection) {
+    OVERVIEW("Overview", "Start", NavSection.GETTING_STARTED),
+    CONTROLS("All Controls Playground", "Live", NavSection.GETTING_STARTED),
+    INSTALLATION("Installation", "v0.3.0", NavSection.GETTING_STARTED),
+
+    STORY_THEME("LiquidTheme & Backdrop", "Theme", NavSection.FOUNDATION),
+    STORY_GLASS_SURFACE("LiquidGlassSurface", "Material", NavSection.FOUNDATION),
+    STORY_LAYOUT_EFFECTS("Concentric & ScrollEdge", "Layout", NavSection.FOUNDATION),
+
+    STORY_BUTTON("LiquidButton", "SwiftUI", NavSection.ACTIONS),
+    STORY_ICON_BUTTON("LiquidIconButton", "Orb", NavSection.ACTIONS),
+    STORY_CONTROL_GROUP("LiquidControlGroup", "Cluster", NavSection.ACTIONS),
+
+    STORY_TOGGLE("LiquidToggle", "Switch", NavSection.INPUTS),
+    STORY_SLIDER("LiquidSlider", "Slider", NavSection.INPUTS),
+    STORY_SEGMENTED("LiquidSegmentedControl", "Picker", NavSection.INPUTS),
+    STORY_STEPPER("LiquidStepper", "Stepper", NavSection.INPUTS),
+    STORY_TEXT_FIELD("LiquidTextField & Secure", "Input", NavSection.INPUTS),
+
+    STORY_SEARCH_BAR("LiquidSearchBar", "Search", NavSection.FEEDBACK),
+    STORY_PROGRESS("LiquidProgressView", "Progress", NavSection.FEEDBACK),
+    STORY_GAUGE("LiquidGauge", "Gauge", NavSection.FEEDBACK),
+    STORY_BADGE_CHIP("LiquidBadge & Chip", "Tags", NavSection.FEEDBACK),
+    STORY_MENU("LiquidMenu", "Menu", NavSection.FEEDBACK),
+
+    STORY_BARS("NavBar & Toolbar", "Bars", NavSection.BARS_OVERLAYS),
+    STORY_OVERLAYS("Sheet, Alert & Dialog", "Overlays", NavSection.BARS_OVERLAYS),
+    STORY_CONTAINERS("List & Disclosure", "Lists", NavSection.BARS_OVERLAYS),
+
+    LIQUID("Liquid Tab Bar", "HIG 27", NavSection.NAVIGATION_CORE),
+    METABALL("Liquid Metaball", "iOS 27", NavSection.NAVIGATION_CORE),
+    DIALOGS("M3 Dialogs (SurfaceHost)", "Core", NavSection.NAVIGATION_CORE)
 }
 
 @Composable
 fun App() {
     var isDarkTheme by remember { mutableStateOf(true) }
+    var currentLanguage by remember { mutableStateOf(DocsLanguage.ZH) }
     var currentNav by remember { mutableStateOf(NavDestination.OVERVIEW) }
 
     // Material You (Material 3) Tonal Color Schemes
@@ -110,8 +173,9 @@ fun App() {
         )
     }
 
-    MaterialTheme(colorScheme = colorScheme) {
-        SurfaceHost {
+    CompositionLocalProvider(LocalDocsLanguage provides currentLanguage) {
+        MaterialTheme(colorScheme = colorScheme) {
+            SurfaceHost {
             Surface(
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.background
@@ -131,6 +195,25 @@ fun App() {
                                     onNavigateToControls = { currentNav = NavDestination.CONTROLS }
                                 )
                                 NavDestination.CONTROLS -> LiquidControlsDemoPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_THEME -> LiquidThemeStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_GLASS_SURFACE -> LiquidGlassSurfaceStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_LAYOUT_EFFECTS -> LiquidLayoutEffectsStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_BUTTON -> LiquidButtonStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_ICON_BUTTON -> LiquidIconButtonStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_CONTROL_GROUP -> LiquidControlGroupStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_TOGGLE -> LiquidToggleStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_SLIDER -> LiquidSliderStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_SEGMENTED -> LiquidSegmentedControlStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_STEPPER -> LiquidStepperStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_TEXT_FIELD -> LiquidTextFieldStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_SEARCH_BAR -> LiquidSearchBarStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_PROGRESS -> LiquidProgressViewStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_GAUGE -> LiquidGaugeStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_BADGE_CHIP -> LiquidBadgeChipStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_MENU -> LiquidMenuStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_BARS -> LiquidBarsStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_OVERLAYS -> LiquidOverlaysStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_CONTAINERS -> LiquidContainersStoryPage(isDarkTheme = isDarkTheme)
                                 NavDestination.LIQUID -> LiquidDemoPage(isDarkTheme = isDarkTheme)
                                 NavDestination.METABALL -> LiquidMetaballDemoPage(isDarkTheme = isDarkTheme)
                                 NavDestination.DIALOGS -> DialogsDemoPage()
@@ -153,6 +236,8 @@ fun App() {
                                             currentNav = it
                                             scope.launch { drawerState.close() }
                                         },
+                                        currentLanguage = currentLanguage,
+                                        onSelectLanguage = { currentLanguage = it },
                                         onClose = { scope.launch { drawerState.close() } },
                                         isDrawer = true,
                                         modifier = Modifier.fillMaxSize()
@@ -164,6 +249,8 @@ fun App() {
                                 M3TopAppBar(
                                     isDarkTheme = isDarkTheme,
                                     onToggleTheme = { isDarkTheme = !isDarkTheme },
+                                    currentLanguage = currentLanguage,
+                                    onSelectLanguage = { currentLanguage = it },
                                     isMobile = true,
                                     onOpenDrawer = { scope.launch { drawerState.open() } }
                                 )
@@ -187,6 +274,8 @@ fun App() {
                             M3TopAppBar(
                                 isDarkTheme = isDarkTheme,
                                 onToggleTheme = { isDarkTheme = !isDarkTheme },
+                                currentLanguage = currentLanguage,
+                                onSelectLanguage = { currentLanguage = it },
                                 isMobile = false,
                                 onOpenDrawer = {}
                             )
@@ -204,6 +293,8 @@ fun App() {
                                 M3SidebarContent(
                                     currentNav = currentNav,
                                     onSelectNav = { currentNav = it },
+                                    currentLanguage = currentLanguage,
+                                    onSelectLanguage = { currentLanguage = it },
                                     modifier = Modifier
                                         .width(280.dp)
                                         .fillMaxHeight()
@@ -224,6 +315,90 @@ fun App() {
                             }
                         }
                     }
+                }
+            }
+        }
+        }
+    }
+}
+
+@Composable
+private fun M3LanguageSelector(
+    currentLanguage: DocsLanguage,
+    onSelectLanguage: (DocsLanguage) -> Unit,
+    compact: Boolean
+) {
+    if (compact) {
+        var expanded by remember { mutableStateOf(false) }
+        Box {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .clickable { expanded = true }
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+            ) {
+                Text(
+                    text = "${currentLanguage.shortLabel} ▾",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+                DocsLanguage.entries.forEach { lang ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = "${lang.shortLabel} · ${lang.nativeName}",
+                                fontWeight = if (lang == currentLanguage) FontWeight.Bold else FontWeight.Normal,
+                                color = if (lang == currentLanguage) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                            )
+                        },
+                        onClick = {
+                            onSelectLanguage(lang)
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+    } else {
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
+                .padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            DocsLanguage.entries.forEach { lang ->
+                val selected = lang == currentLanguage
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(
+                            if (selected) MaterialTheme.colorScheme.primaryContainer
+                            else Color.Transparent
+                        )
+                        .clickable { onSelectLanguage(lang) }
+                        .padding(horizontal = 9.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = lang.shortLabel,
+                        fontSize = 11.sp,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
             }
         }
@@ -267,6 +442,8 @@ private fun M3CloseIcon(
 private fun M3TopAppBar(
     isDarkTheme: Boolean,
     onToggleTheme: () -> Unit,
+    currentLanguage: DocsLanguage,
+    onSelectLanguage: (DocsLanguage) -> Unit,
     isMobile: Boolean,
     onOpenDrawer: () -> Unit
 ) {
@@ -297,11 +474,16 @@ private fun M3TopAppBar(
                         letterSpacing = (-0.5).sp
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.2.10", isPrimary = true)
+                    M3Badge("v0.3.0", isPrimary = true)
                 }
                 if (!isMobile) {
                     Text(
-                        text = "Material You Design System & HIG Fluid Glass Components",
+                        text = l10n(
+                            en = "Material You Design System & HIG Fluid Glass Components",
+                            zh = "Material You 设计系统 & Apple HIG 流体玻璃跨平台组件库",
+                            ja = "Material You デザインシステム & HIG 流体ガラスコンポーネント",
+                            ko = "Material You 디자인 시스템 & HIG 리퀴드 글래스 컴포넌트"
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -309,7 +491,7 @@ private fun M3TopAppBar(
             }
         }
 
-        // Right: Badges (if desktop) + Switch
+        // Right: Language Switcher + Badges (if desktop) + Theme Switch
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (!isMobile) {
                 M3Badge("Android")
@@ -319,13 +501,24 @@ private fun M3TopAppBar(
                 M3Badge("iOS")
                 Spacer(modifier = Modifier.width(6.dp))
                 M3Badge("Web Wasm")
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(12.dp))
             }
+
+            M3LanguageSelector(
+                currentLanguage = currentLanguage,
+                onSelectLanguage = onSelectLanguage,
+                compact = isMobile
+            )
+            Spacer(modifier = Modifier.width(if (isMobile) 8.dp else 12.dp))
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (!isMobile) {
                     Text(
-                        text = if (isDarkTheme) "Dark" else "Light",
+                        text = if (isDarkTheme) {
+                            l10n("Dark", "深色", "ダーク", "다크")
+                        } else {
+                            l10n("Light", "浅色", "ライト", "라이트")
+                        },
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -344,6 +537,8 @@ private fun M3TopAppBar(
 private fun M3SidebarContent(
     currentNav: NavDestination,
     onSelectNav: (NavDestination) -> Unit,
+    currentLanguage: DocsLanguage,
+    onSelectLanguage: (DocsLanguage) -> Unit,
     onClose: (() -> Unit)? = null,
     isDrawer: Boolean = false,
     modifier: Modifier = Modifier
@@ -368,63 +563,86 @@ private fun M3SidebarContent(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.2.10", isPrimary = true)
+                    M3Badge("v0.3.0", isPrimary = true)
                 }
                 IconButton(onClick = onClose) {
                     M3CloseIcon(tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
+            Box(modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp)) {
+                M3LanguageSelector(
+                    currentLanguage = currentLanguage,
+                    onSelectLanguage = onSelectLanguage,
+                    compact = false
+                )
+            }
         }
 
-        Text(
-            text = "COMPONENTS & DOCS",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-            letterSpacing = 1.sp,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-        )
-
-        NavDestination.entries.forEach { dest ->
-            val isSelected = dest == currentNav
-            val pillBg = if (isSelected) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                Color.Transparent
-            }
-            val textCol = if (isSelected) {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            } else {
-                MaterialTheme.colorScheme.onSurface
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(pillBg)
-                    .clickable { onSelectNav(dest) }
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = dest.title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    color = textCol
+        NavSection.entries.forEachIndexed { sectionIndex, section ->
+            if (sectionIndex > 0) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
+                        .height(0.8.dp)
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
                 )
-
-                M3Badge(text = dest.badge, isPrimary = isSelected)
+                Spacer(modifier = Modifier.height(8.dp))
             }
-            Spacer(modifier = Modifier.height(4.dp))
+
+            Text(
+                text = section.localizedTitle(currentLanguage),
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
+                letterSpacing = 1.sp,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+            )
+
+            NavDestination.entries
+                .filter { it.section == section }
+                .forEach { dest ->
+                    val isSelected = dest == currentNav
+                    val pillBg = if (isSelected) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        Color.Transparent
+                    }
+                    val textCol = if (isSelected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    }
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(pillBg)
+                            .clickable { onSelectNav(dest) }
+                            .padding(horizontal = 14.dp, vertical = 9.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = dest.localizedTitle(currentLanguage),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = textCol
+                        )
+
+                        M3Badge(text = dest.localizedBadge(currentLanguage), isPrimary = isSelected)
+                    }
+                    Spacer(modifier = Modifier.height(2.dp))
+                }
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
         if (isDrawer) {
             Text(
-                text = "PLATFORMS",
+                text = l10n("PLATFORMS", "支持平台", "対応プラットフォーム", "지원 플랫폼"),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -453,7 +671,7 @@ private fun M3SidebarContent(
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = "ABOUT OPALUS",
+            text = l10n("ABOUT OPALUS", "关于 OPALUS", "OPALUS について", "OPALUS 소개"),
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
@@ -462,7 +680,12 @@ private fun M3SidebarContent(
         )
 
         Text(
-            text = "Designed for seamless multiplatform deployment. Open source under Apache 2.0 license.",
+            text = l10n(
+                en = "Designed for seamless multiplatform deployment. Open source under Apache 2.0 license.",
+                zh = "专为无缝跨平台部署而设计，基于 Apache 2.0 协议开源。",
+                ja = "シームレスなマルチプラットフォーム展開のために設計。Apache 2.0 ライセンスで公開。",
+                ko = "원활한 멀티플랫폼 배포를 위해 설계되었으며 Apache 2.0 라이선스로 오픈소스 공개됩니다."
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 12.dp),

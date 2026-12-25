@@ -24,6 +24,8 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.shapes.Capsule
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 
 /**
  * iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)
@@ -51,9 +53,27 @@ fun <T> LiquidTabBar(
 ) {
     if (items.isEmpty()) return
 
+    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val bridgedEvents = remember(events, sensoryFeedback) {
+        events.copy(
+            onTabCrossed = { from, to ->
+                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                events.onTabCrossed?.invoke(from, to)
+            },
+            onBoundaryReached = { edge ->
+                sensoryFeedback(LiquidSensoryFeedback.Impact)
+                events.onBoundaryReached?.invoke(edge)
+            },
+            onMaxOverhangReached = { edge ->
+                sensoryFeedback(LiquidSensoryFeedback.Impact)
+                events.onMaxOverhangReached?.invoke(edge)
+            }
+        )
+    }
+
     SideEffect {
         state.updatePhysics(physics)
-        state.updateEvents(events)
+        state.updateEvents(bridgedEvents)
     }
 
     LaunchedEffect(state) {

@@ -29,15 +29,17 @@ import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 
 @Immutable
 data class LiquidControlGroupDimensions(
     val height: Dp = 44.dp,
-    val horizontalPadding: Dp = 4.dp,
+    val horizontalPadding: Dp = 3.dp,
     val itemHorizontalPadding: Dp = 14.dp,
     val itemSpacing: Dp = 2.dp,
     val dividerHeight: Dp = 20.dp,
@@ -47,7 +49,7 @@ data class LiquidControlGroupDimensions(
 object LiquidControlGroupDefaults {
     fun dimensions(
         height: Dp = 44.dp,
-        horizontalPadding: Dp = 4.dp,
+        horizontalPadding: Dp = 3.dp,
         itemHorizontalPadding: Dp = 14.dp,
         itemSpacing: Dp = 2.dp,
         dividerHeight: Dp = 20.dp,
@@ -90,6 +92,7 @@ private class LiquidControlGroupScopeImpl(
         content: @Composable RowScope.() -> Unit
     ) {
         val interactionSource = remember { MutableInteractionSource() }
+        val sensoryFeedback = LocalLiquidSensoryFeedback.current
         Row(
             modifier = modifier
                 .fillMaxHeight()
@@ -100,7 +103,10 @@ private class LiquidControlGroupScopeImpl(
                     role = Role.Button,
                     interactionSource = interactionSource,
                     indication = null,
-                    onClick = onClick
+                    onClick = {
+                        sensoryFeedback(LiquidSensoryFeedback.Impact)
+                        onClick()
+                    }
                 )
                 .padding(horizontal = dimensions.itemHorizontalPadding),
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
@@ -136,10 +142,18 @@ fun LiquidControlGroup(
     contentColor: Color = LocalLiquidColorScheme.current.onGlass,
     dividerColor: Color = if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f),
     dimensions: LiquidControlGroupDimensions = LiquidControlGroupDefaults.dimensions(),
-    physics: LiquidButtonPhysics = LiquidButtonDefaults.physics(pressedScale = 0.94f),
+    physics: LiquidButtonPhysics = LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f),
     content: @Composable LiquidControlGroupScope.() -> Unit
 ) {
     val accessibility = LocalLiquidAccessibility.current
+    val outerPressState = rememberLiquidPressState()
+    val outerPhysics = remember(physics) {
+        physics.copy(
+            pressedScale = 1.022f,
+            maxPullOffsetDp = 1.2f,
+            maxStretchRatio = 0.025f
+        )
+    }
     val scope = remember(dimensions, contentColor, dividerColor, physics) {
         LiquidControlGroupScopeImpl(
             dimensions = dimensions,
@@ -150,18 +164,25 @@ fun LiquidControlGroup(
     }
 
     LiquidGlassSurface(
-        modifier = modifier.height(dimensions.height),
+        modifier = modifier
+            .height(dimensions.height)
+            .liquidPressTracker(pressState = outerPressState, enabled = true, physics = outerPhysics),
         backdrop = backdrop,
         shape = shape,
         style = style,
         contentColor = contentColor,
         accessibility = accessibility,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
+        scaleObserver = {
+            outerPressState.progress
+            outerPressState.pullXAnim.value
+            outerPressState.pullYAnim.value
+        }
     ) {
         Row(
             modifier = Modifier
                 .fillMaxHeight()
-                .padding(horizontal = dimensions.horizontalPadding),
+                .padding(all = dimensions.horizontalPadding),
             horizontalArrangement = Arrangement.spacedBy(dimensions.itemSpacing),
             verticalAlignment = Alignment.CenterVertically
         ) {

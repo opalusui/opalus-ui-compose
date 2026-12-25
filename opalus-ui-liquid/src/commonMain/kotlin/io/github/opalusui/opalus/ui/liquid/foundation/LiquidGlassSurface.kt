@@ -61,13 +61,15 @@ data class LiquidGlassOptics(
     val depthEffect: Boolean = true,
     val chromaticAberration: Boolean = false,
     val adaptiveLuminance: Boolean = true,
-    val highlightAlpha: Float = 0.72f,
+    val highlightAlpha: Float = 0.52f,
     val shadowRadius: Dp = 10.dp,
     val shadowOffsetY: Dp = 2.5.dp,
-    val shadowAlpha: Float = 0.10f,
-    val innerShadowRadius: Dp = 3.dp,
-    val innerShadowAlpha: Float = 0.04f,
-    val borderWidth: Dp = 0.5.dp
+    val shadowAlpha: Float = 0.08f,
+    val innerShadowRadius: Dp = 0.dp,
+    val innerShadowAlpha: Float = 0f,
+    val borderWidth: Dp = 0.5.dp,
+    /** Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha. */
+    val surfaceAlpha: Float = Float.NaN
 )
 
 /**
@@ -81,7 +83,8 @@ data class LiquidGlassStyle(
     val borderColor: Color = Color.Transparent,
     val optics: LiquidGlassOptics = LiquidGlassOptics(),
     val interactive: Boolean = false,
-    val dimmingScrim: Boolean = false
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
 )
 
 /**
@@ -97,16 +100,17 @@ object LiquidGlassDefaults {
             blurRadius = 10.dp,
             refractionHeight = 12.dp,
             refractionAmount = 10.dp,
-            highlightAlpha = if (!isDark) 0.72f else 0.42f,
+            highlightAlpha = if (!isDark) 0.52f else 0.30f,
             shadowRadius = 10.dp,
             shadowOffsetY = 2.5.dp,
-            shadowAlpha = if (!isDark) 0.10f else 0.30f,
-            innerShadowRadius = 3.dp,
-            innerShadowAlpha = if (!isDark) 0.04f else 0.10f,
+            shadowAlpha = if (!isDark) 0.07f else 0.22f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
             borderWidth = 0.5.dp
         ),
-        surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.72f) else Color.White.copy(alpha = 0.13f),
-        borderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.22f)
+        surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f),
+        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f),
+        solidFallbackColor: Color = if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)
     ): LiquidGlassStyle = LiquidGlassStyle(
         variant = LiquidGlassVariant.Regular,
         surfaceColor = surfaceColor,
@@ -114,7 +118,8 @@ object LiquidGlassDefaults {
         borderColor = borderColor,
         optics = optics,
         interactive = interactive,
-        dimmingScrim = false
+        dimmingScrim = false,
+        solidFallbackColor = solidFallbackColor
     )
 
     fun clear(
@@ -126,16 +131,21 @@ object LiquidGlassDefaults {
             blurRadius = 4.dp,
             refractionHeight = 14.dp,
             refractionAmount = 14.dp,
-            highlightAlpha = if (!isDark) 0.85f else 0.72f,
+            highlightAlpha = if (!isDark) 0.44f else 0.36f,
             shadowRadius = 8.dp,
             shadowOffsetY = 2.dp,
-            shadowAlpha = if (!isDark) 0.10f else 0.28f,
-            innerShadowRadius = 2.dp,
-            innerShadowAlpha = 0.04f,
+            shadowAlpha = if (!isDark) 0.06f else 0.18f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
             borderWidth = 0.5.dp
         ),
         surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f),
-        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.24f)
+        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f),
+        solidFallbackColor: Color = when {
+            dimmingScrim -> Color(0xFF1C1C1E).copy(alpha = 0.98f)
+            !isDark -> Color(0xFFE5E5EA).copy(alpha = 0.98f)
+            else -> Color(0xFF3A3A3C).copy(alpha = 0.96f)
+        }
     ): LiquidGlassStyle = LiquidGlassStyle(
         variant = LiquidGlassVariant.Clear,
         surfaceColor = surfaceColor,
@@ -143,7 +153,8 @@ object LiquidGlassDefaults {
         borderColor = borderColor,
         optics = optics,
         interactive = interactive,
-        dimmingScrim = dimmingScrim
+        dimmingScrim = dimmingScrim,
+        solidFallbackColor = solidFallbackColor
     )
 
     fun prominent(
@@ -154,16 +165,17 @@ object LiquidGlassDefaults {
             blurRadius = 8.dp,
             refractionHeight = 10.dp,
             refractionAmount = 8.dp,
-            highlightAlpha = 0.48f,
-            shadowRadius = 12.dp,
-            shadowOffsetY = 3.dp,
-            shadowAlpha = if (!isDark) 0.18f else 0.34f,
-            innerShadowRadius = 3.dp,
-            innerShadowAlpha = 0.08f,
+            highlightAlpha = 0.30f,
+            shadowRadius = 10.dp,
+            shadowOffsetY = 2.5.dp,
+            shadowAlpha = if (!isDark) 0.12f else 0.24f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
             borderWidth = 0.5.dp
         ),
         surfaceColor: Color = accentColor.copy(alpha = 0.96f),
-        borderColor: Color = Color.White.copy(alpha = 0.28f)
+        borderColor: Color = Color.White.copy(alpha = 0.16f),
+        solidFallbackColor: Color = surfaceColor.copy(alpha = 0.98f)
     ): LiquidGlassStyle = LiquidGlassStyle(
         variant = LiquidGlassVariant.Regular,
         surfaceColor = surfaceColor,
@@ -171,7 +183,8 @@ object LiquidGlassDefaults {
         borderColor = borderColor,
         optics = optics,
         interactive = interactive,
-        dimmingScrim = false
+        dimmingScrim = false,
+        solidFallbackColor = solidFallbackColor
     )
 
     fun identity(): LiquidGlassStyle = LiquidGlassStyle(
@@ -216,6 +229,7 @@ fun Modifier.liquidGlass(
 
     if (accessibility.reduceTransparency) {
         val baseSolid = when {
+            style.solidFallbackColor != Color.Unspecified -> style.solidFallbackColor
             style.surfaceColor.alpha >= 0.7f -> style.surfaceColor.copy(alpha = 0.98f)
             style.tint != Color.Unspecified && style.tint.alpha > 0f -> style.tint.copy(alpha = 0.94f)
             else -> style.surfaceColor.copy(alpha = 0.96f)
@@ -254,7 +268,7 @@ fun Modifier.liquidGlass(
     } else {
         style.borderColor
     }
-    val isLightSurface = style.surfaceColor.luminance() > 0.55f && style.surfaceColor.alpha >= 0.35f
+    val isLightSurface = style.surfaceColor.luminance() > 0.55f && style.surfaceColor.alpha >= 0.20f
     val isProminentSurface = style.surfaceColor.alpha >= 0.85f &&
         (kotlin.math.abs(style.surfaceColor.red - style.surfaceColor.blue) > 0.08f ||
             kotlin.math.abs(style.surfaceColor.red - style.surfaceColor.green) > 0.08f)
@@ -285,7 +299,7 @@ fun Modifier.liquidGlass(
                 }
             },
             highlight = {
-                val baseHighlight = if (style.variant == LiquidGlassVariant.Clear || !style.optics.adaptiveLuminance) {
+                val baseHighlight = if (!style.optics.adaptiveLuminance) {
                     Highlight.Default
                 } else {
                     Highlight.Ambient
@@ -317,6 +331,11 @@ fun Modifier.liquidGlass(
                 null
             },
             onDrawSurface = {
+                val effectiveSurfaceColor = if (!style.optics.surfaceAlpha.isNaN() && !isProminentSurface) {
+                    style.surfaceColor.copy(alpha = style.optics.surfaceAlpha.coerceIn(0f, 1f))
+                } else {
+                    style.surfaceColor
+                }
                 if (shape is Capsule) {
                     val r = size.minDimension / 2f
                     if (style.dimmingScrim) {
@@ -326,7 +345,7 @@ fun Modifier.liquidGlass(
                         )
                     }
                     drawRoundRect(
-                        color = style.surfaceColor,
+                        color = effectiveSurfaceColor,
                         cornerRadius = CornerRadius(r, r)
                     )
                     if (style.tint != Color.Unspecified && style.tint.alpha > 0f) {
@@ -363,7 +382,7 @@ fun Modifier.liquidGlass(
                     if (style.dimmingScrim) {
                         drawPath(path = clipSheenPath, color = Color.Black.copy(alpha = 0.35f))
                     }
-                    drawPath(path = clipSheenPath, color = style.surfaceColor)
+                    drawPath(path = clipSheenPath, color = effectiveSurfaceColor)
                     if (style.tint != Color.Unspecified && style.tint.alpha > 0f) {
                         drawPath(path = clipSheenPath, color = style.tint)
                     }
@@ -397,8 +416,8 @@ fun Modifier.liquidGlass(
             drawContent()
             if (!hasBorder) return@drawWithContent
 
-            // 1. Directional 45° diagonal specular bevel matching Apple Liquid Glass
-            val innerRimStroke = 0.85.dp.toPx()
+            // 1. Subtle directional 45° diagonal specular bevel matching Apple Liquid Glass
+            val innerRimStroke = 0.55.dp.toPx()
             if (size.width > innerRimStroke * 2f && size.height > innerRimStroke * 2f) {
                 val rimInset = innerRimStroke * 0.5f + if (isLightSurface) effectiveBorderWidth.toPx() * 0.5f else 0f
                 val rimSize = Size(
@@ -407,19 +426,19 @@ fun Modifier.liquidGlass(
                 )
                 val rimBrush = if (isLightSurface || style.variant == LiquidGlassVariant.Clear) {
                     Brush.linearGradient(
-                        0.0f to Color.White.copy(alpha = 0.78f),
-                        0.34f to Color.White.copy(alpha = 0.14f),
-                        0.66f to Color.White.copy(alpha = 0.06f),
-                        1.0f to Color.White.copy(alpha = 0.44f),
+                        0.0f to Color.White.copy(alpha = 0.42f),
+                        0.34f to Color.White.copy(alpha = 0.08f),
+                        0.66f to Color.White.copy(alpha = 0.03f),
+                        1.0f to Color.White.copy(alpha = 0.22f),
                         start = Offset.Zero,
                         end = Offset(size.width, size.height)
                     )
                 } else {
                     Brush.linearGradient(
-                        0.0f to Color.White.copy(alpha = 0.36f),
-                        0.34f to Color.White.copy(alpha = 0.06f),
-                        0.66f to Color.White.copy(alpha = 0.04f),
-                        1.0f to Color.White.copy(alpha = 0.20f),
+                        0.0f to Color.White.copy(alpha = 0.22f),
+                        0.34f to Color.White.copy(alpha = 0.04f),
+                        0.66f to Color.White.copy(alpha = 0.02f),
+                        1.0f to Color.White.copy(alpha = 0.11f),
                         start = Offset.Zero,
                         end = Offset(size.width, size.height)
                     )
@@ -469,22 +488,37 @@ fun LiquidGlassSurface(
     contentAlignment: Alignment = Alignment.Center,
     scaleObserver: (() -> Unit)? = null,
     overlayModifier: Modifier = Modifier,
+    onMetaballManagedChanged: ((Boolean) -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
     val metaballConfigState = remember { mutableStateOf<LiquidMetaballTargetConfig?>(null) }
     val isMetaballManaged = metaballConfigState.value?.enabled == true
+    val opticsOverride = LocalLiquidGlassOpticsOverride.current
+    val resolvedStyle = if (opticsOverride != null && style.variant != LiquidGlassVariant.Identity) {
+        style.copy(optics = opticsOverride)
+    } else {
+        style
+    }
+    val effectiveStyle = if (accessibility.reduceTransparency && resolvedStyle.solidFallbackColor == Color.Unspecified) {
+        resolvedStyle.copy(solidFallbackColor = LocalLiquidColorScheme.current.glassSolidFallback)
+    } else {
+        resolvedStyle
+    }
 
     Box(
         modifier = modifier
             .liquidGlassMetaballBridge(
                 shape = shape,
                 scaleObserver = scaleObserver,
-                onConfigChanged = { metaballConfigState.value = it }
+                onConfigChanged = { cfg ->
+                    metaballConfigState.value = cfg
+                    onMetaballManagedChanged?.invoke(cfg?.enabled == true)
+                }
             )
             .liquidGlass(
                 backdrop = backdrop,
                 shape = shape,
-                style = style,
+                style = effectiveStyle,
                 accessibility = accessibility,
                 isMetaballManaged = isMetaballManaged
             )

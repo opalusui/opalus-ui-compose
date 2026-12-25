@@ -1,6 +1,8 @@
 package io.github.opalusui.opalus.ui.liquid.foundation
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -8,8 +10,17 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
+import io.github.opalusui.opalus.ui.liquid.resources.Res
+import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_bold
+import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_medium
+import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_regular
+import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_semibold
+import org.jetbrains.compose.resources.Font
 
 /**
  * Liquid Glass material variant aligned with Apple HIG / SwiftUI `Glass`.
@@ -23,6 +34,30 @@ enum class LiquidGlassVariant {
 
     /** Visually transparent pass-through variant for conditional disabling. */
     Identity
+}
+
+/**
+ * Control scale tiers aligned with SwiftUI `.controlSize(_:)`.
+ */
+enum class LiquidControlSize {
+    Mini,
+    Small,
+    Regular,
+    Large,
+    ExtraLarge
+}
+
+/**
+ * Haptic / sensory feedback event types aligned with SwiftUI `.sensoryFeedback(_:trigger:)`.
+ */
+enum class LiquidSensoryFeedback {
+    Selection,
+    Impact,
+    Increase,
+    Decrease,
+    Success,
+    Warning,
+    Error
 }
 
 /**
@@ -66,11 +101,11 @@ object LiquidColorSchemeDefaults {
         accent: Color = Color(0xFF0088FF),
         destructive: Color = Color(0xFFFF3B30),
         success: Color = Color(0xFF34C759),
-        glassSurface: Color = Color.White.copy(alpha = 0.72f),
+        glassSurface: Color = Color.White.copy(alpha = 0.28f),
         glassClearSurface: Color = Color.White.copy(alpha = 0.10f),
         glassProminentSurface: Color = accent.copy(alpha = 0.96f),
         glassSolidFallback: Color = Color(0xFFF2F2F7).copy(alpha = 0.98f),
-        glassBorder: Color = Color.Black.copy(alpha = 0.06f),
+        glassBorder: Color = Color.White.copy(alpha = 0.24f),
         glassHighlight: Color = Color.White.copy(alpha = 0.82f),
         onGlass: Color = Color.Black.copy(alpha = 0.90f),
         onGlassSecondary: Color = Color.Black.copy(alpha = 0.72f),
@@ -105,7 +140,7 @@ object LiquidColorSchemeDefaults {
         glassClearSurface: Color = Color.White.copy(alpha = 0.08f),
         glassProminentSurface: Color = accent.copy(alpha = 0.96f),
         glassSolidFallback: Color = Color(0xFF1C1C1E).copy(alpha = 0.98f),
-        glassBorder: Color = Color.White.copy(alpha = 0.24f),
+        glassBorder: Color = Color.White.copy(alpha = 0.14f),
         glassHighlight: Color = Color.White.copy(alpha = 0.56f),
         onGlass: Color = Color.White.copy(alpha = 0.96f),
         onGlassSecondary: Color = Color(0xFFEBEBF5).copy(alpha = 0.76f),
@@ -136,6 +171,22 @@ object LiquidColorSchemeDefaults {
 val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
 val LocalLiquidAccessibility = staticCompositionLocalOf { LiquidAccessibility() }
 val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+val LocalLiquidControlSize = staticCompositionLocalOf { LiquidControlSize.Regular }
+val LocalLiquidSensoryFeedback = staticCompositionLocalOf<(LiquidSensoryFeedback) -> Unit> { {} }
+val LocalLiquidFontFamily = staticCompositionLocalOf<FontFamily> { FontFamily.SansSerif }
+val LocalLiquidGlassOpticsOverride = compositionLocalOf<LiquidGlassOptics?> { null }
+
+/**
+ * Loads the bundled Apple SF-matched geometric sans-serif typeface (Regular / Medium / SemiBold / Bold)
+ * used by default across all Opalus Liquid Glass controls.
+ */
+@Composable
+fun rememberLiquidAppleFontFamily(): FontFamily = FontFamily(
+    Font(Res.font.sf_ui_regular, FontWeight.Normal),
+    Font(Res.font.sf_ui_medium, FontWeight.Medium),
+    Font(Res.font.sf_ui_semibold, FontWeight.SemiBold),
+    Font(Res.font.sf_ui_bold, FontWeight.Bold)
+)
 
 /**
  * Convenience accessors for the current [LiquidTheme] CompositionLocals.
@@ -156,6 +207,16 @@ object LiquidTheme {
         @ReadOnlyComposable
         get() = LocalLiquidBackdrop.current
 
+    val controlSize: LiquidControlSize
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalLiquidControlSize.current
+
+    val fontFamily: FontFamily
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalLiquidFontFamily.current
+
     val isDark: Boolean
         @Composable
         @ReadOnlyComposable
@@ -163,7 +224,8 @@ object LiquidTheme {
 }
 
 /**
- * Provides Liquid Glass color tokens, accessibility flags, and an optional shared [Backdrop]
+ * Provides Liquid Glass color tokens, accessibility flags, control size, sensory feedback hook,
+ * Apple SF-matched typography, optional global glass optics override, and a shared [Backdrop]
  * to all descendant Opalus Liquid components.
  */
 @Composable
@@ -171,14 +233,30 @@ fun LiquidTheme(
     isDark: Boolean = isSystemInDarkTheme(),
     colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
     accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalLiquidSensoryFeedback.current,
     backdrop: Backdrop? = null,
     content: @Composable () -> Unit
 ) {
     val resolvedBackdrop = backdrop ?: LocalLiquidBackdrop.current
+    val resolvedFont = fontFamily ?: rememberLiquidAppleFontFamily()
     CompositionLocalProvider(
         LocalLiquidColorScheme provides colorScheme,
         LocalLiquidAccessibility provides accessibility,
-        LocalLiquidBackdrop provides resolvedBackdrop,
-        content = content
-    )
+        LocalLiquidControlSize provides controlSize,
+        LocalLiquidFontFamily provides resolvedFont,
+        LocalLiquidGlassOpticsOverride provides glassOpticsOverride,
+        LocalLiquidSensoryFeedback provides onSensoryFeedback,
+        LocalLiquidBackdrop provides resolvedBackdrop
+    ) {
+        ProvideTextStyle(
+            value = LocalTextStyle.current.copy(
+                fontFamily = resolvedFont,
+                letterSpacing = (-0.2).sp
+            ),
+            content = content
+        )
+    }
 }

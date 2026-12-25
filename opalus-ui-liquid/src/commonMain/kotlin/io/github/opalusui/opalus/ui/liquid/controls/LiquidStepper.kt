@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -36,13 +37,16 @@ import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.math.hypot
 
 @Immutable
 data class LiquidStepperColors(
@@ -69,10 +73,12 @@ data class LiquidStepperPhysics(
     val fastRepeatIntervalMs: Long = 65L,
     val fastRepeatThreshold: Int = 8,
     val buttonPhysics: LiquidButtonPhysics = LiquidButtonPhysics(
-        pressedScale = 0.90f,
-        pressDampingRatio = 0.55f,
-        pressStiffness = 700f,
-        highlightSheenAlpha = 0.24f
+        pressedScale = 1.032f,
+        pressDampingRatio = 0.48f,
+        pressStiffness = 620f,
+        highlightSheenAlpha = 0.30f,
+        maxPullOffsetDp = 1.0f,
+        maxStretchRatio = 0.035f
     )
 )
 
@@ -139,6 +145,9 @@ fun LiquidStepper(
     wraps: Boolean = false,
     autoRepeat: Boolean = true,
     enabled: Boolean = true,
+    onIncrement: (() -> Unit)? = null,
+    onDecrement: (() -> Unit)? = null,
+    onEditingChanged: ((Boolean) -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     shape: Shape = Capsule(),
     colors: LiquidStepperColors = LiquidStepperDefaults.colors(),
@@ -148,12 +157,16 @@ fun LiquidStepper(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
+    val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val scope = rememberCoroutineScope()
     val currentValue by rememberUpdatedState(value)
     val currentRange by rememberUpdatedState(valueRange)
     val currentStep by rememberUpdatedState(step)
     val currentWraps by rememberUpdatedState(wraps)
     val currentOnValueChange by rememberUpdatedState(onValueChange)
+    val currentOnIncrement by rememberUpdatedState(onIncrement)
+    val currentOnDecrement by rememberUpdatedState(onDecrement)
+    val currentOnEditingChanged by rememberUpdatedState(onEditingChanged)
 
     val canDecrement = enabled && (wraps || value > valueRange.first)
     val canIncrement = enabled && (wraps || value < valueRange.last)
@@ -166,15 +179,27 @@ fun LiquidStepper(
             wraps = currentWraps
         )
         if (next != currentValue) {
+            sensoryFeedback(if (delta > 0) LiquidSensoryFeedback.Increase else LiquidSensoryFeedback.Decrease)
             currentOnValueChange(next)
+            if (delta > 0) currentOnIncrement?.invoke() else currentOnDecrement?.invoke()
+        } else {
+            sensoryFeedback(LiquidSensoryFeedback.Warning)
         }
     }
+
+    val outerPressState = rememberLiquidPressState()
+    val outerPhysics = physics.buttonPhysics.copy(
+        pressedScale = 1.025f,
+        maxPullOffsetDp = 1.0f,
+        maxStretchRatio = 0.022f
+    )
 
     LiquidGlassSurface(
         modifier = modifier
             .width(dimensions.width)
             .height(dimensions.height)
-            .alpha(if (enabled) 1f else 0.45f),
+            .alpha(if (enabled) 1f else 0.45f)
+            .liquidPressTracker(pressState = outerPressState, enabled = enabled, physics = outerPhysics),
         backdrop = backdrop,
         shape = shape,
         style = LiquidGlassDefaults.regular(
@@ -185,10 +210,17 @@ fun LiquidStepper(
             borderColor = colors.borderColor
         ),
         contentColor = colors.contentColor,
-        accessibility = accessibility
+        accessibility = accessibility,
+        scaleObserver = {
+            outerPressState.progress
+            outerPressState.pullXAnim.value
+            outerPressState.pullYAnim.value
+        }
     ) {
         Row(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(3.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             StepperHalfButton(
@@ -201,6 +233,7 @@ fun LiquidStepper(
                 strokeWidth = dimensions.iconStrokeWidth,
                 isPlus = false,
                 onStep = { applyDelta(-currentStep) },
+                onEditingChanged = { currentOnEditingChanged?.invoke(it) },
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
@@ -224,6 +257,7 @@ fun LiquidStepper(
                 strokeWidth = dimensions.iconStrokeWidth,
                 isPlus = true,
                 onStep = { applyDelta(currentStep) },
+                onEditingChanged = { currentOnEditingChanged?.invoke(it) },
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
@@ -244,10 +278,12 @@ private fun StepperHalfButton(
     strokeWidth: Dp,
     isPlus: Boolean,
     onStep: () -> Unit,
+    onEditingChanged: (Boolean) -> Unit,
     scope: kotlinx.coroutines.CoroutineScope,
     modifier: Modifier = Modifier
 ) {
     val currentOnStep by rememberUpdatedState(onStep)
+    val currentOnEditingChanged by rememberUpdatedState(onEditingChanged)
 
     Box(
         modifier = modifier
@@ -265,16 +301,22 @@ private fun StepperHalfButton(
             }
             .pointerInput(enabled, autoRepeat, physics) {
                 if (!enabled) return@pointerInput
+                val dragCancelThresholdPx = 12.dp.toPx()
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     down.consume()
-                    currentOnStep()
+                    currentOnEditingChanged(true)
+                    val downPos = down.position
+                    var pointerValid = true
+                    var steppedByRepeat = false
+                    var releasedCleanly = false
 
                     val repeatJob = if (autoRepeat) {
                         scope.launch {
                             delay(physics.initialRepeatDelayMs)
                             var count = 0
-                            while (isActive) {
+                            while (isActive && pointerValid) {
+                                steppedByRepeat = true
                                 currentOnStep()
                                 count++
                                 val interval = if (count >= physics.fastRepeatThreshold) {
@@ -293,11 +335,32 @@ private fun StepperHalfButton(
                         while (true) {
                             val event = awaitPointerEvent()
                             val change = event.changes.firstOrNull { it.id == down.id }
-                            if (change == null || !change.pressed) break
+                            if (change == null) {
+                                pointerValid = false
+                                break
+                            }
+                            val movedDist = hypot(
+                                (change.position.x - downPos.x).toDouble(),
+                                (change.position.y - downPos.y).toDouble()
+                            ).toFloat()
+                            val inside = change.position.x in 0f..size.width.toFloat() &&
+                                change.position.y in 0f..size.height.toFloat()
+                            if (!inside || movedDist > dragCancelThresholdPx) {
+                                pointerValid = false
+                            }
+                            if (!change.pressed) {
+                                change.consume()
+                                releasedCleanly = true
+                                break
+                            }
                             change.consume()
                         }
                     } finally {
                         repeatJob?.cancel()
+                        if (releasedCleanly && pointerValid && !steppedByRepeat) {
+                            currentOnStep()
+                        }
+                        currentOnEditingChanged(false)
                     }
                 }
             },

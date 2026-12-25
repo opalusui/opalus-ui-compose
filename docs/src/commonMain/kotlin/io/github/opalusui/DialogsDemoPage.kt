@@ -38,6 +38,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
+import io.github.opalusui.i18n.DocsLanguage
+import io.github.opalusui.i18n.LocalDocsLanguage
+import io.github.opalusui.i18n.l10n
+import io.github.opalusui.i18n.pick
 import io.github.opalusui.opalus.ui.material3.dialog.ConfirmDialogOptions
 import io.github.opalusui.opalus.ui.material3.dialog.ConfirmDialogType
 import io.github.opalusui.opalus.ui.material3.dialog.DialogAction
@@ -62,7 +66,14 @@ private enum class DeploymentTier {
 fun DialogsDemoPage() {
     val controller = useSurface()
     val scope = rememberCoroutineScope()
-    var latestAction by remember { mutableStateOf("Ready. Trigger any dialog below.") }
+    val lang = LocalDocsLanguage.current
+    val readyText = l10n(
+        en = "Ready. Trigger any dialog below.",
+        zh = "就绪。点击下方任意按钮触发异步弹窗。",
+        ja = "準備完了。下のボタンからダイアログを起動してください。",
+        ko = "준비됨. 아래 버튼을 눌러 다이얼로그를 실행하세요."
+    )
+    var latestAction by remember(readyText) { mutableStateOf(readyText) }
     val history = remember { mutableStateListOf<String>() }
 
     fun logResult(msg: String) {
@@ -84,8 +95,18 @@ fun DialogsDemoPage() {
         ) {
         // Section Header
         M3SectionHeader(
-            title = "Async Dialog & Surface System",
-            subtitle = "Suspend-driven dialog architecture for Compose Multiplatform. Directly invoke alerts, confirms, and custom slots from any coroutine without manual state lifting.",
+            title = l10n(
+                en = "Async Dialog & Surface System",
+                zh = "M3 异步弹窗与 SurfaceHost 系统",
+                ja = "非同期ダイアログ & Surface システム",
+                ko = "비동기 다이얼로그 & Surface 시스템"
+            ),
+            subtitle = l10n(
+                en = "Suspend-driven dialog architecture for Compose Multiplatform. Directly invoke alerts, confirms, and custom slots from any coroutine without manual state lifting.",
+                zh = "基于挂起协程驱动的 Compose Multiplatform 弹窗架构。无需手动状态提升，在任意协程中直接唤起提示框、确认框与自定义插槽弹窗。",
+                ja = "Compose Multiplatform 向けのサスペンド駆動ダイアログ基盤。状態リフト不要で任意のコルーチンから直接呼び出せます。",
+                ko = "Compose Multiplatform용 코루틴 기반 다이얼로그 아키텍처. 상태 끌어올리기 없이 임의의 코루틴에서 직접 호출합니다."
+            ),
             badge = "opalus-ui-core"
         )
 
@@ -104,14 +125,14 @@ fun DialogsDemoPage() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "COROUTINE RETURN INSPECTOR",
+                        text = l10n("COROUTINE RETURN INSPECTOR", "协程返回值监视器", "コルーチン戻り値インスペクター", "코루틴 반환값 인스펙터"),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                         letterSpacing = 1.sp
                     )
                     Text(
-                        text = "LIVE STATE",
+                        text = l10n("LIVE STATE", "实时状态", "ライブ状態", "실시간 상태"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -135,7 +156,7 @@ fun DialogsDemoPage() {
                 if (history.size > 1) {
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "Recent executions:",
+                        text = l10n("Recent executions:", "最近执行记录:", "最近の実行履歴:", "최근 실행 기록:"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -160,18 +181,28 @@ fun DialogsDemoPage() {
         ) {
             Column(modifier = Modifier.padding(24.dp)) {
                 Text(
-                    text = "Interactive Triggers",
+                    text = l10n("Interactive Triggers", "交互触发演示", "インタラクティブデモ", "인터랙티브 트리거"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Each button suspends in a coroutine, opens the modal overlay, and directly receives the user's interaction result upon dismissal.",
+                    text = l10n(
+                        en = "Each button suspends in a coroutine, opens the modal overlay, and directly receives the user's interaction result upon dismissal.",
+                        zh = "每个按钮都在协程中挂起并打开模态弹窗，关闭后直接将用户的选择结果返回给调用处。",
+                        ja = "各ボタンはコルーチン内で一時停止してモーダルを開き、閉じると操作結果を直接受け取ります。",
+                        ko = "각 버튼은 코루틴을 일시 중단하고 모달을 열며, 닫힐 때 사용자의 선택 결과를 직접 반환합니다."
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(modifier = Modifier.height(20.dp))
+
+                val alertBtnLabel = l10n("Alert Dialog", "提示弹窗", "アラート", "알림 다이얼로그")
+                val dangerBtnLabel = l10n("Dangerous Confirm", "危险操作确认", "危険な確認", "위험 작업 확인")
+                val safeBtnLabel = l10n("Safe Confirm", "普通确认弹窗", "通常確認", "일반 확인")
+                val customBtnLabel = l10n("Custom Slot Dialog", "自定义插槽弹窗", "カスタムスロット", "커스텀 슬롯 다이얼로그")
 
                 DisableSelection {
                     if (isMobile) {
@@ -185,14 +216,14 @@ fun DialogsDemoPage() {
                                     scope.launch {
                                         val res = controller.dialogs.alert(
                                             title = "System Notification",
-                                            message = "Build artifact 'opalus-ui-liquid:0.2.10' compiled with Compose Multiplatform 1.12.1.",
+                                            message = "Build artifact 'opalus-ui-liquid:0.3.0' compiled with Compose Multiplatform 1.12.1.",
                                             okText = "Acknowledge"
                                         )
                                         logResult("Alert finished: user acknowledged ($res)")
                                     }
                                 }
                             ) {
-                                Text("Alert Dialog")
+                                Text(alertBtnLabel)
                             }
 
                             Button(
@@ -217,7 +248,7 @@ fun DialogsDemoPage() {
                                     }
                                 }
                             ) {
-                                Text("Dangerous Confirm")
+                                Text(dangerBtnLabel)
                             }
 
                             Button(
@@ -235,7 +266,7 @@ fun DialogsDemoPage() {
                                     }
                                 }
                             ) {
-                                Text("Safe Confirm")
+                                Text(safeBtnLabel)
                             }
 
                             OutlinedButton(
@@ -247,7 +278,7 @@ fun DialogsDemoPage() {
                                     }
                                 }
                             ) {
-                                Text("Custom Slot Dialog")
+                                Text(customBtnLabel)
                             }
                         }
                     } else {
@@ -261,14 +292,14 @@ fun DialogsDemoPage() {
                                     scope.launch {
                                         val res = controller.dialogs.alert(
                                             title = "System Notification",
-                                            message = "Build artifact 'opalus-ui-liquid:0.2.10' compiled with Compose Multiplatform 1.12.1.",
+                                            message = "Build artifact 'opalus-ui-liquid:0.3.0' compiled with Compose Multiplatform 1.12.1.",
                                             okText = "Acknowledge"
                                         )
                                         logResult("Alert finished: user acknowledged ($res)")
                                     }
                                 }
                             ) {
-                                Text("Alert Dialog")
+                                Text(alertBtnLabel)
                             }
 
                             Button(
@@ -293,7 +324,7 @@ fun DialogsDemoPage() {
                                     }
                                 }
                             ) {
-                                Text("Dangerous Confirm")
+                                Text(dangerBtnLabel)
                             }
 
                             Button(
@@ -311,7 +342,7 @@ fun DialogsDemoPage() {
                                     }
                                 }
                             ) {
-                                Text("Safe Confirm")
+                                Text(safeBtnLabel)
                             }
 
                             OutlinedButton(
@@ -323,7 +354,7 @@ fun DialogsDemoPage() {
                                     }
                                 }
                             ) {
-                                Text("Custom Slot Dialog")
+                                Text(customBtnLabel)
                             }
                         }
                     }
@@ -333,9 +364,19 @@ fun DialogsDemoPage() {
 
         // Section: Exhaustive Class-by-Class API Documentation
         M3SectionHeader(
-            title = "Class & Component API Reference",
-            subtitle = "Detailed documentation for every class, extension function, option class, and slot composable in opalus-ui-core.",
-            badge = "Async Dialog System"
+            title = l10n(
+                en = "Class & Component API Reference",
+                zh = "类与组件 API 参考文档",
+                ja = "クラス＆コンポーネント API リファレンス",
+                ko = "클래스 및 컴포넌트 API 레퍼런스"
+            ),
+            subtitle = l10n(
+                en = "Detailed documentation for every class, extension function, option class, and slot composable in opalus-ui-core.",
+                zh = "opalus-ui-core 中每个核心类、扩展挂起函数、配置类与插槽组件的完整参数说明。",
+                ja = "opalus-ui-core の全クラス・拡張関数・オプション・スロットコンポーネントの詳細リファレンス。",
+                ko = "opalus-ui-core의 모든 클래스, 확장 함수, 옵션 클래스 및 슬롯 컴포저블에 대한 상세 문서."
+            ),
+            badge = l10n("Async Dialog System", "异步弹窗系统", "非同期ダイアログ", "비동기 다이얼로그")
         )
 
         // 1. SurfaceHost

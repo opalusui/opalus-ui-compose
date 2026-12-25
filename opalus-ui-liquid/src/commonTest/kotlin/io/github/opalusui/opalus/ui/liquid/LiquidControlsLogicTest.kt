@@ -3,6 +3,8 @@ package io.github.opalusui.opalus.ui.liquid
 import io.github.opalusui.opalus.ui.liquid.controls.computeSliderOverhang
 import io.github.opalusui.opalus.ui.liquid.controls.computeSteppedIntValue
 import io.github.opalusui.opalus.ui.liquid.controls.computeToggleFraction
+import io.github.opalusui.opalus.ui.liquid.controls.formatBadgeCount
+import io.github.opalusui.opalus.ui.liquid.controls.normalizeProgress
 import io.github.opalusui.opalus.ui.liquid.controls.sliderFractionToValue
 import io.github.opalusui.opalus.ui.liquid.controls.sliderValueToFraction
 import io.github.opalusui.opalus.ui.liquid.controls.snapSliderFraction
@@ -57,5 +59,20 @@ class LiquidControlsLogicTest {
 
         assertEquals(Int.MAX_VALUE, computeSteppedIntValue(current = Int.MAX_VALUE, delta = 1, range = Int.MIN_VALUE..Int.MAX_VALUE, wraps = false))
         assertEquals(Int.MIN_VALUE, computeSteppedIntValue(current = Int.MIN_VALUE, delta = -1, range = Int.MIN_VALUE..Int.MAX_VALUE, wraps = false))
+    }
+
+    @Test
+    fun badgeFormattingAndProgressNormalizationWorkCorrectly() {
+        assertEquals("", formatBadgeCount(0))
+        assertEquals("", formatBadgeCount(-5))
+        assertEquals("7", formatBadgeCount(7))
+        assertEquals("99", formatBadgeCount(99))
+        assertEquals("99+", formatBadgeCount(128))
+        assertEquals("9+", formatBadgeCount(12, maxCount = 9))
+
+        assertEquals(null, normalizeProgress(null))
+        assertEquals(0f, normalizeProgress(-0.3f)!!, 0.0001f)
+        assertEquals(0.45f, normalizeProgress(0.45f)!!, 0.0001f)
+        assertEquals(1f, normalizeProgress(1.8f)!!, 0.0001f)
     }
 }

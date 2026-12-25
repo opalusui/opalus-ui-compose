@@ -1,5 +1,5 @@
 group = "io.github.opalusui"
-version = "0.2.10"
+version = "0.3.0"
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
@@ -61,6 +61,11 @@ kotlin {
             kotlin.srcDir("src/skikoMain/kotlin")
         }
     }
+}
+
+compose.resources {
+    publicResClass = false
+    packageOfResClass = "io.github.opalusui.opalus.ui.liquid.resources"
 }
 
 android {
