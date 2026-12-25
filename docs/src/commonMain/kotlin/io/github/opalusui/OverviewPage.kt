@@ -38,7 +38,8 @@ import androidx.compose.ui.unit.sp
 fun OverviewPage(
     onNavigateToLiquid: () -> Unit,
     onNavigateToMetaball: () -> Unit,
-    onNavigateToDialogs: () -> Unit
+    onNavigateToDialogs: () -> Unit,
+    onNavigateToControls: () -> Unit = {}
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isMobile = maxWidth < 768.dp
@@ -91,11 +92,22 @@ fun OverviewPage(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Button(
-                                onClick = onNavigateToLiquid,
+                                onClick = onNavigateToControls,
                                 modifier = Modifier.fillMaxWidth(),
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                             ) {
-                                Text("Explore LiquidTabBar")
+                                Text("Explore Liquid Controls (Phase 0–1)")
+                            }
+
+                            Button(
+                                onClick = onNavigateToLiquid,
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                            ) {
+                                Text(
+                                    text = "Explore LiquidTabBar",
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
                             }
 
                             Button(
@@ -123,10 +135,20 @@ fun OverviewPage(
                     } else {
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Button(
-                                onClick = onNavigateToLiquid,
+                                onClick = onNavigateToControls,
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                             ) {
-                                Text("Explore LiquidTabBar")
+                                Text("Explore Liquid Controls")
+                            }
+
+                            Button(
+                                onClick = onNavigateToLiquid,
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                            ) {
+                                Text(
+                                    text = "Explore LiquidTabBar",
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
                             }
 
                             Button(
