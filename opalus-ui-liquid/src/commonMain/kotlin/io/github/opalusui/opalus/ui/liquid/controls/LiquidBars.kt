@@ -71,7 +71,8 @@ fun LiquidNavigationBar(
             shape = RoundedRectangle(26.dp),
             style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark, interactive = false),
             contentColor = scheme.onGlass,
-            accessibility = accessibility
+            accessibility = accessibility,
+            isolateBackdrop = true
         ) {
             Box(
                 modifier = Modifier
@@ -175,7 +176,8 @@ fun LiquidFloatingToolbar(
         shape = Capsule(),
         style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
         contentColor = scheme.onGlass,
-        accessibility = accessibility
+        accessibility = accessibility,
+        isolateBackdrop = true
     ) {
         Row(
             modifier = Modifier.padding(4.dp),
@@ -195,8 +197,7 @@ fun LiquidFloatingToolbar(
                         style = style,
                         size = LiquidButtonSize.Small,
                         role = role,
-                        tint = if (item.prominent) tint else Color.Unspecified,
-                        backdrop = backdrop
+                        tint = if (item.prominent) tint else Color.Unspecified
                     ) {
                         Text(
                             text = item.label,

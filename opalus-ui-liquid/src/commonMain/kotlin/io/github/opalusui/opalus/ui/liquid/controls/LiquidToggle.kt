@@ -95,15 +95,15 @@ data class LiquidToggleDimensions(
     val height: Dp = 28.dp,
     val thumbPadding: Dp = 2.dp,
     val thumbIdleWidth: Dp = 38.dp,
-    val thumbActiveWidthScale: Float = 1.16f,
-    val thumbActiveHeightScale: Float = 1.46f
+    val thumbActiveWidthScale: Float = 1.18f,
+    val thumbActiveHeightScale: Float = 1.62f
 )
 
 @Immutable
 data class LiquidToggleOptics(
     val refractionHeightMin: Dp = 3.dp,
-    val refractionHeightMax: Dp = 6.dp,
-    val refractionAmount: Dp = 3.2.dp,
+    val refractionHeightMax: Dp = 9.dp,
+    val refractionAmount: Dp = 4.2.dp,
     val highlightAlpha: Float = 0.58f,
     val shadowRadius: Dp = 4.5.dp,
     val shadowOffsetY: Dp = 1.5.dp,
@@ -141,7 +141,7 @@ object LiquidToggleDefaults {
         uncheckedTrackColor: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f),
         trackBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f),
         thumbColor: Color = LocalLiquidColorScheme.current.controlThumb,
-        thumbActiveTint: Color = Color.White.copy(alpha = 0.10f),
+        thumbActiveTint: Color = Color.White.copy(alpha = 0.02f),
         thumbBorderColor: Color = Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)
     ): LiquidToggleColors = LiquidToggleColors(
         checkedTrackColor = checkedTrackColor,
@@ -157,8 +157,8 @@ object LiquidToggleDefaults {
         height: Dp = 28.dp,
         thumbPadding: Dp = 2.dp,
         thumbIdleWidth: Dp = 38.dp,
-        thumbActiveWidthScale: Float = 1.16f,
-        thumbActiveHeightScale: Float = 1.46f
+        thumbActiveWidthScale: Float = 1.18f,
+        thumbActiveHeightScale: Float = 1.62f
     ): LiquidToggleDimensions = LiquidToggleDimensions(
         width = width,
         height = height,
@@ -569,13 +569,13 @@ fun LiquidToggle(
                             },
                             onDrawSurface = {
                                 val p = pressAnim.value.coerceIn(0f, 1f)
-                                drawRect(color = colors.thumbColor, alpha = (1f - p * 0.94f).coerceIn(0f, 1f))
+                                drawRect(color = colors.thumbColor, alpha = (1f - p).coerceIn(0f, 1f))
                                 drawRect(color = colors.thumbActiveTint, alpha = p)
                                 if (p > 0.01f) {
                                     drawRect(
                                         brush = Brush.verticalGradient(
-                                            0.0f to Color.White.copy(alpha = 0.30f * p),
-                                            0.45f to Color.Transparent,
+                                            0.0f to Color.White.copy(alpha = 0.18f * p),
+                                            0.22f to Color.Transparent,
                                             startY = 0f,
                                             endY = size.height
                                         )

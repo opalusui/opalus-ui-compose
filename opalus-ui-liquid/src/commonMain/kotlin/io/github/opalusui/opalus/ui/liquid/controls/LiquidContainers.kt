@@ -28,8 +28,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
@@ -72,14 +76,17 @@ fun LiquidList(
     header: String? = null,
     footer: String? = null,
     surfaceStyle: LiquidGlassStyle = LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark),
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    shape: Shape = RoundedRectangle(22.dp),
+    dividerHorizontalPadding: Dp = 18.dp,
+    centerRows: Boolean = false,
+    innerHeader: (@Composable () -> Unit)? = null
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
-    val rowShape = RoundedCornerShape(16.dp)
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -98,17 +105,29 @@ fun LiquidList(
         LiquidGlassSurface(
             modifier = Modifier.fillMaxWidth(),
             backdrop = backdrop,
-            shape = RoundedRectangle(22.dp),
+            shape = shape,
             style = surfaceStyle,
             contentColor = scheme.onGlass,
-            accessibility = accessibility
+            accessibility = accessibility,
+            isolateBackdrop = true
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(6.dp),
-                verticalArrangement = Arrangement.spacedBy(1.dp)
+                    .clip(shape)
             ) {
+                if (innerHeader != null) {
+                    innerHeader()
+                    if (rows.isNotEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = dividerHorizontalPadding)
+                                .height(0.6.dp)
+                                .background(dividerColor)
+                        )
+                    }
+                }
                 rows.forEachIndexed { index, row ->
                     val titleColor = when {
                         !row.enabled -> scheme.onGlassSecondary.copy(alpha = 0.40f)
@@ -120,29 +139,35 @@ fun LiquidList(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(rowShape)
                             .then(
                                 if (clickable) {
                                     Modifier
                                         .liquidInteractivePress(
                                             enabled = true,
                                             physics = LiquidButtonDefaults.physics(),
-                                            shape = rowShape
+                                            shape = RectangleShape
                                         )
                                         .clickable(
                                             interactionSource = remember { MutableInteractionSource() },
                                             indication = null
                                         ) {
-                                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                            sensoryFeedback(
+                                                if (row.destructive) LiquidSensoryFeedback.Warning
+                                                else LiquidSensoryFeedback.Selection
+                                            )
                                             rowClick.invoke()
                                         }
                                 } else {
                                     Modifier
                                 }
                             )
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                            .padding(horizontal = 18.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        horizontalArrangement = if (centerRows) {
+                            Arrangement.Center
+                        } else {
+                            Arrangement.spacedBy(12.dp)
+                        }
                     ) {
                         if (row.leading != null) {
                             Box(contentAlignment = Alignment.Center) {
@@ -150,19 +175,29 @@ fun LiquidList(
                             }
                         }
 
-                        Column(modifier = Modifier.weight(1f)) {
+                        if (centerRows) {
                             Text(
                                 text = row.title,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = titleColor
+                                fontSize = 15.sp,
+                                fontWeight = if (row.destructive) FontWeight.SemiBold else FontWeight.Medium,
+                                color = titleColor,
+                                textAlign = TextAlign.Center
                             )
-                            if (row.subtitle != null) {
+                        } else {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = row.subtitle,
-                                    fontSize = 12.sp,
-                                    color = scheme.onGlassSecondary.copy(alpha = 0.76f)
+                                    text = row.title,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = titleColor
                                 )
+                                if (row.subtitle != null) {
+                                    Text(
+                                        text = row.subtitle,
+                                        fontSize = 12.sp,
+                                        color = scheme.onGlassSecondary.copy(alpha = 0.76f)
+                                    )
+                                }
                             }
                         }
 
@@ -194,7 +229,7 @@ fun LiquidList(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 12.dp)
+                                .padding(horizontal = dividerHorizontalPadding)
                                 .height(0.6.dp)
                                 .background(dividerColor)
                         )
@@ -248,7 +283,8 @@ fun LiquidDisclosureGroup(
         shape = RoundedRectangle(20.dp),
         style = surfaceStyle,
         contentColor = scheme.onGlass,
-        accessibility = accessibility
+        accessibility = accessibility,
+        isolateBackdrop = true
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Row(

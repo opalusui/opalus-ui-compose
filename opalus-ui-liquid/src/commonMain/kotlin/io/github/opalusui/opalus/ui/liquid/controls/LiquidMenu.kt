@@ -357,7 +357,8 @@ fun LiquidMenu(
         style = glassStyle,
         contentColor = scheme.onGlass,
         accessibility = accessibility,
-        contentAlignment = Alignment.TopStart
+        contentAlignment = Alignment.TopStart,
+        isolateBackdrop = true
     ) {
         // Clip ONLY inner content during the morph so the outer LiquidGlassSurface drop shadow is NEVER clipped!
         Box(
@@ -586,7 +587,8 @@ fun LiquidMenu(
             style = elevatedStyle,
             contentColor = scheme.onGlass,
             accessibility = accessibility,
-            contentAlignment = Alignment.TopStart
+            contentAlignment = Alignment.TopStart,
+            isolateBackdrop = true
         ) {
             LiquidMenuPanelContent(
                 rootHeader = header,

@@ -104,9 +104,9 @@ data class LiquidSliderDimensions(
 
 @Immutable
 data class LiquidSliderOptics(
-    val refractionHeightMin: Dp = 3.dp,
-    val refractionHeightMax: Dp = 6.5.dp,
-    val refractionAmount: Dp = 3.8.dp,
+    val refractionHeightMin: Dp = 5.dp,
+    val refractionHeightMax: Dp = 12.5.dp,
+    val refractionAmount: Dp = 9.5.dp,
     val highlightAlpha: Float = 0.58f,
     val shadowRadius: Dp = 5.dp,
     val shadowOffsetY: Dp = 1.5.dp,
@@ -142,7 +142,7 @@ object LiquidSliderDefaults {
         inactiveTrackColor: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.24f) else Color.White.copy(alpha = 0.28f),
         tickColor: Color = if (!isDark) Color.Black.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.35f),
         thumbColor: Color = if (!isDark) Color.White else Color(0xFFF2F4F7),
-        thumbActiveTint: Color = Color.White.copy(alpha = 0.10f),
+        thumbActiveTint: Color = Color.White.copy(alpha = 0.02f),
         thumbBorderColor: Color = Color.White.copy(alpha = if (!isDark) 0.85f else 0.50f)
     ): LiquidSliderColors = LiquidSliderColors(
         activeTrackColor = activeTrackColor,
@@ -660,13 +660,13 @@ fun LiquidSlider(
                                 },
                                 onDrawSurface = {
                                     val p = pressAnim.value.coerceIn(0f, 1f)
-                                    drawRect(color = colors.thumbColor, alpha = (1f - p * 0.94f).coerceIn(0f, 1f))
+                                    drawRect(color = colors.thumbColor, alpha = (1f - p).coerceIn(0f, 1f))
                                     drawRect(color = colors.thumbActiveTint, alpha = p)
                                     if (p > 0.01f) {
                                         drawRect(
                                             brush = Brush.verticalGradient(
-                                                0.0f to Color.White.copy(alpha = 0.30f * p),
-                                                0.45f to Color.Transparent,
+                                                0.0f to Color.White.copy(alpha = 0.18f * p),
+                                                0.22f to Color.Transparent,
                                                 startY = 0f,
                                                 endY = size.height
                                             )

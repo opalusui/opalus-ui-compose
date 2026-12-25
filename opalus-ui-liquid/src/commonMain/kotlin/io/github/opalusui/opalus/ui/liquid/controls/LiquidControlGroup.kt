@@ -19,7 +19,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
@@ -39,9 +41,9 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 @Immutable
 data class LiquidControlGroupDimensions(
     val height: Dp = 44.dp,
-    val horizontalPadding: Dp = 3.dp,
+    val horizontalPadding: Dp = 0.dp,
     val itemHorizontalPadding: Dp = 14.dp,
-    val itemSpacing: Dp = 2.dp,
+    val itemSpacing: Dp = 0.dp,
     val dividerHeight: Dp = 20.dp,
     val dividerThickness: Dp = 0.6.dp
 )
@@ -49,9 +51,9 @@ data class LiquidControlGroupDimensions(
 object LiquidControlGroupDefaults {
     fun dimensions(
         height: Dp = 44.dp,
-        horizontalPadding: Dp = 3.dp,
+        horizontalPadding: Dp = 0.dp,
         itemHorizontalPadding: Dp = 14.dp,
-        itemSpacing: Dp = 2.dp,
+        itemSpacing: Dp = 0.dp,
         dividerHeight: Dp = 20.dp,
         dividerThickness: Dp = 0.6.dp
     ): LiquidControlGroupDimensions = LiquidControlGroupDimensions(
@@ -97,7 +99,7 @@ private class LiquidControlGroupScopeImpl(
             modifier = modifier
                 .fillMaxHeight()
                 .alpha(if (enabled) 1f else 0.4f)
-                .liquidInteractivePress(enabled = enabled, physics = physics, shape = Capsule())
+                .liquidInteractivePress(enabled = enabled, physics = physics, shape = RectangleShape)
                 .clickable(
                     enabled = enabled,
                     role = Role.Button,
@@ -173,6 +175,7 @@ fun LiquidControlGroup(
         contentColor = contentColor,
         accessibility = accessibility,
         contentAlignment = Alignment.Center,
+        isolateBackdrop = true,
         scaleObserver = {
             outerPressState.progress
             outerPressState.pullXAnim.value
@@ -182,7 +185,8 @@ fun LiquidControlGroup(
         Row(
             modifier = Modifier
                 .fillMaxHeight()
-                .padding(all = dimensions.horizontalPadding),
+                .clip(shape)
+                .padding(horizontal = dimensions.horizontalPadding),
             horizontalArrangement = Arrangement.spacedBy(dimensions.itemSpacing),
             verticalAlignment = Alignment.CenterVertically
         ) {

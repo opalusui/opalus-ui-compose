@@ -347,6 +347,7 @@ fun LiquidSearchBar(
                     contentColor = scheme.onGlass,
                     accessibility = accessibility,
                     contentAlignment = Alignment.CenterStart,
+                    isolateBackdrop = true,
                     scaleObserver = {
                         // Observe animation state so metaball host re-samples bounds every frame
                         if (clampedP < -1f) Unit

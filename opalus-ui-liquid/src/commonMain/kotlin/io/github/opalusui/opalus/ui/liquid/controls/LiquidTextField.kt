@@ -165,7 +165,8 @@ fun LiquidTextField(
             style = glassStyle,
             contentColor = scheme.onGlass,
             accessibility = accessibility,
-            contentAlignment = Alignment.CenterStart
+            contentAlignment = Alignment.CenterStart,
+            isolateBackdrop = true
         ) {
             Row(
                 modifier = Modifier

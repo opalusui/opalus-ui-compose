@@ -179,7 +179,8 @@ data class LiquidButtonPhysics(
     val releaseDampingRatio: Float = 0.36f,
     val releaseStiffness: Float = 260f,
     val maxPullOffsetDp: Float = 1.8f,
-    val maxStretchRatio: Float = 0.045f
+    val maxStretchRatio: Float = 0.045f,
+    val dragDeformationEnabled: Boolean = true
 )
 
 object LiquidButtonDefaults {
@@ -270,7 +271,8 @@ object LiquidButtonDefaults {
         releaseDampingRatio: Float = 0.36f,
         releaseStiffness: Float = 260f,
         maxPullOffsetDp: Float = 1.8f,
-        maxStretchRatio: Float = 0.045f
+        maxStretchRatio: Float = 0.045f,
+        dragDeformationEnabled: Boolean = true
     ): LiquidButtonPhysics = LiquidButtonPhysics(
         pressedScale = pressedScale,
         pressDampingRatio = pressDampingRatio,
@@ -279,7 +281,8 @@ object LiquidButtonDefaults {
         releaseDampingRatio = releaseDampingRatio,
         releaseStiffness = releaseStiffness,
         maxPullOffsetDp = maxPullOffsetDp,
-        maxStretchRatio = maxStretchRatio
+        maxStretchRatio = maxStretchRatio,
+        dragDeformationEnabled = dragDeformationEnabled
     )
 }
 
@@ -431,18 +434,24 @@ internal fun Modifier.liquidPressTracker(
         .graphicsLayer {
             val p = pressState.pressAnim.value.coerceIn(-0.15f, 1.35f)
             val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
-            val px = pressState.pullXAnim.value
-            val py = pressState.pullYAnim.value
+            val px = if (physics.dragDeformationEnabled) pressState.pullXAnim.value else 0f
+            val py = if (physics.dragDeformationEnabled) pressState.pullYAnim.value else 0f
             val hoverScale = 1f + 0.012f * h
             val baseScale = (1f + (physics.pressedScale - 1f) * p) * hoverScale
             val absX = abs(px)
             val absY = abs(py)
             // Volume-preserving liquid deformation along the pull axis
-            val stretchX = (absX * physics.maxStretchRatio) - (absY * physics.maxStretchRatio * 0.45f)
-            val stretchY = (absY * physics.maxStretchRatio) - (absX * physics.maxStretchRatio * 0.45f)
+            val stretchX = if (physics.dragDeformationEnabled) {
+                (absX * physics.maxStretchRatio) - (absY * physics.maxStretchRatio * 0.45f)
+            } else 0f
+            val stretchY = if (physics.dragDeformationEnabled) {
+                (absY * physics.maxStretchRatio) - (absX * physics.maxStretchRatio * 0.45f)
+            } else 0f
             scaleX = (baseScale * (1f + stretchX)).coerceAtLeast(0.85f)
             scaleY = (baseScale * (1f + stretchY)).coerceAtLeast(0.85f)
-            val maxPullPx = physics.maxPullOffsetDp * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
+            val maxPullPx = if (physics.dragDeformationEnabled) {
+                physics.maxPullOffsetDp * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
+            } else 0f
             translationX = px * maxPullPx
             translationY = py * maxPullPx
         }
@@ -507,21 +516,23 @@ internal fun Modifier.liquidPressTracker(
                                 )
                             }
                         } else {
-                            val dx = active.position.x - downPos.x
-                            val dy = active.position.y - downPos.y
-                            val normPullX = tanh((dx / pullScalePx).toDouble()).toFloat()
-                            val normPullY = tanh((dy / pullScalePx).toDouble()).toFloat()
-                            scope.launch {
-                                pressState.pullXAnim.animateTo(
-                                    normPullX,
-                                    spring(dampingRatio = 0.50f, stiffness = 230f, visibilityThreshold = 0.001f)
-                                )
-                            }
-                            scope.launch {
-                                pressState.pullYAnim.animateTo(
-                                    normPullY,
-                                    spring(dampingRatio = 0.50f, stiffness = 230f, visibilityThreshold = 0.001f)
-                                )
+                            if (physics.dragDeformationEnabled) {
+                                val dx = active.position.x - downPos.x
+                                val dy = active.position.y - downPos.y
+                                val normPullX = tanh((dx / pullScalePx).toDouble()).toFloat()
+                                val normPullY = tanh((dy / pullScalePx).toDouble()).toFloat()
+                                scope.launch {
+                                    pressState.pullXAnim.animateTo(
+                                        normPullX,
+                                        spring(dampingRatio = 0.50f, stiffness = 230f, visibilityThreshold = 0.001f)
+                                    )
+                                }
+                                scope.launch {
+                                    pressState.pullYAnim.animateTo(
+                                        normPullY,
+                                        spring(dampingRatio = 0.50f, stiffness = 230f, visibilityThreshold = 0.001f)
+                                    )
+                                }
                             }
                             // Caustic sheen trails finger with smooth liquid inertia
                             scope.launch {

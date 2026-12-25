@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
@@ -576,6 +578,7 @@ fun LiquidGlassSurface(
     contentAlignment: Alignment = Alignment.Center,
     scaleObserver: (() -> Unit)? = null,
     overlayModifier: Modifier = Modifier,
+    isolateBackdrop: Boolean = false,
     onMetaballManagedChanged: ((Boolean) -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
@@ -592,29 +595,68 @@ fun LiquidGlassSurface(
     } else {
         resolvedStyle
     }
+    val isSolidSurface = effectiveStyle.variant == LiquidGlassVariant.Solid || accessibility.reduceTransparency
+    val shouldIsolateBackdrop = !isMetaballManaged &&
+        effectiveStyle.variant != LiquidGlassVariant.Identity &&
+        (isSolidSurface || isolateBackdrop)
 
-    Box(
-        modifier = modifier
-            .liquidGlassMetaballBridge(
-                shape = shape,
-                scaleObserver = scaleObserver,
-                onConfigChanged = { cfg ->
-                    metaballConfigState.value = cfg
-                    onMetaballManagedChanged?.invoke(cfg?.enabled == true)
+    if (shouldIsolateBackdrop) {
+        val surfaceBackdrop = rememberLayerBackdrop()
+        Box(
+            modifier = modifier
+                .liquidGlassMetaballBridge(
+                    shape = shape,
+                    scaleObserver = scaleObserver,
+                    onConfigChanged = { cfg ->
+                        metaballConfigState.value = cfg
+                        onMetaballManagedChanged?.invoke(cfg?.enabled == true)
+                    }
+                )
+                .then(overlayModifier),
+            contentAlignment = contentAlignment
+        ) {
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .layerBackdrop(surfaceBackdrop)
+                    .liquidGlass(
+                        backdrop = backdrop,
+                        shape = shape,
+                        style = effectiveStyle,
+                        accessibility = accessibility,
+                        isMetaballManaged = false
+                    )
+            )
+            ProvideLiquidBackdrop(surfaceBackdrop) {
+                CompositionLocalProvider(LocalContentColor provides contentColor) {
+                    content()
                 }
-            )
-            .liquidGlass(
-                backdrop = backdrop,
-                shape = shape,
-                style = effectiveStyle,
-                accessibility = accessibility,
-                isMetaballManaged = isMetaballManaged
-            )
-            .then(overlayModifier),
-        contentAlignment = contentAlignment
-    ) {
-        CompositionLocalProvider(LocalContentColor provides contentColor) {
-            content()
+            }
+        }
+    } else {
+        Box(
+            modifier = modifier
+                .liquidGlassMetaballBridge(
+                    shape = shape,
+                    scaleObserver = scaleObserver,
+                    onConfigChanged = { cfg ->
+                        metaballConfigState.value = cfg
+                        onMetaballManagedChanged?.invoke(cfg?.enabled == true)
+                    }
+                )
+                .liquidGlass(
+                    backdrop = backdrop,
+                    shape = shape,
+                    style = effectiveStyle,
+                    accessibility = accessibility,
+                    isMetaballManaged = isMetaballManaged
+                )
+                .then(overlayModifier),
+            contentAlignment = contentAlignment
+        ) {
+            CompositionLocalProvider(LocalContentColor provides contentColor) {
+                content()
+            }
         }
     }
 }

@@ -20,8 +20,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
@@ -222,7 +224,7 @@ fun LiquidStepper(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(3.dp),
+                .clip(shape),
             verticalAlignment = Alignment.CenterVertically
         ) {
             StepperHalfButton(
@@ -290,7 +292,7 @@ private fun StepperHalfButton(
     Box(
         modifier = modifier
             .alpha(if (enabled) 1f else 0.32f)
-            .liquidInteractivePress(enabled = enabled, physics = physics.buttonPhysics, shape = Capsule())
+            .liquidInteractivePress(enabled = enabled, physics = physics.buttonPhysics, shape = RectangleShape)
             .semantics {
                 role = Role.Button
                 contentDescription = description

@@ -181,7 +181,8 @@ fun LiquidSheet(
             shape = RoundedRectangle(28.dp),
             style = sheetStyle,
             contentColor = scheme.onGlass,
-            accessibility = accessibility
+            accessibility = accessibility,
+            isolateBackdrop = true
         ) {
             Column(
                 modifier = Modifier
@@ -218,8 +219,7 @@ fun LiquidSheet(
                         LiquidButton(
                             onClick = onDismissRequest,
                             style = if (sheetStyle.variant == LiquidGlassVariant.Solid) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
-                            size = LiquidButtonSize.Small,
-                            backdrop = backdrop
+                            size = LiquidButtonSize.Small
                         ) {
                             Text("Done", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
@@ -314,7 +314,8 @@ fun LiquidAlert(
             shape = RoundedRectangle(28.dp),
             style = alertStyle,
             contentColor = scheme.onGlass,
-            accessibility = accessibility
+            accessibility = accessibility,
+            isolateBackdrop = true
         ) {
             Column(
                 modifier = Modifier
@@ -379,7 +380,6 @@ fun LiquidAlert(
                                 style = btnStyle,
                                 role = action.role,
                                 tint = actionTint,
-                                backdrop = backdrop,
                                 colors = if (!isProminent) {
                                     cancelButtonColors
                                 } else {
@@ -432,7 +432,6 @@ fun LiquidAlert(
                                 style = btnStyle,
                                 role = action.role,
                                 tint = actionTint,
-                                backdrop = backdrop,
                                 colors = if (!isProminent) {
                                     cancelButtonColors
                                 } else {
@@ -511,42 +510,46 @@ fun LiquidConfirmationDialog(
                 modifier = Modifier.widthIn(min = 260.dp, max = 330.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-            LiquidGlassSurface(
-                modifier = Modifier.fillMaxWidth(),
+            val dialogStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
+                isDark = isDark,
+                interactive = true,
+                surfaceColor = if (!isDark) Color.White.copy(alpha = 0.42f) else Color(0xFF1C1C1E).copy(alpha = 0.40f),
+                optics = LiquidGlassOptics(
+                    blurRadius = 20.dp,
+                    refractionHeight = 18.dp,
+                    refractionAmount = 20.dp,
+                    depthEffect = true,
+                    chromaticAberration = true,
+                    highlightAlpha = if (!isDark) 0.54f else 0.36f,
+                    shadowRadius = 26.dp,
+                    shadowOffsetY = 10.dp,
+                    shadowAlpha = if (!isDark) 0.15f else 0.36f,
+                    innerShadowRadius = 0.dp,
+                    innerShadowAlpha = 0f,
+                    borderWidth = 0.5.dp
+                )
+            )
+            LiquidList(
+                rows = actions.map { action ->
+                    LiquidListRow(
+                        title = action.title,
+                        destructive = action.role == LiquidButtonRole.Destructive,
+                        onClick = {
+                            action.onClick()
+                            onDismissRequest()
+                        }
+                    )
+                },
+                surfaceStyle = dialogStyle,
                 backdrop = backdrop,
                 shape = RoundedRectangle(24.dp),
-                style = surfaceStyle ?: LiquidGlassDefaults.regular(
-                    isDark = isDark,
-                    interactive = true,
-                    surfaceColor = if (!isDark) Color.White.copy(alpha = 0.42f) else Color(0xFF1C1C1E).copy(alpha = 0.40f),
-                    optics = LiquidGlassOptics(
-                        blurRadius = 20.dp,
-                        refractionHeight = 18.dp,
-                        refractionAmount = 20.dp,
-                        depthEffect = true,
-                        chromaticAberration = true,
-                        highlightAlpha = if (!isDark) 0.54f else 0.36f,
-                        shadowRadius = 26.dp,
-                        shadowOffsetY = 10.dp,
-                        shadowAlpha = if (!isDark) 0.15f else 0.36f,
-                        innerShadowRadius = 0.dp,
-                        innerShadowAlpha = 0f,
-                        borderWidth = 0.5.dp
-                    )
-                ),
-                contentColor = scheme.onGlass,
-                accessibility = accessibility
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+                dividerHorizontalPadding = 0.dp,
+                centerRows = true,
+                innerHeader = {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(3.dp)
                     ) {
@@ -566,52 +569,8 @@ fun LiquidConfirmationDialog(
                             )
                         }
                     }
-
-                    val rowShape = RoundedCornerShape(18.dp)
-                    actions.forEach { action ->
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(0.6.dp)
-                                .background(dividerColor)
-                        )
-                        val color = when (action.role) {
-                            LiquidButtonRole.Destructive -> scheme.destructive
-                            else -> scheme.onGlass
-                        }
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(rowShape)
-                                .liquidInteractivePress(
-                                    enabled = true,
-                                    physics = LiquidButtonDefaults.physics(),
-                                    shape = rowShape
-                                )
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = null
-                                ) {
-                                    sensoryFeedback(
-                                        if (action.role == LiquidButtonRole.Destructive) LiquidSensoryFeedback.Warning
-                                        else LiquidSensoryFeedback.Selection
-                                    )
-                                    action.onClick()
-                                    onDismissRequest()
-                                }
-                                .padding(vertical = 12.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = action.title,
-                                fontSize = 15.sp,
-                                fontWeight = if (action.role == LiquidButtonRole.Destructive) FontWeight.SemiBold else FontWeight.Medium,
-                                color = color
-                            )
-                        }
-                    }
                 }
-            }
+            )
 
             val isSolidOverlay = surfaceStyle?.variant == LiquidGlassVariant.Solid
             val cancelButtonColors = LiquidButtonDefaults.colors(
