@@ -98,7 +98,7 @@ enum class NavSection(val title: String) {
 enum class NavDestination(val title: String, val badge: String, val section: NavSection) {
     OVERVIEW("Overview", "Start", NavSection.GETTING_STARTED),
     CONTROLS("All Controls Playground", "Live", NavSection.GETTING_STARTED),
-    INSTALLATION("Installation", "v0.3.6", NavSection.GETTING_STARTED),
+    INSTALLATION("Installation", "v0.3.7", NavSection.GETTING_STARTED),
 
     STORY_THEME("LiquidTheme & Backdrop", "Theme", NavSection.FOUNDATION),
     STORY_GLASS_SURFACE("LiquidGlassSurface", "Material", NavSection.FOUNDATION),
@@ -491,7 +491,7 @@ private fun M3TopAppBar(
                         letterSpacing = (-0.5).sp
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.3.6", isPrimary = true)
+                    M3Badge("v0.3.7", isPrimary = true)
                 }
                 if (!isMobile) {
                     Text(
@@ -580,7 +580,7 @@ private fun M3SidebarContent(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.3.6", isPrimary = true)
+                    M3Badge("v0.3.7", isPrimary = true)
                 }
                 IconButton(onClick = onClose) {
                     M3CloseIcon(tint = MaterialTheme.colorScheme.onSurfaceVariant)

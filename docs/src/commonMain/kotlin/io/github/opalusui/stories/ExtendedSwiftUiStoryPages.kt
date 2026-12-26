@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -554,16 +557,27 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
                 ) { Text("Show via SurfaceHost", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
             }
 
-            if (showSheet) {
-                LiquidSegmentedControl(
-                    items = listOf("Compact", "Medium", "Large"),
-                    selectedIndex = detentIdx,
-                    onSelectedIndexChange = { detentIdx = it },
-                    modifier = Modifier.width(260.dp)
-                )
+            Box(
+                modifier = Modifier.height(40.dp),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                if (showSheet) {
+                    LiquidSegmentedControl(
+                        items = listOf("Compact", "Medium", "Large"),
+                        selectedIndex = detentIdx,
+                        onSelectedIndexChange = { detentIdx = it },
+                        modifier = Modifier.width(260.dp)
+                    )
+                }
             }
 
-            Box(modifier = Modifier.padding(top = 6.dp, bottom = 16.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 380.dp)
+                    .padding(top = 6.dp, bottom = 16.dp),
+                contentAlignment = Alignment.TopStart
+            ) {
                 LiquidSheet(
                     visible = showSheet,
                     onDismissRequest = {

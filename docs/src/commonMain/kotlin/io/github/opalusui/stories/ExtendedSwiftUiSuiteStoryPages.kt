@@ -498,8 +498,8 @@ fun LiquidDataAndFeedbackSuiteStoryPage(isDarkTheme: Boolean) {
 
     val tableRows = remember {
         listOf(
-            SampleRelease("opalus-ui-core", "0.3.6", "Stable"),
-            SampleRelease("opalus-ui-liquid", "0.3.6", "Stable"),
+            SampleRelease("opalus-ui-core", "0.3.7", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.3.7", "Stable"),
             SampleRelease("backdrop", "2.0.1", "External")
         )
     }

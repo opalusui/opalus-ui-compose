@@ -47,6 +47,7 @@ import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.Capsule
+import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballBindingHandoff
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballTargetConfig
 import io.github.opalusui.opalus.ui.liquid.ModifierLocalLiquidMetaballBinding
@@ -588,6 +589,17 @@ fun LiquidGlassPrewarm(
                 backdrop = backdrop,
                 shape = Capsule(),
                 style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
+                accessibility = accessibility
+            )
+    )
+    Box(
+        modifier = modifier
+            .size(1.dp)
+            .alpha(0.004f)
+            .liquidGlass(
+                backdrop = backdrop,
+                shape = RoundedRectangle(28.dp),
+                style = LiquidGlassDefaults.frosted(isDark = isDark, interactive = true),
                 accessibility = accessibility
             )
     )

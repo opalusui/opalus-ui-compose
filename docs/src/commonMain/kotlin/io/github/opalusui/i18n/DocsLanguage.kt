@@ -127,7 +127,7 @@ fun NavDestination.localizedTitle(lang: DocsLanguage): String = when (this) {
 fun NavDestination.localizedBadge(lang: DocsLanguage): String = when (this) {
     NavDestination.OVERVIEW -> lang.pick("Start", "入门", "開始", "시작")
     NavDestination.CONTROLS -> lang.pick("Live", "实时", "ライブ", "라이브")
-    NavDestination.INSTALLATION -> "v0.3.6"
+    NavDestination.INSTALLATION -> "v0.3.7"
     NavDestination.STORY_THEME -> lang.pick("Theme", "主题", "テーマ", "테마")
     NavDestination.STORY_GLASS_SURFACE -> lang.pick("Material", "材质", "マテリアル", "재질")
     NavDestination.STORY_LAYOUT_EFFECTS -> lang.pick("Layout", "布局", "レイアウト", "레이아웃")

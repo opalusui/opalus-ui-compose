@@ -27,14 +27,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -57,7 +60,6 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.surface.Surface
 import io.github.opalusui.opalus.ui.surface.SurfaceController
@@ -112,11 +114,11 @@ fun LiquidSheet(
         interactive = true,
         surfaceColor = if (!isDark) Color.White.copy(alpha = 0.42f) else Color(0xFF1C1C1E).copy(alpha = 0.38f),
         optics = LiquidGlassOptics(
-            blurRadius = 20.dp,
-            refractionHeight = 20.dp,
-            refractionAmount = 22.dp,
+            blurRadius = 16.dp,
+            refractionHeight = 16.dp,
+            refractionAmount = 18.dp,
             depthEffect = true,
-            chromaticAberration = true,
+            chromaticAberration = false,
             highlightAlpha = if (!isDark) 0.56f else 0.36f,
             shadowRadius = 26.dp,
             shadowOffsetY = 8.dp,
@@ -127,7 +129,7 @@ fun LiquidSheet(
         )
     )
 
-    val revealProgress by animateFloatAsState(
+    val revealState = animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
         animationSpec = if (visible) {
             spring(dampingRatio = 0.86f, stiffness = 280f, visibilityThreshold = 0.001f)
@@ -136,14 +138,15 @@ fun LiquidSheet(
         },
         label = "LiquidSheetReveal"
     )
+    val isVisibleState by rememberUpdatedState(visible)
+    val isMounted by remember { derivedStateOf { isVisibleState || revealState.value > 0.01f } }
 
-    // Pad inside the alpha graphicsLayer by 28.dp so Skia's offscreen saveLayer(alpha < 1)
-    // encompasses the full 26.dp drop shadow with ZERO rectangular clipping during enter/exit.
-    if (visible || revealProgress > 0.01f) {
-        val p = revealProgress.coerceIn(0f, 1f)
+    // Read revealState strictly inside graphicsLayer so enter/exit/drag causes zero recompositions.
+    if (isMounted) {
         Box(
             modifier = modifier
                 .graphicsLayer {
+                    val p = revealState.value.coerceIn(0f, 1f)
                     clip = false
                     alpha = (p / 0.70f).coerceIn(0f, 1f)
                     translationY = dragOffsetY.value.coerceAtLeast(-16f) + (1f - p) * 56.dp.toPx()
@@ -276,11 +279,11 @@ fun LiquidAlert(
         surfaceColor = if (!isDark) Color.White.copy(alpha = 0.86f) else Color(0xFF242426).copy(alpha = 0.84f),
         borderColor = if (!isDark) Color.White.copy(alpha = 0.65f) else Color.White.copy(alpha = 0.16f),
         optics = LiquidGlassOptics(
-            blurRadius = 22.dp,
-            refractionHeight = 20.dp,
-            refractionAmount = 22.dp,
+            blurRadius = 16.dp,
+            refractionHeight = 16.dp,
+            refractionAmount = 18.dp,
             depthEffect = true,
-            chromaticAberration = true,
+            chromaticAberration = false,
             highlightAlpha = if (!isDark) 0.50f else 0.28f,
             shadowRadius = 28.dp,
             shadowOffsetY = 10.dp,
@@ -291,7 +294,7 @@ fun LiquidAlert(
         )
     )
 
-    val revealProgress by animateFloatAsState(
+    val revealState = animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
         animationSpec = if (visible) {
             spring(dampingRatio = 1.0f, stiffness = 380f, visibilityThreshold = 0.001f)
@@ -300,15 +303,19 @@ fun LiquidAlert(
         },
         label = "LiquidAlertReveal"
     )
+    val isVisibleState by rememberUpdatedState(visible)
+    val isMounted by remember { derivedStateOf { isVisibleState || revealState.value > 0.01f } }
 
-    if (visible || revealProgress > 0.01f) {
-        val p = revealProgress.coerceIn(0f, 1f)
-        val alertScale = if (visible) lerp(1.12f, 1f, p) else lerp(0.95f, 1f, p)
+    if (isMounted) {
         Box(
             modifier = modifier
                 .graphicsLayer {
+                    val p = revealState.value.coerceIn(0f, 1f)
+                    val alertScale = if (isVisibleState) lerp(1.12f, 1f, p) else lerp(0.95f, 1f, p)
                     clip = false
                     alpha = (p / 0.65f).coerceIn(0f, 1f)
+                    scaleX = alertScale
+                    scaleY = alertScale
                 }
                 .padding(32.dp)
         ) {
@@ -319,19 +326,11 @@ fun LiquidAlert(
             style = alertStyle,
             contentColor = scheme.onGlass,
             accessibility = accessibility,
-            isolateBackdrop = true,
-            surfaceModifier = Modifier.graphicsLayer {
-                scaleX = alertScale
-                scaleY = alertScale
-            }
+            isolateBackdrop = true
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .liquidSmoothScale(
-                        scaleX = { alertScale },
-                        scaleY = { alertScale }
-                    )
                     .padding(20.dp),
                 horizontalAlignment = Alignment.Start,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -538,7 +537,7 @@ fun LiquidConfirmationDialog(
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
 
-    val revealProgress by animateFloatAsState(
+    val revealState = animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
         animationSpec = if (visible) {
             spring(dampingRatio = 0.86f, stiffness = 300f, visibilityThreshold = 0.001f)
@@ -547,12 +546,14 @@ fun LiquidConfirmationDialog(
         },
         label = "LiquidConfirmReveal"
     )
+    val isVisibleState by rememberUpdatedState(visible)
+    val isMounted by remember { derivedStateOf { isVisibleState || revealState.value > 0.01f } }
 
-    if (visible || revealProgress > 0.01f) {
-        val p = revealProgress.coerceIn(0f, 1f)
+    if (isMounted) {
         Box(
             modifier = modifier
                 .graphicsLayer {
+                    val p = revealState.value.coerceIn(0f, 1f)
                     clip = false
                     alpha = (p / 0.70f).coerceIn(0f, 1f)
                     translationY = (1f - p) * 48.dp.toPx()
@@ -569,11 +570,11 @@ fun LiquidConfirmationDialog(
                 interactive = true,
                 surfaceColor = if (!isDark) Color.White.copy(alpha = 0.52f) else Color(0xFF1C1C1E).copy(alpha = 0.48f),
                 optics = LiquidGlassOptics(
-                    blurRadius = 22.dp,
-                    refractionHeight = 22.dp,
-                    refractionAmount = 24.dp,
+                    blurRadius = 16.dp,
+                    refractionHeight = 16.dp,
+                    refractionAmount = 18.dp,
                     depthEffect = true,
-                    chromaticAberration = true,
+                    chromaticAberration = false,
                     highlightAlpha = if (!isDark) 0.64f else 0.44f,
                     shadowRadius = 28.dp,
                     shadowOffsetY = 12.dp,
@@ -740,7 +741,7 @@ suspend fun SurfaceController.showLiquidAlert(
         // Start false on frame 0 and flip to state.visible on frame 1 so entrance spring animation always plays!
         var shown by remember { mutableStateOf(false) }
         LaunchedEffect(state.visible) { shown = state.visible }
-        val scrimAlpha by animateFloatAsState(
+        val scrimAlphaState = animateFloatAsState(
             targetValue = if (shown) 0.36f else 0f,
             animationSpec = spring(stiffness = 380f),
             label = "LiquidAlertScrim"
@@ -761,7 +762,10 @@ suspend fun SurfaceController.showLiquidAlert(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = scrimAlpha))
+                    .drawBehind {
+                        val a = scrimAlphaState.value
+                        if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
+                    }
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
@@ -805,7 +809,7 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
         val scope = rememberCoroutineScope()
         var shown by remember { mutableStateOf(false) }
         LaunchedEffect(state.visible) { shown = state.visible }
-        val scrimAlpha by animateFloatAsState(
+        val scrimAlphaState = animateFloatAsState(
             targetValue = if (shown) 0.36f else 0f,
             animationSpec = spring(stiffness = 380f),
             label = "LiquidConfirmScrim"
@@ -826,7 +830,10 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = scrimAlpha))
+                    .drawBehind {
+                        val a = scrimAlphaState.value
+                        if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
+                    }
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
@@ -869,7 +876,7 @@ suspend fun SurfaceController.showLiquidSheet(
         val scope = rememberCoroutineScope()
         var shown by remember { mutableStateOf(false) }
         LaunchedEffect(state.visible) { shown = state.visible }
-        val scrimAlpha by animateFloatAsState(
+        val scrimAlphaState = animateFloatAsState(
             targetValue = if (shown) 0.36f else 0f,
             animationSpec = spring(stiffness = 380f),
             label = "LiquidSheetScrim"
@@ -890,7 +897,10 @@ suspend fun SurfaceController.showLiquidSheet(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = scrimAlpha))
+                    .drawBehind {
+                        val a = scrimAlphaState.value
+                        if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
+                    }
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
