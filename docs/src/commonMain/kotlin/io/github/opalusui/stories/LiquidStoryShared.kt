@@ -37,6 +37,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import io.github.opalusui.i18n.DocsLanguage
 import io.github.opalusui.i18n.LocalDocsLanguage
 import io.github.opalusui.i18n.l10n
@@ -49,6 +52,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassPrewarm
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
+import io.github.opalusui.opalus.ui.liquid.foundation.ProvideLiquidBackdrop
 import kotlin.math.roundToInt
 
 enum class StoryBackdropPreset(val label: String) {
@@ -140,9 +144,13 @@ fun StoryPlaygroundShell(
         }
     }
 
+    val toolbarBackdrop = rememberLayerBackdrop()
+
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .layerBackdrop(toolbarBackdrop),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
@@ -372,24 +380,27 @@ fun StoryPlaygroundShell(
                         )
                     }
                 ) { backdrop ->
-                    LiquidGlassPrewarm(backdrop = backdrop)
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp)
-                    ) {
-                        content(
-                            StoryEnvironment(
-                                isDark = glassIsDark,
-                                accent = activeAccent,
-                                reduceTransparency = reduceTransparency,
-                                increaseContrast = increaseContrast,
-                                isSolid = solidMode,
-                                surfaceStyle = if (solidMode) LiquidGlassDefaults.solid(isDark = glassIsDark) else null,
-                                backdrop = backdrop
+                    val fullBackdrop = rememberCombinedBackdrop(toolbarBackdrop, backdrop)
+                    ProvideLiquidBackdrop(fullBackdrop) {
+                        LiquidGlassPrewarm(backdrop = fullBackdrop)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            verticalArrangement = Arrangement.spacedBy(20.dp)
+                        ) {
+                            content(
+                                StoryEnvironment(
+                                    isDark = glassIsDark,
+                                    accent = activeAccent,
+                                    reduceTransparency = reduceTransparency,
+                                    increaseContrast = increaseContrast,
+                                    isSolid = solidMode,
+                                    surfaceStyle = if (solidMode) LiquidGlassDefaults.solid(isDark = glassIsDark) else null,
+                                    backdrop = fullBackdrop
+                                )
                             )
-                        )
+                        }
                     }
                 }
             }

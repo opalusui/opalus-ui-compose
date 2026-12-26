@@ -175,7 +175,7 @@ internal fun LiquidSelectionIndicator(
                             ),
                             refractionAmount = optics.indicatorRefractionAmount.toPx() * visualProgress.coerceAtLeast(0.004f),
                             depthEffect = true,
-                            chromaticAberration = optics.chromaticAberration
+                            chromaticAberration = optics.chromaticAberration && visualProgress > 0.02f
                         )
                     }
                 },

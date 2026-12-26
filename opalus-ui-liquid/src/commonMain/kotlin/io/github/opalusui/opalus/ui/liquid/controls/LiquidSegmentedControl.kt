@@ -85,13 +85,13 @@ object LiquidSegmentedControlDefaults {
     @Composable
     fun colors(
         isDark: Boolean = LiquidTheme.isDark,
-        containerColor: Color = if (!isDark) Color(0xFF767680).copy(alpha = 0.12f) else Color(0xFF767680).copy(alpha = 0.24f),
-        containerBorderColor: Color = Color.Transparent,
-        selectedPillColor: Color = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
+        containerColor: Color = if (!isDark) Color.White.copy(alpha = 0.28f) else Color(0xFF767680).copy(alpha = 0.24f),
+        containerBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.Transparent,
+        selectedPillColor: Color = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.22f),
         selectedActiveTint: Color = Color.White.copy(alpha = 0.06f),
-        selectedBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.22f),
+        selectedBorderColor: Color = if (!isDark) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.22f),
         selectedContentColor: Color = if (!isDark) Color.Black else Color.White,
-        unselectedContentColor: Color = if (!isDark) Color.Black.copy(alpha = 0.72f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)
+        unselectedContentColor: Color = if (!isDark) Color.Black.copy(alpha = 0.68f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)
     ): LiquidSegmentedControlColors = LiquidSegmentedControlColors(
         containerColor = containerColor,
         containerBorderColor = containerBorderColor,

@@ -450,7 +450,7 @@ fun Modifier.liquidGlass(
                     if (isProminentSurface) {
                         drawRoundRect(
                             brush = Brush.verticalGradient(
-                                0.0f to Color.White.copy(alpha = 0.22f),
+                                0.0f to Color.White.copy(alpha = 0.07f),
                                 0.48f to Color.Transparent,
                                 startY = 0f,
                                 endY = size.height
@@ -627,12 +627,11 @@ fun LiquidGlassSurface(
         resolvedStyle
     }
     val isSolidSurface = effectiveStyle.variant == LiquidGlassVariant.Solid || accessibility.reduceTransparency
-    val useSiblingSurface = !isMetaballManaged &&
-        effectiveStyle.variant != LiquidGlassVariant.Identity &&
+    val useSiblingSurface = effectiveStyle.variant != LiquidGlassVariant.Identity &&
         (isSolidSurface || isolateBackdrop || surfaceModifier !== Modifier)
 
     if (useSiblingSurface) {
-        val shouldIsolate = isSolidSurface || isolateBackdrop
+        val shouldIsolate = !isMetaballManaged && (isSolidSurface || isolateBackdrop)
         val surfaceBackdrop = if (shouldIsolate) rememberLayerBackdrop() else null
         val outerShadowElev = if (shouldIsolate && effectiveStyle.optics.shadowAlpha > 0.001f && effectiveStyle.optics.shadowRadius > 0.dp) {
             (effectiveStyle.optics.shadowRadius * 0.45f).coerceAtMost(14.dp)
@@ -641,24 +640,23 @@ fun LiquidGlassSurface(
         }
         val outerShadowTint = Color.Black.copy(alpha = effectiveStyle.optics.shadowAlpha.coerceIn(0f, 1f))
         Box(
-            modifier = modifier
-                .liquidGlassMetaballBridge(
-                    shape = shape,
-                    scaleObserver = scaleObserver,
-                    onConfigChanged = { cfg ->
-                        metaballConfigState.value = cfg
-                        onMetaballManagedChanged?.invoke(cfg?.enabled == true)
-                    }
-                )
-                .then(overlayModifier),
+            modifier = modifier.then(overlayModifier),
             contentAlignment = contentAlignment
         ) {
             Box(
                 modifier = Modifier
                     .matchParentSize()
                     .then(surfaceModifier)
+                    .liquidGlassMetaballBridge(
+                        shape = shape,
+                        scaleObserver = scaleObserver,
+                        onConfigChanged = { cfg ->
+                            metaballConfigState.value = cfg
+                            onMetaballManagedChanged?.invoke(cfg?.enabled == true)
+                        }
+                    )
                     .then(
-                        if (outerShadowElev > 0.dp) {
+                        if (!isMetaballManaged && outerShadowElev > 0.dp) {
                             Modifier.shadow(
                                 elevation = outerShadowElev,
                                 shape = shape,
@@ -676,7 +674,7 @@ fun LiquidGlassSurface(
                         shape = shape,
                         style = effectiveStyle,
                         accessibility = accessibility,
-                        isMetaballManaged = false,
+                        isMetaballManaged = isMetaballManaged,
                         drawShadow = !shouldIsolate
                     )
             )

@@ -1,0 +1,646 @@
+package io.github.opalusui.stories
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import io.github.opalusui.M3SectionHeader
+import io.github.opalusui.i18n.l10n
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidBadge
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidButton
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonRole
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonSize
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonStyle
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidColorPicker
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidContentUnavailableView
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidContextMenu
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidContextMenuAction
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidDatePicker
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidDatePickerComponents
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidDatePickerStyle
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidEditButton
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidGroupBox
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidIconButton
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidInspector
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidLabeledContent
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidLink
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidLocalDate
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidLocalTime
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidNavigationSplitView
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPageControl
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPasteButton
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPicker
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPickerStyle
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPopover
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPopoverEdge
+import io.github.opalusui.opalus.ui.liquid.controls.liquidPopoverAnchor
+import io.github.opalusui.opalus.ui.liquid.controls.rememberLiquidPopoverAnchor
+import io.github.opalusui.opalus.ui.liquid.controls.showLiquidPopover
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPullToRefreshIndicator
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidShareLink
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidSidebarItem
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidSlider
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidSwipeAction
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidSwipeActionsRow
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidTabBarBottomAccessory
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidTabSearchOrb
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidTable
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidTableColumn
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidTextEditor
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidTipView
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidToast
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidToastTone
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidToggle
+import io.github.opalusui.opalus.ui.surface.useSurface
+import kotlinx.coroutines.launch
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
+    var status by remember { mutableStateOf("Try Popover, ContextMenu (long-press / right-click), Pickers & Editor") }
+    var popoverOpen by remember { mutableStateOf(false) }
+    var notifyEnabled by remember { mutableStateOf(true) }
+    val resolutions = remember { listOf("1080p", "2K", "4K", "8K") }
+    var menuIdx by remember { mutableIntStateOf(2) }
+    var wheelIdx by remember { mutableIntStateOf(1) }
+    var editorText by remember { mutableStateOf("SwiftUI iOS 26/27 Liquid Glass multi-line TextEditor...") }
+    var date by remember { mutableStateOf(LiquidLocalDate(2026, 12, 26)) }
+    var time by remember { mutableStateOf(LiquidLocalTime(9, 41)) }
+    var alarmTime by remember { mutableStateOf(LiquidLocalTime(7, 30)) }
+    var pickedColor by remember { mutableStateOf(Color(0xFF0A84FF)) }
+    val surfaceController = useSurface()
+    val surfacePopoverAnchor = rememberLiquidPopoverAnchor()
+    val scope = rememberCoroutineScope()
+
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        M3SectionHeader(
+            title = l10n("Pickers, Popover & TextEditor", "选择器、气泡与多行编辑", "ピッカー・ポップオーバー・エディタ", "피커, 팝오버 & 텍스트 에디터"),
+            subtitle = l10n(
+                "SwiftUI P0 suite built directly on LiquidGlassSurface, LiquidMenu, LiquidList, LiquidStepper & LiquidSlider.",
+                "基于已有 LiquidGlassSurface、LiquidMenu、LiquidList、LiquidStepper 和 LiquidSlider 复用的 P0 组件集。",
+                "既存コンポーネントを最大限再利用した P0 スイート。",
+                "기존 컴포넌트를 재사용한 P0 스위트."
+            ),
+            badge = "P0 · iOS 26/27"
+        )
+
+        StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
+            ) {
+                LiquidPopover(
+                    expanded = popoverOpen,
+                    onDismissRequest = { popoverOpen = false },
+                    morphFromTrigger = true,
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle,
+                    triggerSurfaceColor = env.accent,
+                    trigger = {
+                        LiquidButton(
+                            onClick = { popoverOpen = !popoverOpen },
+                            style = LiquidButtonStyle.GlassProminent,
+                            backdrop = env.backdrop
+                        ) { Text("Open Popover", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                    }
+                ) {
+                    Text("Popover Settings", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    LiquidLabeledContent(label = "Notifications", trailing = {
+                        LiquidToggle(checked = notifyEnabled, onCheckedChange = { notifyEnabled = it })
+                    })
+                    var nestedPopoverOpen by remember { mutableStateOf(false) }
+                    LiquidPopover(
+                        expanded = nestedPopoverOpen,
+                        onDismissRequest = { nestedPopoverOpen = false },
+                        edge = LiquidPopoverEdge.Bottom,
+                        morphFromTrigger = true,
+                        autoFlip = false,
+                        popupOffset = DpOffset(18.dp, -36.dp),
+                        backdrop = env.backdrop,
+                        surfaceStyle = env.surfaceStyle,
+                        minWidth = 200.dp,
+                        maxWidth = 232.dp,
+                        trigger = {
+                            LiquidButton(
+                                onClick = { nestedPopoverOpen = !nestedPopoverOpen },
+                                style = LiquidButtonStyle.Glass,
+                                size = LiquidButtonSize.Small,
+                                modifier = Modifier.fillMaxWidth()
+                            ) { Text("Nested Popover ›", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
+                        }
+                    ) {
+                        Text("Stacked Layer", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text("Overlaps directly on top of the parent popover with custom popupOffset.", fontSize = 12.sp)
+                        LiquidButton(
+                            onClick = { nestedPopoverOpen = false },
+                            style = LiquidButtonStyle.Tinted,
+                            size = LiquidButtonSize.Small,
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text("Close Layer", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+                    }
+                    LiquidButton(
+                        onClick = { popoverOpen = false; status = "Popover saved" },
+                        style = LiquidButtonStyle.Tinted,
+                        size = LiquidButtonSize.Small,
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("Done", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                }
+
+                LiquidButton(
+                    onClick = {
+                        scope.launch {
+                            val result = surfaceController.showLiquidPopover<String>(
+                                anchor = surfacePopoverAnchor,
+                                morphFromTrigger = true,
+                                isDark = env.isDark,
+                                surfaceStyle = env.surfaceStyle,
+                                triggerSurfaceColor = env.accent,
+                                backdrop = env.backdrop
+                            ) { dismiss ->
+                                Text("SurfaceHost Popover", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text("In-window overlay with full morph & async return value.", fontSize = 12.sp)
+                                val nestedSurfaceAnchor = rememberLiquidPopoverAnchor()
+                                LiquidButton(
+                                    onClick = {
+                                        scope.launch {
+                                            val nested = surfaceController.showLiquidPopover<String>(
+                                                anchor = nestedSurfaceAnchor,
+                                                edge = LiquidPopoverEdge.Bottom,
+                                                morphFromTrigger = true,
+                                                autoFlip = false,
+                                                popupOffset = DpOffset(18.dp, -36.dp),
+                                                isDark = env.isDark,
+                                                surfaceStyle = env.surfaceStyle,
+                                                triggerSurfaceColor = env.accent,
+                                                backdrop = env.backdrop,
+                                                minWidth = 200.dp,
+                                                maxWidth = 236.dp
+                                            ) { dismissNested ->
+                                                Text("Nested Surface Layer", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                                Text("Anchored directly on top of the parent popover.", fontSize = 12.sp)
+                                                LiquidButton(
+                                                    onClick = { dismissNested("nested-ok") },
+                                                    style = LiquidButtonStyle.Tinted,
+                                                    size = LiquidButtonSize.Small,
+                                                    modifier = Modifier.fillMaxWidth()
+                                                ) { Text("Close Top", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+                                            }
+                                            if (nested != null) status = "Nested Surface = $nested"
+                                        }
+                                    },
+                                    style = LiquidButtonStyle.Glass,
+                                    size = LiquidButtonSize.Small,
+                                    modifier = Modifier.fillMaxWidth().liquidPopoverAnchor(nestedSurfaceAnchor)
+                                ) { Text("Stack Another ›", fontSize = 12.sp, fontWeight = FontWeight.Medium) }
+                                LiquidButton(
+                                    onClick = { dismiss("confirmed") },
+                                    style = LiquidButtonStyle.Tinted,
+                                    size = LiquidButtonSize.Small,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Confirm & Return", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                            }
+                            status = "Surface Popover result = ${result ?: "dismissed"}"
+                        }
+                    },
+                    style = LiquidButtonStyle.GlassProminent,
+                    backdrop = env.backdrop,
+                    modifier = Modifier.liquidPopoverAnchor(surfacePopoverAnchor)
+                ) { Text("Popover via Surface", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+
+                LiquidContextMenu(
+                    header = "Card Actions",
+                    actions = listOf(
+                        LiquidContextMenuAction("Pin Item", leadingIcon = {
+                            Text("●", fontSize = 12.sp)
+                        }) { status = "Context action: Pin" },
+                        LiquidContextMenuAction("Info", leadingIcon = {
+                            Text("i", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        }) { status = "Context action: Info" },
+                        LiquidContextMenuAction("Delete", role = LiquidButtonRole.Destructive, leadingIcon = {
+                            Text("×", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        }) { status = "Context action: Delete" }
+                    ),
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle
+                ) {
+                    LiquidGroupBox(title = "Right-click / Long-press me", backdrop = env.backdrop, surfaceStyle = env.surfaceStyle) {
+                        Text("Opens LiquidContextMenu with lift animation.", fontSize = 12.sp)
+                    }
+                }
+            }
+
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
+            ) {
+                LiquidPicker(
+                    items = resolutions,
+                    selectedIndex = menuIdx,
+                    onSelectedIndexChange = { idx, v -> menuIdx = idx; status = "Menu Picker = $v" },
+                    label = "Resolution",
+                    style = LiquidPickerStyle.Menu,
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle
+                )
+
+                LiquidDatePicker(
+                    date = date,
+                    onDateChange = { date = it; status = "Date = ${it.formatShort()}" },
+                    time = time,
+                    onTimeChange = { time = it; status = "Time = ${it.format24h()}" },
+                    label = "Schedule",
+                    style = LiquidDatePickerStyle.Compact,
+                    components = LiquidDatePickerComponents.DateAndTime,
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle
+                )
+
+                LiquidColorPicker(
+                    selectedColor = pickedColor,
+                    onColorChange = { pickedColor = it; status = "Color updated" },
+                    label = "Accent",
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                LiquidPicker(
+                    items = resolutions,
+                    selectedIndex = wheelIdx,
+                    onSelectedIndexChange = { idx, v -> wheelIdx = idx; status = "Wheel Picker = $v" },
+                    style = LiquidPickerStyle.Wheel,
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle,
+                    modifier = Modifier.width(156.dp)
+                )
+
+                LiquidTextEditor(
+                    value = editorText,
+                    onValueChange = { editorText = it },
+                    label = "Notes (LiquidTextEditor)",
+                    placeholder = "Write something...",
+                    characterLimit = 180,
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                LiquidDatePicker(
+                    date = date,
+                    onDateChange = { date = it; status = "Calendar Date = ${it.formatShort()}" },
+                    time = time,
+                    onTimeChange = { time = it; status = "Calendar Time = ${it.format24h()}" },
+                    style = LiquidDatePickerStyle.Graphical,
+                    components = LiquidDatePickerComponents.DateAndTime,
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle,
+                    modifier = Modifier.width(340.dp)
+                )
+
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Alarm (${alarmTime.format24h()})",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (env.isDark) Color.White.copy(alpha = 0.85f) else Color(0xFF1F2937),
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+                    LiquidDatePicker(
+                        date = date,
+                        onDateChange = { date = it },
+                        time = alarmTime,
+                        onTimeChange = { alarmTime = it; status = "Alarm: ${it.format24h()}" },
+                        style = LiquidDatePickerStyle.Wheel,
+                        components = LiquidDatePickerComponents.HourAndMinute,
+                        backdrop = env.backdrop,
+                        surfaceStyle = env.surfaceStyle,
+                        modifier = Modifier.width(220.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LiquidNavigationSuiteStoryPage(isDarkTheme: Boolean) {
+    var status by remember { mutableStateOf("Explore floating Sidebar, TabBar accessories, GroupBox & PageControl") }
+    var selectedSidebarId by remember { mutableStateOf("inbox") }
+    var searchExpanded by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+    var playing by remember { mutableStateOf(false) }
+    var currentPage by remember { mutableIntStateOf(0) }
+
+    val sidebarItems = remember {
+        listOf(
+            LiquidSidebarItem("inbox", "Inbox", section = "Mail", badge = "4", icon = {
+                Text("▣", fontSize = 13.sp)
+            }),
+            LiquidSidebarItem("prefs", "Preferences", section = "System", icon = {
+                Text("⚙", fontSize = 13.sp)
+            }),
+            LiquidSidebarItem("about", "About", section = "System", icon = {
+                Text("ⓘ", fontSize = 13.sp)
+            })
+        )
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        M3SectionHeader(
+            title = l10n("Navigation & Structure Suite", "导航与结构容器套件", "ナビゲーション・構造コンテナ", "내비게이션 & 구조 컨테이너"),
+            subtitle = l10n(
+                "Floating LiquidSidebar, TabBarBottomAccessory, TabSearchOrb, ContentUnavailableView, GroupBox, LabeledContent & PageControl.",
+                "悬浮玻璃侧边栏、底栏附属条、独立搜索球、空状态视图、GroupBox、LabeledContent 与分页指示器。",
+                "フローティングサイドバー、タブバー拡張、空状態、GroupBox 等。",
+                "플로팅 사이드바, 탭바 액세서리, 빈 상태 뷰, GroupBox 등."
+            ),
+            badge = "P1 · iOS 26/27"
+        )
+
+        StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
+            LiquidNavigationSplitView(
+                sidebarItems = sidebarItems,
+                selectedId = selectedSidebarId,
+                onSelect = { selectedSidebarId = it.id; status = "Sidebar = ${it.title}" },
+                backdrop = env.backdrop,
+                surfaceStyle = env.surfaceStyle
+            ) { _, _ ->
+                LiquidGroupBox(
+                    title = "Detail · ${sidebarItems.firstOrNull { it.id == selectedSidebarId }?.title}",
+                    icon = { Text("◈", fontSize = 14.sp) },
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle
+                ) {
+                    LiquidLabeledContent(label = "Material", value = "Liquid Glass 26/27")
+                    LiquidLabeledContent(label = "Status", trailing = { LiquidBadge(text = "ACTIVE", tint = env.accent) })
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                LiquidTabBarBottomAccessory(
+                    title = "Midnight Waves",
+                    subtitle = "Opalus Soundscapes",
+                    leading = { Text("♪", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+                    trailing = {
+                        LiquidIconButton(
+                            onClick = { playing = !playing; status = if (playing) "Playing" else "Paused" },
+                            style = LiquidButtonStyle.Plain,
+                            size = 34.dp
+                        ) {
+                            Text(if (playing) "❚❚" else "▶", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        }
+                        LiquidIconButton(
+                            onClick = { status = "Next track" },
+                            style = LiquidButtonStyle.Plain,
+                            size = 34.dp
+                        ) {
+                            Text("▶|", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                    },
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle,
+                    modifier = Modifier.weight(1f)
+                )
+
+                LiquidTabSearchOrb(
+                    expanded = searchExpanded,
+                    onExpandedChange = { searchExpanded = it },
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it; status = "Search: $it" },
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle,
+                    modifier = if (searchExpanded) Modifier.weight(1f) else Modifier
+                )
+            }
+
+            LiquidContentUnavailableView(
+                title = "No Saved Items",
+                description = "Your pinned Liquid Glass components will appear here.",
+                icon = { Text("∅", fontSize = 24.sp, fontWeight = FontWeight.Medium) },
+                actionTitle = "Browse Library",
+                onAction = { status = "Browse Library clicked" },
+                backdrop = env.backdrop,
+                surfaceStyle = env.surfaceStyle
+            )
+
+            LiquidPageControl(
+                pageCount = 5,
+                currentPage = currentPage,
+                onPageSelected = { currentPage = it; status = "Page ${it + 1} / 5" },
+                backdrop = env.backdrop,
+                surfaceStyle = env.surfaceStyle
+            )
+        }
+    }
+}
+
+private data class SampleRelease(val name: String, val version: String, val status: String)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LiquidDataAndFeedbackSuiteStoryPage(isDarkTheme: Boolean) {
+    var status by remember { mutableStateOf("Try SwipeActions, Inspector, sortable Table, Tip, Toast & semantic buttons") }
+    var inspectorOpen by remember { mutableStateOf(false) }
+    var selectedRow by remember { mutableStateOf<Int?>(0) }
+    var showTip by remember { mutableStateOf(true) }
+    var showToast by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf(false) }
+    var pullProgress by remember { mutableFloatStateOf(0.65f) }
+    var isRefreshing by remember { mutableStateOf(false) }
+
+    val tableRows = remember {
+        listOf(
+            SampleRelease("opalus-ui-core", "0.3.5", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.3.5", "Stable"),
+            SampleRelease("backdrop", "2.0.1", "External")
+        )
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp)
+    ) {
+        M3SectionHeader(
+            title = l10n("Data, Inspector & Feedback Extras", "表格、检查器与辅助反馈", "テーブル・インスペクタ・補助UI", "테이블, 인스펙터 & 보조 피드백"),
+            subtitle = l10n(
+                "SwipeActions, Inspector, sortable Table, TipView, Toast, PullToRefresh & SwiftUI semantic button wrappers.",
+                "滑动操作行、右侧检查器面板、可排序数据表格、TipView、Toast、下拉刷新水滴及语义快捷按钮。",
+                "スワイプ操作、インスペクタ、ソート可能テーブル、Tip、Toast 等。",
+                "스와이프 액션, 인스펙터, 정렬 테이블, 팁, 토스트 및 시맨틱 버튼."
+            ),
+            badge = "P2 · iOS 26/27"
+        )
+
+        StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
+            LiquidSwipeActionsRow(
+                leadingActions = listOf(
+                    LiquidSwipeAction("Pin", env.accent) { status = "Swiped: Pin" }
+                ),
+                trailingActions = listOf(
+                    LiquidSwipeAction("Delete", Color(0xFFFF453A)) { status = "Swiped: Delete" }
+                )
+            ) {
+                LiquidGroupBox(backdrop = env.backdrop, surfaceStyle = env.surfaceStyle) {
+                    Text("Swipe left or right on this row →", fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.Top
+            ) {
+                LiquidTable(
+                    rows = tableRows,
+                    columns = listOf(
+                        LiquidTableColumn("Module", weight = 1.6f, sortKey = { it.name }) {
+                            Text(it.name, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        },
+                        LiquidTableColumn("Version", weight = 0.8f, sortKey = { it.version }) {
+                            Text(it.version, fontSize = 13.sp)
+                        },
+                        LiquidTableColumn("Status", weight = 0.9f, sortKey = { it.status }) {
+                            LiquidBadge(text = it.status, tint = env.accent)
+                        }
+                    ),
+                    selectedIndex = selectedRow,
+                    onRowClick = { idx, item -> selectedRow = idx; status = "Row = ${item.name}" },
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle,
+                    modifier = Modifier.weight(1f)
+                )
+
+                LiquidInspector(
+                    visible = inspectorOpen,
+                    onDismissRequest = { inspectorOpen = false },
+                    title = "Properties",
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle
+                ) {
+                    LiquidLabeledContent(label = "Selected", value = selectedRow?.let { tableRows[it].name } ?: "None")
+                    LiquidLabeledContent(label = "Theme", value = if (env.isDark) "Dark" else "Light")
+                }
+            }
+
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
+            ) {
+                LiquidButton(
+                    onClick = { inspectorOpen = !inspectorOpen },
+                    style = LiquidButtonStyle.Glass,
+                    size = LiquidButtonSize.Small,
+                    backdrop = env.backdrop
+                ) { Text(if (inspectorOpen) "Hide Inspector" else "Show Inspector", fontSize = 13.sp) }
+
+                LiquidButton(
+                    onClick = { showToast = true },
+                    style = LiquidButtonStyle.GlassProminent,
+                    size = LiquidButtonSize.Small,
+                    backdrop = env.backdrop
+                ) { Text("Show Toast", fontSize = 13.sp) }
+
+                LiquidLink("Docs", onOpen = { status = "Link clicked" }, backdrop = env.backdrop)
+                LiquidShareLink(onShare = { status = "Share clicked" }, backdrop = env.backdrop)
+                LiquidEditButton(isEditing = editing, onToggle = { editing = it; status = "Editing = $it" }, backdrop = env.backdrop)
+                LiquidPasteButton(onPaste = { status = "Paste clicked" }, backdrop = env.backdrop)
+            }
+
+            if (showTip) {
+                LiquidTipView(
+                    title = "TipKit Guidance",
+                    message = "Use LiquidPopover for custom forms and LiquidMenu for concise action lists.",
+                    actionTitle = "Got it",
+                    onAction = { showTip = false; status = "Tip acknowledged" },
+                    onDismiss = { showTip = false },
+                    backdrop = env.backdrop,
+                    surfaceStyle = env.surfaceStyle
+                )
+            }
+
+            LiquidToast(
+                visible = showToast,
+                title = "Synced to iCloud",
+                subtitle = "All preferences updated",
+                tone = LiquidToastTone.Success,
+                onDismiss = { showToast = false },
+                backdrop = env.backdrop,
+                surfaceStyle = env.surfaceStyle
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                LiquidPullToRefreshIndicator(
+                    pullProgress = pullProgress,
+                    isRefreshing = isRefreshing,
+                    backdrop = env.backdrop
+                )
+                LiquidSlider(
+                    value = pullProgress,
+                    onValueChange = { pullProgress = it },
+                    valueRange = 0f..1f,
+                    backdrop = env.backdrop,
+                    modifier = Modifier.weight(1f)
+                )
+                LiquidButton(
+                    onClick = { isRefreshing = !isRefreshing },
+                    style = LiquidButtonStyle.Tinted,
+                    size = LiquidButtonSize.Small,
+                    backdrop = env.backdrop
+                ) { Text(if (isRefreshing) "Stop" else "Refresh", fontSize = 12.sp) }
+            }
+        }
+    }
+}

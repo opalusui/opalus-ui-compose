@@ -17,11 +17,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -256,6 +259,7 @@ fun LiquidAlert(
     title: String,
     modifier: Modifier = Modifier,
     message: String? = null,
+    icon: (@Composable () -> Unit)? = null,
     actions: List<LiquidAlertAction> = emptyList(),
     tint: Color = Color.Unspecified,
     surfaceStyle: LiquidGlassStyle? = null,
@@ -269,17 +273,18 @@ fun LiquidAlert(
     val alertStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
         interactive = true,
-        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.44f) else Color(0xFF1C1C1E).copy(alpha = 0.42f),
+        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.86f) else Color(0xFF242426).copy(alpha = 0.84f),
+        borderColor = if (!isDark) Color.White.copy(alpha = 0.65f) else Color.White.copy(alpha = 0.16f),
         optics = LiquidGlassOptics(
             blurRadius = 22.dp,
             refractionHeight = 20.dp,
             refractionAmount = 22.dp,
             depthEffect = true,
             chromaticAberration = true,
-            highlightAlpha = if (!isDark) 0.58f else 0.38f,
+            highlightAlpha = if (!isDark) 0.50f else 0.28f,
             shadowRadius = 28.dp,
-            shadowOffsetY = 12.dp,
-            shadowAlpha = if (!isDark) 0.16f else 0.38f,
+            shadowOffsetY = 10.dp,
+            shadowAlpha = if (!isDark) 0.14f else 0.36f,
             innerShadowRadius = 0.dp,
             innerShadowAlpha = 0f,
             borderWidth = 0.5.dp
@@ -289,15 +294,16 @@ fun LiquidAlert(
     val revealProgress by animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
         animationSpec = if (visible) {
-            spring(dampingRatio = 0.86f, stiffness = 310f, visibilityThreshold = 0.001f)
+            spring(dampingRatio = 1.0f, stiffness = 380f, visibilityThreshold = 0.001f)
         } else {
-            spring(dampingRatio = 0.98f, stiffness = 420f, visibilityThreshold = 0.001f)
+            spring(dampingRatio = 1.0f, stiffness = 460f, visibilityThreshold = 0.001f)
         },
         label = "LiquidAlertReveal"
     )
 
     if (visible || revealProgress > 0.01f) {
         val p = revealProgress.coerceIn(0f, 1f)
+        val alertScale = if (visible) lerp(1.12f, 1f, p) else lerp(0.95f, 1f, p)
         Box(
             modifier = modifier
                 .graphicsLayer {
@@ -307,56 +313,71 @@ fun LiquidAlert(
                 .padding(32.dp)
         ) {
             LiquidGlassSurface(
-                modifier = Modifier.widthIn(min = 260.dp, max = 310.dp),
+                modifier = Modifier.widthIn(min = 276.dp, max = 320.dp),
                 backdrop = backdrop,
-            shape = RoundedRectangle(28.dp),
+            shape = RoundedRectangle(34.dp),
             style = alertStyle,
             contentColor = scheme.onGlass,
             accessibility = accessibility,
             isolateBackdrop = true,
             surfaceModifier = Modifier.graphicsLayer {
-                val s = lerp(0.88f, 1f, p)
-                scaleX = s
-                scaleY = s
+                scaleX = alertScale
+                scaleY = alertScale
             }
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .liquidSmoothScale(
-                        scaleX = { lerp(0.88f, 1f, p) },
-                        scaleY = { lerp(0.88f, 1f, p) }
+                        scaleX = { alertScale },
+                        scaleY = { alertScale }
                     )
-                    .padding(18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                    .padding(20.dp),
+                horizontalAlignment = Alignment.Start,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                if (icon != null) {
+                    Box(
+                        modifier = Modifier
+                            .size(52.dp)
+                            .clip(RoundedRectangle(16.dp))
+                            .background(
+                                if (!isDark) Color(0xFF787880).copy(alpha = 0.14f)
+                                else Color.White.copy(alpha = 0.12f)
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CompositionLocalProvider(LocalContentColor provides scheme.onGlass) {
+                            icon()
+                        }
+                    }
+                }
                 Text(
                     text = title,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     color = scheme.onGlass,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Start,
+                    modifier = Modifier.padding(horizontal = 4.dp)
                 )
                 if (message != null) {
                     Text(
                         text = message,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp,
                         color = scheme.onGlassSecondary,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier.padding(horizontal = 4.dp)
                     )
                 }
 
-                val isSolidAlert = alertStyle.variant == LiquidGlassVariant.Solid
-                val cancelButtonColors = LiquidButtonDefaults.colors(
+                val secondaryButtonColors = LiquidButtonDefaults.colors(
                     isDark = isDark,
-                    glassSurface = if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.58f) else Color(0xFF3A3A3C).copy(alpha = 0.54f)
+                    secondarySurface = if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color.White.copy(alpha = 0.14f)
                 )
-                val cancelButtonOptics = LiquidButtonDefaults.optics(isDark = isDark).copy(
-                    blurRadius = 16.dp
+                val alertButtonDimensions = LiquidButtonDefaults.dimensions(LiquidButtonSize.Large).copy(
+                    minHeight = 48.dp
                 )
-                val cancelTextColor = if (!isDark) Color(0xFF1C1C1E).copy(alpha = 0.84f) else Color.White.copy(alpha = 0.86f)
-                val neutralActionStyle = if (isSolidAlert) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass
                 val alertButtonPhysics = remember {
                     LiquidButtonDefaults.physics(
                         highlightSheenAlpha = 0f,
@@ -368,18 +389,28 @@ fun LiquidAlert(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            .padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         actions.forEach { action ->
                             val isDestructive = action.role == LiquidButtonRole.Destructive
-                            val isProminent = action.prominent || action.role == LiquidButtonRole.Confirm || isDestructive
-                            val btnStyle = if (isProminent) LiquidButtonStyle.GlassProminent else neutralActionStyle
-                            // Never override Destructive red or neutral Cancel with the blue accent tint
-                            val actionTint = if (isDestructive || action.role == LiquidButtonRole.Cancel || !isProminent) {
-                                Color.Unspecified
+                            val isPrimary = action.prominent || action.role == LiquidButtonRole.Confirm
+                            val isProminentDestructive = action.prominent && isDestructive
+                            val btnStyle = if (isPrimary || isProminentDestructive) {
+                                LiquidButtonStyle.GlassProminent
                             } else {
-                                tint
+                                LiquidButtonStyle.Secondary
+                            }
+                            val actionTint = when {
+                                isProminentDestructive -> scheme.destructive
+                                isPrimary && tint != Color.Unspecified -> tint
+                                isPrimary -> scheme.accent
+                                else -> Color.Unspecified
+                            }
+                            val textColor = when {
+                                isPrimary || isProminentDestructive -> Color.Unspecified
+                                isDestructive -> scheme.destructive
+                                else -> scheme.onGlass
                             }
                             LiquidButton(
                                 onClick = {
@@ -393,26 +424,24 @@ fun LiquidAlert(
                                 style = btnStyle,
                                 role = action.role,
                                 tint = actionTint,
-                                colors = if (!isProminent) {
-                                    cancelButtonColors
-                                } else {
+                                colors = if (isPrimary || isProminentDestructive) {
                                     LiquidButtonDefaults.colors(
-                                        accentColor = when {
-                                            actionTint != Color.Unspecified -> actionTint
-                                            isDestructive -> scheme.destructive
-                                            else -> scheme.accent
-                                        }
+                                        isDark = isDark,
+                                        accentColor = actionTint
                                     )
+                                } else {
+                                    secondaryButtonColors
                                 },
-                                optics = if (!isProminent) cancelButtonOptics else LiquidButtonDefaults.optics(isDark = isDark),
+                                dimensions = alertButtonDimensions,
+                                optics = LiquidButtonDefaults.optics(isDark = isDark),
                                 physics = alertButtonPhysics,
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(
                                     text = action.title,
-                                    fontSize = 14.sp,
+                                    fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (!isProminent) cancelTextColor else Color.Unspecified,
+                                    color = textColor,
                                     maxLines = 1
                                 )
                             }
@@ -422,17 +451,28 @@ fun LiquidAlert(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                            .padding(top = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         actions.forEach { action ->
                             val isDestructive = action.role == LiquidButtonRole.Destructive
-                            val isProminent = action.prominent || action.role == LiquidButtonRole.Confirm || isDestructive
-                            val btnStyle = if (isProminent) LiquidButtonStyle.GlassProminent else neutralActionStyle
-                            val actionTint = if (isDestructive || action.role == LiquidButtonRole.Cancel || !isProminent) {
-                                Color.Unspecified
+                            val isPrimary = action.prominent || action.role == LiquidButtonRole.Confirm
+                            val isProminentDestructive = action.prominent && isDestructive
+                            val btnStyle = if (isPrimary || isProminentDestructive) {
+                                LiquidButtonStyle.GlassProminent
                             } else {
-                                tint
+                                LiquidButtonStyle.Secondary
+                            }
+                            val actionTint = when {
+                                isProminentDestructive -> scheme.destructive
+                                isPrimary && tint != Color.Unspecified -> tint
+                                isPrimary -> scheme.accent
+                                else -> Color.Unspecified
+                            }
+                            val textColor = when {
+                                isPrimary || isProminentDestructive -> Color.Unspecified
+                                isDestructive -> scheme.destructive
+                                else -> scheme.onGlass
                             }
                             LiquidButton(
                                 onClick = {
@@ -446,26 +486,24 @@ fun LiquidAlert(
                                 style = btnStyle,
                                 role = action.role,
                                 tint = actionTint,
-                                colors = if (!isProminent) {
-                                    cancelButtonColors
-                                } else {
+                                colors = if (isPrimary || isProminentDestructive) {
                                     LiquidButtonDefaults.colors(
-                                        accentColor = when {
-                                            actionTint != Color.Unspecified -> actionTint
-                                            isDestructive -> scheme.destructive
-                                            else -> scheme.accent
-                                        }
+                                        isDark = isDark,
+                                        accentColor = actionTint
                                     )
+                                } else {
+                                    secondaryButtonColors
                                 },
-                                optics = if (!isProminent) cancelButtonOptics else LiquidButtonDefaults.optics(isDark = isDark),
+                                dimensions = alertButtonDimensions,
+                                optics = LiquidButtonDefaults.optics(isDark = isDark),
                                 physics = alertButtonPhysics,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(
                                     text = action.title,
-                                    fontSize = 14.sp,
+                                    fontSize = 15.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = if (!isProminent) cancelTextColor else Color.Unspecified,
+                                    color = textColor,
                                     maxLines = 1
                                 )
                             }
@@ -690,6 +728,7 @@ fun LiquidConfirmationDialog(
 suspend fun SurfaceController.showLiquidAlert(
     title: String,
     message: String? = null,
+    icon: (@Composable () -> Unit)? = null,
     actions: List<LiquidAlertAction>,
     isDark: Boolean = true,
     tint: Color = Color.Unspecified,
@@ -734,6 +773,7 @@ suspend fun SurfaceController.showLiquidAlert(
                     onDismissRequest = { dismissWith(null) },
                     title = title,
                     message = message,
+                    icon = icon,
                     tint = tint,
                     surfaceStyle = surfaceStyle,
                     actions = actions.mapIndexed { idx, action ->

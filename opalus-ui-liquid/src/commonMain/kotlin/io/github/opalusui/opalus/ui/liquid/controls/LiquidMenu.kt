@@ -19,6 +19,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,6 +46,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -55,12 +57,22 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
+import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
+import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothstep
+import io.github.opalusui.opalus.ui.liquid.foundation.rememberLiquidPopupMotion
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
@@ -207,17 +219,94 @@ fun LiquidMenu(
     surfaceStyle: LiquidGlassStyle? = null,
     morphFromTrigger: Boolean = true,
     anchor: LiquidMenuAnchor = LiquidMenuAnchor.TopStart,
+    popupOffset: DpOffset = DpOffset.Zero,
+    autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     trigger: @Composable () -> Unit
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
-    val accessibility = LocalLiquidAccessibility.current
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
-    val scope = rememberCoroutineScope()
+    val resolvedTriggerSurfaceColor = when (triggerStyle) {
+        LiquidButtonStyle.GlassProminent -> (
+            when {
+                tint != Color.Unspecified -> tint
+                triggerRole == LiquidButtonRole.Destructive -> scheme.destructive
+                else -> scheme.accent
+            }
+        ).copy(alpha = 0.98f)
+        LiquidButtonStyle.Solid -> when {
+            tint != Color.Unspecified -> tint.copy(alpha = 1f)
+            !isDark -> Color(0xFFE5E5EA)
+            else -> Color(0xFF2C2C2E)
+        }
+        LiquidButtonStyle.Tinted -> (if (tint != Color.Unspecified) tint else scheme.accent)
+            .copy(alpha = if (!isDark) 0.15f else 0.24f)
+        LiquidButtonStyle.Secondary -> if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color.White.copy(alpha = 0.14f)
+        LiquidButtonStyle.Plain -> Color.Transparent
+        LiquidButtonStyle.Glass, LiquidButtonStyle.Clear -> Color.Unspecified
+    }
+    val submenuStack = remember { mutableStateListOf<LiquidMenuItem>() }
+    LaunchedEffect(expanded) {
+        if (!expanded && submenuStack.isNotEmpty()) submenuStack.clear()
+    }
+    val orderedItems = remember(items, menuOrder) {
+        when (menuOrder) {
+            LiquidMenuOrder.Priority -> items.sortedByDescending { if (it.selected) 1 else 0 }
+            LiquidMenuOrder.Fixed, LiquidMenuOrder.Automatic -> items
+        }
+    }
+    val edge = when (anchor) {
+        LiquidMenuAnchor.BottomStart, LiquidMenuAnchor.BottomCenter, LiquidMenuAnchor.BottomEnd -> LiquidPopoverEdge.Top
+        LiquidMenuAnchor.CenterStart -> LiquidPopoverEdge.End
+        LiquidMenuAnchor.CenterEnd -> LiquidPopoverEdge.Start
+        LiquidMenuAnchor.TopStart, LiquidMenuAnchor.TopCenter, LiquidMenuAnchor.TopEnd -> LiquidPopoverEdge.Bottom
+    }
+    val horizontalAlignment = when (anchor) {
+        LiquidMenuAnchor.TopStart, LiquidMenuAnchor.BottomStart, LiquidMenuAnchor.CenterStart -> Alignment.Start
+        LiquidMenuAnchor.TopCenter, LiquidMenuAnchor.BottomCenter -> Alignment.CenterHorizontally
+        LiquidMenuAnchor.TopEnd, LiquidMenuAnchor.BottomEnd, LiquidMenuAnchor.CenterEnd -> Alignment.End
+    }
+    val elevatedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
+        isDark = isDark,
+        tint = if (tint != Color.Unspecified) tint.copy(alpha = 0.04f) else Color.Unspecified,
+        interactive = true,
+        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
+        borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
+        optics = LiquidGlassOptics(
+            blurRadius = 22.dp,
+            refractionHeight = 20.dp,
+            refractionAmount = 22.dp,
+            depthEffect = true,
+            chromaticAberration = true,
+            adaptiveLuminance = true,
+            highlightAlpha = if (!isDark) 0.56f else 0.44f,
+            shadowRadius = 26.dp,
+            shadowOffsetY = 8.dp,
+            shadowAlpha = if (!isDark) 0.18f else 0.32f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        )
+    )
 
-    if (!morphFromTrigger) {
-        val triggerContent: @Composable () -> Unit = {
+    LiquidPopover(
+        expanded = expanded,
+        onDismissRequest = { onExpandedChange(false) },
+        modifier = modifier,
+        edge = edge,
+        morphFromTrigger = morphFromTrigger,
+        horizontalAlignment = horizontalAlignment,
+        popupOffset = popupOffset,
+        autoFlip = autoFlip,
+        minWidth = menuWidth,
+        maxWidth = menuWidth,
+        cornerRadius = 24.dp,
+        contentPadding = PaddingValues(0.dp),
+        backdrop = backdrop,
+        surfaceStyle = elevatedStyle,
+        triggerSurfaceColor = resolvedTriggerSurfaceColor,
+        trigger = {
             Box(
                 modifier = Modifier.then(
                     if (primaryAction != null) {
@@ -254,469 +343,15 @@ fun LiquidMenu(
                 }
             }
         }
-        val menuPopoverContent: @Composable () -> Unit = {
-            LiquidMenu(
-                expanded = expanded,
-                onDismissRequest = { onExpandedChange(false) },
-                items = items,
-                header = header,
-                width = menuWidth,
-                menuOrder = menuOrder,
-                dismissBehavior = dismissBehavior,
-                surfaceStyle = surfaceStyle,
-                anchor = anchor,
-                backdrop = backdrop
-            )
-        }
-        val hAlign = when (anchor.horizontalFraction) {
-            0.5f -> Alignment.CenterHorizontally
-            1f -> Alignment.End
-            else -> Alignment.Start
-        }
-        if (anchor.isCenterHorizontal) {
-            Row(
-                modifier = modifier,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (anchor == LiquidMenuAnchor.CenterEnd) {
-                    menuPopoverContent()
-                    triggerContent()
-                } else {
-                    triggerContent()
-                    menuPopoverContent()
-                }
-            }
-        } else {
-            Column(
-                modifier = modifier,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                horizontalAlignment = hAlign
-            ) {
-                if (anchor.isBottomAnchored) {
-                    menuPopoverContent()
-                    triggerContent()
-                } else {
-                    triggerContent()
-                    menuPopoverContent()
-                }
-            }
-        }
-        return
-    }
-
-    // Asymmetric two-axis liquid pour:
-    // - Expand: width spreads out first while height pours downward like flowing water (subtle silky settle, no clamp jump)
-    // - Collapse: height draws upward first while width rounds back into the trigger capsule (critically damped, ZERO end twitch!)
-    val widthProgress by animateFloatAsState(
-        targetValue = if (expanded) 1f else 0f,
-        animationSpec = if (expanded) {
-            spring(dampingRatio = 0.84f, stiffness = 270f, visibilityThreshold = 0.0005f)
-        } else {
-            spring(dampingRatio = 0.98f, stiffness = 195f, visibilityThreshold = 0.0005f)
-        },
-        label = "LiquidMenuWidthPour"
-    )
-    val heightProgress by animateFloatAsState(
-        targetValue = if (expanded) 1f else 0f,
-        animationSpec = if (expanded) {
-            spring(dampingRatio = 0.80f, stiffness = 165f, visibilityThreshold = 0.0005f)
-        } else {
-            spring(dampingRatio = 0.98f, stiffness = 265f, visibilityThreshold = 0.0005f)
-        },
-        label = "LiquidMenuHeightPour"
-    )
-    val p = heightProgress.coerceIn(0f, 1f)
-    val wP = widthProgress.coerceAtLeast(0f)
-    val hP = heightProgress.coerceAtLeast(0f)
-
-    // Submenu drill-in stack (resets cleanly once collapsed)
-    val submenuStack = remember { mutableStateListOf<LiquidMenuItem>() }
-    LaunchedEffect(expanded) {
-        if (!expanded && submenuStack.isNotEmpty()) {
-            submenuStack.clear()
-        }
-    }
-
-    // Rubber-band drag deformation when expanded
-    val pullXAnim = remember { Animatable(0f, 0.001f) }
-    val pullYAnim = remember { Animatable(0f, 0.001f) }
-
-    val cornerRadius = lerp(22f, 26f, p).dp
-    val morphShape = RoundedRectangle(cornerRadius)
-    val isRestingButton = !expanded && p <= 0.01f && wP <= 0.02f
-
-    // Resolve the exact resting button style and expanded menu style so EVERY optical & color property
-    // (surfaceColor, alpha, tint, blurRadius, refraction, highlight, shadow, border, text color)
-    // interpolates continuously across p in [0f, 1f] with ZERO abrupt snaps.
-    val effectiveTriggerStyle = when {
-        triggerRole == LiquidButtonRole.Confirm && triggerStyle == LiquidButtonStyle.Glass -> LiquidButtonStyle.GlassProminent
-        triggerRole == LiquidButtonRole.Cancel && triggerStyle == LiquidButtonStyle.GlassProminent -> LiquidButtonStyle.Glass
-        else -> triggerStyle
-    }
-    val effectiveTriggerTint = when {
-        tint != Color.Unspecified -> tint
-        triggerRole == LiquidButtonRole.Destructive -> scheme.destructive
-        else -> Color.Unspecified
-    }
-    val triggerColors = LiquidButtonDefaults.colors(
-        isDark = isDark,
-        accentColor = if (effectiveTriggerTint != Color.Unspecified) effectiveTriggerTint else scheme.accent
-    )
-    val startStyle = if (effectiveTriggerStyle == LiquidButtonStyle.Plain) {
-        LiquidGlassStyle(
-            variant = LiquidGlassVariant.Regular,
-            surfaceColor = Color.Transparent,
-            tint = Color.Unspecified,
-            borderColor = Color.Transparent,
-            optics = LiquidGlassOptics(
-                blurRadius = 0.dp,
-                refractionHeight = 0.dp,
-                refractionAmount = 0.dp,
-                depthEffect = false,
-                chromaticAberration = false,
-                adaptiveLuminance = false,
-                highlightAlpha = 0f,
-                shadowRadius = 0.dp,
-                shadowOffsetY = 0.dp,
-                shadowAlpha = 0f,
-                innerShadowRadius = 0.dp,
-                innerShadowAlpha = 0f,
-                borderWidth = 0.dp
-            ),
-            interactive = false,
-            dimmingScrim = false,
-            solidFallbackColor = Color.Transparent
-        )
-    } else {
-        resolveButtonGlassStyle(
-            style = effectiveTriggerStyle,
-            isDark = isDark,
-            colors = triggerColors,
-            optics = LiquidButtonDefaults.optics(isDark = isDark),
-            tint = effectiveTriggerTint
-        )
-    }
-    val endStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
-        isDark = isDark,
-        tint = if (tint != Color.Unspecified) tint.copy(alpha = 0.04f) else Color.Unspecified,
-        interactive = true,
-        optics = LiquidGlassOptics(
-            blurRadius = 7.5.dp,
-            refractionHeight = 24.dp,
-            refractionAmount = 28.dp,
-            depthEffect = true,
-            chromaticAberration = true,
-            highlightAlpha = if (!isDark) 0.62f else 0.44f,
-            shadowRadius = 26.dp,
-            shadowOffsetY = 10.dp,
-            shadowAlpha = if (!isDark) 0.14f else 0.34f,
-            innerShadowRadius = 0.dp,
-            innerShadowAlpha = 0f,
-            borderWidth = 0.5.dp
-        ),
-        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.11f),
-        borderColor = if (!isDark) Color.White.copy(alpha = 0.26f) else Color.White.copy(alpha = 0.16f)
-    )
-    val isPlainTrigger = effectiveTriggerStyle == LiquidButtonStyle.Plain
-    val surfaceP = if (isPlainTrigger) ((p - 0.38f) / 0.52f).coerceIn(0f, 1f) else p
-    val visualP = if (isPlainTrigger) surfaceP * surfaceP else p
-    val startTint = if (startStyle.tint == Color.Unspecified) Color.Transparent else startStyle.tint
-    val endTint = if (endStyle.tint == Color.Unspecified) Color.Transparent else endStyle.tint
-    val morphedTint = lerpColor(startTint, endTint, visualP)
-    val bothSolid = startStyle.variant == LiquidGlassVariant.Solid && endStyle.variant == LiquidGlassVariant.Solid
-    val morphedVariant = when {
-        bothSolid -> LiquidGlassVariant.Solid
-        isPlainTrigger && surfaceP <= 0.005f -> LiquidGlassVariant.Identity
-        p >= 0.99f && endStyle.variant == LiquidGlassVariant.Solid -> LiquidGlassVariant.Solid
-        else -> LiquidGlassVariant.Regular
-    }
-    val morphedOptics = LiquidGlassOptics(
-        blurRadius = lerp(startStyle.optics.blurRadius.value, endStyle.optics.blurRadius.value, visualP).dp,
-        refractionHeight = lerp(startStyle.optics.refractionHeight.value, endStyle.optics.refractionHeight.value, visualP).dp,
-        refractionAmount = lerp(startStyle.optics.refractionAmount.value, endStyle.optics.refractionAmount.value, visualP).dp,
-        depthEffect = if (isPlainTrigger) surfaceP > 0.35f else (endStyle.optics.depthEffect || startStyle.optics.depthEffect),
-        chromaticAberration = !bothSolid && (if (isPlainTrigger) surfaceP > 0.45f else (endStyle.optics.chromaticAberration || startStyle.optics.chromaticAberration)),
-        adaptiveLuminance = !bothSolid && (if (isPlainTrigger) surfaceP > 0.45f else (endStyle.optics.adaptiveLuminance || startStyle.optics.adaptiveLuminance)),
-        highlightAlpha = lerp(startStyle.optics.highlightAlpha, endStyle.optics.highlightAlpha, visualP),
-        shadowRadius = lerp(startStyle.optics.shadowRadius.value, endStyle.optics.shadowRadius.value, visualP).dp,
-        shadowOffsetY = lerp(startStyle.optics.shadowOffsetY.value, endStyle.optics.shadowOffsetY.value, visualP).dp,
-        shadowAlpha = lerp(startStyle.optics.shadowAlpha, endStyle.optics.shadowAlpha, visualP),
-        innerShadowRadius = 0.dp,
-        innerShadowAlpha = 0f,
-        borderWidth = lerp(startStyle.optics.borderWidth.value, endStyle.optics.borderWidth.value, visualP).dp
-    )
-    val glassStyle = if (isRestingButton) {
-        // Hand off 100% cleanly to the real LiquidButton trigger at rest (zero double-glass / double-border)
-        LiquidGlassDefaults.identity()
-    } else {
-        LiquidGlassStyle(
-            variant = morphedVariant,
-            surfaceColor = lerpColor(startStyle.surfaceColor, endStyle.surfaceColor, visualP),
-            tint = if (morphedTint.alpha <= 0.001f) Color.Unspecified else morphedTint,
-            borderColor = lerpColor(startStyle.borderColor, endStyle.borderColor, visualP),
-            optics = morphedOptics,
-            interactive = !isPlainTrigger || surfaceP > 0.25f,
-            dimmingScrim = false,
-            solidFallbackColor = lerpColor(
-                if (startStyle.solidFallbackColor != Color.Unspecified) startStyle.solidFallbackColor else startStyle.surfaceColor.copy(alpha = 1f),
-                if (endStyle.solidFallbackColor != Color.Unspecified) endStyle.solidFallbackColor else endStyle.surfaceColor.copy(alpha = 1f),
-                visualP
-            )
-        )
-    }
-
-    val orderedItems = remember(items, menuOrder) {
-        when (menuOrder) {
-            LiquidMenuOrder.Priority -> items.sortedByDescending { if (it.selected) 1 else 0 }
-            LiquidMenuOrder.Fixed, LiquidMenuOrder.Automatic -> items
-        }
-    }
-
-    LiquidGlassSurface(
-        modifier = modifier
-            .graphicsLayer {
-                val px = pullXAnim.value * p
-                val py = pullYAnim.value * p
-                val absX = abs(px)
-                val absY = abs(py)
-                transformOrigin = TransformOrigin(anchor.originX, anchor.originY)
-                scaleX = (1f + absX * 0.018f - absY * 0.010f).coerceIn(0.95f, 1.04f)
-                scaleY = (1f + absY * 0.022f - absX * 0.010f).coerceIn(0.95f, 1.05f)
-                translationX = px * 2.2.dp.toPx()
-                translationY = py * 2.8.dp.toPx()
-            }
-            .pointerInput(expanded) {
-                if (!expanded) return@pointerInput
-                val pullScalePx = 88f * density
-                awaitPointerEventScope {
-                    var wasPressed = false
-                    var downPos = Offset.Zero
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Initial)
-                        val active = event.changes.firstOrNull { it.pressed }
-                        if (active != null) {
-                            if (!wasPressed) {
-                                wasPressed = true
-                                downPos = active.position
-                            } else {
-                                val dx = active.position.x - downPos.x
-                                val dy = active.position.y - downPos.y
-                                val normX = tanh((dx / pullScalePx).toDouble()).toFloat()
-                                val normY = tanh((dy / pullScalePx).toDouble()).toFloat()
-                                scope.launch {
-                                    pullXAnim.animateTo(normX, spring(dampingRatio = 0.44f, stiffness = 175f))
-                                }
-                                scope.launch {
-                                    pullYAnim.animateTo(normY, spring(dampingRatio = 0.44f, stiffness = 175f))
-                                }
-                            }
-                        } else if (wasPressed) {
-                            wasPressed = false
-                            scope.launch {
-                                pullXAnim.animateTo(0f, spring(dampingRatio = 0.34f, stiffness = 210f))
-                            }
-                            scope.launch {
-                                pullYAnim.animateTo(0f, spring(dampingRatio = 0.34f, stiffness = 210f))
-                            }
-                        }
-                    }
-                }
-            },
-        backdrop = backdrop,
-        shape = morphShape,
-        style = glassStyle,
-        contentColor = scheme.onGlass,
-        accessibility = accessibility,
-        contentAlignment = anchor.contentAlignment,
-        isolateBackdrop = true
     ) {
-        // Clip ONLY inner content during the morph so the outer LiquidGlassSurface drop shadow is NEVER clipped!
-        Box(
-            modifier = Modifier
-                .then(if (isRestingButton) Modifier else Modifier.clip(morphShape))
-                .drawBehind {
-                    if (!isRestingButton && !bothSolid) {
-                        val sheenFactor = when {
-                            isPlainTrigger -> visualP
-                            endStyle.variant == LiquidGlassVariant.Solid -> (1f - p)
-                            else -> 1f
-                        }
-                        if (sheenFactor > 0.01f) {
-                            // Subtle internal liquid caustic sheen along top-left glass meniscus
-                            drawRect(
-                                brush = Brush.linearGradient(
-                                    0.0f to Color.White.copy(alpha = (if (!isDark) 0.14f else 0.08f) * sheenFactor),
-                                    0.38f to Color.Transparent,
-                                    1.0f to Color.White.copy(alpha = (if (!isDark) 0.05f else 0.03f) * sheenFactor),
-                                    start = Offset.Zero,
-                                    end = Offset(size.width, size.height)
-                                )
-                            )
-                        }
-                    }
-                }
-        ) {
-            Layout(
-                content = {
-                    // Slot 0: Genuine LiquidButton at rest (p <= 0.01f); lightweight trigger label only during morph
-                    // so there is NEVER a second LiquidGlassSurface drawn on top (eliminates collapse ghosting / 重影!)
-                    val triggerAlpha = (1f - (p / 0.28f)).coerceIn(0f, 1f)
-                    if (isRestingButton) {
-                        Box(
-                            modifier = Modifier.then(
-                                if (primaryAction != null) {
-                                    Modifier.combinedClickable(
-                                        enabled = true,
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null,
-                                        onClick = {
-                                            sensoryFeedback(LiquidSensoryFeedback.Impact)
-                                            primaryAction()
-                                        },
-                                        onLongClick = {
-                                            sensoryFeedback(LiquidSensoryFeedback.Impact)
-                                            onExpandedChange(true)
-                                        }
-                                    )
-                                } else {
-                                    Modifier
-                                }
-                            )
-                        ) {
-                            LiquidButton(
-                                onClick = {
-                                    if (primaryAction != null) {
-                                        primaryAction()
-                                    } else {
-                                        onExpandedChange(true)
-                                    }
-                                },
-                                enabled = true,
-                                style = triggerStyle,
-                                size = triggerSize,
-                                role = triggerRole,
-                                tint = tint,
-                                backdrop = backdrop
-                            ) {
-                                trigger()
-                            }
-                        }
-                    } else {
-                        val triggerDims = LiquidButtonDefaults.dimensions(triggerSize)
-                        val startTextColor = resolveButtonContentColor(
-                            style = effectiveTriggerStyle,
-                            colors = triggerColors,
-                            role = triggerRole,
-                            tint = effectiveTriggerTint
-                        )
-                        val triggerContentColor = lerpColor(
-                            startTextColor,
-                            scheme.onGlass,
-                            (p / 0.35f).coerceIn(0f, 1f)
-                        )
-                        Box(
-                            modifier = Modifier
-                                .graphicsLayer {
-                                    alpha = triggerAlpha
-                                    val hopT = (p / 0.38f).coerceIn(0f, 1f)
-                                    val s = lerp(1f, if (isPlainTrigger) 0.90f else 0.94f, hopT)
-                                    scaleX = s
-                                    scaleY = s
-                                    if (isPlainTrigger) {
-                                        val hopYDir = if (anchor.isBottomAnchored) -1f else if (anchor.isCenterHorizontal) 0f else 1f
-                                        val hopXDir = when (anchor) {
-                                            LiquidMenuAnchor.CenterStart -> 1f
-                                            LiquidMenuAnchor.CenterEnd -> -1f
-                                            else -> 0f
-                                        }
-                                        val hopDistPx = 12.dp.toPx() * hopT
-                                        translationX = hopXDir * hopDistPx
-                                        translationY = hopYDir * hopDistPx
-                                    } else {
-                                        translationY = -p * 6.dp.toPx()
-                                    }
-                                }
-                                .padding(triggerDims.contentPadding),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            CompositionLocalProvider(LocalContentColor provides triggerContentColor) {
-                                trigger()
-                            }
-                        }
-                    }
-
-                    // Slot 1: Menu panel content (flows downward out of the trigger meniscus)
-                    val menuAlpha = ((p - 0.14f) / 0.42f).coerceIn(0f, 1f)
-                    Box(
-                        modifier = Modifier
-                            .width(menuWidth)
-                            .graphicsLayer {
-                                alpha = menuAlpha
-                                transformOrigin = TransformOrigin(anchor.originX, anchor.originY)
-                                val reveal = ((p - 0.10f) / 0.90f).coerceIn(0f, 1f)
-                                val s = lerp(0.92f, 1f, reveal)
-                                scaleX = s
-                                scaleY = lerp(0.88f, 1f, reveal)
-                                val yDir = if (anchor.isBottomAnchored) 1f else if (anchor.isCenterHorizontal) 0f else -1f
-                                val xDir = when (anchor) {
-                                    LiquidMenuAnchor.CenterStart -> -1f
-                                    LiquidMenuAnchor.CenterEnd -> 1f
-                                    else -> 0f
-                                }
-                                translationX = xDir * (1f - reveal) * 14.dp.toPx()
-                                translationY = yDir * (1f - reveal) * 14.dp.toPx()
-                            }
-                    ) {
-                        LiquidMenuPanelContent(
-                            rootHeader = header,
-                            rootItems = orderedItems,
-                            submenuStack = submenuStack,
-                            dismissBehavior = dismissBehavior,
-                            interactive = expanded,
-                            flowProgress = p,
-                            onDismissRequest = { onExpandedChange(false) }
-                        )
-                    }
-                }
-            ) { measurables, constraints ->
-                val loose = constraints.copy(minWidth = 0, minHeight = 0)
-                val triggerPlaceable = measurables[0].measure(loose)
-                val menuPlaceable = measurables[1].measure(
-                    Constraints(
-                        minWidth = 0,
-                        maxWidth = constraints.maxWidth.coerceAtLeast(menuWidth.roundToPx()),
-                        minHeight = 0,
-                        maxHeight = constraints.maxHeight
-                    )
-                )
-
-                // Do NOT hard-clamp upper bound so tiny organic settle on expand never freezes-then-twitches
-                val w = (triggerPlaceable.width + (menuPlaceable.width - triggerPlaceable.width) * wP)
-                    .roundToInt()
-                    .coerceAtLeast(1)
-                val h = (triggerPlaceable.height + (menuPlaceable.height - triggerPlaceable.height) * hP)
-                    .roundToInt()
-                    .coerceAtLeast(1)
-
-                layout(w, h) {
-                    if (p < 0.42f) {
-                        val tx = ((w - triggerPlaceable.width) * anchor.horizontalFraction).roundToInt()
-                        val ty = when (anchor.verticalFraction) {
-                            1f -> (h - triggerPlaceable.height - (h - triggerPlaceable.height) * 0.5f * (1f - p)).roundToInt()
-                            0.5f -> ((h - triggerPlaceable.height) * 0.5f).roundToInt()
-                            else -> ((h - triggerPlaceable.height) * 0.5f * (1f - p)).roundToInt()
-                        }
-                        triggerPlaceable.placeRelative(tx, ty)
-                    }
-                    if (p > 0.10f) {
-                        val mx = ((w - menuPlaceable.width) * anchor.horizontalFraction).roundToInt()
-                        val my = ((h - menuPlaceable.height) * anchor.verticalFraction).roundToInt()
-                        menuPlaceable.placeRelative(mx, my)
-                    }
-                }
-            }
-        }
+        LiquidMenuPanelContent(
+            rootHeader = header,
+            rootItems = orderedItems,
+            submenuStack = submenuStack,
+            dismissBehavior = dismissBehavior,
+            interactive = expanded,
+            onDismissRequest = { onExpandedChange(false) }
+        )
     }
 }
 
@@ -756,60 +391,135 @@ fun LiquidMenu(
     val elevatedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
         interactive = true,
-        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.11f),
-        borderColor = if (!isDark) Color.White.copy(alpha = 0.26f) else Color.White.copy(alpha = 0.16f),
+        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
+        borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
         optics = LiquidGlassOptics(
-            blurRadius = 7.5.dp,
+            blurRadius = 22.dp,
             refractionHeight = 24.dp,
             refractionAmount = 28.dp,
             depthEffect = true,
             chromaticAberration = true,
-            highlightAlpha = if (!isDark) 0.62f else 0.44f,
+            adaptiveLuminance = true,
+            highlightAlpha = if (!isDark) 0.56f else 0.44f,
             shadowRadius = 26.dp,
             shadowOffsetY = 10.dp,
-            shadowAlpha = if (!isDark) 0.14f else 0.34f,
+            shadowAlpha = if (!isDark) 0.18f else 0.32f,
             innerShadowRadius = 0.dp,
             innerShadowAlpha = 0f,
             borderWidth = 0.5.dp
         )
     )
 
-    // Use scale + fade (NO expandVertically clip!) so the elevated floating shadow is never clipped
-    val menuOrigin = TransformOrigin(anchor.originX, anchor.originY)
-    AnimatedVisibility(
-        visible = expanded,
-        enter = fadeIn(spring(stiffness = 480f)) +
-            scaleIn(
-                initialScale = 0.72f,
-                transformOrigin = menuOrigin,
-                animationSpec = spring(dampingRatio = 0.68f, stiffness = 320f)
-            ),
-        exit = fadeOut(spring(stiffness = 560f)) +
-            scaleOut(
-                targetScale = 0.76f,
-                transformOrigin = menuOrigin,
-                animationSpec = spring(dampingRatio = 0.82f, stiffness = 460f)
-            ),
-        modifier = modifier
-    ) {
-        LiquidGlassSurface(
-            modifier = Modifier.width(width),
-            backdrop = backdrop,
-            shape = RoundedRectangle(24.dp),
-            style = elevatedStyle,
-            contentColor = scheme.onGlass,
-            accessibility = accessibility,
-            contentAlignment = Alignment.TopStart,
-            isolateBackdrop = true
-        ) {
-            LiquidMenuPanelContent(
-                rootHeader = header,
-                rootItems = orderedItems,
-                submenuStack = submenuStack,
-                dismissBehavior = dismissBehavior,
-                interactive = expanded,
-                onDismissRequest = onDismissRequest
+    // Multi-spring liquid capsule-to-card choreography modeled after mochi-compose & iOS 26/27
+    val density = LocalDensity.current
+    val densityPx = density.density
+    val motion = rememberLiquidPopupMotion(expanded, morphFromTrigger = false)
+    val stagePadDp = 18.dp
+    val stagePadPx = with(density) { stagePadDp.roundToPx() }
+    val sizeHolder = remember { IntArray(2) }
+
+    if (expanded || motion.isMounted) {
+        val menuShape = remember { RoundedRectangle(24.dp) }
+        val frostProgress = liquidSmoothstep(0.06f, 0.72f, motion.settled)
+        val shadowProgress = liquidSmoothstep(0.28f, 0.92f, motion.settled)
+        val animatedStyle = elevatedStyle.copy(
+            borderColor = elevatedStyle.borderColor.copy(alpha = elevatedStyle.borderColor.alpha * frostProgress),
+            optics = elevatedStyle.optics.copy(
+                blurRadius = elevatedStyle.optics.blurRadius * frostProgress,
+                refractionHeight = elevatedStyle.optics.refractionHeight * frostProgress,
+                refractionAmount = elevatedStyle.optics.refractionAmount * frostProgress,
+                highlightAlpha = elevatedStyle.optics.highlightAlpha * frostProgress,
+                shadowAlpha = elevatedStyle.optics.shadowAlpha * shadowProgress,
+                shadowRadius = elevatedStyle.optics.shadowRadius * shadowProgress
             )
+        )
+
+        fun resolveStandaloneFrame(targetW: Int, targetH: Int): io.github.opalusui.opalus.ui.liquid.foundation.LiquidPopupFrame {
+            val safeW = targetW.coerceAtLeast(1)
+            val safeH = targetH.coerceAtLeast(1)
+            val targetRect = Rect(
+                stagePadPx.toFloat(),
+                stagePadPx.toFloat(),
+                (stagePadPx + safeW).toFloat(),
+                (stagePadPx + safeH).toFloat()
+            )
+            val seedSize = (36f * densityPx).coerceAtMost(minOf(safeW, safeH).toFloat()).coerceAtLeast(1f)
+            val half = seedSize / 2f
+            val ax = lerp(targetRect.left + half, (targetRect.right - half).coerceAtLeast(targetRect.left + half), anchor.originX)
+            val ay = lerp(targetRect.top + half, (targetRect.bottom - half).coerceAtLeast(targetRect.top + half), anchor.originY)
+            val seedAnchor = Rect(ax - half, ay - half, ax + half, ay + half)
+            return motion.computeFrame(
+                anchor = seedAnchor,
+                target = targetRect,
+                morphFromTrigger = false,
+                density = densityPx
+            )
+        }
+
+        Layout(
+            modifier = modifier,
+            content = {
+                LiquidGlassSurface(
+                    modifier = Modifier.graphicsLayer {
+                        clip = false
+                        val frame = resolveStandaloneFrame(sizeHolder[0], sizeHolder[1])
+                        alpha = frame.surfaceAlpha
+                        translationX = frame.platter.left
+                        translationY = frame.platter.top
+                    },
+                    backdrop = backdrop,
+                    shape = menuShape,
+                    style = animatedStyle,
+                    contentColor = scheme.onGlass,
+                    accessibility = accessibility,
+                    contentAlignment = Alignment.TopStart,
+                    isolateBackdrop = true
+                ) {
+                    Layout(
+                        modifier = Modifier.clip(menuShape),
+                        content = {
+                            Box(
+                                modifier = Modifier
+                                    .width(width)
+                                    .graphicsLayer {
+                                        val frame = resolveStandaloneFrame(sizeHolder[0], sizeHolder[1])
+                                        alpha = frame.reveal
+                                        scaleX = frame.contentScale
+                                        scaleY = frame.contentScale
+                                    }
+                            ) {
+                                LiquidMenuPanelContent(
+                                    rootHeader = header,
+                                    rootItems = orderedItems,
+                                    submenuStack = submenuStack,
+                                    dismissBehavior = dismissBehavior,
+                                    interactive = expanded,
+                                    onDismissRequest = onDismissRequest
+                                )
+                            }
+                        }
+                    ) { measurables, constraints ->
+                        val placeable = measurables.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
+                        val targetW = placeable.width
+                        val targetH = placeable.height
+                        sizeHolder[0] = targetW
+                        sizeHolder[1] = targetH
+                        val frame = resolveStandaloneFrame(targetW, targetH)
+                        val curW = frame.platter.width.roundToInt().coerceAtLeast(1)
+                        val curH = frame.platter.height.roundToInt().coerceAtLeast(1)
+                        layout(curW, curH) {
+                            placeable.placeRelative((curW - targetW) / 2, (curH - targetH) / 2)
+                        }
+                    }
+                }
+            }
+        ) { measurables, constraints ->
+            val surfacePlaceable = measurables.first().measure(constraints.copy(minWidth = 0, minHeight = 0))
+            val tW = if (sizeHolder[0] > 0) sizeHolder[0] else surfacePlaceable.width
+            val tH = if (sizeHolder[1] > 0) sizeHolder[1] else surfacePlaceable.height
+            layout(tW + stagePadPx * 2, tH + stagePadPx * 2) {
+                surfacePlaceable.placeRelative(0, 0)
+            }
         }
     }
 }

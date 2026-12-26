@@ -321,6 +321,10 @@ fun LiquidSlider(
             val trackUsableSpanPx = (totalWidthPx - thumbIdleWidthPx).coerceAtLeast(1f)
             // Keep track Y center anchored to dimensions.height/2 so Continuous & Stepped sliders align identically
             val trackCenterYPx = with(density) { (dimensions.height / 2f).toPx() }
+            val currentThumbIdleWidthPx by rememberUpdatedState(thumbIdleWidthPx)
+            val currentTrackUsableSpanPx by rememberUpdatedState(trackUsableSpanPx)
+            val currentMaxOverhangRatio by rememberUpdatedState(maxOverhangRatio)
+            val currentPhysics by rememberUpdatedState(physics)
 
             fun startDragSpringIfNeeded() {
                 val existing = dragJobHolder[0]
@@ -365,7 +369,7 @@ fun LiquidSlider(
                 }
             }
 
-            val gestureModifier = Modifier.pointerInput(enabled, totalWidthPx, thumbIdleWidthPx, maxOverhangRatio, physics) {
+            val gestureModifier = Modifier.pointerInput(enabled) {
                 if (!enabled) return@pointerInput
 
                 var lastStepIndex = -1
@@ -373,7 +377,7 @@ fun LiquidSlider(
                 var endBoundaryHit = false
 
                 fun updateFromX(x: Float, fireHaptics: Boolean) {
-                    val raw = (x - thumbIdleWidthPx / 2f) / trackUsableSpanPx
+                    val raw = (x - currentThumbIdleWidthPx / 2f) / currentTrackUsableSpanPx
                     val snapped = snapSliderFraction(raw, currentSteps)
                     dragTargetFraction = snapped
                     val nextVal = sliderFractionToValue(snapped, currentValueRange)
@@ -409,7 +413,7 @@ fun LiquidSlider(
                         }
                     }
 
-                    val overhang = computeSliderOverhang(raw, maxOverhangRatio)
+                    val overhang = computeSliderOverhang(raw, currentMaxOverhangRatio)
                     scope.launch {
                         overhangAnim.animateTo(
                             overhang,
@@ -435,8 +439,8 @@ fun LiquidSlider(
                         pressAnim.animateTo(
                             1f,
                             spring(
-                                dampingRatio = physics.growDampingRatio,
-                                stiffness = physics.growStiffness,
+                                dampingRatio = currentPhysics.growDampingRatio,
+                                stiffness = currentPhysics.growStiffness,
                                 visibilityThreshold = 0.001f
                             )
                         )
@@ -475,8 +479,8 @@ fun LiquidSlider(
                                 visualFractionAnim.animateTo(
                                     targetValue = settleTarget,
                                     animationSpec = spring(
-                                        dampingRatio = physics.overhangReturnDampingRatio,
-                                        stiffness = physics.overhangReturnStiffness,
+                                        dampingRatio = currentPhysics.overhangReturnDampingRatio,
+                                        stiffness = currentPhysics.overhangReturnStiffness,
                                         visibilityThreshold = 0.0005f
                                     )
                                 )
@@ -485,8 +489,8 @@ fun LiquidSlider(
                                 pressAnim.animateTo(
                                     0f,
                                     spring(
-                                        dampingRatio = physics.shrinkDampingRatio,
-                                        stiffness = physics.shrinkStiffness,
+                                        dampingRatio = currentPhysics.shrinkDampingRatio,
+                                        stiffness = currentPhysics.shrinkStiffness,
                                         visibilityThreshold = 0.001f
                                     )
                                 )
@@ -495,8 +499,8 @@ fun LiquidSlider(
                                 overhangAnim.animateTo(
                                     0f,
                                     spring(
-                                        dampingRatio = physics.overhangReturnDampingRatio,
-                                        stiffness = physics.overhangReturnStiffness,
+                                        dampingRatio = currentPhysics.overhangReturnDampingRatio,
+                                        stiffness = currentPhysics.overhangReturnStiffness,
                                         visibilityThreshold = 0.001f
                                     )
                                 )

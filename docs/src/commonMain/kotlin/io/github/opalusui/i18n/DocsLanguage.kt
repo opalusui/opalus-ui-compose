@@ -115,6 +115,9 @@ fun NavDestination.localizedTitle(lang: DocsLanguage): String = when (this) {
     NavDestination.STORY_BARS -> lang.pick("NavBar & Toolbar", "导航栏与悬浮工具栏", "ナビバーとツールバー", "내비게이션 바 & 툴바")
     NavDestination.STORY_OVERLAYS -> lang.pick("Sheet, Alert & Dialog", "弹窗、浮层与操作表", "シート・アラート・ダイアログ", "시트, 알림 및 다이얼로그")
     NavDestination.STORY_CONTAINERS -> lang.pick("List & Disclosure", "分组列表与折叠面板", "リストとディスクロージャー", "리스트 및 펼침 패널")
+    NavDestination.STORY_PICKERS_POPOVERS -> lang.pick("Pickers, Popover & Editor", "选择器、气泡与多行编辑", "ピッカー・ポップオーバー", "피커, 팝오버 & 에디터")
+    NavDestination.STORY_NAV_STRUCTURE -> lang.pick("Sidebar & Structure", "侧边栏与结构容器", "サイドバー・構造コンテナ", "사이드바 & 구조 컨테이너")
+    NavDestination.STORY_DATA_EXTRAS -> lang.pick("Table, Inspector & Tips", "表格、检查器与辅助反馈", "テーブル・インスペクタ", "테이블, 인스펙터 & 팁")
 
     NavDestination.LIQUID -> lang.pick("Liquid Tab Bar", "LiquidTabBar 标签栏", "LiquidTabBar タブバー", "LiquidTabBar 탭 바")
     NavDestination.METABALL -> lang.pick("Liquid Metaball", "Liquid Metaball 融球", "Liquid Metaball 融合", "Liquid Metaball 메타볼")
@@ -124,7 +127,7 @@ fun NavDestination.localizedTitle(lang: DocsLanguage): String = when (this) {
 fun NavDestination.localizedBadge(lang: DocsLanguage): String = when (this) {
     NavDestination.OVERVIEW -> lang.pick("Start", "入门", "開始", "시작")
     NavDestination.CONTROLS -> lang.pick("Live", "实时", "ライブ", "라이브")
-    NavDestination.INSTALLATION -> "v0.3.4"
+    NavDestination.INSTALLATION -> "v0.3.5"
     NavDestination.STORY_THEME -> lang.pick("Theme", "主题", "テーマ", "테마")
     NavDestination.STORY_GLASS_SURFACE -> lang.pick("Material", "材质", "マテリアル", "재질")
     NavDestination.STORY_LAYOUT_EFFECTS -> lang.pick("Layout", "布局", "レイアウト", "레이아웃")
@@ -144,6 +147,9 @@ fun NavDestination.localizedBadge(lang: DocsLanguage): String = when (this) {
     NavDestination.STORY_BARS -> lang.pick("Bars", "栏位", "バー", "바")
     NavDestination.STORY_OVERLAYS -> lang.pick("Overlays", "浮层", "オーバーレイ", "오버레이")
     NavDestination.STORY_CONTAINERS -> lang.pick("Lists", "列表", "リスト", "리스트")
+    NavDestination.STORY_PICKERS_POPOVERS -> "P0"
+    NavDestination.STORY_NAV_STRUCTURE -> "P1"
+    NavDestination.STORY_DATA_EXTRAS -> "P2"
     NavDestination.LIQUID -> "HIG 27"
     NavDestination.METABALL -> "iOS 27"
     NavDestination.DIALOGS -> lang.pick("Core", "核心", "コア", "코어")

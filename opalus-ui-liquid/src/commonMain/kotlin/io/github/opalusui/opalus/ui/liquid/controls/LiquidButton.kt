@@ -195,12 +195,12 @@ object LiquidButtonDefaults {
         isDark: Boolean = LiquidTheme.isDark,
         accentColor: Color = LocalLiquidColorScheme.current.accent,
         glassSurface: Color = LocalLiquidColorScheme.current.glassSurface,
-        prominentSurface: Color = accentColor.copy(alpha = 0.96f),
+        prominentSurface: Color = accentColor.copy(alpha = 0.98f),
         secondarySurface: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D),
         clearSurface: Color = LocalLiquidColorScheme.current.glassClearSurface,
         tintedSurface: Color = if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f),
         borderColor: Color = LocalLiquidColorScheme.current.glassBorder,
-        prominentBorderColor: Color = Color.White.copy(alpha = 0.28f),
+        prominentBorderColor: Color = Color.White.copy(alpha = 0.14f),
         contentColor: Color = LocalLiquidColorScheme.current.onGlass,
         prominentContentColor: Color = if (accentColor.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White,
         tintedContentColor: Color = if (!isDark) {
@@ -857,6 +857,7 @@ fun LiquidButton(
         accessibility = accessibility,
         scaleObserver = {
             pressState.progress
+            pressState.hoverAnim.value
             pressState.pullXAnim.value
             pressState.pullYAnim.value
         },
@@ -967,6 +968,7 @@ fun LiquidIconButton(
         contentAlignment = Alignment.Center,
         scaleObserver = {
             pressState.progress
+            pressState.hoverAnim.value
             pressState.pullXAnim.value
             pressState.pullYAnim.value
         },

@@ -97,7 +97,10 @@ internal actual fun Modifier.liquidSmoothScale(
 
         val w = ceil(size.width).toInt().coerceAtLeast(1)
         val h = ceil(size.height).toInt().coerceAtLeast(1)
-        val surface = holder.ensureSize(w, h)
+        val supersample = if (w <= 1024 && h <= 1024) 2 else 1
+        val pixelW = (w * supersample).coerceAtLeast(1)
+        val pixelH = (h * supersample).coerceAtLeast(1)
+        val surface = holder.ensureSize(pixelW, pixelH)
         if (surface == null) {
             withTransform({
                 translate(tX, tY)
@@ -113,9 +116,14 @@ internal actual fun Modifier.liquidSmoothScale(
 
         val previousCanvas = drawContext.canvas
         drawContext.canvas = skiaCanvas.asComposeCanvas()
+        skiaCanvas.save()
+        if (supersample > 1) {
+            skiaCanvas.scale(supersample.toFloat(), supersample.toFloat())
+        }
         try {
             drawContent()
         } finally {
+            skiaCanvas.restore()
             drawContext.canvas = previousCanvas
         }
 
@@ -129,7 +137,8 @@ internal actual fun Modifier.liquidSmoothScale(
                 canvas.translate(cx + tX, cy + tY)
                 canvas.scale(sX, sY)
                 canvas.translate(-cx, -cy)
-                val rect = Rect.makeWH(w.toFloat(), h.toFloat())
+                val srcRect = Rect.makeWH(pixelW.toFloat(), pixelH.toFloat())
+                val dstRect = Rect.makeWH(w.toFloat(), h.toFloat())
                 val paint = Paint().apply {
                     isAntiAlias = true
                     this.alpha = (a * 255f).toInt()
@@ -137,8 +146,8 @@ internal actual fun Modifier.liquidSmoothScale(
                 try {
                     canvas.drawImageRect(
                         image = snapshot,
-                        src = rect,
-                        dst = rect,
+                        src = srcRect,
+                        dst = dstRect,
                         samplingMode = SamplingMode.LINEAR,
                         paint = paint,
                         strict = false
