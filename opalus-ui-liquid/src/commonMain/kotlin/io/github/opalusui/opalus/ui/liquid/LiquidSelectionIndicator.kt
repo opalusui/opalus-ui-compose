@@ -1,14 +1,18 @@
 package io.github.opalusui.opalus.ui.liquid
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
@@ -50,7 +54,8 @@ internal fun LiquidSelectionIndicator(
     inactiveIndicatorShape: Shape,
     activeIndicatorShape: Shape,
     modifier: Modifier = Modifier,
-    metaballGlassBackdrop: Backdrop? = null
+    metaballGlassBackdrop: Backdrop? = null,
+    useSolid: Boolean = false
 ) {
     val combinedBackdrop = if (metaballGlassBackdrop != null) {
         rememberCombinedBackdrop(backdrop, metaballGlassBackdrop, dockBackdrop, activeButtonsBackdrop)
@@ -101,6 +106,49 @@ internal fun LiquidSelectionIndicator(
                 placeable.place(xOffset, 0)
             }
         }
+
+    if (useSolid) {
+        Box(
+            modifier = indicatorModifier
+                .graphicsLayer {
+                    val rawProgress = state.pressProgress
+                    val visualProgress = rawProgress.coerceIn(0f, 1f)
+                    val elasticProgress = rawProgress.coerceIn(-0.45f, 1f)
+                    val scale = lerp(1f, physics.indicatorActiveScale, visualProgress)
+                    var sX = scale
+                    var sY = scale
+                    if (elasticProgress < 0f) {
+                        val bottomBounce = elasticProgress * physics.dropletElasticity
+                        sX *= (1f - bottomBounce * 0.22f)
+                        sY *= (1f + bottomBounce * 0.28f).coerceAtLeast(0.65f)
+                    }
+                    if (visualProgress > 0.001f) {
+                        val speed = (abs(state.velocity) / 6f) * visualProgress
+                        val stretch = (speed * physics.velocityHorizontalFactor)
+                            .coerceIn(0f, physics.maxVelocityCoerce)
+                        sX *= (1f + stretch)
+                        sY *= (1f - stretch * physics.velocityVerticalFactor).coerceAtLeast(0.7f)
+                    }
+                    scaleX = sX
+                    scaleY = sY
+                }
+                .shadow(
+                    elevation = 2.5.dp,
+                    shape = inactiveIndicatorShape,
+                    ambientColor = Color.Black.copy(alpha = 0.06f),
+                    spotColor = Color.Black.copy(alpha = 0.14f)
+                )
+                .background(colors.indicatorIdleColor, inactiveIndicatorShape)
+                .then(
+                    if (dimensions.indicatorBorderWidth > 0.dp && colors.indicatorBorderColor.alpha > 0f) {
+                        Modifier.border(dimensions.indicatorBorderWidth, colors.indicatorBorderColor, inactiveIndicatorShape)
+                    } else {
+                        Modifier
+                    }
+                )
+        )
+        return
+    }
 
     Box(
         modifier = indicatorModifier
@@ -166,11 +214,11 @@ internal fun LiquidSelectionIndicator(
                     var sX = scale
                     var sY = scale
 
-                    // 触底微弹处理：当 elasticProgress < 0f 时，水滴触底微压扁回弹（严格不向外过量膨胀）
+                    // 触底微弹处理：轻微果冻回弹，避免过度纵向压扁水滴内折射文字
                     if (elasticProgress < 0f) {
                         val bottomBounce = elasticProgress * physics.dropletElasticity
-                        sX *= (1f - bottomBounce * 0.22f)
-                        sY *= (1f + bottomBounce * 0.28f).coerceAtLeast(0.65f)
+                        sX *= (1f - bottomBounce * 0.05f)
+                        sY *= (1f + bottomBounce * 0.06f).coerceAtLeast(0.92f)
                     }
 
                     if (visualProgress > 0.001f) {

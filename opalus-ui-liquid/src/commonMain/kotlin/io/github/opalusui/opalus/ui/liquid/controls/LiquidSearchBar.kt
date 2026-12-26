@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -210,7 +211,7 @@ fun LiquidSearchBar(
     // leaving p in [0.48..0.84] purely inside the 0..18dp liquid bridge zone in both directions!
     val shrinkP = 1f - (1f - clampedP).pow(2.4f)
 
-    val cancelWidth = 78.dp
+    val cancelWidth = 88.dp
     val finalGap = 20.dp
     val metaballSpacing = 18.dp // connectGap ≈ 14.8dp, breakGap = 18dp; finalGap = 20dp snaps cleanly apart
 
@@ -242,9 +243,9 @@ fun LiquidSearchBar(
             borderColor = if (isSolidMode) {
                 surfaceStyle.borderColor
             } else if (!isDark) {
-                Color.White.copy(alpha = if (isFocused) 0.36f else 0.26f)
+                Color.White.copy(alpha = 0.30f)
             } else {
-                Color.White.copy(alpha = if (isFocused) 0.22f else 0.15f)
+                Color.White.copy(alpha = 0.18f)
             }
         ),
         optics = LiquidMetaballDefaults.optics(
@@ -294,41 +295,43 @@ fun LiquidSearchBar(
                     0.dp
                 }
 
-                if (clampedP > 0.02f) {
-                    // Reach full opacity by p = 0.28 (before gap crosses 0dp at p = 0.48)
-                    // so the glass droplet is solid throughout the entire split & merge bridge!
-                    val cancelAlpha = ((clampedP - 0.04f) / 0.24f).coerceIn(0f, 1f)
-                    LiquidButton(
-                        onClick = {
-                            sensoryFeedback(LiquidSensoryFeedback.Selection)
-                            onQueryChange("")
-                            focusManager.clearFocus()
-                            onPresentedChange?.invoke(false)
-                            onCancel?.invoke()
-                        },
-                        style = LiquidButtonStyle.Glass,
-                        size = LiquidButtonSize.Medium,
-                        role = LiquidButtonRole.Cancel,
-                        backdrop = backdrop,
-                        modifier = Modifier
-                            .offset(x = cancelX)
-                            .width(cancelWidth)
-                            .height(height)
-                            .liquidMetaball(
-                                state = metaballState,
-                                key = "searchCancel",
-                                unionId = "searchBarCluster",
-                                alpha = { cancelAlpha }
-                            )
-                            .alpha(cancelAlpha)
-                    ) {
-                        Text(
-                            text = cancelText,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1
+                // Always keep Cancel composed (alpha 0 + disabled at rest) so its LiquidButton and
+                // metaball RenderEffect are pre-warmed at mount time, eliminating the first-open stutter.
+                val cancelActive = clampedP > 0.15f
+                val cancelAlpha = ((clampedP - 0.04f) / 0.24f).coerceIn(0f, 1f)
+                LiquidButton(
+                    onClick = {
+                        if (!cancelActive) return@LiquidButton
+                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                        onQueryChange("")
+                        focusManager.clearFocus()
+                        onPresentedChange?.invoke(false)
+                        onCancel?.invoke()
+                    },
+                    enabled = cancelActive,
+                    style = LiquidButtonStyle.Glass,
+                    size = LiquidButtonSize.Medium,
+                    role = LiquidButtonRole.Cancel,
+                    backdrop = backdrop,
+                    modifier = Modifier
+                        .offset(x = cancelX)
+                        .width(cancelWidth)
+                        .height(height)
+                        .liquidMetaball(
+                            state = metaballState,
+                            key = "searchCancel",
+                            unionId = "searchBarCluster",
+                            alpha = { cancelAlpha }
                         )
-                    }
+                        .alpha(cancelAlpha)
+                ) {
+                    Text(
+                        text = cancelText,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
 
                 LiquidGlassSurface(
@@ -355,7 +358,14 @@ fun LiquidSearchBar(
                 ) {
                     Row(
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .fillMaxSize()
+                            .clickable(
+                                enabled = enabled,
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null
+                            ) {
+                                focusRequester.requestFocus()
+                            }
                             .padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -412,7 +422,8 @@ fun LiquidSearchBar(
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Medium,
                                             color = tokenFg,
-                                            maxLines = 1
+                                            maxLines = 1,
+                        softWrap = false
                                         )
                                         if (onTokenRemove != null) {
                                             Text(
@@ -436,7 +447,8 @@ fun LiquidSearchBar(
                                     text = placeholder,
                                     fontSize = 15.sp,
                                     color = scheme.onGlassSecondary.copy(alpha = 0.72f),
-                                    maxLines = 1
+                                    maxLines = 1,
+                        softWrap = false
                                 )
                             }
                             BasicTextField(
@@ -608,30 +620,29 @@ fun LiquidSearchBar(
                     animationSpec = spring(stiffness = 440f)
                 )
         ) {
+            val suggestionsShape = RoundedRectangle(20.dp)
             LiquidGlassSurface(
                 modifier = Modifier.fillMaxWidth(),
                 backdrop = backdrop,
-                shape = RoundedRectangle(20.dp),
+                shape = suggestionsShape,
                 style = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
                 contentColor = scheme.onGlass,
-                accessibility = accessibility
+                accessibility = accessibility,
+                isolateBackdrop = true
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                        .clip(suggestionsShape)
                 ) {
                     suggestions.forEach { suggestion ->
-                        val itemShape = RoundedCornerShape(14.dp)
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(itemShape)
                                 .liquidInteractivePress(
                                     enabled = enabled,
                                     physics = LiquidButtonDefaults.physics(),
-                                    shape = itemShape
+                                    shape = androidx.compose.ui.graphics.RectangleShape
                                 )
                                 .clickable(
                                     enabled = enabled,
@@ -644,7 +655,7 @@ fun LiquidSearchBar(
                                     }
                                     onSuggestionSelected?.invoke(suggestion)
                                 }
-                                .padding(horizontal = 12.dp, vertical = 9.dp),
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {

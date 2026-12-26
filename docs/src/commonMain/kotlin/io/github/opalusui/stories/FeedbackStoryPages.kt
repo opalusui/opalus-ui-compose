@@ -470,6 +470,8 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
     var keepOpen by remember { mutableStateOf(false) }
     var showHidden by remember { mutableStateOf(false) }
     var menuSurfaceIdx by remember { mutableStateOf(0) }
+    var useTextTrigger by remember { mutableStateOf(false) }
+    var morphTrigger by remember { mutableStateOf(true) }
 
     Column(
         modifier = Modifier
@@ -507,6 +509,18 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
                     onSelectedIndexChange = { menuSurfaceIdx = it },
                     modifier = Modifier.width(210.dp)
                 )
+                LiquidSegmentedControl(
+                    items = listOf("Button", "Text"),
+                    selectedIndex = if (useTextTrigger) 1 else 0,
+                    onSelectedIndexChange = { useTextTrigger = it == 1 },
+                    modifier = Modifier.width(170.dp)
+                )
+                LiquidSegmentedControl(
+                    items = listOf("Morph", "Keep"),
+                    selectedIndex = if (morphTrigger) 0 else 1,
+                    onSelectedIndexChange = { morphTrigger = it == 0 },
+                    modifier = Modifier.width(160.dp)
+                )
             }
 
             // Extra breathing room around the morphing glass so the elevated floating shadow is showcased
@@ -515,13 +529,18 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
                     expanded = expanded,
                     onExpandedChange = { expanded = it },
                     header = "SORT BY",
+                    morphFromTrigger = morphTrigger,
                     dismissBehavior = if (keepOpen) {
                         LiquidMenuActionDismissBehavior.Disabled
                     } else {
                         LiquidMenuActionDismissBehavior.Automatic
                     },
                     tint = env.accent,
-                    triggerStyle = if (menuSurfaceIdx == 1 || env.isSolid) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
+                    triggerStyle = when {
+                        useTextTrigger -> LiquidButtonStyle.Plain
+                        menuSurfaceIdx == 1 || env.isSolid -> LiquidButtonStyle.Solid
+                        else -> LiquidButtonStyle.Glass
+                    },
                     surfaceStyle = if (menuSurfaceIdx == 1 || env.isSolid) LiquidGlassDefaults.solid(isDark = env.isDark) else null,
                     items = listOf(
                         LiquidMenuItem(

@@ -16,10 +16,10 @@ import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
 import io.github.opalusui.opalus.ui.liquid.resources.Res
-import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_bold
-import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_medium
-import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_regular
-import io.github.opalusui.opalus.ui.liquid.resources.sf_ui_semibold
+import io.github.opalusui.opalus.ui.liquid.resources.inter_bold
+import io.github.opalusui.opalus.ui.liquid.resources.inter_medium
+import io.github.opalusui.opalus.ui.liquid.resources.inter_regular
+import io.github.opalusui.opalus.ui.liquid.resources.inter_semibold
 import org.jetbrains.compose.resources.Font
 
 /**
@@ -180,15 +180,15 @@ val LocalLiquidFontFamily = staticCompositionLocalOf<FontFamily> { FontFamily.Sa
 val LocalLiquidGlassOpticsOverride = compositionLocalOf<LiquidGlassOptics?> { null }
 
 /**
- * Loads the bundled Apple SF-matched geometric sans-serif typeface (Regular / Medium / SemiBold / Bold)
- * used by default across all Opalus Liquid Glass controls.
+ * Loads the bundled open-source Inter v4.1 typeface (SIL Open Font License 1.1,
+ * Regular / Medium / SemiBold / Bold), visually aligned with Apple SF Pro UI proportions.
  */
 @Composable
 fun rememberLiquidAppleFontFamily(): FontFamily = FontFamily(
-    Font(Res.font.sf_ui_regular, FontWeight.Normal),
-    Font(Res.font.sf_ui_medium, FontWeight.Medium),
-    Font(Res.font.sf_ui_semibold, FontWeight.SemiBold),
-    Font(Res.font.sf_ui_bold, FontWeight.Bold)
+    Font(Res.font.inter_regular, FontWeight.Normal),
+    Font(Res.font.inter_medium, FontWeight.Medium),
+    Font(Res.font.inter_semibold, FontWeight.SemiBold),
+    Font(Res.font.inter_bold, FontWeight.Bold)
 )
 
 /**

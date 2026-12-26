@@ -4,28 +4,40 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.selection.DisableSelection
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.util.lerp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
+import kotlin.math.abs
 
 /**
  * iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)
@@ -37,6 +49,8 @@ fun <T> LiquidTabBar(
     onTabSelected: (index: Int, item: T) -> Unit,
     backdrop: Backdrop = emptyBackdrop(),
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    solidSurface: Boolean = false,
     colors: LiquidTabBarColors = LiquidTabBarDefaults.colors(),
     dimensions: LiquidTabBarDimensions = LiquidTabBarDefaults.dimensions(),
     optics: LiquidTabBarOptics = LiquidTabBarDefaults.optics(),
@@ -53,6 +67,8 @@ fun <T> LiquidTabBar(
 ) {
     if (items.isEmpty()) return
 
+    val accessibility = LocalLiquidAccessibility.current
+    val useSolid = solidSurface || accessibility.reduceTransparency
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val bridgedEvents = remember(events, sensoryFeedback) {
         events.copy(
@@ -85,7 +101,9 @@ fun <T> LiquidTabBar(
     val metaballConfigState = remember { mutableStateOf<LiquidMetaballTargetConfig?>(null) }
 
     BoxWithConstraints(
-        modifier = modifier.height(dimensions.containerHeight),
+        modifier = modifier
+            .height(dimensions.containerHeight)
+            .alpha(if (enabled) 1f else 0.45f),
         contentAlignment = Alignment.CenterStart
     ) {
         val density = LocalDensity.current
@@ -108,12 +126,8 @@ fun <T> LiquidTabBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(dimensions.containerHeight)
-                    .graphicsLayer {
-                        scaleX = state.scaleX
-                        scaleY = state.scaleY
-                    }
-                    .pointerInput(tabWidth, items.size, isLtr, state, maxOverhangPx, overhangCushionPx) {
-                        if (tabWidth <= 0f) return@pointerInput
+                    .pointerInput(enabled, tabWidth, items.size, isLtr, state, maxOverhangPx, overhangCushionPx) {
+                        if (!enabled || tabWidth <= 0f) return@pointerInput
                         val totalW = constraints.maxWidth.toFloat()
 
                         awaitEachGesture {
@@ -157,6 +171,17 @@ fun <T> LiquidTabBar(
                     },
                 contentAlignment = Alignment.CenterStart
             ) {
+                // Glass visual layer group (platter + droplet lens) scales in its own graphicsLayer
+                // so the top labels/icons Row stays outside any scaled parent.
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            scaleX = state.scaleX
+                            scaleY = state.scaleY
+                        },
+                    contentAlignment = Alignment.CenterStart
+                ) {
                 // 1. 底层：全局唯一实体底盘胶囊 (录制为 dockBackdrop) + 非激活态按钮 (反向几何遮罩剔除水滴覆盖区)
                 LiquidTabBarPlatter(
                     dockBackdrop = dockBackdrop,
@@ -173,21 +198,24 @@ fun <T> LiquidTabBar(
                     inactiveIndicatorShape = inactiveIndicatorShape,
                     activeIndicatorShape = activeIndicatorShape,
                     metaballConfigState = metaballConfigState,
+                    useSolid = useSolid,
                     inactiveItem = inactiveItem
                 )
 
-                // 2. 中层：纯净激活态高亮按钮离屏捕获层 (被 activeButtonsBackdrop 录制，100% 透明背景，零底板)
-                LiquidTabBarHighlightLayer(
-                    activeButtonsBackdrop = activeButtonsBackdrop,
-                    items = items,
-                    colors = colors,
-                    dimensions = dimensions,
-                    physics = physics,
-                    state = state,
-                    activeItem = activeItem
-                )
+                // 2. 高亮离屏捕获层：激活态图标与文字 (仅玻璃模式下录制进 activeButtonsBackdrop 供水滴透镜折射)
+                if (!useSolid) {
+                    LiquidTabBarHighlightLayer(
+                        activeButtonsBackdrop = activeButtonsBackdrop,
+                        items = items,
+                        colors = colors,
+                        dimensions = dimensions,
+                        physics = physics,
+                        state = state,
+                        activeItem = activeItem
+                    )
+                }
 
-                // 3. 顶层：3D 物理流体水滴透镜 (三重物理组合采样：页面 + 实体底盘 + 激活高亮按钮)
+                // 3. 顶层：3D 物理流体水滴透镜 (采样背景 + 实体底盘 + activeButtonsBackdrop，实现真实文字折射与放大)
                 LiquidSelectionIndicator(
                     backdrop = backdrop,
                     dockBackdrop = dockBackdrop,
@@ -202,8 +230,46 @@ fun <T> LiquidTabBar(
                     isLtr = isLtr,
                     inactiveIndicatorShape = inactiveIndicatorShape,
                     activeIndicatorShape = activeIndicatorShape,
-                    metaballGlassBackdrop = metaballConfigState.value?.takeIf { it.enabled }?.state?.hostGlassBackdrop
+                    metaballGlassBackdrop = metaballConfigState.value?.takeIf { it.enabled }?.state?.hostGlassBackdrop,
+                    useSolid = useSolid
                 )
+                }
+
+                // 4. 仅实底/降低透明度模式：在顶层渲染单源清晰图标与文字层（随背板 1.0x 栅格缩放，0 闪动）
+                if (useSolid) {
+                    val currentSelected = selectedTabIndex()
+                    Row(
+                        modifier = Modifier
+                            .height(dimensions.platterHeight)
+                            .fillMaxWidth()
+                            .liquidSmoothScale(
+                                scaleX = { state.scaleX },
+                                scaleY = { state.scaleY }
+                            )
+                            .padding(horizontal = dimensions.horizontalPadding),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        items.forEachIndexed { index, item ->
+                            val isSelected = index == currentSelected
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CompositionLocalProvider(
+                                    LocalContentColor provides if (isSelected) {
+                                        colors.activeItemColor
+                                    } else {
+                                        colors.inactiveItemColor
+                                    }
+                                ) {
+                                    if (isSelected) activeItem(index, item) else inactiveItem(index, item)
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

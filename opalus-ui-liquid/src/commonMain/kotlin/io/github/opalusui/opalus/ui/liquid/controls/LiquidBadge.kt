@@ -143,7 +143,12 @@ fun LiquidChip(
     LiquidGlassSurface(
         modifier = modifier
             .alpha(if (enabled) 1f else 0.45f)
-            .liquidPressTracker(pressState = pressState, enabled = enabled, physics = physics)
+            .liquidPressTracker(
+                pressState = pressState,
+                enabled = enabled,
+                physics = physics,
+                applyTransform = false
+            )
             .clickable(
                 enabled = enabled,
                 role = Role.Checkbox,
@@ -166,14 +171,22 @@ fun LiquidChip(
             pressState.pullYAnim.value
         },
         onMetaballManagedChanged = { pressState.isMetaballManaged = it },
-        overlayModifier = Modifier.liquidPressSheenOverlay(
-            pressState = pressState,
-            physics = physics,
-            shape = shape
-        )
+        surfaceModifier = Modifier
+            .liquidPressTransform(pressState, physics)
+            .liquidPressSheenOverlay(
+                pressState = pressState,
+                physics = physics,
+                shape = shape
+            ),
+        overlayModifier = Modifier
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 7.dp),
+            modifier = Modifier
+                .liquidSmoothPressTransform(
+                    pressState = pressState,
+                    physics = physics
+                )
+                .padding(horizontal = 13.dp, vertical = 7.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {

@@ -10,11 +10,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.util.lerp
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
+import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
+import kotlin.math.abs
 
 /**
  * iOS HIG 规范：高亮离屏捕获层 (LiquidTabBarHighlightLayer)
@@ -45,13 +48,12 @@ internal fun <T> LiquidTabBarHighlightLayer(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .graphicsLayer {
-                        // Keep pointer-frame updates in the layer instead of
-                        // recomposing the whole active-button row.
-                        val scale = lerp(1f, physics.activeItemScale, state.pressProgress.coerceIn(0f, 1f))
-                        scaleX = scale
-                        scaleY = scale
-                    },
+                    .liquidSmoothScale(
+                        scaleX = {
+                            lerp(1f, physics.activeItemScale, state.pressProgress.coerceIn(0f, 1f))
+                        },
+                        alwaysRaster = true
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 androidx.compose.runtime.CompositionLocalProvider(

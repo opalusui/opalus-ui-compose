@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -12,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
@@ -291,7 +293,8 @@ fun Modifier.liquidGlass(
     shape: Shape = Capsule(),
     style: LiquidGlassStyle,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
-    isMetaballManaged: Boolean = false
+    isMetaballManaged: Boolean = false,
+    drawShadow: Boolean = true
 ): Modifier {
     if (isMetaballManaged || style.variant == LiquidGlassVariant.Identity) {
         return this
@@ -323,7 +326,7 @@ fun Modifier.liquidGlass(
         }
         return this
             .then(
-                if (shadowElev > 0.dp) {
+                if (drawShadow && shadowElev > 0.dp) {
                     val shadowTint = Color.Black.copy(alpha = style.optics.shadowAlpha.coerceIn(0f, 1f))
                     Modifier.shadow(
                         elevation = shadowElev,
@@ -396,7 +399,7 @@ fun Modifier.liquidGlass(
                 }
                 baseHighlight.copy(alpha = style.optics.highlightAlpha.coerceIn(0f, 1f))
             },
-            shadow = if (style.optics.shadowAlpha > 0.001f && style.optics.shadowRadius > 0.dp) {
+            shadow = if (drawShadow && style.optics.shadowAlpha > 0.001f && style.optics.shadowRadius > 0.dp) {
                 {
                     Shadow(
                         radius = style.optics.shadowRadius,
@@ -564,6 +567,33 @@ fun Modifier.liquidGlass(
 }
 
 /**
+ * Invisible `1dp` warm-up node that triggers Skia/DirectX compilation and attachment of the
+ * shared Liquid Glass `vibrancy` + `blur` + `lens` RenderEffect pipelines once at screen/app
+ * entry. Place inside a [LiquidBackdropBox] (or anywhere under [LiquidTheme]) to eliminate
+ * first-interaction shader compilation freezes on menus, sheets, alerts, and search bars.
+ */
+@Composable
+fun LiquidGlassPrewarm(
+    modifier: Modifier = Modifier,
+    backdrop: Backdrop = LocalLiquidBackdrop.current
+) {
+    val isDark = LiquidTheme.isDark
+    val accessibility = LocalLiquidAccessibility.current
+    if (accessibility.reduceTransparency) return
+    Box(
+        modifier = modifier
+            .size(1.dp)
+            .alpha(0.004f)
+            .liquidGlass(
+                backdrop = backdrop,
+                shape = Capsule(),
+                style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
+                accessibility = accessibility
+            )
+    )
+}
+
+/**
  * A reusable Liquid Glass container equivalent to applying `.glassEffect(_:in:)` to a view.
  * Automatically participates in `Modifier.liquidMetaball` handoff when wrapped by one.
  */
@@ -578,6 +608,7 @@ fun LiquidGlassSurface(
     contentAlignment: Alignment = Alignment.Center,
     scaleObserver: (() -> Unit)? = null,
     overlayModifier: Modifier = Modifier,
+    surfaceModifier: Modifier = Modifier,
     isolateBackdrop: Boolean = false,
     onMetaballManagedChanged: ((Boolean) -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
@@ -596,12 +627,19 @@ fun LiquidGlassSurface(
         resolvedStyle
     }
     val isSolidSurface = effectiveStyle.variant == LiquidGlassVariant.Solid || accessibility.reduceTransparency
-    val shouldIsolateBackdrop = !isMetaballManaged &&
+    val useSiblingSurface = !isMetaballManaged &&
         effectiveStyle.variant != LiquidGlassVariant.Identity &&
-        (isSolidSurface || isolateBackdrop)
+        (isSolidSurface || isolateBackdrop || surfaceModifier !== Modifier)
 
-    if (shouldIsolateBackdrop) {
-        val surfaceBackdrop = rememberLayerBackdrop()
+    if (useSiblingSurface) {
+        val shouldIsolate = isSolidSurface || isolateBackdrop
+        val surfaceBackdrop = if (shouldIsolate) rememberLayerBackdrop() else null
+        val outerShadowElev = if (shouldIsolate && effectiveStyle.optics.shadowAlpha > 0.001f && effectiveStyle.optics.shadowRadius > 0.dp) {
+            (effectiveStyle.optics.shadowRadius * 0.45f).coerceAtMost(14.dp)
+        } else {
+            0.dp
+        }
+        val outerShadowTint = Color.Black.copy(alpha = effectiveStyle.optics.shadowAlpha.coerceIn(0f, 1f))
         Box(
             modifier = modifier
                 .liquidGlassMetaballBridge(
@@ -618,16 +656,37 @@ fun LiquidGlassSurface(
             Box(
                 modifier = Modifier
                     .matchParentSize()
-                    .layerBackdrop(surfaceBackdrop)
+                    .then(surfaceModifier)
+                    .then(
+                        if (outerShadowElev > 0.dp) {
+                            Modifier.shadow(
+                                elevation = outerShadowElev,
+                                shape = shape,
+                                clip = false,
+                                ambientColor = outerShadowTint,
+                                spotColor = outerShadowTint
+                            )
+                        } else {
+                            Modifier
+                        }
+                    )
+                    .then(if (surfaceBackdrop != null) Modifier.layerBackdrop(surfaceBackdrop) else Modifier)
                     .liquidGlass(
                         backdrop = backdrop,
                         shape = shape,
                         style = effectiveStyle,
                         accessibility = accessibility,
-                        isMetaballManaged = false
+                        isMetaballManaged = false,
+                        drawShadow = !shouldIsolate
                     )
             )
-            ProvideLiquidBackdrop(surfaceBackdrop) {
+            if (surfaceBackdrop != null) {
+                ProvideLiquidBackdrop(surfaceBackdrop) {
+                    CompositionLocalProvider(LocalContentColor provides contentColor) {
+                        content()
+                    }
+                }
+            } else {
                 CompositionLocalProvider(LocalContentColor provides contentColor) {
                     content()
                 }

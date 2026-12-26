@@ -45,6 +45,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidBackdropBox
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorSchemeDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassPrewarm
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
@@ -371,6 +372,7 @@ fun StoryPlaygroundShell(
                         )
                     }
                 ) { backdrop ->
+                    LiquidGlassPrewarm(backdrop = backdrop)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()

@@ -54,6 +54,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.surface.Surface
 import io.github.opalusui.opalus.ui.surface.SurfaceController
@@ -302,9 +303,6 @@ fun LiquidAlert(
                 .graphicsLayer {
                     clip = false
                     alpha = (p / 0.65f).coerceIn(0f, 1f)
-                    val s = lerp(0.88f, 1f, p)
-                    scaleX = s
-                    scaleY = s
                 }
                 .padding(32.dp)
         ) {
@@ -315,11 +313,20 @@ fun LiquidAlert(
             style = alertStyle,
             contentColor = scheme.onGlass,
             accessibility = accessibility,
-            isolateBackdrop = true
+            isolateBackdrop = true,
+            surfaceModifier = Modifier.graphicsLayer {
+                val s = lerp(0.88f, 1f, p)
+                scaleX = s
+                scaleY = s
+            }
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .liquidSmoothScale(
+                        scaleX = { lerp(0.88f, 1f, p) },
+                        scaleY = { lerp(0.88f, 1f, p) }
+                    )
                     .padding(18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -483,7 +490,7 @@ fun LiquidConfirmationDialog(
     actions: List<LiquidAlertAction>,
     modifier: Modifier = Modifier,
     message: String? = null,
-    cancelTitle: String = "Cancel",
+    cancelTitle: String? = "Cancel",
     surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
@@ -515,108 +522,161 @@ fun LiquidConfirmationDialog(
                 .padding(28.dp)
         ) {
             Column(
-                modifier = Modifier.widthIn(min = 260.dp, max = 330.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.widthIn(min = 276.dp, max = 340.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+            val isSolidOverlay = surfaceStyle?.variant == LiquidGlassVariant.Solid
             val dialogStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
                 isDark = isDark,
                 interactive = true,
-                surfaceColor = if (!isDark) Color.White.copy(alpha = 0.42f) else Color(0xFF1C1C1E).copy(alpha = 0.40f),
+                surfaceColor = if (!isDark) Color.White.copy(alpha = 0.52f) else Color(0xFF1C1C1E).copy(alpha = 0.48f),
                 optics = LiquidGlassOptics(
-                    blurRadius = 20.dp,
-                    refractionHeight = 18.dp,
-                    refractionAmount = 20.dp,
+                    blurRadius = 22.dp,
+                    refractionHeight = 22.dp,
+                    refractionAmount = 24.dp,
                     depthEffect = true,
                     chromaticAberration = true,
-                    highlightAlpha = if (!isDark) 0.54f else 0.36f,
-                    shadowRadius = 26.dp,
-                    shadowOffsetY = 10.dp,
-                    shadowAlpha = if (!isDark) 0.15f else 0.36f,
+                    highlightAlpha = if (!isDark) 0.64f else 0.44f,
+                    shadowRadius = 28.dp,
+                    shadowOffsetY = 12.dp,
+                    shadowAlpha = if (!isDark) 0.16f else 0.38f,
                     innerShadowRadius = 0.dp,
                     innerShadowAlpha = 0f,
-                    borderWidth = 0.5.dp
+                    borderWidth = 0.6.dp
                 )
             )
-            LiquidList(
-                rows = actions.map { action ->
-                    LiquidListRow(
-                        title = action.title,
-                        destructive = action.role == LiquidButtonRole.Destructive,
-                        onClick = {
-                            action.onClick()
-                            onDismissRequest()
-                        }
-                    )
-                },
-                surfaceStyle = dialogStyle,
+            LiquidGlassSurface(
+                modifier = Modifier.fillMaxWidth(),
                 backdrop = backdrop,
-                shape = RoundedRectangle(24.dp),
-                dividerHorizontalPadding = 0.dp,
-                centerRows = true,
-                innerHeader = {
+                shape = RoundedRectangle(34.dp),
+                style = dialogStyle,
+                contentColor = scheme.onGlass,
+                accessibility = accessibility,
+                isolateBackdrop = true
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
                             text = title,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = scheme.onGlassSecondary,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = scheme.onGlass,
                             textAlign = TextAlign.Center
                         )
                         if (message != null) {
                             Text(
                                 text = message,
-                                fontSize = 12.sp,
-                                color = scheme.onGlassSecondary.copy(alpha = 0.75f),
+                                fontSize = 13.sp,
+                                color = scheme.onGlassSecondary.copy(alpha = 0.80f),
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+
+                    actions.forEach { action ->
+                        val isDestructive = action.role == LiquidButtonRole.Destructive
+                        val pillFill = when {
+                            isDestructive -> scheme.destructive.copy(alpha = if (!isDark) 0.12f else 0.18f)
+                            isSolidOverlay -> if (!isDark) Color(0xFFF2F2F7) else Color(0xFF2C2C2E)
+                            else -> if (!isDark) Color.Black.copy(alpha = 0.055f) else Color.White.copy(alpha = 0.12f)
+                        }
+                        val labelColor = if (isDestructive) scheme.destructive else scheme.onGlass
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp)
+                                .clip(Capsule())
+                                .background(pillFill)
+                                .liquidInteractivePress(
+                                    enabled = true,
+                                    physics = LiquidButtonDefaults.physics(
+                                        highlightSheenAlpha = 0f,
+                                        dragDeformationEnabled = false
+                                    ),
+                                    shape = Capsule()
+                                )
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = null
+                                ) {
+                                    sensoryFeedback(
+                                        if (isDestructive) LiquidSensoryFeedback.Warning
+                                        else LiquidSensoryFeedback.Selection
+                                    )
+                                    action.onClick()
+                                    onDismissRequest()
+                                }
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = action.title,
+                                fontSize = 15.sp,
+                                fontWeight = if (isDestructive) FontWeight.SemiBold else FontWeight.Medium,
+                                color = labelColor,
                                 textAlign = TextAlign.Center
                             )
                         }
                     }
                 }
-            )
+            }
 
-            val isSolidOverlay = surfaceStyle?.variant == LiquidGlassVariant.Solid
-            val cancelButtonColors = LiquidButtonDefaults.colors(
-                isDark = isDark,
-                glassSurface = if (isSolidOverlay) {
-                    if (!isDark) Color.White else Color(0xFF2C2C2E)
-                } else {
-                    if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.58f) else Color(0xFF3A3A3C).copy(alpha = 0.54f)
-                }
-            )
-            val cancelButtonOptics = LiquidButtonDefaults.optics(isDark = isDark).copy(
-                blurRadius = 16.dp
-            )
-            val cancelTextColor = if (!isDark) Color(0xFF1C1C1E).copy(alpha = 0.84f) else Color.White.copy(alpha = 0.86f)
-
-            LiquidButton(
-                onClick = {
-                    sensoryFeedback(LiquidSensoryFeedback.Selection)
-                    onDismissRequest()
-                },
-                style = if (isSolidOverlay) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
-                role = LiquidButtonRole.Cancel,
-                tint = if (isSolidOverlay) {
-                    if (!isDark) Color.White else Color(0xFF2C2C2E)
-                } else {
-                    Color.Unspecified
-                },
-                backdrop = backdrop,
-                colors = cancelButtonColors,
-                optics = cancelButtonOptics,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(
-                    text = cancelTitle,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = cancelTextColor
+            if (cancelTitle != null) {
+                val cancelButtonColors = LiquidButtonDefaults.colors(
+                    isDark = isDark,
+                    glassSurface = if (isSolidOverlay) {
+                        if (!isDark) Color.White else Color(0xFF2C2C2E)
+                    } else {
+                        if (!isDark) Color.White.copy(alpha = 0.58f) else Color(0xFF2C2C2E).copy(alpha = 0.52f)
+                    }
                 )
+                val cancelButtonOptics = LiquidButtonDefaults.optics(isDark = isDark).copy(
+                    blurRadius = 20.dp
+                )
+                val cancelTextColor = if (!isDark) Color(0xFF1C1C1E).copy(alpha = 0.88f) else Color.White.copy(alpha = 0.90f)
+
+                LiquidButton(
+                    onClick = {
+                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                        onDismissRequest()
+                    },
+                    style = if (isSolidOverlay) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
+                    role = LiquidButtonRole.Cancel,
+                    tint = if (isSolidOverlay) {
+                        if (!isDark) Color.White else Color(0xFF2C2C2E)
+                    } else {
+                        Color.Unspecified
+                    },
+                    backdrop = backdrop,
+                    colors = cancelButtonColors,
+                    optics = cancelButtonOptics,
+                    physics = LiquidButtonDefaults.physics(
+                        highlightSheenAlpha = 0f,
+                        dragDeformationEnabled = false
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 50.dp)
+                ) {
+                    Text(
+                        text = cancelTitle,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = cancelTextColor
+                    )
+                }
             }
         }
         }

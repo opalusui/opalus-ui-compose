@@ -678,7 +678,14 @@ fun LiquidSlider(
                                 drawContent()
                                 val p = pressAnim.value.coerceIn(0f, 1f)
                                 val corner = CornerRadius(size.height / 2f, size.height / 2f)
-                                if (p > 0.05f) {
+                                if (p < 0.999f) {
+                                    drawRoundRect(
+                                        color = Color.Black.copy(alpha = 0.06f * (1f - p)),
+                                        cornerRadius = corner,
+                                        style = Stroke(width = 0.5.dp.toPx())
+                                    )
+                                }
+                                if (p > 0.001f) {
                                     drawRoundRect(
                                         brush = Brush.linearGradient(
                                             0.0f to Color.White.copy(alpha = 0.62f * p),
@@ -689,12 +696,6 @@ fun LiquidSlider(
                                         ),
                                         cornerRadius = corner,
                                         style = Stroke(width = 0.75.dp.toPx())
-                                    )
-                                } else {
-                                    drawRoundRect(
-                                        color = Color.Black.copy(alpha = 0.06f),
-                                        cornerRadius = corner,
-                                        style = Stroke(width = 0.5.dp.toPx())
                                     )
                                 }
                             }

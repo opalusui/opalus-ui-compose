@@ -37,6 +37,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
@@ -48,6 +49,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -70,6 +72,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidControlSize
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
 import kotlinx.coroutines.launch
 
 /**
@@ -176,11 +179,13 @@ data class LiquidButtonPhysics(
     val pressDampingRatio: Float = 0.44f,
     val pressStiffness: Float = 500f,
     val highlightSheenAlpha: Float = 0.32f,
-    val releaseDampingRatio: Float = 0.36f,
+    val releaseDampingRatio: Float = 0.58f,
     val releaseStiffness: Float = 260f,
     val maxPullOffsetDp: Float = 1.8f,
     val maxStretchRatio: Float = 0.045f,
-    val dragDeformationEnabled: Boolean = true
+    val dragDeformationEnabled: Boolean = true,
+    val deformationFactor: Float = 1f,
+    val glowFactor: Float = 1f
 )
 
 object LiquidButtonDefaults {
@@ -268,11 +273,13 @@ object LiquidButtonDefaults {
         pressDampingRatio: Float = 0.44f,
         pressStiffness: Float = 500f,
         highlightSheenAlpha: Float = 0.32f,
-        releaseDampingRatio: Float = 0.36f,
+        releaseDampingRatio: Float = 0.58f,
         releaseStiffness: Float = 260f,
         maxPullOffsetDp: Float = 1.8f,
         maxStretchRatio: Float = 0.045f,
-        dragDeformationEnabled: Boolean = true
+        dragDeformationEnabled: Boolean = true,
+        deformationFactor: Float = 1f,
+        glowFactor: Float = 1f
     ): LiquidButtonPhysics = LiquidButtonPhysics(
         pressedScale = pressedScale,
         pressDampingRatio = pressDampingRatio,
@@ -282,7 +289,9 @@ object LiquidButtonDefaults {
         releaseStiffness = releaseStiffness,
         maxPullOffsetDp = maxPullOffsetDp,
         maxStretchRatio = maxStretchRatio,
-        dragDeformationEnabled = dragDeformationEnabled
+        dragDeformationEnabled = dragDeformationEnabled,
+        deformationFactor = deformationFactor,
+        glowFactor = glowFactor
     )
 }
 
@@ -397,7 +406,6 @@ internal fun resolveButtonContentColor(
     style == LiquidButtonStyle.Solid -> colors.contentColor
     style == LiquidButtonStyle.Tinted || style == LiquidButtonStyle.Plain -> colors.tintedContentColor
     role == LiquidButtonRole.Destructive -> colors.tintedContentColor
-    tint != Color.Unspecified -> colors.tintedContentColor
     else -> colors.contentColor
 }
 
@@ -421,40 +429,97 @@ internal class LiquidPressState {
 @Composable
 internal fun rememberLiquidPressState(): LiquidPressState = remember { LiquidPressState() }
 
+internal fun Modifier.liquidPressTransform(
+    pressState: LiquidPressState,
+    physics: LiquidButtonPhysics,
+    compositingStrategy: CompositingStrategy = CompositingStrategy.Auto
+): Modifier = this.graphicsLayer {
+    this.compositingStrategy = compositingStrategy
+    val p = pressState.pressAnim.value.coerceIn(-0.15f, 1.35f)
+    val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
+    val effectiveDeformation = if (physics.dragDeformationEnabled) physics.deformationFactor.coerceAtLeast(0f) else 0f
+    val px = if (effectiveDeformation > 0f) pressState.pullXAnim.value else 0f
+    val py = if (effectiveDeformation > 0f) pressState.pullYAnim.value else 0f
+    val hoverScale = 1f + 0.012f * h
+    val baseScale = (1f + (physics.pressedScale - 1f) * p) * hoverScale
+    val absX = abs(px)
+    val absY = abs(py)
+    // Volume-preserving liquid deformation along the pull axis
+    val stretchAmount = physics.maxStretchRatio * effectiveDeformation
+    val stretchX = (absX * stretchAmount) - (absY * stretchAmount * 0.45f)
+    val stretchY = (absY * stretchAmount) - (absX * stretchAmount * 0.45f)
+    scaleX = (baseScale * (1f + stretchX)).coerceAtLeast(0.85f)
+    scaleY = (baseScale * (1f + stretchY)).coerceAtLeast(0.85f)
+    val maxPullPx = physics.maxPullOffsetDp * effectiveDeformation * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
+    translationX = px * maxPullPx
+    translationY = py * maxPullPx
+}
+
+internal fun Modifier.liquidSmoothPressTransform(
+    pressState: LiquidPressState,
+    physics: LiquidButtonPhysics,
+    fadeOnPress: Boolean = false
+): Modifier = composed {
+    val density = LocalDensity.current.density
+    this.liquidSmoothScale(
+        scaleX = {
+            val p = pressState.pressAnim.value.coerceIn(-0.15f, 1.35f)
+            val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
+            val effectiveDeformation = if (physics.dragDeformationEnabled) physics.deformationFactor.coerceAtLeast(0f) else 0f
+            val px = if (effectiveDeformation > 0f) pressState.pullXAnim.value else 0f
+            val py = if (effectiveDeformation > 0f) pressState.pullYAnim.value else 0f
+            val baseScale = (1f + (physics.pressedScale - 1f) * p) * (1f + 0.012f * h)
+            val stretchAmount = physics.maxStretchRatio * effectiveDeformation
+            val stretchX = (abs(px) * stretchAmount) - (abs(py) * stretchAmount * 0.45f)
+            (baseScale * (1f + stretchX)).coerceAtLeast(0.85f)
+        },
+        scaleY = {
+            val p = pressState.pressAnim.value.coerceIn(-0.15f, 1.35f)
+            val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
+            val effectiveDeformation = if (physics.dragDeformationEnabled) physics.deformationFactor.coerceAtLeast(0f) else 0f
+            val px = if (effectiveDeformation > 0f) pressState.pullXAnim.value else 0f
+            val py = if (effectiveDeformation > 0f) pressState.pullYAnim.value else 0f
+            val baseScale = (1f + (physics.pressedScale - 1f) * p) * (1f + 0.012f * h)
+            val stretchAmount = physics.maxStretchRatio * effectiveDeformation
+            val stretchY = (abs(py) * stretchAmount) - (abs(px) * stretchAmount * 0.45f)
+            (baseScale * (1f + stretchY)).coerceAtLeast(0.85f)
+        },
+        translationX = {
+            val effectiveDeformation = if (physics.dragDeformationEnabled) physics.deformationFactor.coerceAtLeast(0f) else 0f
+            val px = if (effectiveDeformation > 0f) pressState.pullXAnim.value else 0f
+            val maxPullPx = physics.maxPullOffsetDp * effectiveDeformation * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
+            px * maxPullPx
+        },
+        translationY = {
+            val effectiveDeformation = if (physics.dragDeformationEnabled) physics.deformationFactor.coerceAtLeast(0f) else 0f
+            val py = if (effectiveDeformation > 0f) pressState.pullYAnim.value else 0f
+            val maxPullPx = physics.maxPullOffsetDp * effectiveDeformation * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
+            py * maxPullPx
+        },
+        alpha = {
+            if (fadeOnPress) {
+                val p = pressState.pressAnim.value.coerceIn(0f, 1f)
+                1f - 0.55f * p
+            } else {
+                1f
+            }
+        },
+        alwaysRaster = true
+    )
+}
+
 internal fun Modifier.liquidPressTracker(
     pressState: LiquidPressState,
     enabled: Boolean,
     physics: LiquidButtonPhysics,
     repeatBehavior: LiquidButtonRepeatBehavior = LiquidButtonRepeatBehavior.Automatic,
+    applyTransform: Boolean = true,
     onRepeatTick: (() -> Unit)? = null
 ): Modifier = composed {
     val scope = rememberCoroutineScope()
     val currentRepeatTick by rememberUpdatedState(onRepeatTick)
     this
-        .graphicsLayer {
-            val p = pressState.pressAnim.value.coerceIn(-0.15f, 1.35f)
-            val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
-            val px = if (physics.dragDeformationEnabled) pressState.pullXAnim.value else 0f
-            val py = if (physics.dragDeformationEnabled) pressState.pullYAnim.value else 0f
-            val hoverScale = 1f + 0.012f * h
-            val baseScale = (1f + (physics.pressedScale - 1f) * p) * hoverScale
-            val absX = abs(px)
-            val absY = abs(py)
-            // Volume-preserving liquid deformation along the pull axis
-            val stretchX = if (physics.dragDeformationEnabled) {
-                (absX * physics.maxStretchRatio) - (absY * physics.maxStretchRatio * 0.45f)
-            } else 0f
-            val stretchY = if (physics.dragDeformationEnabled) {
-                (absY * physics.maxStretchRatio) - (absX * physics.maxStretchRatio * 0.45f)
-            } else 0f
-            scaleX = (baseScale * (1f + stretchX)).coerceAtLeast(0.85f)
-            scaleY = (baseScale * (1f + stretchY)).coerceAtLeast(0.85f)
-            val maxPullPx = if (physics.dragDeformationEnabled) {
-                physics.maxPullOffsetDp * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
-            } else 0f
-            translationX = px * maxPullPx
-            translationY = py * maxPullPx
-        }
+        .then(if (applyTransform) Modifier.liquidPressTransform(pressState, physics) else Modifier)
         .pointerInput(enabled, physics, pressState, repeatBehavior) {
             if (!enabled) {
                 scope.launch {
@@ -516,7 +581,7 @@ internal fun Modifier.liquidPressTracker(
                                 )
                             }
                         } else {
-                            if (physics.dragDeformationEnabled) {
+                            if (physics.dragDeformationEnabled && physics.deformationFactor > 0f) {
                                 val dx = active.position.x - downPos.x
                                 val dy = active.position.y - downPos.y
                                 val normPullX = tanh((dx / pullScalePx).toDouble()).toFloat()
@@ -594,12 +659,14 @@ internal fun Modifier.liquidPressSheenOverlay(
         drawContent()
         val p = pressState.pressAnim.value.coerceIn(0f, 1f)
         val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
-        if ((p > 0.005f || h > 0.005f) && physics.highlightSheenAlpha > 0f && !pressState.isMetaballManaged) {
+        val effectiveGlowFactor = physics.glowFactor.coerceAtLeast(0f)
+        val effectiveSheenAlpha = physics.highlightSheenAlpha * effectiveGlowFactor
+        if ((p > 0.005f || h > 0.005f) && effectiveGlowFactor > 0f && effectiveSheenAlpha > 0f && !pressState.isMetaballManaged) {
             sheenPath.reset()
             sheenPath.addOutline(shape.createOutline(size, layoutDirection, this))
             if (h > 0.005f) {
                 clipPath(sheenPath) {
-                    drawRect(color = Color.White.copy(alpha = 0.07f * h), blendMode = BlendMode.Plus)
+                    drawRect(color = Color.White.copy(alpha = 0.07f * effectiveGlowFactor * h))
                 }
             }
             if (p > 0.005f) {
@@ -609,16 +676,16 @@ internal fun Modifier.liquidPressSheenOverlay(
                 )
                 val radius = size.maxDimension.coerceAtLeast(1f) * 1.05f
                 clipPath(sheenPath) {
-                    // Flowing internal liquid caustic illumination (never projects onto outer border)
+                    // Flowing internal liquid caustic illumination using standard alpha compositing
+                    // to avoid Skia/Direct3D BlendMode.Plus layer-switch flashes over drawBackdrop.
                     drawRect(
                         brush = Brush.radialGradient(
-                            0.0f to Color.White.copy(alpha = physics.highlightSheenAlpha * p),
-                            0.45f to Color.White.copy(alpha = physics.highlightSheenAlpha * 0.34f * p),
+                            0.0f to Color.White.copy(alpha = effectiveSheenAlpha * p),
+                            0.45f to Color.White.copy(alpha = effectiveSheenAlpha * 0.34f * p),
                             1.0f to Color.Transparent,
                             center = center,
                             radius = radius
-                        ),
-                        blendMode = BlendMode.Plus
+                        )
                     )
                 }
             }
@@ -772,6 +839,7 @@ fun LiquidButton(
                 enabled = enabled,
                 physics = physics,
                 repeatBehavior = repeatBehavior,
+                applyTransform = false,
                 onRepeatTick = triggerClick
             )
             .clickable(
@@ -793,14 +861,27 @@ fun LiquidButton(
             pressState.pullYAnim.value
         },
         onMetaballManagedChanged = { pressState.isMetaballManaged = it },
-        overlayModifier = Modifier.liquidPressSheenOverlay(
-            pressState = pressState,
-            physics = physics,
-            shape = shape
-        )
+        surfaceModifier = if (effectiveStyle == LiquidButtonStyle.Plain) {
+            Modifier.liquidPressTransform(pressState, physics)
+        } else {
+            Modifier
+                .liquidPressTransform(pressState, physics)
+                .liquidPressSheenOverlay(
+                    pressState = pressState,
+                    physics = physics,
+                    shape = shape
+                )
+        },
+        overlayModifier = Modifier
     ) {
         Row(
-            modifier = Modifier.padding(dimensions.contentPadding),
+            modifier = Modifier
+                .liquidSmoothPressTransform(
+                    pressState = pressState,
+                    physics = physics,
+                    fadeOnPress = effectiveStyle == LiquidButtonStyle.Plain
+                )
+                .padding(dimensions.contentPadding),
             horizontalArrangement = Arrangement.spacedBy(dimensions.spacing, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -859,7 +940,12 @@ fun LiquidIconButton(
         modifier = modifier
             .size(size)
             .alpha(if (enabled) 1f else 0.45f)
-            .liquidPressTracker(pressState = pressState, enabled = enabled, physics = physics)
+            .liquidPressTracker(
+                pressState = pressState,
+                enabled = enabled,
+                physics = physics,
+                applyTransform = false
+            )
             .clickable(
                 enabled = enabled,
                 role = Role.Button,
@@ -885,13 +971,27 @@ fun LiquidIconButton(
             pressState.pullYAnim.value
         },
         onMetaballManagedChanged = { pressState.isMetaballManaged = it },
-        overlayModifier = Modifier.liquidPressSheenOverlay(
-            pressState = pressState,
-            physics = physics,
-            shape = shape
-        )
+        surfaceModifier = if (effectiveStyle == LiquidButtonStyle.Plain) {
+            Modifier.liquidPressTransform(pressState, physics)
+        } else {
+            Modifier
+                .liquidPressTransform(pressState, physics)
+                .liquidPressSheenOverlay(
+                    pressState = pressState,
+                    physics = physics,
+                    shape = shape
+                )
+        },
+        overlayModifier = Modifier
     ) {
-        Box(contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.liquidSmoothPressTransform(
+                pressState = pressState,
+                physics = physics,
+                fadeOnPress = effectiveStyle == LiquidButtonStyle.Plain
+            ),
+            contentAlignment = Alignment.Center
+        ) {
             CompositionLocalProvider(LocalContentColor provides contentColor) {
                 content()
             }

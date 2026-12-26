@@ -38,14 +38,14 @@ fun InstallationPage() {
                     ja = "Compose Multiplatform プロジェクトに Opalus UI モジュールを追加して、流体ガラス UI とコルーチン駆動ダイアログを使い始めましょう。",
                     ko = "Compose Multiplatform 프로젝트에 Opalus UI 모듈을 선언하여 리퀴드 글래스 컴포넌트와 코루틴 기반 다이얼로그를 바로 구축하세요."
                 ),
-                badge = "v0.3.3"
+                badge = "v0.3.4"
             )
 
             // Version Catalog
             M3CodeBlock(
                 title = "gradle/libs.versions.toml",
                 code = """[versions]
-opalusUi = "0.3.3"
+opalusUi = "0.3.4"
 kyant-backdrop = "2.0.1"
 kyant-shapes = "1.2.1"
 
