@@ -161,14 +161,14 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
                         Text("Overlaps directly on top of the parent popover with custom popupOffset.", fontSize = 12.sp)
                         LiquidButton(
                             onClick = { nestedPopoverOpen = false },
-                            style = LiquidButtonStyle.Tinted,
+                            style = LiquidButtonStyle.GlassProminent,
                             size = LiquidButtonSize.Small,
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("Close Layer", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
                     }
                     LiquidButton(
                         onClick = { popoverOpen = false; status = "Popover saved" },
-                        style = LiquidButtonStyle.Tinted,
+                        style = LiquidButtonStyle.GlassProminent,
                         size = LiquidButtonSize.Small,
                         modifier = Modifier.fillMaxWidth()
                     ) { Text("Done", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
@@ -208,7 +208,7 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
                                                 Text("Anchored directly on top of the parent popover.", fontSize = 12.sp)
                                                 LiquidButton(
                                                     onClick = { dismissNested("nested-ok") },
-                                                    style = LiquidButtonStyle.Tinted,
+                                                    style = LiquidButtonStyle.GlassProminent,
                                                     size = LiquidButtonSize.Small,
                                                     modifier = Modifier.fillMaxWidth()
                                                 ) { Text("Close Top", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
@@ -222,7 +222,7 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
                                 ) { Text("Stack Another ›", fontSize = 12.sp, fontWeight = FontWeight.Medium) }
                                 LiquidButton(
                                     onClick = { dismiss("confirmed") },
-                                    style = LiquidButtonStyle.Tinted,
+                                    style = LiquidButtonStyle.GlassProminent,
                                     size = LiquidButtonSize.Small,
                                     modifier = Modifier.fillMaxWidth()
                                 ) { Text("Confirm & Return", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
@@ -498,8 +498,8 @@ fun LiquidDataAndFeedbackSuiteStoryPage(isDarkTheme: Boolean) {
 
     val tableRows = remember {
         listOf(
-            SampleRelease("opalus-ui-core", "0.3.5", "Stable"),
-            SampleRelease("opalus-ui-liquid", "0.3.5", "Stable"),
+            SampleRelease("opalus-ui-core", "0.3.6", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.3.6", "Stable"),
             SampleRelease("backdrop", "2.0.1", "External")
         )
     }

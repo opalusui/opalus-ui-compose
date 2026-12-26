@@ -41,6 +41,17 @@ open class SurfaceController {
         
     }
 
+    suspend fun hideAll() {
+        mutex.withLock {
+            surfaceStates.keys.toList().forEach { id ->
+                val current = surfaceStates[id] ?: return@forEach
+                if (current.visible) {
+                    surfaceStates[id] = current.copy(visible = false)
+                }
+            }
+        }
+    }
+
     suspend fun <T> show(surface: Surface<T>): T? {
 
 

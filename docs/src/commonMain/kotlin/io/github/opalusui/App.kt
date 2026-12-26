@@ -37,7 +37,9 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -56,7 +58,9 @@ import io.github.opalusui.i18n.LocalDocsLanguage
 import io.github.opalusui.i18n.l10n
 import io.github.opalusui.i18n.localizedBadge
 import io.github.opalusui.i18n.localizedTitle
+import io.github.opalusui.opalus.ui.liquid.controls.LocalLiquidPopoverDismissSignal
 import io.github.opalusui.opalus.ui.surface.SurfaceHost
+import io.github.opalusui.opalus.ui.surface.useSurface
 import io.github.opalusui.stories.LiquidBadgeChipStoryPage
 import io.github.opalusui.stories.LiquidBarsStoryPage
 import io.github.opalusui.stories.LiquidButtonStoryPage
@@ -94,7 +98,7 @@ enum class NavSection(val title: String) {
 enum class NavDestination(val title: String, val badge: String, val section: NavSection) {
     OVERVIEW("Overview", "Start", NavSection.GETTING_STARTED),
     CONTROLS("All Controls Playground", "Live", NavSection.GETTING_STARTED),
-    INSTALLATION("Installation", "v0.3.5", NavSection.GETTING_STARTED),
+    INSTALLATION("Installation", "v0.3.6", NavSection.GETTING_STARTED),
 
     STORY_THEME("LiquidTheme & Backdrop", "Theme", NavSection.FOUNDATION),
     STORY_GLASS_SURFACE("LiquidGlassSurface", "Material", NavSection.FOUNDATION),
@@ -190,6 +194,19 @@ fun App() {
                     val isMobile = maxWidth < 840.dp
                     val scope = rememberCoroutineScope()
                     val drawerState = rememberDrawerState(DrawerValue.Closed)
+                    val surfaceController = useSurface()
+                    var overlayDismissSignal by remember { mutableIntStateOf(0) }
+
+                    LaunchedEffect(drawerState.targetValue, currentNav) {
+                        if (drawerState.targetValue == DrawerValue.Open) {
+                            overlayDismissSignal++
+                            surfaceController.hideAll()
+                        }
+                    }
+                    LaunchedEffect(currentNav) {
+                        overlayDismissSignal++
+                        surfaceController.hideAll()
+                    }
 
                     val contentComposable: @Composable () -> Unit = {
                         SelectionContainer {
@@ -231,10 +248,17 @@ fun App() {
                         }
                     }
 
-                    if (isMobile) {
-                        ModalNavigationDrawer(
-                            drawerState = drawerState,
-                            drawerContent = {
+                    LaunchedEffect(isMobile) {
+                        if (!isMobile && drawerState.isOpen) {
+                            drawerState.close()
+                        }
+                    }
+
+                    ModalNavigationDrawer(
+                        drawerState = drawerState,
+                        gesturesEnabled = isMobile,
+                        drawerContent = {
+                            if (isMobile) {
                                 ModalDrawerSheet(
                                     modifier = Modifier.widthIn(max = 300.dp).fillMaxHeight(),
                                     drawerContainerColor = MaterialTheme.colorScheme.surface
@@ -253,40 +277,20 @@ fun App() {
                                     )
                                 }
                             }
-                        ) {
-                            Column(modifier = Modifier.fillMaxSize()) {
-                                M3TopAppBar(
-                                    isDarkTheme = isDarkTheme,
-                                    onToggleTheme = { isDarkTheme = !isDarkTheme },
-                                    currentLanguage = currentLanguage,
-                                    onSelectLanguage = { currentLanguage = it },
-                                    isMobile = true,
-                                    onOpenDrawer = { scope.launch { drawerState.open() } }
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(1.dp)
-                                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .weight(1f)
-                                ) {
-                                    contentComposable()
-                                }
-                            }
                         }
-                    } else {
+                    ) {
                         Column(modifier = Modifier.fillMaxSize()) {
                             M3TopAppBar(
                                 isDarkTheme = isDarkTheme,
                                 onToggleTheme = { isDarkTheme = !isDarkTheme },
                                 currentLanguage = currentLanguage,
                                 onSelectLanguage = { currentLanguage = it },
-                                isMobile = false,
-                                onOpenDrawer = {}
+                                isMobile = isMobile,
+                                onOpenDrawer = {
+                                    if (isMobile) {
+                                        scope.launch { drawerState.open() }
+                                    }
+                                }
                             )
                             Box(
                                 modifier = Modifier
@@ -299,27 +303,31 @@ fun App() {
                                     .fillMaxWidth()
                                     .weight(1f)
                             ) {
-                                M3SidebarContent(
-                                    currentNav = currentNav,
-                                    onSelectNav = { currentNav = it },
-                                    currentLanguage = currentLanguage,
-                                    onSelectLanguage = { currentLanguage = it },
-                                    modifier = Modifier
-                                        .width(280.dp)
-                                        .fillMaxHeight()
-                                )
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxHeight()
-                                        .width(1.dp)
-                                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                                )
+                                if (!isMobile) {
+                                    M3SidebarContent(
+                                        currentNav = currentNav,
+                                        onSelectNav = { currentNav = it },
+                                        currentLanguage = currentLanguage,
+                                        onSelectLanguage = { currentLanguage = it },
+                                        modifier = Modifier
+                                            .width(280.dp)
+                                            .fillMaxHeight()
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxHeight()
+                                            .width(1.dp)
+                                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                                    )
+                                }
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
                                         .fillMaxHeight()
                                 ) {
-                                    contentComposable()
+                                    CompositionLocalProvider(LocalLiquidPopoverDismissSignal provides overlayDismissSignal) {
+                                        contentComposable()
+                                    }
                                 }
                             }
                         }
@@ -483,7 +491,7 @@ private fun M3TopAppBar(
                         letterSpacing = (-0.5).sp
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.3.5", isPrimary = true)
+                    M3Badge("v0.3.6", isPrimary = true)
                 }
                 if (!isMobile) {
                     Text(
@@ -572,7 +580,7 @@ private fun M3SidebarContent(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.3.5", isPrimary = true)
+                    M3Badge("v0.3.6", isPrimary = true)
                 }
                 IconButton(onClick = onClose) {
                     M3CloseIcon(tint = MaterialTheme.colorScheme.onSurfaceVariant)

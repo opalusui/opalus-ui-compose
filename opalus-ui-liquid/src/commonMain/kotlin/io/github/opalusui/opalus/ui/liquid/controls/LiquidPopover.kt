@@ -17,6 +17,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -42,6 +43,8 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -103,9 +106,20 @@ internal class LiquidPopoverLayerNode {
 
 internal val LocalLiquidPopoverLayer = staticCompositionLocalOf<LiquidPopoverLayerNode?> { null }
 
+/**
+ * Incrementing counter signal that causes any descendant [LiquidPopover] / [LiquidMenu]
+ * to play its smooth close animation when the value changes (e.g. when a drawer opens
+ * or navigation changes).
+ */
+val LocalLiquidPopoverDismissSignal = compositionLocalOf { 0 }
+
 private class PopoverCardSizeHolder(
     var width: Int = 0,
     var height: Int = 0
+)
+
+private class PopoverAnchorHolder(
+    var rect: Rect = Rect.Zero
 )
 
 /**
@@ -142,6 +156,16 @@ fun LiquidPopover(
     val density = LocalDensity.current
     val parentLayer = LocalLiquidPopoverLayer.current
     val myLayerNode = remember { LiquidPopoverLayerNode() }
+    val dismissSignal = LocalLiquidPopoverDismissSignal.current
+    val lastDismissSignal = remember { mutableIntStateOf(dismissSignal) }
+    LaunchedEffect(dismissSignal) {
+        if (dismissSignal != lastDismissSignal.intValue) {
+            lastDismissSignal.intValue = dismissSignal
+            if (expanded) {
+                onDismissRequest()
+            }
+        }
+    }
     DisposableEffect(parentLayer, expanded) {
         if (expanded && parentLayer != null) {
             parentLayer.openChildCount += 1
@@ -177,7 +201,7 @@ fun LiquidPopover(
     )
     val motion = rememberLiquidPopupMotion(expanded, morphFromTrigger = morphFromTrigger)
     var anchorSize by remember { mutableStateOf(IntSize.Zero) }
-    var anchorRectInStage by remember { mutableStateOf(Rect.Zero) }
+    val anchorHolder = remember { PopoverAnchorHolder() }
     val cardSizeHolder = remember { PopoverCardSizeHolder() }
 
     // Crisp frosted iOS 26/27 Liquid Glass default for high legibility over busy backgrounds
@@ -428,9 +452,7 @@ fun LiquidPopover(
                             (anchorBounds.right - popupX).toFloat(),
                             (anchorBounds.bottom - popupY).toFloat()
                         )
-                        if (anchorRectInStage != nextAnchor) {
-                            anchorRectInStage = nextAnchor
-                        }
+                        anchorHolder.rect = nextAnchor
                         return IntOffset(popupX, popupY)
                     }
                 }
@@ -445,8 +467,9 @@ fun LiquidPopover(
                     (stagePadPx + safeW).toFloat(),
                     (stagePadPx + safeH).toFloat()
                 )
-                val effectiveAnchor = if (anchorRectInStage.width > 0f && anchorRectInStage.height > 0f) {
-                    anchorRectInStage
+                val anchorRect = anchorHolder.rect
+                val effectiveAnchor = if (anchorRect.width > 0f && anchorRect.height > 0f) {
+                    anchorRect
                 } else {
                     Rect(
                         targetRect.left,
@@ -670,6 +693,30 @@ fun LiquidContextMenu(
 class LiquidPopoverAnchorState {
     internal var boundsInRoot by mutableStateOf(Rect.Zero)
     internal var handoffProgress by mutableFloatStateOf(0f)
+    internal var onAnchorDetached: (() -> Unit)? = null
+}
+
+private data class LiquidPopoverAnchorLifecycleElement(
+    val state: LiquidPopoverAnchorState
+) : ModifierNodeElement<LiquidPopoverAnchorLifecycleNode>() {
+    override fun create(): LiquidPopoverAnchorLifecycleNode = LiquidPopoverAnchorLifecycleNode(state)
+
+    override fun update(node: LiquidPopoverAnchorLifecycleNode) {
+        node.state = state
+    }
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "liquidPopoverAnchorLifecycle"
+    }
+}
+
+private class LiquidPopoverAnchorLifecycleNode(
+    var state: LiquidPopoverAnchorState
+) : Modifier.Node() {
+    override fun onDetach() {
+        state.handoffProgress = 0f
+        state.onAnchorDetached?.invoke()
+    }
 }
 
 /**
@@ -681,10 +728,11 @@ fun rememberLiquidPopoverAnchor(): LiquidPopoverAnchorState = remember { LiquidP
 
 /**
  * Binds a trigger composable to [state] so [SurfaceController.showLiquidPopover] anchors
- * accurately to its live bounds and performs the exact same complementary fade/scale handoff
- * when `morphFromTrigger = true`.
+ * accurately to its live bounds, performs the exact same complementary fade/scale handoff
+ * when `morphFromTrigger = true`, and smoothly animates closed when the anchor is disposed.
  */
 fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier = this
+    .then(LiquidPopoverAnchorLifecycleElement(state))
     .onGloballyPositioned { coords ->
         if (coords.isAttached) {
             state.boundsInRoot = coords.boundsInRoot()
@@ -878,10 +926,6 @@ suspend fun <T> SurfaceController.showLiquidPopover(
         var hostSize by remember { mutableStateOf(IntSize.Zero) }
         val cardSizeHolder = remember { PopoverCardSizeHolder() }
 
-        LaunchedEffect(state.visible) {
-            shown = state.visible
-        }
-
         val hasAnchor = anchor != null &&
             anchor.boundsInRoot.width > 0f &&
             anchor.boundsInRoot.height > 0f
@@ -891,23 +935,6 @@ suspend fun <T> SurfaceController.showLiquidPopover(
             animateOnEnter = true,
             morphFromTrigger = effectiveMorph
         )
-
-        LaunchedEffect(anchor, effectiveMorph) {
-            if (anchor != null && effectiveMorph) {
-                snapshotFlow { motion.settled }.collect { settled ->
-                    anchor.handoffProgress = liquidSmoothstep(0f, 0.34f, settled)
-                }
-            } else if (anchor != null) {
-                anchor.handoffProgress = 0f
-            }
-        }
-        DisposableEffect(anchor, effectiveMorph) {
-            onDispose {
-                if (anchor != null) {
-                    anchor.handoffProgress = 0f
-                }
-            }
-        }
 
         fun dismissWith(result: T?) {
             if (isClosing) return
@@ -923,6 +950,35 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                 }
                 state.resolve(result)
                 state.close()
+            }
+        }
+
+        LaunchedEffect(state.visible) {
+            if (state.visible) {
+                shown = true
+            } else {
+                dismissWith(null)
+            }
+        }
+
+        LaunchedEffect(anchor, effectiveMorph) {
+            if (anchor != null && effectiveMorph) {
+                snapshotFlow { motion.settled }.collect { settled ->
+                    anchor.handoffProgress = liquidSmoothstep(0f, 0.34f, settled)
+                }
+            } else if (anchor != null) {
+                anchor.handoffProgress = 0f
+            }
+        }
+        DisposableEffect(anchor, effectiveMorph) {
+            if (anchor != null) {
+                anchor.onAnchorDetached = { dismissWith(null) }
+            }
+            onDispose {
+                if (anchor != null) {
+                    anchor.handoffProgress = 0f
+                    anchor.onAnchorDetached = null
+                }
             }
         }
 
