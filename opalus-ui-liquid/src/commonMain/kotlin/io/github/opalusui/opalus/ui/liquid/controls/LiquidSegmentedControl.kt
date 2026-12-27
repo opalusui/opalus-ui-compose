@@ -27,10 +27,12 @@ import io.github.opalusui.opalus.ui.liquid.LiquidTabBarDimensions
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBarEvents
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBarOptics
 import io.github.opalusui.opalus.ui.liquid.LiquidTabBarPhysics
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 
 @Immutable
 data class LiquidSegmentedControlColors(
@@ -85,13 +87,13 @@ object LiquidSegmentedControlDefaults {
     @Composable
     fun colors(
         isDark: Boolean = LiquidTheme.isDark,
-        containerColor: Color = if (!isDark) Color.White.copy(alpha = 0.28f) else Color(0xFF767680).copy(alpha = 0.24f),
-        containerBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.Transparent,
-        selectedPillColor: Color = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.22f),
+        containerColor: Color = if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f),
+        containerBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent,
+        selectedPillColor: Color = if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f),
         selectedActiveTint: Color = Color.White.copy(alpha = 0.06f),
-        selectedBorderColor: Color = if (!isDark) Color.White.copy(alpha = 0.32f) else Color.White.copy(alpha = 0.22f),
+        selectedBorderColor: Color = if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f),
         selectedContentColor: Color = if (!isDark) Color.Black else Color.White,
-        unselectedContentColor: Color = if (!isDark) Color.Black.copy(alpha = 0.68f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)
+        unselectedContentColor: Color = if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)
     ): LiquidSegmentedControlColors = LiquidSegmentedControlColors(
         containerColor = containerColor,
         containerBorderColor = containerBorderColor,
@@ -153,8 +155,9 @@ fun <T> LiquidSegmentedControl(
     val isDarkTheme = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
     val opticsOverride = LocalLiquidGlassOpticsOverride.current
+    val quality = LocalLiquidRenderQuality.current
     val safeSelectedIndex = selectedIndex.coerceIn(0, items.lastIndex)
-    val useSolid = solidSurface || accessibility.reduceTransparency
+    val useSolid = solidSurface || accessibility.reduceTransparency || quality == LiquidRenderQuality.Solid
 
     val effectiveContainerColor = if (useSolid) {
         if (!isDarkTheme) Color(0xFFE5E5EA) else Color(0xFF2C2C2E)

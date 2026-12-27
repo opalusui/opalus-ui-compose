@@ -261,7 +261,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                                 .height(if (isMobile) 400.dp else 480.dp)
                                 .clip(RoundedCornerShape(20.dp))
                                 .border(1.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
-                                .background(Color(0xFF0B0F17))
+                                .background(if (isDarkTheme) Color(0xFF0B0F17) else Color(0xFFF1F5F9))
                         ) {
                     // Bound the recording layer to the fixed viewport. This
                     // keeps the WASM offscreen surface independent of the
@@ -311,7 +311,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(Color(0xFF1E293B))
+                                .background(if (isDarkTheme) Color(0xFF1E293B) else Color.White)
                                 .padding(24.dp)
                         ) {
                             Column {
@@ -319,13 +319,13 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                                     text = "3D LENS BENCHMARK PATTERN",
                                     fontSize = 17.sp,
                                     fontWeight = FontWeight.Black,
-                                    color = Color.White
+                                    color = if (isDarkTheme) Color.White else Color(0xFF0F172A)
                                 )
                                 Spacer(modifier = Modifier.height(6.dp))
                                 Text(
                                     text = "Apple HIG specifies a 3D convex lens profile with physical displacement. Notice how text glyphs deform smoothly as the fluid droplet sweeps over them.",
                                     fontSize = 12.sp,
-                                    color = Color(0xFFCBD5E1),
+                                    color = if (isDarkTheme) Color(0xFFCBD5E1) else Color(0xFF475569),
                                     lineHeight = 18.sp
                                 )
                             }
@@ -351,7 +351,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                             colors = LiquidTabBarDefaults.colors(
                                 isDark = isDarkTheme,
                                 activeItemColor = MaterialTheme.colorScheme.primary,
-                                inactiveItemColor = if (isDarkTheme) Color(0xFFCBD5E1) else Color(0xFF64748B)
+                                inactiveItemColor = if (isDarkTheme) Color(0xFFCBD5E1) else Color(0xFF334155)
                             ),
                             optics = optics,
                             physics = physics,
@@ -365,7 +365,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                                         Text(
                                             text = item,
                                             fontSize = 12.sp,
-                                            color = if (isDarkTheme) Color(0xFFCBD5E1) else Color(0xFF64748B)
+                                            color = if (isDarkTheme) Color(0xFFCBD5E1) else Color(0xFF334155)
                                         )
                                     }
                                 )

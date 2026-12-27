@@ -135,13 +135,13 @@ object LiquidTabBarDefaults {
      */
     fun colors(
         isDark: Boolean = false,
-        platterColor: Color = if (!isDark) Color.White.copy(alpha = 0.33f) else Color(0xFF1C1C1E).copy(alpha = 0.37f),
-        platterBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.12f),
-        indicatorIdleColor: Color = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.08f),
+        platterColor: Color = if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f),
+        platterBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f),
+        indicatorIdleColor: Color = if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f),
         indicatorActiveTint: Color = Color.White.copy(alpha = 0.02f),
-        indicatorBorderColor: Color = if (!isDark) Color.White.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.08f),
+        indicatorBorderColor: Color = if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f),
         activeItemColor: Color = if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF),
-        inactiveItemColor: Color = if (!isDark) Color(0x99000000) else Color(0x99FFFFFF)
+        inactiveItemColor: Color = if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)
     ): LiquidTabBarColors = LiquidTabBarColors(
         platterColor = platterColor,
         platterBorderColor = platterBorderColor,

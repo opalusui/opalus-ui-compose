@@ -28,6 +28,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
@@ -95,7 +96,13 @@ internal fun <T> LiquidTabBarPlatter(
             .then(
                 if (useSolid && !isMetaballManaged) {
                     val color = colors.platterColor
-                    Modifier.background(if (quality == LiquidRenderQuality.Solid) color.copy(alpha = 1f) else color, barShape)
+                    val isDarkPlatter = color.luminance() < 0.45f
+                    val solidBg = when {
+                        quality == LiquidRenderQuality.Solid && !isDarkPlatter && color.alpha < 0.99f -> Color(0xFFEAEAF0)
+                        quality == LiquidRenderQuality.Solid -> color.copy(alpha = 1f)
+                        else -> color
+                    }
+                    Modifier.background(solidBg, barShape)
                         .then(
                             if (dimensions.borderWidth > 0.dp && colors.platterBorderColor.alpha > 0f) {
                                 Modifier.border(dimensions.borderWidth, colors.platterBorderColor, barShape)
@@ -105,8 +112,13 @@ internal fun <T> LiquidTabBarPlatter(
                         )
                 } else if (!fullEffects) {
                     val isDarkPlatter = colors.platterColor.luminance() < 0.45f
+                    val frostedTrackColor = if (!isDarkPlatter) {
+                        Color(0xFFEFEFF4).copy(alpha = 0.78f)
+                    } else {
+                        colors.platterColor.frostedFill(true)
+                    }
                     Modifier.frostedGlass(
-                        backdrop, barShape, colors.platterColor.frostedFill(isDarkPlatter),
+                        backdrop, barShape, frostedTrackColor,
                         colors.platterBorderColor, dimensions.borderWidth, optics.platterBlur.coerceIn(8.dp, 12.dp),
                         highContrast = LocalLiquidAccessibility.current.increaseContrast
                     )

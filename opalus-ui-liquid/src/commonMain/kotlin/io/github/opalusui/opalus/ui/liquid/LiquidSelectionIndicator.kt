@@ -100,12 +100,17 @@ internal fun LiquidSelectionIndicator(
         val solidQuality = quality == LiquidRenderQuality.Solid
         val frostedQuality = quality == LiquidRenderQuality.Frosted
         val isDarkPlatter = colors.platterColor.luminance() < 0.45f
-        val pillColor = if (frostedQuality && colors.indicatorIdleColor.alpha < 0.5f) {
-            colors.indicatorIdleColor.copy(
-                alpha = colors.indicatorIdleColor.alpha.coerceAtLeast(if (isDarkPlatter) 0.16f else 0.10f)
-            )
+        val pillColor = when {
+            !isDarkPlatter && colors.indicatorIdleColor.alpha < 0.5f && (frostedQuality || solidQuality) ->
+                if (solidQuality) Color.White else Color.White.copy(alpha = 0.94f)
+            isDarkPlatter && frostedQuality && colors.indicatorIdleColor.alpha < 0.5f ->
+                colors.indicatorIdleColor.copy(alpha = colors.indicatorIdleColor.alpha.coerceAtLeast(0.16f))
+            else -> colors.indicatorIdleColor
+        }
+        val pillBorderColor = if (!isDarkPlatter && (frostedQuality || solidQuality) && colors.indicatorIdleColor.alpha < 0.5f) {
+            Color.Black.copy(alpha = 0.06f)
         } else {
-            colors.indicatorIdleColor
+            colors.indicatorBorderColor
         }
         val showShadow = !solidQuality && pillColor.alpha >= 0.7f
         Box(
@@ -118,7 +123,7 @@ internal fun LiquidSelectionIndicator(
                 .then(
                     if (showShadow) {
                         Modifier.shadow(
-                            elevation = 2.5.dp,
+                            elevation = 2.dp,
                             shape = inactiveIndicatorShape,
                             ambientColor = Color.Black.copy(alpha = 0.06f),
                             spotColor = Color.Black.copy(alpha = 0.14f)
@@ -129,8 +134,8 @@ internal fun LiquidSelectionIndicator(
                 )
                 .background(pillColor, inactiveIndicatorShape)
                 .then(
-                    if (dimensions.indicatorBorderWidth > 0.dp && colors.indicatorBorderColor.alpha > 0f) {
-                        Modifier.border(dimensions.indicatorBorderWidth, colors.indicatorBorderColor, inactiveIndicatorShape)
+                    if (dimensions.indicatorBorderWidth > 0.dp && pillBorderColor.alpha > 0f) {
+                        Modifier.border(dimensions.indicatorBorderWidth, pillBorderColor, inactiveIndicatorShape)
                     } else {
                         Modifier
                     }
