@@ -228,36 +228,39 @@ fun LiquidSearchBar(
         physics = LiquidMetaballDefaults.physics(bridgeStrength = 1.0f),
         colors = LiquidMetaballDefaults.colors(
             isDark = isDark,
-            surfaceColor = if (isSolidMode) {
-                surfaceStyle.surfaceColor.copy(alpha = 1f)
-            } else if (accessibility.reduceTransparency) {
-                if (!isDark) Color.White else Color(0xFF1C1C1E)
-            } else {
-                val baseAlpha = if (opticsOverride != null && !opticsOverride.surfaceAlpha.isNaN()) {
-                    opticsOverride.surfaceAlpha.coerceIn(0f, 1f)
-                } else {
-                    if (!isDark) 0.28f else 0.16f
-                }
-                Color.White.copy(alpha = baseAlpha)
+            surfaceColor = when {
+                isSolidMode -> surfaceStyle.surfaceColor.copy(alpha = 1f)
+                accessibility.reduceTransparency -> if (!isDark) Color.White else Color(0xFF1C1C1E)
+                surfaceStyle != null -> surfaceStyle.surfaceColor
+                else -> Color.White.copy(
+                    alpha = if (opticsOverride != null && !opticsOverride.surfaceAlpha.isNaN()) {
+                        opticsOverride.surfaceAlpha.coerceIn(0f, 1f)
+                    } else if (!isDark) {
+                        0.30f
+                    } else {
+                        0.14f
+                    }
+                )
             },
-            borderColor = if (isSolidMode) {
-                surfaceStyle.borderColor
-            } else if (!isDark) {
-                Color.White.copy(alpha = 0.30f)
-            } else {
-                Color.White.copy(alpha = 0.18f)
+            borderColor = when {
+                isSolidMode -> surfaceStyle.borderColor
+                surfaceStyle != null -> surfaceStyle.borderColor
+                !isDark -> Color.White.copy(alpha = 0.22f)
+                else -> Color.White.copy(alpha = 0.08f)
             }
         ),
         optics = LiquidMetaballDefaults.optics(
             isDark = isDark,
-            blurRadius = if (isSolidMode || accessibility.reduceTransparency) 0.dp else (opticsOverride?.blurRadius ?: 6.dp),
-            refractionHeight = if (isSolidMode) 0.dp else (opticsOverride?.refractionHeight ?: 14.dp),
-            refractionAmount = if (isSolidMode) 0.dp else (opticsOverride?.refractionAmount ?: 14.dp),
-            chromaticAberration = if (isSolidMode) false else (opticsOverride?.chromaticAberration ?: false),
-            adaptiveLuminance = if (isSolidMode) false else (opticsOverride?.adaptiveLuminance ?: true),
-            highlightAlpha = if (isSolidMode || accessibility.reduceTransparency) 0f else (opticsOverride?.highlightAlpha ?: 0.45f),
-            shadowAlpha = opticsOverride?.shadowAlpha ?: (if (!isDark) 0.08f else 0.18f),
-            innerShadowAlpha = if (isSolidMode || accessibility.reduceTransparency) 0f else 0.04f
+            blurRadius = if (isSolidMode || accessibility.reduceTransparency) 0.dp else (opticsOverride?.blurRadius ?: surfaceStyle?.optics?.blurRadius ?: 10.dp),
+            refractionHeight = if (isSolidMode) 0.dp else (opticsOverride?.refractionHeight ?: surfaceStyle?.optics?.refractionHeight ?: 12.dp),
+            refractionAmount = if (isSolidMode) 0.dp else (opticsOverride?.refractionAmount ?: surfaceStyle?.optics?.refractionAmount ?: 10.dp),
+            chromaticAberration = if (isSolidMode) false else (opticsOverride?.chromaticAberration ?: surfaceStyle?.optics?.chromaticAberration ?: false),
+            adaptiveLuminance = if (isSolidMode) false else (opticsOverride?.adaptiveLuminance ?: false),
+            highlightAlpha = if (isSolidMode || accessibility.reduceTransparency) 0f else (opticsOverride?.highlightAlpha ?: surfaceStyle?.optics?.highlightAlpha ?: if (!isDark) 0.42f else 0.28f),
+            highlightWidth = 0.85.dp,
+            borderWidth = 0.5.dp,
+            shadowAlpha = opticsOverride?.shadowAlpha ?: surfaceStyle?.optics?.shadowAlpha ?: (if (!isDark) 0.08f else 0.22f),
+            innerShadowAlpha = 0f
         )
     )
 

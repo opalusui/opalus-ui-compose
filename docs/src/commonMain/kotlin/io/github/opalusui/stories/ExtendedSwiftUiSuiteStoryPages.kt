@@ -1,6 +1,7 @@
 package io.github.opalusui.stories
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -75,6 +76,8 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidTipView
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidToast
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidToastTone
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidToggle
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.surface.useSurface
 import kotlinx.coroutines.launch
 
@@ -112,6 +115,8 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
         )
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
+            val currentColorScheme = LocalLiquidColorScheme.current
+            val currentAccessibility = LocalLiquidAccessibility.current
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -181,6 +186,8 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
                                 anchor = surfacePopoverAnchor,
                                 morphFromTrigger = true,
                                 isDark = env.isDark,
+                                colorScheme = currentColorScheme,
+                                accessibility = currentAccessibility,
                                 surfaceStyle = env.surfaceStyle,
                                 triggerSurfaceColor = env.accent,
                                 backdrop = env.backdrop
@@ -198,8 +205,9 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
                                                 autoFlip = false,
                                                 popupOffset = DpOffset(18.dp, -36.dp),
                                                 isDark = env.isDark,
+                                                colorScheme = currentColorScheme,
+                                                accessibility = currentAccessibility,
                                                 surfaceStyle = env.surfaceStyle,
-                                                triggerSurfaceColor = env.accent,
                                                 backdrop = env.backdrop,
                                                 minWidth = 200.dp,
                                                 maxWidth = 236.dp
@@ -420,45 +428,59 @@ fun LiquidNavigationSuiteStoryPage(isDarkTheme: Boolean) {
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                LiquidTabBarBottomAccessory(
-                    title = "Midnight Waves",
-                    subtitle = "Opalus Soundscapes",
-                    leading = { Text("♪", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
-                    trailing = {
-                        LiquidIconButton(
-                            onClick = { playing = !playing; status = if (playing) "Playing" else "Paused" },
-                            style = LiquidButtonStyle.Plain,
-                            size = 34.dp
-                        ) {
-                            Text(if (playing) "❚❚" else "▶", fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                        }
-                        LiquidIconButton(
-                            onClick = { status = "Next track" },
-                            style = LiquidButtonStyle.Plain,
-                            size = 34.dp
-                        ) {
-                            Text("▶|", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                        }
-                    },
-                    backdrop = env.backdrop,
-                    surfaceStyle = env.surfaceStyle,
-                    modifier = Modifier.weight(1f)
-                )
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                val orbExpandedWidth = ((maxWidth - 12.dp) * 0.52f).coerceIn(240.dp, 540.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    LiquidTabBarBottomAccessory(
+                        title = "Midnight Waves",
+                        subtitle = "Opalus Soundscapes",
+                        leading = { Text("♪", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
+                        trailing = {
+                            LiquidIconButton(
+                                onClick = { playing = !playing; status = if (playing) "Playing" else "Paused" },
+                                style = LiquidButtonStyle.Plain,
+                                size = 34.dp
+                            ) {
+                                Text(
+                                    if (playing) "❚❚" else "▶",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = LocalLiquidColorScheme.current.onGlass
+                                )
+                            }
+                            LiquidIconButton(
+                                onClick = { status = "Next track" },
+                                style = LiquidButtonStyle.Plain,
+                                size = 34.dp
+                            ) {
+                                Text(
+                                    "▶|",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = LocalLiquidColorScheme.current.onGlass
+                                )
+                            }
+                        },
+                        backdrop = env.backdrop,
+                        surfaceStyle = env.surfaceStyle,
+                        modifier = Modifier.weight(1f)
+                    )
 
-                LiquidTabSearchOrb(
-                    expanded = searchExpanded,
-                    onExpandedChange = { searchExpanded = it },
-                    query = searchQuery,
-                    onQueryChange = { searchQuery = it; status = "Search: $it" },
-                    backdrop = env.backdrop,
-                    surfaceStyle = env.surfaceStyle,
-                    modifier = if (searchExpanded) Modifier.weight(1f) else Modifier
-                )
+                    LiquidTabSearchOrb(
+                        expanded = searchExpanded,
+                        onExpandedChange = { searchExpanded = it },
+                        query = searchQuery,
+                        onQueryChange = { searchQuery = it; status = "Search: $it" },
+                        expandedWidth = orbExpandedWidth,
+                        backdrop = env.backdrop,
+                        surfaceStyle = env.surfaceStyle,
+                        modifier = Modifier
+                    )
+                }
             }
 
             LiquidContentUnavailableView(
@@ -498,8 +520,8 @@ fun LiquidDataAndFeedbackSuiteStoryPage(isDarkTheme: Boolean) {
 
     val tableRows = remember {
         listOf(
-            SampleRelease("opalus-ui-core", "0.3.7", "Stable"),
-            SampleRelease("opalus-ui-liquid", "0.3.7", "Stable"),
+            SampleRelease("opalus-ui-core", "0.3.8", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.3.8", "Stable"),
             SampleRelease("backdrop", "2.0.1", "External")
         )
     }

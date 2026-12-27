@@ -88,11 +88,12 @@ internal fun LiquidGlyphClose(
     tint: Color = LocalContentColor.current
 ) {
     Canvas(modifier = modifier.size(size)) {
-        val w = this.size.width
-        val h = this.size.height
-        val sw = w * 0.13f
-        drawLine(tint, Offset(w * 0.24f, h * 0.24f), Offset(w * 0.76f, h * 0.76f), strokeWidth = sw, cap = StrokeCap.Round)
-        drawLine(tint, Offset(w * 0.76f, h * 0.24f), Offset(w * 0.24f, h * 0.76f), strokeWidth = sw, cap = StrokeCap.Round)
+        val cx = this.size.width * 0.5f
+        val cy = this.size.height * 0.5f
+        val half = this.size.minDimension * 0.25f
+        val sw = this.size.minDimension * 0.135f
+        drawLine(tint, Offset(cx - half, cy - half), Offset(cx + half, cy + half), strokeWidth = sw, cap = StrokeCap.Round)
+        drawLine(tint, Offset(cx + half, cy - half), Offset(cx - half, cy + half), strokeWidth = sw, cap = StrokeCap.Round)
     }
 }
 

@@ -59,6 +59,7 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorSchemeDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
@@ -912,6 +913,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
     contentPadding: PaddingValues = PaddingValues(14.dp),
     isDark: Boolean = true,
     colorScheme: LiquidColorScheme? = null,
+    accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
     triggerSurfaceColor: Color = Color.Unspecified,
     backdrop: Backdrop? = null,
@@ -985,6 +987,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
         LiquidTheme(
             isDark = isDark,
             colorScheme = colorScheme ?: if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+            accessibility = accessibility,
             backdrop = backdrop
         ) {
             val scheme = LocalLiquidColorScheme.current

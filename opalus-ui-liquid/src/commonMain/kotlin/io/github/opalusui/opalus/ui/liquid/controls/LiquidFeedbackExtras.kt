@@ -33,6 +33,7 @@ import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
@@ -118,7 +119,11 @@ fun LiquidTipView(
             if (onDismiss != null) {
                 LiquidIconButton(
                     onClick = onDismiss,
-                    style = LiquidButtonStyle.Secondary,
+                    style = if (surfaceStyle?.variant == LiquidGlassVariant.Solid) {
+                        LiquidButtonStyle.Solid
+                    } else {
+                        LiquidButtonStyle.Glass
+                    },
                     size = 26.dp
                 ) {
                     LiquidGlyphClose(size = 12.dp)

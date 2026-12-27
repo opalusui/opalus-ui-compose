@@ -3,10 +3,10 @@ package io.github.opalusui.opalus.ui.liquid.controls
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -53,6 +53,7 @@ import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -227,8 +228,14 @@ fun LiquidInspector(
 
     AnimatedVisibility(
         visible = visible,
-        enter = slideInHorizontally(spring(dampingRatio = 0.84f, stiffness = 360f)) { it / 2 } + fadeIn(),
-        exit = slideOutHorizontally(spring(dampingRatio = 0.94f, stiffness = 440f)) { it / 2 } + fadeOut(),
+        enter = expandHorizontally(
+            animationSpec = spring(dampingRatio = 0.86f, stiffness = 360f),
+            expandFrom = Alignment.Start
+        ) + fadeIn(spring(stiffness = 380f)),
+        exit = shrinkHorizontally(
+            animationSpec = spring(dampingRatio = 0.92f, stiffness = 440f),
+            shrinkTowards = Alignment.Start
+        ) + fadeOut(spring(stiffness = 440f)),
         modifier = modifier
     ) {
         LiquidGlassSurface(
@@ -258,10 +265,14 @@ fun LiquidInspector(
                     )
                     LiquidIconButton(
                         onClick = onDismissRequest,
-                        style = LiquidButtonStyle.Secondary,
+                        style = if (surfaceStyle?.variant == LiquidGlassVariant.Solid) {
+                            LiquidButtonStyle.Solid
+                        } else {
+                            LiquidButtonStyle.Glass
+                        },
                         size = 30.dp
                     ) {
-                        LiquidGlyphClose(size = 13.dp)
+                        LiquidGlyphClose(size = 14.dp)
                     }
                 }
                 Box(

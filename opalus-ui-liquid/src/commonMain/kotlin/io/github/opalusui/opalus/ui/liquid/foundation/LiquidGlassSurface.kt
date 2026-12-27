@@ -775,7 +775,6 @@ private class LiquidGlassMetaballBridgeNode(
     private var boundHandoff: LiquidMetaballBindingHandoff? = null
     private var activeConfig: LiquidMetaballTargetConfig? = null
     private var latestCoordinates: LayoutCoordinates? = null
-    private var consumerRegistered = false
 
     fun updateParams(
         newShape: Shape,
@@ -841,20 +840,9 @@ private class LiquidGlassMetaballBridgeNode(
         val prev = activeConfig
         if (prev != null && (prev.state !== newConfig.state || prev.key != newConfig.key)) {
             prev.state.removeEntry(prev.key)
-            if (consumerRegistered) {
-                prev.state.unregisterPlatterConsumer()
-                consumerRegistered = false
-            }
         }
         activeConfig = newConfig
         onConfigChanged(newConfig)
-        if (!consumerRegistered && newConfig.enabled) {
-            newConfig.state.registerPlatterConsumer()
-            consumerRegistered = true
-        } else if (consumerRegistered && !newConfig.enabled) {
-            newConfig.state.unregisterPlatterConsumer()
-            consumerRegistered = false
-        }
         syncEntry()
     }
 
@@ -880,10 +868,6 @@ private class LiquidGlassMetaballBridgeNode(
         val prev = activeConfig
         if (prev != null) {
             prev.state.removeEntry(prev.key)
-            if (consumerRegistered) {
-                prev.state.unregisterPlatterConsumer()
-                consumerRegistered = false
-            }
         }
         boundHandoff?.releasePlatterClaim(this)
         boundHandoff = null
