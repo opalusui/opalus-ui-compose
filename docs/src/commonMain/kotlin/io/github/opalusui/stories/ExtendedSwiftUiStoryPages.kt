@@ -467,7 +467,6 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
     var showAlert by remember { mutableStateOf(false) }
     var showConfirm by remember { mutableStateOf(false) }
     var detentIdx by remember { mutableStateOf(1) }
-    var overlaySurfaceIdx by remember { mutableStateOf(0) }
     val surfaceController = useSurface()
     val scope = rememberCoroutineScope()
     val detent = when (detentIdx) {
@@ -495,12 +494,8 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
         )
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
-            val useSolidOverlay = overlaySurfaceIdx == 1 || env.isSolid
-            val overlaySurfaceStyle = if (useSolidOverlay) {
-                LiquidGlassDefaults.solid(isDark = env.isDark)
-            } else {
-                null
-            }
+            val useSolidOverlay = env.isSolid
+            val overlaySurfaceStyle = env.surfaceStyle
             val triggerBaseStyle = if (useSolidOverlay) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass
 
             FlowRow(
@@ -508,14 +503,6 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
-                LiquidSegmentedControl(
-                    items = listOf("Frosted Glass", "Solid (100%)"),
-                    selectedIndex = if (useSolidOverlay) 1 else 0,
-                    onSelectedIndexChange = { overlaySurfaceIdx = it },
-                    solidSurface = useSolidOverlay,
-                    modifier = Modifier.width(240.dp)
-                )
-
                 LiquidButton(
                     onClick = { showSheet = !showSheet; showAlert = false; showConfirm = false },
                     style = if (showSheet) LiquidButtonStyle.GlassProminent else triggerBaseStyle,
@@ -716,7 +703,6 @@ fun LiquidContainersStoryPage(isDarkTheme: Boolean) {
     var status by remember(defaultStatus) { mutableStateOf(defaultStatus) }
     var disclosureExpanded by remember { mutableStateOf(true) }
     var icloudSync by remember { mutableStateOf(true) }
-    var containerSurfaceIdx by remember { mutableStateOf(0) }
 
     Column(
         modifier = Modifier
@@ -737,18 +723,7 @@ fun LiquidContainersStoryPage(isDarkTheme: Boolean) {
         )
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
-            val containerStyle = when (containerSurfaceIdx) {
-                1 -> LiquidGlassDefaults.regular(isDark = env.isDark)
-                2 -> LiquidGlassDefaults.frosted(isDark = env.isDark)
-                else -> LiquidGlassDefaults.solid(isDark = env.isDark)
-            }
-
-            LiquidSegmentedControl(
-                items = listOf("Solid (100%)", "Glass", "Frosted"),
-                selectedIndex = containerSurfaceIdx,
-                onSelectedIndexChange = { containerSurfaceIdx = it },
-                modifier = Modifier.width(300.dp)
-            )
+            val containerStyle = env.surfaceStyle ?: LiquidGlassDefaults.solid(isDark = env.isDark)
 
             Column(
                 modifier = Modifier.width(420.dp),

@@ -46,6 +46,9 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidSlider
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import kotlin.math.roundToInt
 
+// Leave room for the pressed platter and the droplet's overshoot during a fast drag.
+private val segmentedControlSpacing = Arrangement.spacedBy(32.dp)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
@@ -59,7 +62,6 @@ fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
     var query by remember { mutableStateOf("") }
     var isPresented by remember { mutableStateOf(false) }
     var cancelSideIdx by remember { mutableStateOf(0) }
-    var searchSurfaceIdx by remember { mutableStateOf(0) }
     var selectedScope by remember { mutableStateOf(0) }
     var tokens by remember { mutableStateOf<List<LiquidSearchToken>>(emptyList()) }
     val cancelPos = if (cancelSideIdx == 0) LiquidSearchCancelPosition.End else LiquidSearchCancelPosition.Start
@@ -111,7 +113,7 @@ fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = segmentedControlSpacing,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
@@ -120,12 +122,6 @@ fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
                     selectedIndex = cancelSideIdx,
                     onSelectedIndexChange = { cancelSideIdx = it },
                     modifier = Modifier.width(230.dp)
-                )
-                LiquidSegmentedControl(
-                    items = listOf("Glass", "Solid (100%)"),
-                    selectedIndex = searchSurfaceIdx,
-                    onSelectedIndexChange = { searchSurfaceIdx = it },
-                    modifier = Modifier.width(210.dp)
                 )
                 LiquidButton(
                     onClick = {
@@ -175,7 +171,7 @@ fun LiquidSearchBarStoryPage(isDarkTheme: Boolean) {
                 },
                 onVoiceClick = { status = "Voice / Dictation triggered" },
                 tint = env.accent,
-                surfaceStyle = if (searchSurfaceIdx == 1 || env.isSolid) LiquidGlassDefaults.solid(isDark = env.isDark) else null,
+                surfaceStyle = env.surfaceStyle,
                 onFocusChanged = { focused -> if (focused) status = "Focused (Cancel droplet split)" },
                 onSubmit = { submitted -> status = "Submitted: \"$submitted\" [${scopes[selectedScope]}]" },
                 onCancel = {
@@ -469,7 +465,6 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
     var sortOption by remember { mutableStateOf("Date Modified") }
     var keepOpen by remember { mutableStateOf(false) }
     var showHidden by remember { mutableStateOf(false) }
-    var menuSurfaceIdx by remember { mutableStateOf(0) }
     var useTextTrigger by remember { mutableStateOf(false) }
     var morphTrigger by remember { mutableStateOf(true) }
 
@@ -493,7 +488,7 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = segmentedControlSpacing,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
@@ -502,12 +497,6 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
                     selectedIndex = if (keepOpen) 1 else 0,
                     onSelectedIndexChange = { keepOpen = it == 1 },
                     modifier = Modifier.width(230.dp)
-                )
-                LiquidSegmentedControl(
-                    items = listOf("Glass", "Solid (100%)"),
-                    selectedIndex = menuSurfaceIdx,
-                    onSelectedIndexChange = { menuSurfaceIdx = it },
-                    modifier = Modifier.width(210.dp)
                 )
                 LiquidSegmentedControl(
                     items = listOf("Button", "Text"),
@@ -538,10 +527,10 @@ fun LiquidMenuStoryPage(isDarkTheme: Boolean) {
                     tint = env.accent,
                     triggerStyle = when {
                         useTextTrigger -> LiquidButtonStyle.Plain
-                        menuSurfaceIdx == 1 || env.isSolid -> LiquidButtonStyle.Solid
+                        env.isSolid -> LiquidButtonStyle.Solid
                         else -> LiquidButtonStyle.Glass
                     },
-                    surfaceStyle = if (menuSurfaceIdx == 1 || env.isSolid) LiquidGlassDefaults.solid(isDark = env.isDark) else null,
+                    surfaceStyle = env.surfaceStyle,
                     items = listOf(
                         LiquidMenuItem(
                             title = "Date Modified",

@@ -6,6 +6,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.dp
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
+import io.github.opalusui.opalus.ui.liquid.foundation.frostedFill
+import io.github.opalusui.opalus.ui.liquid.foundation.frostedGlass
+import androidx.compose.ui.graphics.graphicsLayer
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -68,7 +82,13 @@ import kotlin.time.TimeSource
 fun Modifier.liquidMetaballHost(
     state: LiquidMetaballGroupState,
     backdrop: Backdrop = emptyBackdrop()
-): Modifier = this.then(LiquidMetaballHostElement(state = state, backdrop = backdrop))
+): Modifier = composed {
+    when (LocalLiquidRenderQuality.current) {
+        LiquidRenderQuality.Ultra -> Modifier.then(LiquidMetaballHostElement(state, backdrop))
+        LiquidRenderQuality.Frosted -> Modifier.then(FrostedHost(state, backdrop))
+        LiquidRenderQuality.Solid -> Modifier
+    }
+}
 
 /**
  * 便捷融球宿主容器，等价于 `Box(modifier.liquidMetaballHost(state, backdrop), content = content)`。
@@ -81,8 +101,8 @@ fun LiquidMetaballContainer(
     contentAlignment: Alignment = Alignment.TopStart,
     content: @Composable BoxScope.() -> Unit
 ) {
-    LaunchedEffect(state) {
-        state.prewarm()
+    if (LocalLiquidRenderQuality.current == LiquidRenderQuality.Ultra) {
+        LaunchedEffect(state) { state.prewarm() }
     }
     Box(
         modifier = modifier.liquidMetaballHost(state = state, backdrop = backdrop),
@@ -112,8 +132,36 @@ fun Modifier.liquidMetaball(
     offset: (() -> Offset)? = null,
     scale: (() -> Float)? = null,
     alpha: (() -> Float)? = null
-): Modifier = this.then(
-    LiquidMetaballMemberElement(
+): Modifier = composed {
+    val quality = LocalLiquidRenderQuality.current
+    if (quality != LiquidRenderQuality.Ultra) {
+        // Standalone droplets still need a surface and their animated transforms. Controls
+        // with their own glass claim the binding and draw their own material instead.
+        val transform = if (offset != null || scale != null || alpha != null) {
+            Modifier.graphicsLayer {
+                offset?.invoke()?.let { translationX = it.x; translationY = it.y }
+                scale?.invoke()?.coerceAtLeast(0f)?.let { scaleX = it; scaleY = it }
+                alpha?.invoke()?.let { this.alpha = it.coerceIn(0f, 1f) }
+            }
+        } else Modifier
+        if (!enabled) return@composed transform
+        val color = tint ?: state.colors.surfaceColor
+        val claimed = remember { mutableStateOf(false) }
+        val binding = StandaloneDroplet { claimed.value = it }
+        val base = transform.then(binding)
+        if (claimed.value) return@composed base
+        val accessibility = LocalLiquidAccessibility.current
+        if (quality == LiquidRenderQuality.Solid || accessibility.reduceTransparency) {
+            return@composed base.background(color.copy(alpha = 1f), shape)
+                .border(0.75.dp, state.colors.borderColor, shape)
+        }
+        return@composed base.frostedGlass(
+            state.frostedBackdrop ?: LocalLiquidBackdrop.current, shape,
+            color.frostedFill(LiquidTheme.isDark), state.colors.borderColor,
+            blur = state.optics.blurRadius.coerceIn(8.dp, 12.dp), highContrast = accessibility.increaseContrast
+        )
+    }
+    Modifier.then(LiquidMetaballMemberElement(
         state = state,
         key = key,
         unionId = unionId,
@@ -125,8 +173,58 @@ fun Modifier.liquidMetaball(
         offsetProvider = offset,
         scaleProvider = scale,
         alphaProvider = alpha
-    )
-)
+    ))
+}
+
+// A modifier host can supply a backdrop even without a LiquidBackdropBox ancestor.
+private data class FrostedHost(val state: LiquidMetaballGroupState, val backdrop: Backdrop) :
+    ModifierNodeElement<FrostedHostNode>() {
+    override fun create() = FrostedHostNode(this)
+    override fun update(node: FrostedHostNode) { node.update(this) }
+}
+
+private class FrostedHostNode(private var host: FrostedHost) : Modifier.Node() {
+    override fun onAttach() {
+        host.state.frostedBackdrop = host.backdrop.takeUnless { it === emptyBackdrop() }
+    }
+    override fun onDetach() { host.state.frostedBackdrop = null }
+    fun update(value: FrostedHost) {
+        if (host.state !== value.state) host.state.frostedBackdrop = null
+        host = value
+        if (isAttached) host.state.frostedBackdrop = host.backdrop.takeUnless { it === emptyBackdrop() }
+    }
+}
+
+private data class StandaloneDroplet(val setClaimed: (Boolean) -> Unit) : ModifierNodeElement<StandaloneDropletNode>() {
+    override fun create() = StandaloneDropletNode(setClaimed)
+    override fun update(node: StandaloneDropletNode) { node.setClaimed = setClaimed }
+}
+
+private class StandaloneDropletNode(var setClaimed: (Boolean) -> Unit) : Modifier.Node(),
+    ModifierLocalModifierNode, LiquidMetaballBindingHandoff {
+    private var owner: Any? = null
+    override val providedValues = modifierLocalMapOf(ModifierLocalLiquidMetaballBinding to this)
+
+    override fun claimByPlatter(
+        claimant: Any,
+        onConfigUpdated: (LiquidMetaballTargetConfig) -> Unit
+    ): LiquidMetaballTargetConfig? {
+        if (owner !== claimant) {
+            owner = claimant
+            setClaimed(true)
+        }
+        return null
+    }
+
+    override fun releasePlatterClaim(claimant: Any) {
+        if (owner === claimant) {
+            owner = null
+            setClaimed(false)
+        }
+    }
+
+    override fun onDetach() { owner = null; setClaimed(false) }
+}
 
 private data class LiquidMetaballHostElement(
     val state: LiquidMetaballGroupState,
@@ -301,11 +399,12 @@ private class LiquidMetaballHostNode(
     }
 
     override fun onAttach() {
-        ensureHostGlassBackdrop()
+        if (state.platterConsumerCount > 0) ensureHostGlassBackdrop()
         observeHostState()
     }
 
     override fun onDetach() {
+        state.updateStats(0, 0, 0f)
         val graphicsContext = requireGraphicsContext()
         clusterLayers.forEach { graphicsContext.releaseGraphicsLayer(it) }
         clusterLayers.clear()
@@ -536,6 +635,10 @@ private class LiquidMetaballHostNode(
                 val rawTop = floor(cluster.top - padPx)
                 val rawRight = ceil(cluster.right + padPx)
                 val rawBottom = ceil(cluster.bottom + padPx)
+
+                // Keep the optical halo and out-of-bounds shadows; skip only fully disjoint clusters.
+                if (rawRight < -padPx || rawBottom < -padPx ||
+                    rawLeft > hostWidth + padPx || rawTop > hostHeight + padPx) continue
 
                 val originX = rawLeft.coerceIn(-padPx, hostWidth)
                 val originY = rawTop.coerceIn(-padPx, hostHeight)

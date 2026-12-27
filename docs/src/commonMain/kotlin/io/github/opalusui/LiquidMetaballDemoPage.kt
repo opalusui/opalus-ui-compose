@@ -58,6 +58,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.backdrops.emptyBackdrop
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.CurvedCapsule
 import io.github.opalusui.i18n.l10n
@@ -139,7 +141,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                     )
                 }
             )
-            val playgroundBackdrop = rememberLayerBackdrop()
+            val playgroundBackdrop = if (LocalLiquidRenderQuality.current.usesBackdrop) rememberLayerBackdrop() else null
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -262,7 +264,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                             MetaballPlaygroundWallpaper(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .layerBackdrop(playgroundBackdrop)
+                                    .then(if (playgroundBackdrop != null) Modifier.layerBackdrop(playgroundBackdrop) else Modifier)
                             )
 
                             // 2. 融球宿主层 + 可自由拖拽的子组件
@@ -281,7 +283,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
 
                             LiquidMetaballContainer(
                                 state = dragGroupState,
-                                backdrop = playgroundBackdrop,
+                                backdrop = playgroundBackdrop ?: emptyBackdrop(),
                                 modifier = Modifier.fillMaxSize()
                             ) {
                                 // 水滴 A: 有机胶囊 (unionId = "alpha")
@@ -476,7 +478,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                 optics = sharedOptics,
                 physics = sharedPhysics
             )
-            val navBackdrop = rememberLayerBackdrop()
+            val navBackdrop = if (LocalLiquidRenderQuality.current.usesBackdrop) rememberLayerBackdrop() else null
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -562,7 +564,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .layerBackdrop(navBackdrop)
+                                    .then(if (navBackdrop != null) Modifier.layerBackdrop(navBackdrop) else Modifier)
                                     .background(
                                         Brush.linearGradient(
                                             listOf(
@@ -601,7 +603,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                                     .fillMaxSize()
                                     .liquidMetaballHost(
                                         state = navGroupState,
-                                        backdrop = navBackdrop
+                                        backdrop = navBackdrop ?: emptyBackdrop()
                                     )
                                     .padding(horizontal = 16.dp, vertical = 20.dp),
                                 contentAlignment = Alignment.BottomCenter
@@ -615,7 +617,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                                         items = navTabs,
                                         selectedTabIndex = { navSelectedIndex },
                                         onTabSelected = { idx, _ -> navSelectedIndex = idx },
-                                        backdrop = navBackdrop,
+                                        backdrop = navBackdrop ?: emptyBackdrop(),
                                         colors = LiquidTabBarDefaults.colors(
                                             isDark = true,
                                             activeItemColor = Color(0xFF60A5FA),
@@ -707,7 +709,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                 optics = sharedOptics,
                 physics = sharedPhysics
             )
-            val menuBackdrop = rememberLayerBackdrop()
+            val menuBackdrop = if (LocalLiquidRenderQuality.current.usesBackdrop) rememberLayerBackdrop() else null
 
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -752,7 +754,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .layerBackdrop(menuBackdrop)
+                                .then(if (menuBackdrop != null) Modifier.layerBackdrop(menuBackdrop) else Modifier)
                                 .background(
                                     Brush.radialGradient(
                                         listOf(
@@ -766,7 +768,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
 
                         LiquidMetaballContainer(
                             state = menuGroupState,
-                            backdrop = menuBackdrop,
+                            backdrop = menuBackdrop ?: emptyBackdrop(),
                             modifier = Modifier.fillMaxSize(),
                             contentAlignment = Alignment.Center
                         ) {

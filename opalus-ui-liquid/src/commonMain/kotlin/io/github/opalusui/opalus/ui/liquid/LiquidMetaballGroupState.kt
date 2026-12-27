@@ -157,6 +157,7 @@ class LiquidMetaballGroupState(
     var physics: LiquidMetaballPhysics by mutableStateOf(initialPhysics)
     var events: LiquidMetaballEvents by mutableStateOf(initialEvents)
 
+    internal var frostedBackdrop: Backdrop? by mutableStateOf(null)
     internal var hostGlassBackdrop: Backdrop? by mutableStateOf(null)
     internal var platterConsumerCount: Int by mutableIntStateOf(0)
     internal var lastSpacingPx: Float by mutableFloatStateOf(0f)

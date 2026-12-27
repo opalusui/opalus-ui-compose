@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -21,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.pointer.PointerButtons
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerId
@@ -31,6 +34,8 @@ import androidx.compose.ui.scene.ComposeScenePointer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
+import io.github.opalusui.opalus.ui.liquid.LiquidTabBar
+import io.github.opalusui.opalus.ui.liquid.LiquidTabBarDefaults
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidAlert
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidAlertAction
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidBadge
@@ -55,6 +60,7 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidControlGroup
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidIconButton
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenu
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenuItem
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidPopover
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidProgressStyle
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidProgressView
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSearchBar
@@ -62,6 +68,9 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidSegmentedControl
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSlider
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidStepper
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidToggle
+import io.github.opalusui.opalus.ui.liquid.controls.liquidPopoverAnchor
+import io.github.opalusui.opalus.ui.liquid.controls.rememberLiquidPopoverAnchor
+import io.github.opalusui.opalus.ui.liquid.controls.showLiquidPopover
 import io.github.opalusui.opalus.ui.liquid.foundation.ConcentricRoundedShape
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidBackdropBox
@@ -72,11 +81,374 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidScrollEdgeEffect
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.surface.SurfaceHost
+import io.github.opalusui.opalus.ui.surface.useSurface
 import org.jetbrains.skia.Bitmap
+import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
 class LiquidControlsRenderSmokeTest {
+
+    @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+    private fun ImageComposeScene.sampleRelease(at: Offset, holdFrames: Int, sample: (Bitmap) -> Double): List<Double> {
+        var frame = 0L
+        fun mouse(pressed: Boolean) {
+            sendPointerEvent(
+                if (pressed) PointerEventType.Press else PointerEventType.Release,
+                listOf(ComposeScenePointer(PointerId(1L), at, pressed = pressed, type = PointerType.Mouse)),
+                buttons = PointerButtons(isPrimaryPressed = pressed), timeMillis = frame * 16
+            )
+        }
+        try {
+            repeat(5) { render(frame++ * 16_000_000L).close() }
+            mouse(true)
+            repeat(holdFrames) { render(frame++ * 16_000_000L).close() }
+            mouse(false)
+            return List(48) {
+                render(frame++ * 16_000_000L).use { image -> Bitmap.makeFromImage(image).use(sample) }
+            }
+        } finally {
+            close()
+        }
+    }
+
+    @Test
+    fun frostedMenuTriggerShadowSettlesWithoutFlashing() {
+        val expanded = mutableStateOf(false)
+        val scene = ImageComposeScene(width = 340, height = 334, density = Density(1f)) {
+            LiquidTheme(isDark = false, renderQuality = LiquidRenderQuality.Frosted) {
+                LiquidBackdropBox(
+                    Modifier.fillMaxSize(),
+                    background = { Box(Modifier.fillMaxSize().background(Color(0xFF87C6FA))) }
+                ) {
+                    Box(Modifier.padding(start = 40.dp, top = 250.dp)) {
+                        LiquidMenu(
+                            expanded = expanded.value, onExpandedChange = { expanded.value = it },
+                            morphFromTrigger = false,
+                            items = listOf(LiquidMenuItem("Name", onClick = {}))
+                        ) { Text("Sort: Date Modified") }
+                    }
+                }
+            }
+        }
+        val tail = scene.sampleRelease(Offset(122f, 272f), holdFrames = 8) { bitmap ->
+            // Sample just below the 45 dp button, away from the popup and text.
+            (90..130).map { (bitmap.getColor(it, 295) ushr 8) and 255 }.average()
+        }.takeLast(24)
+        assertTrue(expanded.value && tail.max() < 197 && tail.max() - tail.min() < 6, "Shadow: $tail")
+    }
+
+    @Test
+    fun popoverLeavesNoButtonBehindDuringOpeningDip() {
+        val expanded = mutableStateOf(false)
+        val accent = Color(0xFF0A84FF)
+        val scene = ImageComposeScene(width = 365, height = 280, density = Density(1f)) {
+            LiquidTheme(isDark = false, renderQuality = LiquidRenderQuality.Ultra) {
+                LiquidBackdropBox(
+                    modifier = Modifier.fillMaxSize(),
+                    background = { Box(Modifier.fillMaxSize().background(Color(0xFF99AAFA))) }
+                ) { backdrop ->
+                    Box(Modifier.padding(start = 42.dp, top = 36.dp)) {
+                        LiquidPopover(
+                            expanded = expanded.value, onDismissRequest = { expanded.value = false },
+                            morphFromTrigger = true, triggerSurfaceColor = accent, backdrop = backdrop,
+                            minWidth = 250.dp, maxWidth = 250.dp,
+                            trigger = {
+                                LiquidButton(
+                                    modifier = Modifier.width(142.dp), style = LiquidButtonStyle.GlassProminent,
+                                    tint = accent, onClick = { expanded.value = true }
+                                ) { Text("Open Popover") }
+                            }
+                        ) { Box(Modifier.size(180.dp, 150.dp)) }
+                    }
+                }
+            }
+        }
+        val red = scene.sampleRelease(Offset(110f, 57f), holdFrames = 8) { bitmap ->
+            // The opening dip uncovers the trigger's top edge. Only the backdrop
+            // (red = 153) should be visible there until the panel settles back.
+            (90..130).map { (bitmap.getColor(it, 41) ushr 16) and 255 }.average()
+        }
+        assertTrue(expanded.value && red.first() < 120 && red.slice(5..9).min() > 135, "Trigger: $red")
+    }
+
+    @Test
+    fun plainMenuDoesNotFlashBlackWhenOpeningInSolidMode() {
+        val expanded = mutableStateOf(false)
+        val scene = ImageComposeScene(width = 320, height = 220, density = Density(1f)) {
+            LiquidTheme(isDark = false, renderQuality = LiquidRenderQuality.Solid) {
+                Box(Modifier.fillMaxSize().background(Color(0xFF99AAFF)).padding(24.dp)) {
+                    LiquidMenu(
+                        expanded = expanded.value, onExpandedChange = { expanded.value = it },
+                        triggerStyle = LiquidButtonStyle.Plain,
+                        items = listOf(LiquidMenuItem("Notifications"), LiquidMenuItem("Resolution"))
+                    ) { Text("Text Popover") }
+                }
+            }
+        }
+        val blue = scene.sampleRelease(Offset(80f, 46f), holdFrames = 4) { bitmap ->
+            // Both the background and light menu are bright blue here, above the label.
+            (66..94).map { bitmap.getColor(it, 35) and 255 }.average()
+        }
+        assertTrue(expanded.value && blue.min() > 180, "Menu fill: $blue")
+    }
+
+    @Test
+    fun segmentedLabelStaysOnBaselineAsReleaseSpringCrossesRest() {
+        val scene = ImageComposeScene(width = 280, height = 80, density = Density(1f)) {
+            LiquidTheme(isDark = false, renderQuality = LiquidRenderQuality.Frosted) {
+                Box(Modifier.padding(20.dp)) {
+                    LiquidSegmentedControl(
+                        listOf("Frosted Glass", "Solid (100%)"), 0, {},
+                        modifier = Modifier.width(240.dp), solidSurface = true
+                    )
+                }
+            }
+        }
+        val centers = scene.sampleRelease(Offset(80f, 43f), holdFrames = 40) { bitmap ->
+            // Track the vertical centroid of the ink independently of horizontal scaling.
+            var ink = 0
+            var moment = 0
+            for (y in 32..54) for (x in 32..128) {
+                val weight = (190 - ((bitmap.getColor(x, y) ushr 8) and 255)).coerceAtLeast(0)
+                ink += weight
+                moment += y * weight
+            }
+            moment.toDouble() / ink
+        }
+        assertTrue(centers.zipWithNext().all { (a, b) -> abs(a - b) < 0.15 }, "Label centers: $centers")
+    }
+
+    @Test
+    fun thickerFrostedMaterialsMaskMoreBackgroundInBothThemes() {
+        for (dark in listOf(false, true)) {
+            val scene = ImageComposeScene(width = 240, height = 80, density = Density(1f)) {
+                LiquidTheme(isDark = dark, renderQuality = LiquidRenderQuality.Frosted) {
+                    LiquidBackdropBox(
+                        modifier = Modifier.fillMaxSize(),
+                        background = { Box(Modifier.fillMaxSize().background(Color(0xFF507CC8))) }
+                    ) {
+                        Row {
+                            for (style in listOf(
+                                LiquidGlassDefaults.clear(isDark = dark),
+                                LiquidGlassDefaults.regular(isDark = dark),
+                                LiquidGlassDefaults.frosted(isDark = dark)
+                            )) {
+                                LiquidGlassSurface(Modifier.size(80.dp), style = style, shape = RectangleShape) {}
+                            }
+                        }
+                    }
+                }
+            }
+            try {
+                scene.render(0L).close()
+                scene.render(16_000_000L).use { image ->
+                    Bitmap.makeFromImage(image).use { bitmap ->
+                        val colors = listOf(40, 120, 200).map { bitmap.getColor(it, 40) }
+                        val chroma = colors.map { (it and 255) - ((it ushr 16) and 255) }
+                        assertTrue(chroma[0] > chroma[1] && chroma[1] > chroma[2] && chroma[2] > 20,
+                            "Expected three distinct translucent materials, dark=$dark: $chroma")
+                    }
+                }
+            } finally {
+                scene.close()
+            }
+        }
+    }
+
+    @Test
+    fun darkFrostedPopoverDoesNotFlashWhiteDuringEitherHandoff() {
+        val accent = Color(0xFF28A8DD)
+        var dismiss: (() -> Unit)? = null
+        val open = mutableStateOf(false)
+        val scene = ImageComposeScene(width = 320, height = 220, density = Density(1f)) {
+            LiquidTheme(isDark = true, renderQuality = LiquidRenderQuality.Frosted) {
+                SurfaceHost {
+                    val host = useSurface()
+                    val anchor = rememberLiquidPopoverAnchor()
+                    LiquidBackdropBox(
+                        modifier = Modifier.fillMaxSize(),
+                        background = { Box(Modifier.fillMaxSize().background(Color(0xFF204C80))) }
+                    ) { backdrop ->
+                        Box(Modifier.padding(16.dp).size(96.dp, 44.dp).liquidPopoverAnchor(anchor).background(accent))
+                        LaunchedEffect(open.value) {
+                            if (open.value) host.showLiquidPopover<Unit>(
+                                anchor = anchor, backdrop = backdrop, triggerSurfaceColor = accent
+                            ) { close ->
+                                dismiss = { close(Unit) }
+                                Box(Modifier.size(180.dp, 90.dp))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        var frame = 0L
+        fun sample(): Int = scene.render(frame++ * 16_000_000L).use { image ->
+            Bitmap.makeFromImage(image).use { bitmap ->
+                // A blue trigger and dark blue backdrop both have little red. A white film
+                // raises the entire interior's red channel, even during a moving handoff.
+                var peak = 0
+                for (y in 4 until bitmap.height step 5) for (x in 4 until bitmap.width step 5) {
+                    peak = maxOf(peak, (bitmap.getColor(x, y) ushr 16) and 255)
+                }
+                peak
+            }
+        }
+        try {
+            val trigger = sample()
+            open.value = true
+            val opening = List(36) { sample() }
+            checkNotNull(dismiss).invoke()
+            val closing = List(36) { sample() }
+            assertTrue(opening.max() < 100 && closing.max() < 100, "Red peaks: $opening / $closing")
+            assertTrue(opening.last() != trigger && closing.last() == trigger, "Missing popover or trigger")
+        } finally {
+            scene.close()
+        }
+    }
+
+    @Test
+    fun frostBlursTheMovingBackdropButNotTheForegroundAndSolidIgnoresIt() {
+        val tier = mutableStateOf(LiquidRenderQuality.Frosted)
+        val flipped = mutableStateOf(false)
+        val scene = ImageComposeScene(width = 240, height = 100, density = Density(1f)) {
+            LiquidTheme(isDark = false, renderQuality = tier.value) {
+                LiquidBackdropBox(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                    background = {
+                        Row {
+                            Box(Modifier.size(120.dp, 100.dp).background(if (flipped.value) Color.Blue else Color.Red))
+                            Box(Modifier.size(120.dp, 100.dp).background(if (flipped.value) Color.Red else Color.Blue))
+                        }
+                    }
+                ) {
+                    LiquidGlassSurface(modifier = Modifier.size(160.dp, 60.dp), shape = RectangleShape) {
+                        Box(Modifier.size(2.dp, 12.dp).background(Color.Black))
+                    }
+                }
+            }
+        }
+        var time = 0L
+        fun sample(): List<Int> {
+            repeat(2) { scene.render(time).close(); time += 16_000_000L }
+            return scene.render(time).use { image ->
+                time += 16_000_000L
+                Bitmap.makeFromImage(image).use { bitmap ->
+                    listOf(bitmap.getColor(70, 36), bitmap.getColor(119, 36), bitmap.getColor(170, 36),
+                        bitmap.getColor(119, 50), bitmap.getColor(118, 50))
+                }
+            }
+        }
+        fun redMinusBlue(c: Int) = ((c ushr 16) and 255) - (c and 255)
+        try {
+            val frost = sample()
+            assertTrue(redMinusBlue(frost[0]) > 50 && redMinusBlue(frost[2]) < -50, "Missing background color: $frost")
+            assertTrue(kotlin.math.abs(redMinusBlue(frost[1])) < 30, "Sharp background edge: $frost")
+            assertTrue(frost[3] == 0xFF000000.toInt() && (frost[4] and 255) > 100, "Blurred foreground")
+            flipped.value = true
+            assertTrue(redMinusBlue(sample()[0]) < -50, "Stale background")
+            tier.value = LiquidRenderQuality.Solid
+            val solid = sample()
+            flipped.value = false
+            assertTrue(solid == sample() && solid[0] == solid[2], "Solid leaked background color")
+            tier.value = LiquidRenderQuality.Frosted
+            assertTrue(frost == sample(), "Frost did not recover after switching tiers")
+        } finally {
+            scene.close()
+        }
+    }
+
+    @Test
+    fun gaugeSpringOvershootRendersTheSameAsTheSettledEndpoint() {
+        val value = mutableStateOf(0f)
+        val scene = ImageComposeScene(width = 136, height = 68, density = Density(1f)) {
+            MaterialTheme {
+                LiquidTheme(isDark = false) {
+                    Row {
+                        LiquidGauge(value.value, style = LiquidGaugeStyle.AccessoryCircular, inGlassPlatter = false)
+                        LiquidGauge(value.value, style = LiquidGaugeStyle.AccessoryCircularCapacity, inGlassPlatter = false)
+                    }
+                }
+            }
+        }
+        try {
+            fun frame(ms: Long) = scene.render(ms * 1_000_000L).use { image ->
+                Bitmap.makeFromImage(image).use { bitmap ->
+                    IntArray(bitmap.width * bitmap.height) { bitmap.getColor(it % bitmap.width, it / bitmap.width) }
+                }
+            }
+            val empty = frame(0)
+            value.value = 1f
+            frame(16)
+            frame(32)
+            // The first rebound peaks about 325 ms after each full-range jump.
+            val overshoot = frame(352)
+            val full = frame(1000)
+            assertTrue(!empty.contentEquals(full), "Gauge did not update")
+            assertTrue(overshoot.contentEquals(full), "Gauge exceeded 100%")
+            value.value = 0f
+            frame(1016)
+            frame(1032)
+            assertTrue(frame(1352).contentEquals(empty), "Gauge dropped below 0%")
+        } finally {
+            scene.close()
+        }
+    }
+
+    @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+    @Test
+    fun draggingTabColorsOnlyTheCoveredPartsAtEveryQuality() {
+        for (quality in LiquidRenderQuality.entries) {
+            var selected = 0
+            val scene = ImageComposeScene(width = 208, height = 84, density = Density(1f)) {
+                LiquidTheme(isDark = false, renderQuality = quality) {
+                    LiquidTabBar(
+                        items = listOf("Left", "Right"),
+                        selectedTabIndex = { selected },
+                        onTabSelected = { index, _ -> selected = index },
+                        colors = LiquidTabBarDefaults.colors(
+                            activeItemColor = Color.Green,
+                            inactiveItemColor = Color.Red
+                        ),
+                        inactiveItem = { _, _ ->
+                            Box(Modifier.size(80.dp, 16.dp).background(LocalContentColor.current))
+                        }
+                    )
+                }
+            }
+            try {
+                scene.render(0L).close()
+                fun touch(type: PointerEventType, x: Float) {
+                    val pointer = ComposeScenePointer(PointerId(1L), Offset(x, 42f), pressed = true, type = PointerType.Touch)
+                    scene.sendPointerEvent(type, listOf(pointer), buttons = PointerButtons(isPrimaryPressed = true))
+                }
+                touch(PointerEventType.Press, 54f)
+                scene.render(16_000_000L).close()
+                touch(PointerEventType.Move, 104f)
+                for (i in 2..39) scene.render(i * 16_000_000L).close()
+                assertTrue(selected == 0, "Selection changed before release")
+                scene.render(640_000_000L).use { image ->
+                    Bitmap.makeFromImage(image).use { bitmap ->
+                        // The droplet straddles both tabs. Each bar should now have two colors.
+                        for (x in listOf(28, 80, 128, 180)) {
+                            val pixel = bitmap.getColor(x, 42)
+                            val red = (pixel ushr 16) and 255
+                            val green = (pixel ushr 8) and 255
+                            val covered = x == 80 || x == 128
+                            assertTrue(if (covered) green > red else red > green,
+                                "$quality at x=$x: expected covered=$covered, got ${pixel.toUInt().toString(16)}")
+                        }
+                    }
+                }
+            } finally {
+                scene.close()
+            }
+        }
+    }
 
     @Test
     fun foundationPrimitivesRenderCleanlyWithAndWithoutReduceTransparency() {
@@ -151,9 +523,10 @@ class LiquidControlsRenderSmokeTest {
 
     @Test
     fun phase1ControlsAndMetaballButtonFusionRenderCleanly() {
+        val quality = mutableStateOf(LiquidRenderQuality.Ultra)
         val scene = ImageComposeScene(width = 720, height = 480, density = Density(1f)) {
             MaterialTheme {
-                LiquidTheme(isDark = false) {
+                LiquidTheme(isDark = false, renderQuality = quality.value) {
                     LiquidBackdropBox(
                         modifier = Modifier.fillMaxSize(),
                         background = {
@@ -238,6 +611,11 @@ class LiquidControlsRenderSmokeTest {
             assertTrue(bitmap.width == 720 && bitmap.height == 480)
             val centerPixel = bitmap.getColor(360, 240)
             assertTrue((centerPixel ushr 24) > 0, "Expected non-transparent rendered frame")
+            var frame = 0L
+            for (tier in LiquidRenderQuality.entries.reversed()) {
+                quality.value = tier
+                repeat(3) { scene.render(++frame * 16_000_000L).close() }
+            }
         } finally {
             scene.close()
         }
@@ -291,7 +669,14 @@ class LiquidControlsRenderSmokeTest {
 
     @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
     @Test
-    fun activePressedToggleAndSliderRenderTranslucentRefractiveGlassDroplets() {
+    fun pressedThumbsShowTrackColorWithBothGlassMaterials() {
+        for (quality in listOf(LiquidRenderQuality.Ultra, LiquidRenderQuality.Frosted)) {
+            checkPressedThumbs(quality)
+        }
+    }
+
+    @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+    private fun checkPressedThumbs(quality: LiquidRenderQuality) {
         val density = 2f
         val measuredToggleCenter = arrayOf<Offset?>(null)
         val measuredSliderCenter = arrayOf<Offset?>(null)
@@ -301,7 +686,7 @@ class LiquidControlsRenderSmokeTest {
             density = Density(density)
         ) {
             MaterialTheme {
-                LiquidTheme(isDark = true) {
+                LiquidTheme(isDark = true, renderQuality = quality) {
                     LiquidBackdropBox(
                         modifier = Modifier.fillMaxSize(),
                         background = {
@@ -347,7 +732,7 @@ class LiquidControlsRenderSmokeTest {
             }
         }
         try {
-            scene.render(0L)
+            scene.render(0L).close()
             val togglePos = measuredToggleCenter[0] ?: error("Toggle bounds not measured")
             val sliderPos = measuredSliderCenter[0] ?: error("Slider bounds not measured")
 
@@ -360,10 +745,11 @@ class LiquidControlsRenderSmokeTest {
                 buttons = PointerButtons(isPrimaryPressed = true)
             )
             for (i in 1..28) {
-                scene.render(i * 16_000_000L)
+                scene.render(i * 16_000_000L).close()
             }
             val image = scene.render(30 * 16_000_000L)
             val bitmap = Bitmap.makeFromImage(image)
+            image.close()
 
             val togglePixel = bitmap.getColor(togglePos.x.toInt(), togglePos.y.toInt())
             val tR = (togglePixel ushr 16) and 0xFF
@@ -371,16 +757,17 @@ class LiquidControlsRenderSmokeTest {
             val tB = togglePixel and 0xFF
             assertTrue(
                 !(tR > 235 && tG > 235 && tB > 235),
-                "Expected active Toggle droplet to refract green track, not opaque white ($tR,$tG,$tB)"
+                "Expected $quality Toggle to show the green track, not opaque white ($tR,$tG,$tB)"
             )
 
             val sliderPixel = bitmap.getColor(sliderPos.x.toInt(), sliderPos.y.toInt())
+            bitmap.close()
             val sR = (sliderPixel ushr 16) and 0xFF
             val sG = (sliderPixel ushr 8) and 0xFF
             val sB = sliderPixel and 0xFF
             assertTrue(
                 !(sR > 235 && sG > 235 && sB > 235),
-                "Expected active Slider droplet to refract track, not opaque white ($sR,$sG,$sB)"
+                "Expected $quality Slider to show the track, not opaque white ($sR,$sG,$sB)"
             )
         } finally {
             scene.close()

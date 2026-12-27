@@ -33,6 +33,8 @@ import io.github.opalusui.opalus.ui.liquid.LiquidTabBarDefaults
 import io.github.opalusui.opalus.ui.liquid.LiquidTabItem
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.ProvideLiquidRenderQuality
 import org.jetbrains.skia.Bitmap
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -42,14 +44,15 @@ import kotlin.test.assertTrue
 class LiquidMetaballRenderSmokeTest {
 
     @Test
-    fun backdropAndTabBarFusionRenderWithoutShaderErrors() {
+    fun backdropAndTabBarFusionSurviveQualityChanges() {
+        var quality by mutableStateOf(LiquidRenderQuality.Ultra)
         lateinit var capturedState: LiquidMetaballGroupState
         val scene = ImageComposeScene(
             width = 640,
             height = 360,
             density = Density(1f)
         ) {
-            MaterialTheme {
+            ProvideLiquidRenderQuality(quality) {
                 val backdrop = rememberLayerBackdrop()
                 val groupState = rememberLiquidMetaballGroupState(spacing = 24.dp)
                 capturedState = groupState
@@ -118,6 +121,19 @@ class LiquidMetaballRenderSmokeTest {
             assertEquals(1, capturedState.clusterCount)
             assertTrue(capturedState.mergeProgress("navTab", "searchOrb") > 0.5f)
             assertTrue(capturedState.isMerged("navTab", "searchOrb"))
+
+            val originalGroup = capturedState
+            var time = 32_000_000L
+            for (tier in listOf(LiquidRenderQuality.Frosted, LiquidRenderQuality.Solid, LiquidRenderQuality.Ultra)) {
+                quality = tier
+                repeat(3) {
+                    time += 16_000_000L
+                    scene.render(time).close()
+                }
+                assertTrue(originalGroup === capturedState)
+                assertEquals(if (tier == LiquidRenderQuality.Ultra) 2 else 0, capturedState.activeDropletCount, tier.name)
+                assertEquals(tier == LiquidRenderQuality.Ultra, capturedState.isMerged("navTab", "searchOrb"), tier.name)
+            }
         } finally {
             scene.close()
         }

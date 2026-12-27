@@ -18,17 +18,26 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.util.lerp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -37,7 +46,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
-import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /**
  * iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)
@@ -68,7 +77,9 @@ fun <T> LiquidTabBar(
     if (items.isEmpty()) return
 
     val accessibility = LocalLiquidAccessibility.current
-    val useSolid = solidSurface || accessibility.reduceTransparency
+    val quality = LocalLiquidRenderQuality.current
+    val useSolid = solidSurface || accessibility.reduceTransparency || !quality.usesBackdrop
+    val simpleIndicator = useSolid || quality == LiquidRenderQuality.Frosted
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val bridgedEvents = remember(events, sensoryFeedback) {
         events.copy(
@@ -96,8 +107,8 @@ fun <T> LiquidTabBar(
         state.prewarm()
     }
 
-    val dockBackdrop = rememberLayerBackdrop()
-    val activeButtonsBackdrop = rememberLayerBackdrop()
+    val dockBackdrop = if (!simpleIndicator) rememberLayerBackdrop() else null
+    val activeButtonsBackdrop = if (!simpleIndicator) rememberLayerBackdrop() else null
     val metaballConfigState = remember { mutableStateOf<LiquidMetaballTargetConfig?>(null) }
 
     BoxWithConstraints(
@@ -198,12 +209,13 @@ fun <T> LiquidTabBar(
                     inactiveIndicatorShape = inactiveIndicatorShape,
                     activeIndicatorShape = activeIndicatorShape,
                     metaballConfigState = metaballConfigState,
+                    simpleIndicator = simpleIndicator,
                     useSolid = useSolid,
                     inactiveItem = inactiveItem
                 )
 
                 // 2. 高亮离屏捕获层：激活态图标与文字 (仅玻璃模式下录制进 activeButtonsBackdrop 供水滴透镜折射)
-                if (!useSolid) {
+                if (activeButtonsBackdrop != null) {
                     LiquidTabBarHighlightLayer(
                         activeButtonsBackdrop = activeButtonsBackdrop,
                         items = items,
@@ -217,9 +229,10 @@ fun <T> LiquidTabBar(
 
                 // 3. 顶层：3D 物理流体水滴透镜 (采样背景 + 实体底盘 + activeButtonsBackdrop，实现真实文字折射与放大)
                 LiquidSelectionIndicator(
+                    modifier = Modifier.align(AbsoluteAlignment.CenterLeft),
                     backdrop = backdrop,
-                    dockBackdrop = dockBackdrop,
-                    activeButtonsBackdrop = activeButtonsBackdrop,
+                    dockBackdrop = dockBackdrop ?: emptyBackdrop(),
+                    activeButtonsBackdrop = activeButtonsBackdrop ?: emptyBackdrop(),
                     colors = colors,
                     dimensions = dimensions,
                     optics = optics,
@@ -231,40 +244,58 @@ fun <T> LiquidTabBar(
                     inactiveIndicatorShape = inactiveIndicatorShape,
                     activeIndicatorShape = activeIndicatorShape,
                     metaballGlassBackdrop = metaballConfigState.value?.takeIf { it.enabled }?.state?.hostGlassBackdrop,
-                    useSolid = useSolid
+                    useSolid = simpleIndicator
                 )
                 }
 
-                // 4. 仅实底/降低透明度模式：在顶层渲染单源清晰图标与文字层（随背板 1.0x 栅格缩放，0 闪动）
-                if (useSolid) {
-                    val currentSelected = selectedTabIndex()
-                    Row(
-                        modifier = Modifier
-                            .height(dimensions.platterHeight)
-                            .fillMaxWidth()
+                if (simpleIndicator) {
+                    // The glass lens samples the active layer directly. Without a lens, clip
+                    // the same two slots in draw space instead of waiting for pointer-up.
+                    val mask = remember { Path() }
+                    val transform = remember { Matrix() }
+                    Box(
+                        Modifier.height(dimensions.platterHeight).fillMaxWidth()
+                            // The release spring crosses 1x several times. Keep the same
+                            // glyph hinting on both sides of each crossing, including rest.
                             .liquidSmoothScale(
                                 scaleX = { state.scaleX },
-                                scaleY = { state.scaleY }
+                                scaleY = { state.scaleY },
+                                alwaysRaster = true
                             )
-                            .padding(horizontal = dimensions.horizontalPadding),
-                        verticalAlignment = Alignment.CenterVertically
+                            .padding(horizontal = dimensions.horizontalPadding)
+                            .drawWithContent {
+                                val slot = size.width / items.size
+                                val (w, h) = indicatorSize(dimensions, slot, state.pressProgress)
+                                val position = if (isLtr) state.animatedValue else items.lastIndex - state.animatedValue
+                                val offset = ((slot.roundToInt() - w) / 2f).roundToInt()
+                                val centerX = position * tabWidth + offset + w / 2f
+                                val scale = state.simpleIndicatorScale(physics)
+                                mask.reset()
+                                mask.addOutline(inactiveIndicatorShape.createOutline(Size(w.toFloat(), h.toFloat()), layoutDirection, this))
+                                transform.reset()
+                                transform.translate(centerX - w * scale.scaleX / 2f, (size.height - h * scale.scaleY) / 2f)
+                                transform.scale(scale.scaleX, scale.scaleY)
+                                mask.transform(transform)
+                                drawContent()
+                            }
                     ) {
-                        items.forEachIndexed { index, item ->
-                            val isSelected = index == currentSelected
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight(),
-                                contentAlignment = Alignment.Center
+                        repeat(2) { layer ->
+                            val active = layer == 1
+                            val clip = if (active) ClipOp.Intersect else ClipOp.Difference
+                            val itemContent = if (active) activeItem else inactiveItem
+                            val color = if (active) colors.activeItemColor else colors.inactiveItemColor
+                            Row(
+                                modifier = Modifier.fillMaxSize()
+                                    .then(if (active) Modifier.clearAndSetSemantics {} else Modifier)
+                                    .drawWithContent { clipPath(mask, clip) { this@drawWithContent.drawContent() } },
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                CompositionLocalProvider(
-                                    LocalContentColor provides if (isSelected) {
-                                        colors.activeItemColor
-                                    } else {
-                                        colors.inactiveItemColor
+                                CompositionLocalProvider(LocalContentColor provides color) {
+                                    items.forEachIndexed { index, item ->
+                                        Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                                            itemContent(index, item)
+                                        }
                                     }
-                                ) {
-                                    if (isSelected) activeItem(index, item) else inactiveItem(index, item)
                                 }
                             }
                         }

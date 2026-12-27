@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -51,6 +53,9 @@ import io.github.opalusui.opalus.ui.liquid.controls.LiquidLabeledContent
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidLink
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidLocalDate
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidLocalTime
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenu
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenuContent
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenuItem
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidNavigationSplitView
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidPageControl
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidPasteButton
@@ -85,7 +90,6 @@ import kotlinx.coroutines.launch
 @Composable
 fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
     var status by remember { mutableStateOf("Try Popover, ContextMenu (long-press / right-click), Pickers & Editor") }
-    var popoverOpen by remember { mutableStateOf(false) }
     var notifyEnabled by remember { mutableStateOf(true) }
     val resolutions = remember { listOf("1080p", "2K", "4K", "8K") }
     var menuIdx by remember { mutableIntStateOf(2) }
@@ -95,9 +99,6 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
     var time by remember { mutableStateOf(LiquidLocalTime(9, 41)) }
     var alarmTime by remember { mutableStateOf(LiquidLocalTime(7, 30)) }
     var pickedColor by remember { mutableStateOf(Color(0xFF0A84FF)) }
-    val surfaceController = useSurface()
-    val surfacePopoverAnchor = rememberLiquidPopoverAnchor()
-    val scope = rememberCoroutineScope()
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -115,133 +116,41 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
         )
 
         StoryPlaygroundShell(isDarkTheme = isDarkTheme, statusText = status) { env ->
-            val currentColorScheme = LocalLiquidColorScheme.current
-            val currentAccessibility = LocalLiquidAccessibility.current
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
-                LiquidPopover(
-                    expanded = popoverOpen,
-                    onDismissRequest = { popoverOpen = false },
-                    morphFromTrigger = true,
-                    backdrop = env.backdrop,
-                    surfaceStyle = env.surfaceStyle,
-                    triggerSurfaceColor = env.accent,
-                    trigger = {
-                        LiquidButton(
-                            onClick = { popoverOpen = !popoverOpen },
-                            style = LiquidButtonStyle.GlassProminent,
-                            backdrop = env.backdrop
-                        ) { Text("Open Popover", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
-                    }
-                ) {
-                    Text("Popover Settings", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    LiquidLabeledContent(label = "Notifications", trailing = {
-                        LiquidToggle(checked = notifyEnabled, onCheckedChange = { notifyEnabled = it })
-                    })
-                    var nestedPopoverOpen by remember { mutableStateOf(false) }
-                    LiquidPopover(
-                        expanded = nestedPopoverOpen,
-                        onDismissRequest = { nestedPopoverOpen = false },
-                        edge = LiquidPopoverEdge.Bottom,
-                        morphFromTrigger = true,
-                        autoFlip = false,
-                        popupOffset = DpOffset(18.dp, -36.dp),
-                        backdrop = env.backdrop,
-                        surfaceStyle = env.surfaceStyle,
-                        minWidth = 200.dp,
-                        maxWidth = 232.dp,
-                        trigger = {
-                            LiquidButton(
-                                onClick = { nestedPopoverOpen = !nestedPopoverOpen },
-                                style = LiquidButtonStyle.Glass,
-                                size = LiquidButtonSize.Small,
-                                modifier = Modifier.fillMaxWidth()
-                            ) { Text("Nested Popover ›", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
-                        }
-                    ) {
-                        Text("Stacked Layer", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                        Text("Overlaps directly on top of the parent popover with custom popupOffset.", fontSize = 12.sp)
-                        LiquidButton(
-                            onClick = { nestedPopoverOpen = false },
-                            style = LiquidButtonStyle.GlassProminent,
-                            size = LiquidButtonSize.Small,
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text("Close Layer", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
-                    }
-                    LiquidButton(
-                        onClick = { popoverOpen = false; status = "Popover saved" },
-                        style = LiquidButtonStyle.GlassProminent,
-                        size = LiquidButtonSize.Small,
-                        modifier = Modifier.fillMaxWidth()
-                    ) { Text("Done", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
-                }
-
-                LiquidButton(
-                    onClick = {
-                        scope.launch {
-                            val result = surfaceController.showLiquidPopover<String>(
-                                anchor = surfacePopoverAnchor,
-                                morphFromTrigger = true,
-                                isDark = env.isDark,
-                                colorScheme = currentColorScheme,
-                                accessibility = currentAccessibility,
-                                surfaceStyle = env.surfaceStyle,
-                                triggerSurfaceColor = env.accent,
-                                backdrop = env.backdrop
-                            ) { dismiss ->
-                                Text("SurfaceHost Popover", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                Text("In-window overlay with full morph & async return value.", fontSize = 12.sp)
-                                val nestedSurfaceAnchor = rememberLiquidPopoverAnchor()
-                                LiquidButton(
-                                    onClick = {
-                                        scope.launch {
-                                            val nested = surfaceController.showLiquidPopover<String>(
-                                                anchor = nestedSurfaceAnchor,
-                                                edge = LiquidPopoverEdge.Bottom,
-                                                morphFromTrigger = true,
-                                                autoFlip = false,
-                                                popupOffset = DpOffset(18.dp, -36.dp),
-                                                isDark = env.isDark,
-                                                colorScheme = currentColorScheme,
-                                                accessibility = currentAccessibility,
-                                                surfaceStyle = env.surfaceStyle,
-                                                backdrop = env.backdrop,
-                                                minWidth = 200.dp,
-                                                maxWidth = 236.dp
-                                            ) { dismissNested ->
-                                                Text("Nested Surface Layer", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                                                Text("Anchored directly on top of the parent popover.", fontSize = 12.sp)
-                                                LiquidButton(
-                                                    onClick = { dismissNested("nested-ok") },
-                                                    style = LiquidButtonStyle.GlassProminent,
-                                                    size = LiquidButtonSize.Small,
-                                                    modifier = Modifier.fillMaxWidth()
-                                                ) { Text("Close Top", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
-                                            }
-                                            if (nested != null) status = "Nested Surface = $nested"
-                                        }
-                                    },
-                                    style = LiquidButtonStyle.Glass,
-                                    size = LiquidButtonSize.Small,
-                                    modifier = Modifier.fillMaxWidth().liquidPopoverAnchor(nestedSurfaceAnchor)
-                                ) { Text("Stack Another ›", fontSize = 12.sp, fontWeight = FontWeight.Medium) }
-                                LiquidButton(
-                                    onClick = { dismiss("confirmed") },
-                                    style = LiquidButtonStyle.GlassProminent,
-                                    size = LiquidButtonSize.Small,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) { Text("Confirm & Return", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                PopoverDemoPair(
+                    env = env,
+                    notifyEnabled = notifyEnabled,
+                    onNotifyChange = { notifyEnabled = it },
+                    onStatus = { status = it }
+                )
+                TextPopoverMenus(
+                    env = env,
+                    items = listOf(
+                        LiquidMenuItem("Notifications", selected = notifyEnabled) {
+                            notifyEnabled = !notifyEnabled
+                            status = if (notifyEnabled) "Notifications on" else "Notifications off"
+                        },
+                        LiquidMenuItem(
+                            "Resolution",
+                            trailingLabel = resolutions[menuIdx],
+                            subItems = resolutions.mapIndexed { index, resolution ->
+                                LiquidMenuItem(resolution, selected = index == menuIdx) {
+                                    menuIdx = index
+                                    status = "Resolution: $resolution"
+                                }
                             }
-                            status = "Surface Popover result = ${result ?: "dismissed"}"
+                        ),
+                        LiquidMenuItem("Reset Settings", destructive = true) {
+                            notifyEnabled = true
+                            menuIdx = 2
+                            status = "Notifications on · Resolution: ${resolutions[menuIdx]}"
                         }
-                    },
-                    style = LiquidButtonStyle.GlassProminent,
-                    backdrop = env.backdrop,
-                    modifier = Modifier.liquidPopoverAnchor(surfacePopoverAnchor)
-                ) { Text("Popover via Surface", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                    )
+                )
 
                 LiquidContextMenu(
                     header = "Card Actions",
@@ -368,6 +277,189 @@ fun LiquidPickersAndEditorStoryPage(isDarkTheme: Boolean) {
             }
         }
     }
+}
+
+@Composable
+private fun TextPopoverMenus(env: StoryEnvironment, items: List<LiquidMenuItem>) {
+    var expanded by remember { mutableStateOf(false) }
+    val controller = useSurface()
+    val anchor = rememberLiquidPopoverAnchor()
+    val scope = rememberCoroutineScope()
+    val scheme = LocalLiquidColorScheme.current
+    val accessibility = LocalLiquidAccessibility.current
+    val tint = if (env.isDark) scheme.onGlass else lerp(env.accent, scheme.onGlass, 0.35f)
+
+    LiquidMenu(
+        expanded = expanded,
+        onExpandedChange = { expanded = it },
+        items = items,
+        triggerStyle = LiquidButtonStyle.Plain,
+        tint = tint,
+        surfaceStyle = env.surfaceStyle,
+        backdrop = env.backdrop
+    ) { Text("Text Popover ▾", fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+
+    LiquidButton(
+        style = LiquidButtonStyle.Plain,
+        tint = tint,
+        modifier = Modifier.liquidPopoverAnchor(anchor),
+        backdrop = env.backdrop,
+        onClick = {
+            scope.launch {
+                controller.showLiquidPopover<Unit>(
+                    anchor = anchor,
+                    triggerSurfaceColor = Color.Transparent,
+                    minWidth = 240.dp,
+                    maxWidth = 240.dp,
+                    cornerRadius = 24.dp,
+                    contentPadding = PaddingValues(0.dp),
+                    isDark = env.isDark,
+                    colorScheme = scheme,
+                    accessibility = accessibility,
+                    surfaceStyle = env.surfaceStyle,
+                    backdrop = env.backdrop
+                ) { dismiss ->
+                    LiquidMenuContent(items) { dismiss(Unit) }
+                }
+            }
+        }
+    ) { Text("Text via Surface ▾", fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+}
+
+@Composable
+private fun PopoverDemoPair(
+    env: StoryEnvironment,
+    notifyEnabled: Boolean,
+    onNotifyChange: (Boolean) -> Unit,
+    onStatus: (String) -> Unit
+) {
+    var popoverOpen by remember { mutableStateOf(false) }
+    val surfaceController = useSurface()
+    val surfacePopoverAnchor = rememberLiquidPopoverAnchor()
+    val scope = rememberCoroutineScope()
+    val currentColorScheme = LocalLiquidColorScheme.current
+    val currentAccessibility = LocalLiquidAccessibility.current
+
+    LiquidPopover(
+        expanded = popoverOpen,
+        onDismissRequest = { popoverOpen = false },
+        morphFromTrigger = true,
+        backdrop = env.backdrop,
+        surfaceStyle = env.surfaceStyle,
+        triggerSurfaceColor = env.accent,
+        trigger = {
+            LiquidButton(
+                style = LiquidButtonStyle.GlassProminent,
+                backdrop = env.backdrop,
+                onClick = { popoverOpen = !popoverOpen }
+            ) { Text("Open Popover", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+        }
+    ) {
+        Text("Popover Settings", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        LiquidLabeledContent(label = "Notifications", trailing = {
+            LiquidToggle(checked = notifyEnabled, onCheckedChange = onNotifyChange)
+        })
+        var nestedPopoverOpen by remember { mutableStateOf(false) }
+        LiquidPopover(
+            expanded = nestedPopoverOpen,
+            onDismissRequest = { nestedPopoverOpen = false },
+            edge = LiquidPopoverEdge.Bottom,
+            morphFromTrigger = true,
+            autoFlip = false,
+            popupOffset = DpOffset(18.dp, -36.dp),
+            backdrop = env.backdrop,
+            surfaceStyle = env.surfaceStyle,
+            minWidth = 200.dp,
+            maxWidth = 232.dp,
+            trigger = {
+                LiquidButton(
+                    onClick = { nestedPopoverOpen = !nestedPopoverOpen },
+                    style = LiquidButtonStyle.Glass,
+                    size = LiquidButtonSize.Small,
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Nested Popover ›", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
+            }
+        ) {
+            Text("Stacked Layer", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text("Overlaps directly on top of the parent popover with custom popupOffset.", fontSize = 12.sp)
+            LiquidButton(
+                onClick = { nestedPopoverOpen = false },
+                style = LiquidButtonStyle.GlassProminent,
+                size = LiquidButtonSize.Small,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Close Layer", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+        }
+        LiquidButton(
+            onClick = { popoverOpen = false; onStatus("Popover saved") },
+            style = LiquidButtonStyle.GlassProminent,
+            size = LiquidButtonSize.Small,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Done", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+    }
+
+    LiquidButton(
+        style = LiquidButtonStyle.GlassProminent,
+        backdrop = env.backdrop,
+        modifier = Modifier.liquidPopoverAnchor(surfacePopoverAnchor),
+        onClick = {
+            scope.launch {
+                val result = surfaceController.showLiquidPopover<String>(
+                    anchor = surfacePopoverAnchor,
+                    morphFromTrigger = true,
+                    isDark = env.isDark,
+                    colorScheme = currentColorScheme,
+                    accessibility = currentAccessibility,
+                    surfaceStyle = env.surfaceStyle,
+                    triggerSurfaceColor = env.accent,
+                    backdrop = env.backdrop
+                ) { dismiss ->
+                    Text("SurfaceHost Popover", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text("In-window overlay with full morph & async return value.", fontSize = 12.sp)
+                    val nestedSurfaceAnchor = rememberLiquidPopoverAnchor()
+                    LiquidButton(
+                        onClick = {
+                            scope.launch {
+                                val nested = surfaceController.showLiquidPopover<String>(
+                                    anchor = nestedSurfaceAnchor,
+                                    edge = LiquidPopoverEdge.Bottom,
+                                    morphFromTrigger = true,
+                                    autoFlip = false,
+                                    popupOffset = DpOffset(18.dp, -36.dp),
+                                    isDark = env.isDark,
+                                    colorScheme = currentColorScheme,
+                                    accessibility = currentAccessibility,
+                                    surfaceStyle = env.surfaceStyle,
+                                    backdrop = env.backdrop,
+                                    minWidth = 200.dp,
+                                    maxWidth = 236.dp
+                                ) { dismissNested ->
+                                    Text("Nested Surface Layer", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                    Text("Anchored directly on top of the parent popover.", fontSize = 12.sp)
+                                    LiquidButton(
+                                        onClick = { dismissNested("nested-ok") },
+                                        style = LiquidButtonStyle.GlassProminent,
+                                        size = LiquidButtonSize.Small,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) { Text("Close Top", fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+                                }
+                                if (nested != null) onStatus("Nested Surface = $nested")
+                            }
+                        },
+                        style = LiquidButtonStyle.Glass,
+                        size = LiquidButtonSize.Small,
+                        modifier = Modifier.fillMaxWidth().liquidPopoverAnchor(nestedSurfaceAnchor)
+                    ) { Text("Stack Another ›", fontSize = 12.sp, fontWeight = FontWeight.Medium) }
+                    LiquidButton(
+                        onClick = { dismiss("confirmed") },
+                        style = LiquidButtonStyle.GlassProminent,
+                        size = LiquidButtonSize.Small,
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("Confirm & Return", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                }
+                onStatus("Surface Popover result = ${result ?: "dismissed"}")
+            }
+        }
+    ) { Text("Popover via Surface", fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -520,8 +612,8 @@ fun LiquidDataAndFeedbackSuiteStoryPage(isDarkTheme: Boolean) {
 
     val tableRows = remember {
         listOf(
-            SampleRelease("opalus-ui-core", "0.3.8", "Stable"),
-            SampleRelease("opalus-ui-liquid", "0.3.8", "Stable"),
+            SampleRelease("opalus-ui-core", "0.3.9", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.3.9", "Stable"),
             SampleRelease("backdrop", "2.0.1", "External")
         )
     }

@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -83,13 +85,18 @@ fun LiquidGauge(
     val accessibility = LocalLiquidAccessibility.current
     val span = (valueRange.endInclusive - valueRange.start).takeIf { it > 0.0001f } ?: 1f
     val normalizedTarget = ((value - valueRange.start) / span).coerceIn(0f, 1f)
-    val animatedFraction by animateFloatAsState(
+    val springFraction by animateFloatAsState(
         targetValue = normalizedTarget,
         animationSpec = spring(dampingRatio = 0.78f, stiffness = 240f),
         label = "LiquidGaugeValue"
     )
+    // The spring may overshoot even when its target is already a valid percentage.
+    val animatedFraction by remember { derivedStateOf { springFraction.coerceIn(0f, 1f) } }
     val activeTint = if (tint != Color.Unspecified) tint else scheme.accent
-    val resolvedStops = if (gradientColors.size >= 2) gradientColors else listOf(activeTint, activeTint)
+    val gaugeBrush = remember(gradientColors, activeTint, style) {
+        val stops = if (gradientColors.size >= 2) gradientColors else listOf(activeTint, activeTint)
+        if (style == LiquidGaugeStyle.LinearCapacity) Brush.horizontalGradient(stops) else Brush.sweepGradient(stops)
+    }
     val trackColor = if (!isDark) Color.Black.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.16f)
 
     val content: @Composable () -> Unit = {
@@ -119,10 +126,12 @@ fun LiquidGauge(
                             color = trackColor,
                             cornerRadius = CornerRadius(r, r)
                         )
-                        val fillW = (this.size.width * animatedFraction).coerceAtLeast(if (animatedFraction > 0f) this.size.height else 0f)
+                        val fillW = (this.size.width * animatedFraction)
+                            .coerceAtLeast(if (animatedFraction > 0f) this.size.height else 0f)
+                            .coerceAtMost(this.size.width)
                         if (fillW > 0.5f) {
                             drawRoundRect(
-                                brush = Brush.horizontalGradient(resolvedStops),
+                                brush = gaugeBrush,
                                 size = Size(fillW, this.size.height),
                                 cornerRadius = CornerRadius(r, r)
                             )
@@ -163,7 +172,7 @@ fun LiquidGauge(
                             style = Stroke(width = sw, cap = StrokeCap.Round)
                         )
                         drawArc(
-                            brush = Brush.sweepGradient(resolvedStops),
+                            brush = gaugeBrush,
                             startAngle = startAngle,
                             sweepAngle = (totalSweep * animatedFraction).coerceAtLeast(2f),
                             useCenter = false,
@@ -222,7 +231,7 @@ fun LiquidGauge(
                             style = Stroke(width = sw)
                         )
                         drawArc(
-                            brush = Brush.sweepGradient(resolvedStops),
+                            brush = gaugeBrush,
                             startAngle = -90f,
                             sweepAngle = (360f * animatedFraction).coerceAtLeast(2f),
                             useCenter = false,

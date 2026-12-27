@@ -113,7 +113,7 @@ fun LiquidThemeStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidTheme",
             kind = "Composable",
-            signature = "fun LiquidTheme(isDark, colorScheme, accessibility, controlSize, onSensoryFeedback, backdrop, content)",
+            signature = "fun LiquidTheme(isDark, colorScheme, accessibility, controlSize, fontFamily, glassOpticsOverride, onSensoryFeedback, backdrop, renderQuality, content)",
             description = "Provides `LocalLiquidColorScheme`, `LocalLiquidAccessibility`, `LocalLiquidControlSize`, `LocalLiquidSensoryFeedback`, and `LocalLiquidBackdrop` to the entire subtree.",
             parameters = listOf(
                 ParamItem("isDark", "Boolean", "isSystemInDarkTheme()", "Switches between light and dark iOS 26 glass optical palettes."),
@@ -121,13 +121,15 @@ fun LiquidThemeStoryPage(isDarkTheme: Boolean) {
                 ParamItem("accessibility", "LiquidAccessibility", "LiquidAccessibility()", "Enables `reduceTransparency` opaque fallbacks and `increaseContrast` borders."),
                 ParamItem("controlSize", "LiquidControlSize", "Regular", "Mini, Small, Regular, Large, or ExtraLarge subtree scale tier."),
                 ParamItem("onSensoryFeedback", "(LiquidSensoryFeedback) -> Unit", "{}", "Global haptic hook triggered by controls (Selection, Impact, Increase, Decrease)."),
-                ParamItem("backdrop", "Backdrop?", "null", "Optional shared Kyant Backdrop; usually provided automatically by `LiquidBackdropBox`.")
+                ParamItem("backdrop", "Backdrop?", "null", "Optional shared Kyant Backdrop; usually provided automatically by `LiquidBackdropBox`."),
+                ParamItem("renderQuality", "LiquidRenderQuality", "Inherited (Ultra)", "Ultra: refraction and fusion. Frosted: half-resolution blur without refraction or fusion, with a translucent fallback. Solid: opaque fills without background sampling. All three keep gesture animations.")
             ),
             codeExample = """
 LiquidTheme(
     isDark = true,
     colorScheme = LiquidColorSchemeDefaults.dark(accent = Color(0xFFBF5AF2)),
     controlSize = LiquidControlSize.Regular,
+    renderQuality = LiquidRenderQuality.Frosted,
     onSensoryFeedback = { feedback -> triggerPlatformHaptic(feedback) }
 ) {
     LiquidBackdropBox(background = { MyWallpaper() }) {

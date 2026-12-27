@@ -195,6 +195,11 @@ fun rememberLiquidAppleFontFamily(): FontFamily = FontFamily(
  * Convenience accessors for the current [LiquidTheme] CompositionLocals.
  */
 object LiquidTheme {
+    val renderQuality: LiquidRenderQuality
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalLiquidRenderQuality.current
+
     val colorScheme: LiquidColorScheme
         @Composable
         @ReadOnlyComposable
@@ -241,11 +246,13 @@ fun LiquidTheme(
     glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
     onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalLiquidSensoryFeedback.current,
     backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
     content: @Composable () -> Unit
 ) {
     val resolvedBackdrop = backdrop ?: LocalLiquidBackdrop.current
     val resolvedFont = fontFamily ?: rememberLiquidAppleFontFamily()
     CompositionLocalProvider(
+        LocalLiquidRenderQuality provides renderQuality,
         LocalLiquidColorScheme provides colorScheme,
         LocalLiquidAccessibility provides accessibility,
         LocalLiquidControlSize provides controlSize,

@@ -65,7 +65,10 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorSchemeDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.ResolvedLiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.resolveForSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -83,6 +86,86 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
+
+private fun Modifier.popoverTriggerHandoff(progress: () -> Float) = graphicsLayer {
+    // Keep the layer at the trigger bounds. Expanding it can leave the button
+    // background visible behind the moving platter on desktop.
+    val handoff = progress().coerceIn(0f, 1f)
+    alpha = 1f - handoff
+    scaleX = lerp(1f, 0.88f, handoff)
+    scaleY = scaleX
+}
+
+@Composable
+private fun animatedPopoverStyle(
+    surfaceStyle: LiquidGlassStyle?, triggerSurfaceColor: Color, progress: Float
+): LiquidGlassStyle {
+    val isDark = LiquidTheme.isDark
+    val accessibility = LocalLiquidAccessibility.current
+    val target = surfaceStyle ?: LiquidGlassDefaults.regular(
+        isDark = isDark,
+        interactive = true,
+        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
+        borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
+        optics = LiquidGlassOptics(
+            blurRadius = 22.dp,
+            refractionHeight = 20.dp,
+            refractionAmount = 22.dp,
+            depthEffect = true,
+            chromaticAberration = true,
+            adaptiveLuminance = true,
+            highlightAlpha = if (!isDark) 0.56f else 0.44f,
+            shadowRadius = 26.dp,
+            shadowOffsetY = 8.dp,
+            shadowAlpha = if (!isDark) 0.18f else 0.32f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        )
+    )
+    // Resolve target material (including quality tier and optics override) BEFORE
+    // interpolating so every mode ramps blur, refraction, border, and shadow smoothly
+    // from the trigger without snapping or flashing white.
+    val quality = LiquidTheme.renderQuality
+    val resolvedStyle = target.resolveForSurface(accessibility)
+    val frostProgress = liquidSmoothstep(0f, 0.65f, progress)
+    val colorMorph = liquidSmoothstep(0.04f, 0.62f, progress)
+    val shadowProgress = liquidSmoothstep(0.18f, 0.88f, progress)
+    // Only morph RGB from triggerSurfaceColor when the trigger actually has a visible
+    // colored surface. Never lerp from Color.Transparent (black RGB 0,0,0), which
+    // turns translucent/light cards muddy grey and double-multiplies alpha against
+    // the outer graphicsLayer's surfaceAlpha.
+    val hasTriggerColor = triggerSurfaceColor != Color.Unspecified && triggerSurfaceColor.alpha > 0.01f
+    val morphedSurfaceColor = if (hasTriggerColor) {
+        lerpColor(triggerSurfaceColor, resolvedStyle.surfaceColor, colorMorph)
+    } else {
+        resolvedStyle.surfaceColor
+    }
+    val baseTargetSolid = when {
+        resolvedStyle.solidFallbackColor != Color.Unspecified -> resolvedStyle.solidFallbackColor
+        resolvedStyle.surfaceColor.alpha >= 0.7f -> resolvedStyle.surfaceColor.copy(alpha = 1f)
+        !isDark -> Color.White
+        else -> Color(0xFF1C1C1E)
+    }
+    val morphedSolidFallback = if (hasTriggerColor) {
+        lerpColor(triggerSurfaceColor.copy(alpha = 1f), baseTargetSolid, colorMorph)
+    } else {
+        resolvedStyle.solidFallbackColor
+    }
+    return resolvedStyle.copy(
+        surfaceColor = morphedSurfaceColor,
+        solidFallbackColor = morphedSolidFallback,
+        borderColor = resolvedStyle.borderColor.copy(alpha = resolvedStyle.borderColor.alpha * frostProgress),
+        optics = resolvedStyle.optics.copy(
+            blurRadius = resolvedStyle.optics.blurRadius * frostProgress,
+            refractionHeight = resolvedStyle.optics.refractionHeight * frostProgress,
+            refractionAmount = resolvedStyle.optics.refractionAmount * frostProgress,
+            highlightAlpha = resolvedStyle.optics.highlightAlpha * frostProgress,
+            shadowAlpha = resolvedStyle.optics.shadowAlpha * shadowProgress,
+            shadowRadius = resolvedStyle.optics.shadowRadius * shadowProgress
+        )
+    )
+}
 
 /**
  * Preferred presentation edge for [LiquidPopover], aligned with SwiftUI `Edge` / `PopoverAttachmentAnchor`
@@ -205,29 +288,6 @@ fun LiquidPopover(
     val anchorHolder = remember { PopoverAnchorHolder() }
     val cardSizeHolder = remember { PopoverCardSizeHolder() }
 
-    // Crisp frosted iOS 26/27 Liquid Glass default for high legibility over busy backgrounds
-    val resolvedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
-        isDark = isDark,
-        interactive = true,
-        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
-        borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
-        optics = LiquidGlassOptics(
-            blurRadius = 22.dp,
-            refractionHeight = 20.dp,
-            refractionAmount = 22.dp,
-            depthEffect = true,
-            chromaticAberration = true,
-            adaptiveLuminance = true,
-            highlightAlpha = if (!isDark) 0.56f else 0.44f,
-            shadowRadius = 26.dp,
-            shadowOffsetY = 8.dp,
-            shadowAlpha = if (!isDark) 0.18f else 0.32f,
-            innerShadowRadius = 0.dp,
-            innerShadowAlpha = 0f,
-            borderWidth = 0.5.dp
-        )
-    )
-
     val cardShape = remember(cornerRadius) { RoundedRectangle(cornerRadius) }
     val stagePadDp = 24.dp
     val stagePadPx = with(density) { stagePadDp.roundToPx() }
@@ -246,55 +306,16 @@ fun LiquidPopover(
         Box(
             modifier = Modifier
                 .onSizeChanged { anchorSize = it }
-                .graphicsLayer {
-                    val handoff = if (morphFromTrigger) {
-                        liquidSmoothstep(0f, 0.34f, motion.settled)
-                    } else {
-                        0f
-                    }
-                    alpha = 1f - handoff
-                    val s = lerp(1f, 0.88f, handoff)
-                    scaleX = s
-                    scaleY = s
+                .popoverTriggerHandoff {
+                    if (morphFromTrigger) liquidSmoothstep(0f, 0.34f, motion.settled) else 0f
                 }
         ) {
             trigger()
         }
 
         if (expanded || motion.isMounted) {
-            val frostProgress = liquidSmoothstep(0.06f, 0.72f, motion.settled)
-            val colorMorph = liquidSmoothstep(0.06f, 0.62f, motion.settled)
-            val shadowProgress = liquidSmoothstep(0.28f, 0.92f, motion.settled)
-            val morphedSurfaceColor = if (morphFromTrigger && triggerSurfaceColor != Color.Unspecified) {
-                lerpColor(triggerSurfaceColor, resolvedStyle.surfaceColor, colorMorph)
-            } else {
-                resolvedStyle.surfaceColor.copy(
-                    alpha = resolvedStyle.surfaceColor.alpha * liquidSmoothstep(0f, 0.45f, motion.settled)
-                )
-            }
-            val baseTargetSolid = when {
-                resolvedStyle.solidFallbackColor != Color.Unspecified -> resolvedStyle.solidFallbackColor
-                resolvedStyle.surfaceColor.alpha >= 0.7f -> resolvedStyle.surfaceColor.copy(alpha = 1f)
-                !isDark -> Color.White
-                else -> Color(0xFF1C1C1E)
-            }
-            val morphedSolidFallback = if (morphFromTrigger && triggerSurfaceColor != Color.Unspecified) {
-                lerpColor(triggerSurfaceColor.copy(alpha = 1f), baseTargetSolid, colorMorph)
-            } else {
-                resolvedStyle.solidFallbackColor
-            }
-            val animatedStyle = resolvedStyle.copy(
-                surfaceColor = morphedSurfaceColor,
-                solidFallbackColor = morphedSolidFallback,
-                borderColor = resolvedStyle.borderColor.copy(alpha = resolvedStyle.borderColor.alpha * frostProgress),
-                optics = resolvedStyle.optics.copy(
-                    blurRadius = resolvedStyle.optics.blurRadius * frostProgress,
-                    refractionHeight = resolvedStyle.optics.refractionHeight * frostProgress,
-                    refractionAmount = resolvedStyle.optics.refractionAmount * frostProgress,
-                    highlightAlpha = resolvedStyle.optics.highlightAlpha * frostProgress,
-                    shadowAlpha = resolvedStyle.optics.shadowAlpha * shadowProgress,
-                    shadowRadius = resolvedStyle.optics.shadowRadius * shadowProgress
-                )
+            val animatedStyle = animatedPopoverStyle(
+                surfaceStyle, if (morphFromTrigger) triggerSurfaceColor else Color.Unspecified, motion.settled
             )
             val positionProvider = remember(
                 edge,
@@ -499,7 +520,7 @@ fun LiquidPopover(
                 ) {
                     Layout(
                         content = {
-                            LiquidGlassSurface(
+                            ResolvedLiquidGlassSurface(
                                 modifier = Modifier
                                     .graphicsLayer {
                                         clip = false
@@ -516,7 +537,7 @@ fun LiquidPopover(
                                     },
                                 backdrop = backdrop,
                                 shape = cardShape,
-                                style = animatedStyle,
+                                effectiveStyle = animatedStyle,
                                 contentColor = scheme.onGlass,
                                 accessibility = accessibility,
                                 contentAlignment = Alignment.TopStart,
@@ -739,13 +760,7 @@ fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier = th
             state.boundsInRoot = coords.boundsInRoot()
         }
     }
-    .graphicsLayer {
-        val h = state.handoffProgress.coerceIn(0f, 1f)
-        alpha = 1f - h
-        val s = lerp(1f, 0.88f, h)
-        scaleX = s
-        scaleY = s
-    }
+    .popoverTriggerHandoff { state.handoffProgress }
 
 private fun calculatePopoverCardTopLeft(
     anchorBounds: IntRect,
@@ -1004,60 +1019,8 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                 Alignment.CenterHorizontally
             }
 
-            val resolvedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
-                isDark = isDark,
-                interactive = true,
-                surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
-                borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
-                optics = LiquidGlassOptics(
-                    blurRadius = 22.dp,
-                    refractionHeight = 20.dp,
-                    refractionAmount = 22.dp,
-                    depthEffect = true,
-                    chromaticAberration = true,
-                    adaptiveLuminance = true,
-                    highlightAlpha = if (!isDark) 0.56f else 0.44f,
-                    shadowRadius = 26.dp,
-                    shadowOffsetY = 8.dp,
-                    shadowAlpha = if (!isDark) 0.18f else 0.32f,
-                    innerShadowRadius = 0.dp,
-                    innerShadowAlpha = 0f,
-                    borderWidth = 0.5.dp
-                )
-            )
-            val frostProgress = liquidSmoothstep(0.06f, 0.72f, motion.settled)
-            val colorMorph = liquidSmoothstep(0.06f, 0.62f, motion.settled)
-            val shadowProgress = liquidSmoothstep(0.28f, 0.92f, motion.settled)
-            val morphedSurfaceColor = if (effectiveMorph && triggerSurfaceColor != Color.Unspecified) {
-                lerpColor(triggerSurfaceColor, resolvedStyle.surfaceColor, colorMorph)
-            } else {
-                resolvedStyle.surfaceColor.copy(
-                    alpha = resolvedStyle.surfaceColor.alpha * liquidSmoothstep(0f, 0.45f, motion.settled)
-                )
-            }
-            val baseTargetSolid = when {
-                resolvedStyle.solidFallbackColor != Color.Unspecified -> resolvedStyle.solidFallbackColor
-                resolvedStyle.surfaceColor.alpha >= 0.7f -> resolvedStyle.surfaceColor.copy(alpha = 1f)
-                !isDark -> Color.White
-                else -> Color(0xFF1C1C1E)
-            }
-            val morphedSolidFallback = if (effectiveMorph && triggerSurfaceColor != Color.Unspecified) {
-                lerpColor(triggerSurfaceColor.copy(alpha = 1f), baseTargetSolid, colorMorph)
-            } else {
-                resolvedStyle.solidFallbackColor
-            }
-            val animatedStyle = resolvedStyle.copy(
-                surfaceColor = morphedSurfaceColor,
-                solidFallbackColor = morphedSolidFallback,
-                borderColor = resolvedStyle.borderColor.copy(alpha = resolvedStyle.borderColor.alpha * frostProgress),
-                optics = resolvedStyle.optics.copy(
-                    blurRadius = resolvedStyle.optics.blurRadius * frostProgress,
-                    refractionHeight = resolvedStyle.optics.refractionHeight * frostProgress,
-                    refractionAmount = resolvedStyle.optics.refractionAmount * frostProgress,
-                    highlightAlpha = resolvedStyle.optics.highlightAlpha * frostProgress,
-                    shadowAlpha = resolvedStyle.optics.shadowAlpha * shadowProgress,
-                    shadowRadius = resolvedStyle.optics.shadowRadius * shadowProgress
-                )
+            val animatedStyle = animatedPopoverStyle(
+                surfaceStyle, if (effectiveMorph) triggerSurfaceColor else Color.Unspecified, motion.settled
             )
 
             fun resolveFrame(targetW: Int, targetH: Int): LiquidPopupFrame {
@@ -1130,7 +1093,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                     }
             ) {
                 val ready = hostSize.width > 0 && hostSize.height > 0
-                LiquidGlassSurface(
+                ResolvedLiquidGlassSurface(
                     modifier = Modifier
                         .graphicsLayer {
                             clip = false
@@ -1148,7 +1111,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                         },
                     backdrop = resolvedBackdrop,
                     shape = cardShape,
-                    style = animatedStyle,
+                    effectiveStyle = animatedStyle,
                     contentColor = scheme.onGlass,
                     accessibility = accessibility,
                     contentAlignment = Alignment.TopStart,

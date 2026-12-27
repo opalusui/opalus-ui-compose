@@ -73,6 +73,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
@@ -82,6 +83,18 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
 import kotlin.math.pow
+
+@Composable
+internal fun defaultSearchGlassStyle(isDark: Boolean): LiquidGlassStyle =
+    if (LiquidTheme.renderQuality == LiquidRenderQuality.Frosted) {
+        LiquidGlassDefaults.clear(isDark = isDark, interactive = true)
+    } else {
+        LiquidGlassDefaults.regular(
+            isDark = isDark,
+            interactive = true,
+            borderColor = if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.16f)
+        )
+    }
 
 /**
  * Placement side for the Cancel pill that buds off [LiquidSearchBar].
@@ -216,11 +229,7 @@ fun LiquidSearchBar(
     val metaballSpacing = 18.dp // connectGap ≈ 14.8dp, breakGap = 18dp; finalGap = 20dp snaps cleanly apart
 
     val isSolidMode = surfaceStyle?.variant == LiquidGlassVariant.Solid
-    val glassStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
-        isDark = isDark,
-        interactive = true,
-        borderColor = if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.16f)
-    )
+    val glassStyle = surfaceStyle ?: defaultSearchGlassStyle(isDark)
 
     val opticsOverride = LocalLiquidGlassOpticsOverride.current
     val metaballState = rememberLiquidMetaballGroupState(

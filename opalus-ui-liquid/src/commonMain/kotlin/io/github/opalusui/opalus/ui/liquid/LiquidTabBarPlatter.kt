@@ -15,6 +15,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.frostedGlass
+import io.github.opalusui.opalus.ui.liquid.foundation.frostedFill
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -27,6 +34,7 @@ import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.modifier.ModifierLocalModifierNode
 import androidx.compose.ui.node.GlobalPositionAwareModifierNode
@@ -52,7 +60,7 @@ import com.kyant.shapes.Capsule
  */
 @Composable
 internal fun <T> LiquidTabBarPlatter(
-    dockBackdrop: LayerBackdrop,
+    dockBackdrop: LayerBackdrop?,
     backdrop: Backdrop,
     items: List<T>,
     colors: LiquidTabBarColors,
@@ -67,11 +75,14 @@ internal fun <T> LiquidTabBarPlatter(
     activeIndicatorShape: Shape,
     modifier: Modifier = Modifier,
     metaballConfigState: MutableState<LiquidMetaballTargetConfig?> = remember { mutableStateOf(null) },
+    simpleIndicator: Boolean,
     useSolid: Boolean = false,
     inactiveItem: @Composable (index: Int, item: T) -> Unit
 ) {
-    val isMetaballManaged = metaballConfigState.value?.enabled == true
-    val platterBorderPath = remember { Path() }
+    val quality = LocalLiquidRenderQuality.current
+    val fullEffects = quality == LiquidRenderQuality.Ultra
+    val isMetaballManaged = fullEffects && metaballConfigState.value?.enabled == true
+    val surfacePath = if (fullEffects && barShape !is Capsule) remember { Path() } else null
 
     Row(
         modifier = modifier
@@ -80,11 +91,11 @@ internal fun <T> LiquidTabBarPlatter(
                 tabBarState = state,
                 onConfigChanged = { metaballConfigState.value = it }
             )
-            .layerBackdrop(dockBackdrop)
+            .then(if (dockBackdrop != null) Modifier.layerBackdrop(dockBackdrop) else Modifier)
             .then(
                 if (useSolid && !isMetaballManaged) {
-                    Modifier
-                        .background(colors.platterColor, barShape)
+                    val color = colors.platterColor
+                    Modifier.background(if (quality == LiquidRenderQuality.Solid) color.copy(alpha = 1f) else color, barShape)
                         .then(
                             if (dimensions.borderWidth > 0.dp && colors.platterBorderColor.alpha > 0f) {
                                 Modifier.border(dimensions.borderWidth, colors.platterBorderColor, barShape)
@@ -92,7 +103,18 @@ internal fun <T> LiquidTabBarPlatter(
                                 Modifier
                             }
                         )
+                } else if (!fullEffects) {
+                    val isDarkPlatter = colors.platterColor.luminance() < 0.45f
+                    Modifier.frostedGlass(
+                        backdrop, barShape, colors.platterColor.frostedFill(isDarkPlatter),
+                        colors.platterBorderColor, dimensions.borderWidth, optics.platterBlur.coerceIn(8.dp, 12.dp),
+                        highContrast = LocalLiquidAccessibility.current.increaseContrast
+                    )
                 } else {
+                    val highlight = remember(optics, isMetaballManaged) {
+                        val base = if (optics.adaptiveLuminance) Highlight.Ambient else Highlight.Default
+                        base.copy(alpha = if (isMetaballManaged) 0f else optics.platterHighlightAlpha)
+                    }
                     Modifier
                         .drawBackdrop(
                             backdrop = backdrop,
@@ -113,12 +135,7 @@ internal fun <T> LiquidTabBarPlatter(
                                     }
                                 }
                             },
-                            highlight = {
-                                val baseHighlight = if (optics.adaptiveLuminance) Highlight.Ambient else Highlight.Default
-                                baseHighlight.copy(
-                                    alpha = if (isMetaballManaged) 0f else optics.platterHighlightAlpha
-                                )
-                            },
+                            highlight = { highlight },
                             onDrawBackdrop = { drawBackdrop ->
                                 if (!isMetaballManaged) {
                                     drawBackdrop()
@@ -126,16 +143,15 @@ internal fun <T> LiquidTabBarPlatter(
                             },
                             onDrawSurface = {
                                 if (!isMetaballManaged) {
-                                    if (barShape is Capsule) {
+                                    if (surfacePath == null) {
                                         drawRoundRect(
                                             color = colors.platterColor,
                                             cornerRadius = CornerRadius(size.height / 2f, size.height / 2f)
                                         )
                                     } else {
                                         val surfaceOutline = barShape.createOutline(size, layoutDirection, this)
-                                        val surfacePath = Path().apply {
-                                            addOutline(surfaceOutline)
-                                        }
+                                        surfacePath.reset()
+                                        surfacePath.addOutline(surfaceOutline)
                                         drawPath(
                                             path = surfacePath,
                                             color = colors.platterColor,
@@ -144,28 +160,24 @@ internal fun <T> LiquidTabBarPlatter(
                                 }
                             }
                         )
-                        .drawWithContent {
-                            if (!isMetaballManaged) {
-                                val strokeW = dimensions.borderWidth.toPx()
-                                if (strokeW > 0f && colors.platterBorderColor.alpha > 0f) {
-                                    val inset = strokeW * 0.5f
-                                    val borderSize = Size(
-                                        width = (size.width - strokeW).coerceAtLeast(0f),
-                                        height = (size.height - strokeW).coerceAtLeast(0f)
-                                    )
-                                    platterBorderPath.reset()
-                                    platterBorderPath.addOutline(
-                                        barShape.createOutline(borderSize, layoutDirection, this)
-                                    )
-                                    platterBorderPath.translate(Offset(inset, inset))
-                                    drawPath(
-                                        path = platterBorderPath,
-                                        color = colors.platterBorderColor,
-                                        style = Stroke(width = strokeW)
-                                    )
-                                }
+                        .drawWithCache {
+                            val strokeW = dimensions.borderWidth.toPx()
+                            if (isMetaballManaged || strokeW <= 0f || colors.platterBorderColor.alpha <= 0f) {
+                                return@drawWithCache onDrawWithContent { drawContent() }
                             }
-                            drawContent()
+                            val borderSize = Size(
+                                (size.width - strokeW).coerceAtLeast(0f),
+                                (size.height - strokeW).coerceAtLeast(0f)
+                            )
+                            val border = Path().apply {
+                                addOutline(barShape.createOutline(borderSize, layoutDirection, this@drawWithCache))
+                                translate(Offset(strokeW / 2f, strokeW / 2f))
+                            }
+                            val stroke = Stroke(width = strokeW)
+                            onDrawWithContent {
+                                drawPath(border, colors.platterBorderColor, style = stroke)
+                                drawContent()
+                            }
                         }
                 }
             )
@@ -174,8 +186,9 @@ internal fun <T> LiquidTabBarPlatter(
             .padding(horizontal = dimensions.horizontalPadding),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (!useSolid) {
+        if (!simpleIndicator) {
             items.forEachIndexed { index, item ->
+                val cutout = remember { Path() }
                 Box(
                     modifier = Modifier
                         .weight(1f)
@@ -192,13 +205,13 @@ internal fun <T> LiquidTabBarPlatter(
                             } else {
                                 items.size - 1f - state.animatedValue
                             }
-                            val dropletCenterX = (centerIndex + 0.5f) * tabWidth - index * tabWidth
+                            val dropletCenterX = (centerIndex + 0.5f) * tabWidth - (if (isLtr) index else items.lastIndex - index) * tabWidth
                             val dropletLeft = dropletCenterX - curW * 0.5f
                             val dropletRight = dropletCenterX + curW * 0.5f
                             val dropletTop = (size.height - curH) * 0.5f
                             val dropletBottom = dropletTop + curH
                             val shape = if (visualProgress > 0.005f) activeIndicatorShape else inactiveIndicatorShape
-                            val cutout = Path()
+                            cutout.reset()
                             if (shape is CurvedCapsule) {
                                 shape.populatePath(cutout, dropletLeft, dropletTop, dropletRight, dropletBottom, this)
                             } else {

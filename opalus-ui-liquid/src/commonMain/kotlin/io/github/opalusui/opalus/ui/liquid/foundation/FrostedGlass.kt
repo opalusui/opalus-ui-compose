@@ -1,0 +1,144 @@
+package io.github.opalusui.opalus.ui.liquid.foundation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.CacheDrawModifierNode
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.ColorMatrixColorFilter
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.node.DelegatingNode
+import androidx.compose.ui.node.GlobalPositionAwareModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.node.requireLayoutCoordinates
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.backdrops.emptyBackdrop
+import com.kyant.backdrop.isRenderEffectSupported
+import kotlin.math.ceil
+
+// On the existing blur layer only: lift shadows and compress highlights while
+// retaining a little more chroma through the neutral film. Alpha stays untouched.
+private val frostColorFilter = ColorMatrixColorFilter(ColorMatrix().apply {
+    setToSaturation(1.25f)
+    for (channel in 0..2) {
+        for (input in 0..2) this[channel, input] *= 0.86f
+        this[channel, 4] = 10f
+    }
+})
+
+private val frostSheen = Brush.verticalGradient(
+    0f to Color.White.copy(alpha = 0.035f),
+    0.48f to Color.Transparent,
+    1f to Color.Black.copy(alpha = 0.012f)
+)
+
+internal fun Modifier.frostedGlass(
+    backdrop: Backdrop,
+    shape: Shape,
+    fill: Color,
+    border: Color,
+    borderWidth: Dp = 0.5.dp,
+    blur: Dp = 10.dp,
+    shadow: Dp = 2.dp,
+    shadowAlpha: Float = 0.14f,
+    highContrast: Boolean = false
+): Modifier {
+    val canBlur = fill.alpha < 1f && backdrop !== emptyBackdrop() && isRenderEffectSupported()
+    val film = if (canBlur) fill else fill.copy(alpha = fill.alpha.coerceAtLeast(0.78f))
+    val edge = if (highContrast) border else border.copy(alpha = border.alpha.coerceAtMost(0.075f))
+    // A projected elevation shadow can change abruptly under tiny spring transforms.
+    // Draw a local shadow mask instead, so it scales with the glass.
+    val effectiveShadowAlpha = shadowAlpha.coerceIn(0f, 0.18f)
+    val shaded = if (shadow > 0.dp && effectiveShadowAlpha > 0.001f) {
+        dropShadow(
+            shape,
+            Shadow(
+                radius = shadow * 1.5f,
+                offset = DpOffset(0.dp, shadow * 0.6f),
+                color = Color.Black.copy(alpha = effectiveShadowAlpha)
+            )
+        )
+    } else this
+    return shaded
+        .then(if (canBlur) FrostedSample(backdrop, shape, blur) else Modifier)
+        .background(film, shape)
+        .background(frostSheen, shape)
+        .then(if (borderWidth > 0.dp && edge.alpha > 0f) Modifier.border(borderWidth, edge, shape) else Modifier)
+}
+
+private data class FrostedSample(val backdrop: Backdrop, val shape: Shape, val blur: Dp) :
+    ModifierNodeElement<FrostedSampleNode>() {
+    override fun create() = FrostedSampleNode(this)
+    override fun update(node: FrostedSampleNode) { node.update(this) }
+}
+
+/** Only the local background is blurred. Its source is shared; content never enters this layer. */
+private class FrostedSampleNode(private var sample: FrostedSample) : DelegatingNode(), GlobalPositionAwareModifierNode {
+    private var position = Offset.Unspecified
+    private var visible = true
+    private val cache = delegate(CacheDrawModifierNode {
+        val (backdrop, shape, blur) = sample
+        val mask = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@CacheDrawModifierNode)) }
+        val radius = blur.toPx() / 2f
+        val applyBlur = radius >= 0.25f
+        // Include a halo outside the outline so the blur can sample both sides of the edge.
+        val pad = if (applyBlur) ceil(radius * 2f).toInt() else 0
+        val layerSize = IntSize(ceil(size.width / 2f).toInt() + 2 * pad, ceil(size.height / 2f).toInt() + 2 * pad)
+        val layer = obtainGraphicsLayer().apply {
+            renderEffect = if (applyBlur) BlurEffect(radius, radius, TileMode.Clamp) else null
+            colorFilter = if (applyBlur) frostColorFilter else null
+        }
+        onDrawWithContent {
+            if (visible && !size.isEmpty()) {
+                val coords = requireLayoutCoordinates()
+                layer.record(size = layerSize) {
+                    translate(pad.toFloat(), pad.toFloat()) {
+                        scale(0.5f, pivot = Offset.Zero) {
+                            with(backdrop) { drawBackdrop(this@onDrawWithContent, coords, null) }
+                        }
+                    }
+                }
+                clipPath(mask) {
+                    scale(2f, pivot = Offset.Zero) {
+                        translate(-pad.toFloat(), -pad.toFloat()) { drawLayer(layer) }
+                    }
+                }
+            }
+            drawContent()
+        }
+    })
+
+    fun update(value: FrostedSample) {
+        sample = value
+        cache.invalidateDrawCache()
+    }
+
+    override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
+        val next = coordinates.positionInWindow()
+        val inView = !coordinates.boundsInWindow().isEmpty
+        if (visible != inView || (inView && position != next)) cache.invalidateDraw()
+        visible = inView
+        position = next
+    }
+}

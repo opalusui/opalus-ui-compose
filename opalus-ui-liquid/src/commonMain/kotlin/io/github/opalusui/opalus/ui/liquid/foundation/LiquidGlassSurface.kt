@@ -13,8 +13,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -24,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.luminance
@@ -296,12 +298,26 @@ fun Modifier.liquidGlass(
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     isMetaballManaged: Boolean = false,
     drawShadow: Boolean = true
+): Modifier = composed {
+    val quality = LiquidTheme.renderQuality
+    Modifier.renderLiquidGlass(backdrop, shape, style.forQuality(quality, LiquidTheme.isDark), accessibility,
+        isMetaballManaged, drawShadow, quality)
+}
+
+private fun Modifier.renderLiquidGlass(
+    backdrop: Backdrop,
+    shape: Shape,
+    style: LiquidGlassStyle,
+    accessibility: LiquidAccessibility,
+    isMetaballManaged: Boolean = false,
+    drawShadow: Boolean = true,
+    quality: LiquidRenderQuality
 ): Modifier {
     if (isMetaballManaged || style.variant == LiquidGlassVariant.Identity) {
         return this
     }
 
-    if (style.variant == LiquidGlassVariant.Solid || accessibility.reduceTransparency) {
+    if (style.variant == LiquidGlassVariant.Solid || accessibility.reduceTransparency || quality == LiquidRenderQuality.Solid) {
         val baseSolid = when {
             style.variant == LiquidGlassVariant.Solid -> style.surfaceColor.copy(alpha = 1f)
             style.solidFallbackColor != Color.Unspecified -> style.solidFallbackColor.copy(alpha = 1f)
@@ -350,7 +366,6 @@ fun Modifier.liquidGlass(
             )
     }
 
-    val lensSupported = shape.supportsLiquidLens()
     val hasBorder = style.optics.borderWidth > 0.dp
     val effectiveBorderWidth = if (accessibility.increaseContrast && hasBorder) {
         style.optics.borderWidth.coerceAtLeast(1.dp)
@@ -362,14 +377,56 @@ fun Modifier.liquidGlass(
     } else {
         style.borderColor
     }
+    if (quality == LiquidRenderQuality.Frosted) {
+        val film = style.surfaceColor
+        val base = if (style.dimmingScrim) film.compositeOver(Color.Black.copy(alpha = 0.35f)) else film
+        return frostedGlass(
+            backdrop = backdrop, shape = shape,
+            fill = if (style.tint != Color.Unspecified) style.tint.compositeOver(base) else base,
+            border = effectiveBorderColor, borderWidth = effectiveBorderWidth, blur = style.optics.blurRadius,
+            shadow = if (drawShadow && style.optics.shadowAlpha > 0f) style.optics.shadowRadius * 0.5f else 0.dp,
+            shadowAlpha = style.optics.shadowAlpha,
+            highContrast = accessibility.increaseContrast
+        )
+    }
+    val lensSupported = shape.supportsLiquidLens()
     val isLightSurface = style.surfaceColor.luminance() > 0.55f && style.surfaceColor.alpha >= 0.20f
-    val isProminentSurface = style.surfaceColor.alpha >= 0.85f &&
-        (kotlin.math.abs(style.surfaceColor.red - style.surfaceColor.blue) > 0.08f ||
-            kotlin.math.abs(style.surfaceColor.red - style.surfaceColor.green) > 0.08f)
-    val borderPath = Path()
-    val innerRimPath = Path()
-    val clipSheenPath = Path()
+    val isProminentSurface = style.surfaceColor.isProminentSurface
+    val sheen = when {
+        isProminentSurface -> Brush.verticalGradient(
+            0f to Color.White.copy(alpha = if (shape is Capsule) 0.07f else 0.22f),
+            0.48f to Color.Transparent
+        )
+        style.variant == LiquidGlassVariant.Clear -> Brush.verticalGradient(
+            0f to Color.White.copy(alpha = 0.16f),
+            0.28f to Color.Transparent
+        )
+        else -> null
+    }
+    val clipSheenPath = if (shape is Capsule) null else Path()
 
+    val baseHighlight = if (style.optics.adaptiveLuminance) Highlight.Ambient else Highlight.Default
+    val highlight = baseHighlight.copy(alpha = style.optics.highlightAlpha.coerceIn(0f, 1f))
+    val optics = style.optics
+    val shadow = if (drawShadow && optics.shadowAlpha > 0.001f && optics.shadowRadius > 0.dp) {
+        Shadow(
+            radius = optics.shadowRadius,
+            offset = DpOffset(0.dp, optics.shadowOffsetY),
+            color = Color.Black.copy(alpha = optics.shadowAlpha.coerceIn(0f, 1f)),
+            alpha = 1f
+        )
+    } else null
+    val innerShadow = if (optics.innerShadowAlpha > 0.001f && optics.innerShadowRadius > 0.dp) {
+        InnerShadow(
+            radius = optics.innerShadowRadius,
+            offset = DpOffset.Zero,
+            color = Color.Black.copy(alpha = optics.innerShadowAlpha.coerceIn(0f, 1f)),
+            alpha = 1f
+        )
+    } else null
+    val effectiveSurfaceColor = if (!optics.surfaceAlpha.isNaN() && !isProminentSurface) {
+        style.surfaceColor.copy(alpha = optics.surfaceAlpha.coerceIn(0f, 1f))
+    } else style.surfaceColor
     return this
         .drawBackdrop(
             backdrop = backdrop,
@@ -392,45 +449,11 @@ fun Modifier.liquidGlass(
                     )
                 }
             },
-            highlight = {
-                val baseHighlight = if (!style.optics.adaptiveLuminance) {
-                    Highlight.Default
-                } else {
-                    Highlight.Ambient
-                }
-                baseHighlight.copy(alpha = style.optics.highlightAlpha.coerceIn(0f, 1f))
-            },
-            shadow = if (drawShadow && style.optics.shadowAlpha > 0.001f && style.optics.shadowRadius > 0.dp) {
-                {
-                    Shadow(
-                        radius = style.optics.shadowRadius,
-                        offset = DpOffset(0.dp, style.optics.shadowOffsetY),
-                        color = Color.Black.copy(alpha = style.optics.shadowAlpha.coerceIn(0f, 1f)),
-                        alpha = 1f
-                    )
-                }
-            } else {
-                null
-            },
-            innerShadow = if (style.optics.innerShadowAlpha > 0.001f && style.optics.innerShadowRadius > 0.dp) {
-                {
-                    InnerShadow(
-                        radius = style.optics.innerShadowRadius,
-                        offset = DpOffset.Zero,
-                        color = Color.Black.copy(alpha = style.optics.innerShadowAlpha.coerceIn(0f, 1f)),
-                        alpha = 1f
-                    )
-                }
-            } else {
-                null
-            },
+            highlight = { highlight },
+            shadow = shadow?.let { { it } },
+            innerShadow = innerShadow?.let { { it } },
             onDrawSurface = {
-                val effectiveSurfaceColor = if (!style.optics.surfaceAlpha.isNaN() && !isProminentSurface) {
-                    style.surfaceColor.copy(alpha = style.optics.surfaceAlpha.coerceIn(0f, 1f))
-                } else {
-                    style.surfaceColor
-                }
-                if (shape is Capsule) {
+                if (clipSheenPath == null) {
                     val r = size.minDimension / 2f
                     if (style.dimmingScrim) {
                         drawRoundRect(
@@ -448,26 +471,8 @@ fun Modifier.liquidGlass(
                             cornerRadius = CornerRadius(r, r)
                         )
                     }
-                    if (isProminentSurface) {
-                        drawRoundRect(
-                            brush = Brush.verticalGradient(
-                                0.0f to Color.White.copy(alpha = 0.07f),
-                                0.48f to Color.Transparent,
-                                startY = 0f,
-                                endY = size.height
-                            ),
-                            cornerRadius = CornerRadius(r, r)
-                        )
-                    } else if (style.variant == LiquidGlassVariant.Clear) {
-                        drawRoundRect(
-                            brush = Brush.verticalGradient(
-                                0.0f to Color.White.copy(alpha = 0.16f),
-                                0.28f to Color.Transparent,
-                                startY = 0f,
-                                endY = size.height
-                            ),
-                            cornerRadius = CornerRadius(r, r)
-                        )
+                    if (sheen != null) {
+                        drawRoundRect(brush = sheen, cornerRadius = CornerRadius(r, r))
                     }
                 } else {
                     val outline = shape.createOutline(size, layoutDirection, this)
@@ -480,39 +485,18 @@ fun Modifier.liquidGlass(
                     if (style.tint != Color.Unspecified && style.tint.alpha > 0f) {
                         drawPath(path = clipSheenPath, color = style.tint)
                     }
-                    if (isProminentSurface) {
-                        clipPath(clipSheenPath) {
-                            drawRect(
-                                brush = Brush.verticalGradient(
-                                    0.0f to Color.White.copy(alpha = 0.22f),
-                                    0.48f to Color.Transparent,
-                                    startY = 0f,
-                                    endY = size.height
-                                )
-                            )
-                        }
-                    } else if (style.variant == LiquidGlassVariant.Clear) {
-                        clipPath(clipSheenPath) {
-                            drawRect(
-                                brush = Brush.verticalGradient(
-                                    0.0f to Color.White.copy(alpha = 0.16f),
-                                    0.28f to Color.Transparent,
-                                    startY = 0f,
-                                    endY = size.height
-                                )
-                            )
-                        }
+                    if (sheen != null) {
+                        clipPath(clipSheenPath) { drawRect(brush = sheen) }
                     }
                 }
             }
         )
-        .drawWithContent {
-            drawContent()
-            if (!hasBorder) return@drawWithContent
+        .drawWithCache {
+            if (!hasBorder) return@drawWithCache onDrawWithContent { drawContent() }
 
             // 1. Subtle directional 45° diagonal specular bevel matching Apple Liquid Glass
             val innerRimStroke = 0.55.dp.toPx()
-            if (size.width > innerRimStroke * 2f && size.height > innerRimStroke * 2f) {
+            val rim = if (size.width > innerRimStroke * 2f && size.height > innerRimStroke * 2f) {
                 val rimInset = innerRimStroke * 0.5f + if (isLightSurface) effectiveBorderWidth.toPx() * 0.5f else 0f
                 val rimSize = Size(
                     width = (size.width - rimInset * 2f).coerceAtLeast(0f),
@@ -537,32 +521,32 @@ fun Modifier.liquidGlass(
                         end = Offset(size.width, size.height)
                     )
                 }
-                innerRimPath.reset()
-                innerRimPath.addOutline(shape.createOutline(rimSize, layoutDirection, this))
-                innerRimPath.translate(Offset(rimInset, rimInset))
-                drawPath(
-                    path = innerRimPath,
-                    brush = rimBrush,
-                    style = Stroke(width = innerRimStroke)
-                )
-            }
+                val path = Path().apply {
+                    addOutline(shape.createOutline(rimSize, layoutDirection, this@drawWithCache))
+                    translate(Offset(rimInset, rimInset))
+                }
+                Triple(path, rimBrush, Stroke(width = innerRimStroke))
+            } else null
 
             // 2. Whisper outer contact hairline ONLY on light surfaces (or High Contrast)
             val strokeW = effectiveBorderWidth.toPx()
-            if ((isLightSurface || accessibility.increaseContrast) && strokeW > 0f && effectiveBorderColor.alpha > 0f) {
+            val border = if ((isLightSurface || accessibility.increaseContrast) && strokeW > 0f && effectiveBorderColor.alpha > 0f) {
                 val inset = strokeW * 0.5f
                 val borderSize = Size(
                     width = (size.width - strokeW).coerceAtLeast(0f),
                     height = (size.height - strokeW).coerceAtLeast(0f)
                 )
-                borderPath.reset()
-                borderPath.addOutline(shape.createOutline(borderSize, layoutDirection, this))
-                borderPath.translate(Offset(inset, inset))
-                drawPath(
-                    path = borderPath,
-                    color = effectiveBorderColor,
-                    style = Stroke(width = strokeW)
-                )
+                val path = Path().apply {
+                    addOutline(shape.createOutline(borderSize, layoutDirection, this@drawWithCache))
+                    translate(Offset(inset, inset))
+                }
+                path to Stroke(width = strokeW)
+            } else null
+
+            onDrawWithContent {
+                drawContent()
+                rim?.let { (path, brush, stroke) -> drawPath(path, brush, style = stroke) }
+                border?.let { (path, stroke) -> drawPath(path, effectiveBorderColor, style = stroke) }
             }
         }
 }
@@ -580,7 +564,7 @@ fun LiquidGlassPrewarm(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    if (accessibility.reduceTransparency) return
+    if (accessibility.reduceTransparency || LiquidTheme.renderQuality != LiquidRenderQuality.Ultra) return
     Box(
         modifier = modifier
             .size(1.dp)
@@ -625,25 +609,52 @@ fun LiquidGlassSurface(
     onMetaballManagedChanged: ((Boolean) -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val metaballConfigState = remember { mutableStateOf<LiquidMetaballTargetConfig?>(null) }
-    val isMetaballManaged = metaballConfigState.value?.enabled == true
+    ResolvedLiquidGlassSurface(
+        modifier, backdrop, shape, style.resolveForSurface(accessibility), contentColor, accessibility,
+        contentAlignment, scaleObserver, overlayModifier, surfaceModifier, isolateBackdrop, onMetaballManagedChanged, content
+    )
+}
+
+@Composable
+internal fun LiquidGlassStyle.resolveForSurface(accessibility: LiquidAccessibility): LiquidGlassStyle {
+    val quality = LiquidTheme.renderQuality
     val opticsOverride = LocalLiquidGlassOpticsOverride.current
-    val resolvedStyle = if (opticsOverride != null && style.variant != LiquidGlassVariant.Identity && style.variant != LiquidGlassVariant.Solid) {
-        style.copy(optics = opticsOverride)
-    } else {
-        style
-    }
-    val effectiveStyle = if (accessibility.reduceTransparency && resolvedStyle.solidFallbackColor == Color.Unspecified) {
+    val resolvedStyle = if (opticsOverride != null && variant != LiquidGlassVariant.Identity && variant != LiquidGlassVariant.Solid) {
+        copy(optics = opticsOverride)
+    } else this
+    val useFallback = accessibility.reduceTransparency || quality == LiquidRenderQuality.Solid
+    val style = if (useFallback && solidFallbackColor == Color.Unspecified) {
         resolvedStyle.copy(solidFallbackColor = LocalLiquidColorScheme.current.glassSolidFallback)
-    } else {
-        resolvedStyle
-    }
+    } else resolvedStyle
+    return style.forQuality(quality, LiquidTheme.isDark)
+}
+
+/** Draws an already resolved material. A morph can interpolate its endpoints without reclassifying each frame. */
+@Composable
+internal fun ResolvedLiquidGlassSurface(
+    modifier: Modifier,
+    backdrop: Backdrop,
+    shape: Shape,
+    effectiveStyle: LiquidGlassStyle,
+    contentColor: Color,
+    accessibility: LiquidAccessibility,
+    contentAlignment: Alignment,
+    scaleObserver: (() -> Unit)? = null,
+    overlayModifier: Modifier = Modifier,
+    surfaceModifier: Modifier = Modifier,
+    isolateBackdrop: Boolean = false,
+    onMetaballManagedChanged: ((Boolean) -> Unit)? = null,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val metaballConfigState = remember { mutableStateOf<LiquidMetaballTargetConfig?>(null) }
+    val quality = LiquidTheme.renderQuality
+    val isMetaballManaged = quality == LiquidRenderQuality.Ultra && metaballConfigState.value?.enabled == true
     val isSolidSurface = effectiveStyle.variant == LiquidGlassVariant.Solid || accessibility.reduceTransparency
     val useSiblingSurface = effectiveStyle.variant != LiquidGlassVariant.Identity &&
         (isSolidSurface || isolateBackdrop || surfaceModifier !== Modifier)
 
     if (useSiblingSurface) {
-        val shouldIsolate = !isMetaballManaged && (isSolidSurface || isolateBackdrop)
+        val shouldIsolate = quality.usesBackdrop && !isMetaballManaged && (isSolidSurface || isolateBackdrop)
         val surfaceBackdrop = if (shouldIsolate) rememberLayerBackdrop() else null
         val outerShadowElev = if (shouldIsolate && effectiveStyle.optics.shadowAlpha > 0.001f && effectiveStyle.optics.shadowRadius > 0.dp) {
             (effectiveStyle.optics.shadowRadius * 0.45f).coerceAtMost(14.dp)
@@ -681,7 +692,8 @@ fun LiquidGlassSurface(
                         }
                     )
                     .then(if (surfaceBackdrop != null) Modifier.layerBackdrop(surfaceBackdrop) else Modifier)
-                    .liquidGlass(
+                    .renderLiquidGlass(
+                        quality = quality,
                         backdrop = backdrop,
                         shape = shape,
                         style = effectiveStyle,
@@ -690,17 +702,10 @@ fun LiquidGlassSurface(
                         drawShadow = !shouldIsolate
                     )
             )
-            if (surfaceBackdrop != null) {
-                ProvideLiquidBackdrop(surfaceBackdrop) {
-                    CompositionLocalProvider(LocalContentColor provides contentColor) {
-                        content()
-                    }
-                }
-            } else {
-                CompositionLocalProvider(LocalContentColor provides contentColor) {
-                    content()
-                }
-            }
+            CompositionLocalProvider(
+                LocalLiquidBackdrop provides (surfaceBackdrop ?: LocalLiquidBackdrop.current),
+                LocalContentColor provides contentColor
+            ) { content() }
         }
     } else {
         Box(
@@ -713,7 +718,8 @@ fun LiquidGlassSurface(
                         onMetaballManagedChanged?.invoke(cfg?.enabled == true)
                     }
                 )
-                .liquidGlass(
+                .renderLiquidGlass(
+                    quality = quality,
                     backdrop = backdrop,
                     shape = shape,
                     style = effectiveStyle,

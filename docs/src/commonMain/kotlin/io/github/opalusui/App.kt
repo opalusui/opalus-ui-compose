@@ -20,7 +20,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.ui.semantics.Role
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
@@ -98,7 +103,7 @@ enum class NavSection(val title: String) {
 enum class NavDestination(val title: String, val badge: String, val section: NavSection) {
     OVERVIEW("Overview", "Start", NavSection.GETTING_STARTED),
     CONTROLS("All Controls Playground", "Live", NavSection.GETTING_STARTED),
-    INSTALLATION("Installation", "v0.3.8", NavSection.GETTING_STARTED),
+    INSTALLATION("Installation", "v0.3.9", NavSection.GETTING_STARTED),
 
     STORY_THEME("LiquidTheme & Backdrop", "Theme", NavSection.FOUNDATION),
     STORY_GLASS_SURFACE("LiquidGlassSurface", "Material", NavSection.FOUNDATION),
@@ -136,6 +141,7 @@ enum class NavDestination(val title: String, val badge: String, val section: Nav
 fun App() {
     var isDarkTheme by remember { mutableStateOf(true) }
     var currentLanguage by remember { mutableStateOf(DocsLanguage.ZH) }
+    var quality by remember { mutableStateOf(LiquidRenderQuality.Ultra) }
     var currentNav by remember { mutableStateOf(NavDestination.OVERVIEW) }
 
     // Material You (Material 3) Tonal Color Schemes
@@ -183,7 +189,10 @@ fun App() {
         )
     }
 
-    CompositionLocalProvider(LocalDocsLanguage provides currentLanguage) {
+    CompositionLocalProvider(
+        LocalDocsLanguage provides currentLanguage,
+        LocalLiquidRenderQuality provides quality
+    ) {
         MaterialTheme(colorScheme = colorScheme) {
             SurfaceHost {
             Surface(
@@ -320,11 +329,8 @@ fun App() {
                                             .background(MaterialTheme.colorScheme.surfaceVariant)
                                     )
                                 }
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .fillMaxHeight()
-                                ) {
+                                Column(Modifier.weight(1f).fillMaxHeight()) {
+                                    LiquidQualitySelector(quality, onSelect = { quality = it })
                                     CompositionLocalProvider(LocalLiquidPopoverDismissSignal provides overlayDismissSignal) {
                                         contentComposable()
                                     }
@@ -337,6 +343,64 @@ fun App() {
         }
         }
     }
+}
+
+@Composable
+private fun LiquidQualitySelector(quality: LiquidRenderQuality, onSelect: (LiquidRenderQuality) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    var showMetrics by remember { mutableStateOf(false) }
+    var switchedAt by remember { mutableStateOf<String?>(null) }
+    Row(
+        modifier = Modifier.fillMaxWidth().background(colors.surface).padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = l10n(en = "Quality", zh = "画质", ja = "画質", ko = "화질"),
+            style = MaterialTheme.typography.labelMedium,
+            color = colors.onSurfaceVariant
+        )
+        Spacer(Modifier.width(10.dp))
+        Row(
+            Modifier.weight(1f, fill = false).widthIn(max = 324.dp).fillMaxWidth().selectableGroup()
+                .clip(RoundedCornerShape(20.dp)).background(colors.surfaceVariant).padding(3.dp)
+        ) {
+            LiquidRenderQuality.entries.forEach { tier ->
+                val selected = quality == tier
+                Box(
+                    modifier = Modifier.weight(1f).height(34.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(if (selected) colors.primary else Color.Transparent)
+                        .selectable(selected, role = Role.RadioButton) {
+                            if (!selected) {
+                                switchedAt = kotlin.time.Clock.System.now().toString().substringAfter('T').take(8)
+                                onSelect(tier)
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = when (tier) {
+                            LiquidRenderQuality.Ultra -> l10n(en = "Ultra", zh = "极致", ja = "最高", ko = "최고")
+                            LiquidRenderQuality.Frosted -> l10n(en = "Frosted", zh = "磨砂", ja = "すりガラス", ko = "반투명")
+                            LiquidRenderQuality.Solid -> l10n(en = "Solid", zh = "纯色", ja = "単色", ko = "단색")
+                        },
+                        color = if (selected) colors.onPrimary else colors.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelMedium,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+        Text(
+            text = if (showMetrics) "FPS ▴" else "FPS ▾",
+            modifier = Modifier.clip(RoundedCornerShape(16.dp)).clickable { showMetrics = !showMetrics }
+                .padding(horizontal = 10.dp, vertical = 9.dp),
+            color = if (showMetrics) colors.primary else colors.onSurfaceVariant,
+            style = MaterialTheme.typography.labelMedium
+        )
+    }
+    if (showMetrics) LiquidFramePanel(quality, switchedAt)
 }
 
 @Composable
@@ -491,7 +555,7 @@ private fun M3TopAppBar(
                         letterSpacing = (-0.5).sp
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.3.8", isPrimary = true)
+                    M3Badge("v0.3.9", isPrimary = true)
                 }
                 if (!isMobile) {
                     Text(
@@ -580,7 +644,7 @@ private fun M3SidebarContent(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    M3Badge("v0.3.8", isPrimary = true)
+                    M3Badge("v0.3.9", isPrimary = true)
                 }
                 IconButton(onClick = onClose) {
                     M3CloseIcon(tint = MaterialTheme.colorScheme.onSurfaceVariant)

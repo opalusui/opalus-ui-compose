@@ -30,6 +30,9 @@ class LiquidControlsLogicTest {
         assertEquals(1f, sliderValueToFraction(200f, range), 0.001f)
         assertEquals(60f, sliderFractionToValue(0.5f, range), 0.001f)
 
+        assertEquals(0f, sliderFractionToValue(-0.01f, 0f..100f))
+        assertEquals(100f, sliderFractionToValue(1.01f, 0f..100f))
+
         // steps = 3 means 4 intervals: 0.0, 0.25, 0.5, 0.75, 1.0
         assertEquals(0.25f, snapSliderFraction(0.31f, steps = 3), 0.001f)
         assertEquals(0.5f, snapSliderFraction(0.49f, steps = 3), 0.001f)

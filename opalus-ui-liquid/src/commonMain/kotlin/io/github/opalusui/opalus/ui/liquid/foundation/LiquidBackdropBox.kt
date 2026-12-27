@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.backdrops.emptyBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 
@@ -32,7 +33,8 @@ fun LiquidBackdropBox(
     background: @Composable BoxScope.() -> Unit,
     content: @Composable BoxScope.(backdrop: Backdrop) -> Unit
 ) {
-    val layerBackdrop = rememberLayerBackdrop()
+    val layerBackdrop = if (LiquidTheme.renderQuality.usesBackdrop) rememberLayerBackdrop() else null
+    val backdrop = layerBackdrop ?: emptyBackdrop()
     Box(
         modifier = modifier,
         contentAlignment = contentAlignment
@@ -40,11 +42,11 @@ fun LiquidBackdropBox(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .layerBackdrop(layerBackdrop),
+                .then(if (layerBackdrop != null) Modifier.layerBackdrop(layerBackdrop) else Modifier),
             content = background
         )
-        ProvideLiquidBackdrop(layerBackdrop) {
-            content(layerBackdrop)
+        ProvideLiquidBackdrop(backdrop) {
+            content(backdrop)
         }
     }
 }

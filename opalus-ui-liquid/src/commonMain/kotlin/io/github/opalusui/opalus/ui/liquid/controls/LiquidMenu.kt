@@ -79,6 +79,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.ResolvedLiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.resolveForSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
@@ -246,16 +248,6 @@ fun LiquidMenu(
         LiquidButtonStyle.Plain -> Color.Transparent
         LiquidButtonStyle.Glass, LiquidButtonStyle.Clear -> Color.Unspecified
     }
-    val submenuStack = remember { mutableStateListOf<LiquidMenuItem>() }
-    LaunchedEffect(expanded) {
-        if (!expanded && submenuStack.isNotEmpty()) submenuStack.clear()
-    }
-    val orderedItems = remember(items, menuOrder) {
-        when (menuOrder) {
-            LiquidMenuOrder.Priority -> items.sortedByDescending { if (it.selected) 1 else 0 }
-            LiquidMenuOrder.Fixed, LiquidMenuOrder.Automatic -> items
-        }
-    }
     val edge = when (anchor) {
         LiquidMenuAnchor.BottomStart, LiquidMenuAnchor.BottomCenter, LiquidMenuAnchor.BottomEnd -> LiquidPopoverEdge.Top
         LiquidMenuAnchor.CenterStart -> LiquidPopoverEdge.End
@@ -344,10 +336,10 @@ fun LiquidMenu(
             }
         }
     ) {
-        LiquidMenuPanelContent(
-            rootHeader = header,
-            rootItems = orderedItems,
-            submenuStack = submenuStack,
+        LiquidMenuContent(
+            header = header,
+            items = items,
+            menuOrder = menuOrder,
             dismissBehavior = dismissBehavior,
             interactive = expanded,
             onDismissRequest = { onExpandedChange(false) }
@@ -376,18 +368,6 @@ fun LiquidMenu(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val submenuStack = remember { mutableStateListOf<LiquidMenuItem>() }
-    val orderedItems = remember(items, menuOrder) {
-        when (menuOrder) {
-            LiquidMenuOrder.Priority -> items.sortedByDescending { if (it.selected) 1 else 0 }
-            LiquidMenuOrder.Fixed, LiquidMenuOrder.Automatic -> items
-        }
-    }
-
-    LaunchedEffect(expanded) {
-        if (!expanded && submenuStack.isNotEmpty()) submenuStack.clear()
-    }
-
     val elevatedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
         interactive = true,
@@ -420,17 +400,18 @@ fun LiquidMenu(
 
     if (expanded || motion.isMounted) {
         val menuShape = remember { RoundedRectangle(24.dp) }
-        val frostProgress = liquidSmoothstep(0.06f, 0.72f, motion.settled)
-        val shadowProgress = liquidSmoothstep(0.28f, 0.92f, motion.settled)
-        val animatedStyle = elevatedStyle.copy(
-            borderColor = elevatedStyle.borderColor.copy(alpha = elevatedStyle.borderColor.alpha * frostProgress),
-            optics = elevatedStyle.optics.copy(
-                blurRadius = elevatedStyle.optics.blurRadius * frostProgress,
-                refractionHeight = elevatedStyle.optics.refractionHeight * frostProgress,
-                refractionAmount = elevatedStyle.optics.refractionAmount * frostProgress,
-                highlightAlpha = elevatedStyle.optics.highlightAlpha * frostProgress,
-                shadowAlpha = elevatedStyle.optics.shadowAlpha * shadowProgress,
-                shadowRadius = elevatedStyle.optics.shadowRadius * shadowProgress
+        val resolvedStyle = elevatedStyle.resolveForSurface(accessibility)
+        val frostProgress = liquidSmoothstep(0f, 0.65f, motion.settled)
+        val shadowProgress = liquidSmoothstep(0.18f, 0.88f, motion.settled)
+        val animatedStyle = resolvedStyle.copy(
+            borderColor = resolvedStyle.borderColor.copy(alpha = resolvedStyle.borderColor.alpha * frostProgress),
+            optics = resolvedStyle.optics.copy(
+                blurRadius = resolvedStyle.optics.blurRadius * frostProgress,
+                refractionHeight = resolvedStyle.optics.refractionHeight * frostProgress,
+                refractionAmount = resolvedStyle.optics.refractionAmount * frostProgress,
+                highlightAlpha = resolvedStyle.optics.highlightAlpha * frostProgress,
+                shadowAlpha = resolvedStyle.optics.shadowAlpha * shadowProgress,
+                shadowRadius = resolvedStyle.optics.shadowRadius * shadowProgress
             )
         )
 
@@ -459,7 +440,7 @@ fun LiquidMenu(
         Layout(
             modifier = modifier,
             content = {
-                LiquidGlassSurface(
+                ResolvedLiquidGlassSurface(
                     modifier = Modifier.graphicsLayer {
                         clip = false
                         val frame = resolveStandaloneFrame(sizeHolder[0], sizeHolder[1])
@@ -469,7 +450,7 @@ fun LiquidMenu(
                     },
                     backdrop = backdrop,
                     shape = menuShape,
-                    style = animatedStyle,
+                    effectiveStyle = animatedStyle,
                     contentColor = scheme.onGlass,
                     accessibility = accessibility,
                     contentAlignment = Alignment.TopStart,
@@ -488,10 +469,10 @@ fun LiquidMenu(
                                         scaleY = frame.contentScale
                                     }
                             ) {
-                                LiquidMenuPanelContent(
-                                    rootHeader = header,
-                                    rootItems = orderedItems,
-                                    submenuStack = submenuStack,
+                                LiquidMenuContent(
+                                    header = header,
+                                    items = items,
+                                    menuOrder = menuOrder,
                                     dismissBehavior = dismissBehavior,
                                     interactive = expanded,
                                     onDismissRequest = onDismissRequest
@@ -524,16 +505,29 @@ fun LiquidMenu(
     }
 }
 
+/** The rows and submenu navigation of [LiquidMenu] for a custom popover or surface host.
+ * The host supplies the glass background; use zero content padding for the standard menu inset.
+ */
 @Composable
-private fun LiquidMenuPanelContent(
-    rootHeader: String?,
-    rootItems: List<LiquidMenuItem>,
-    submenuStack: MutableList<LiquidMenuItem>,
-    dismissBehavior: LiquidMenuActionDismissBehavior,
-    interactive: Boolean,
+fun LiquidMenuContent(
+    items: List<LiquidMenuItem>,
+    header: String? = null,
+    menuOrder: LiquidMenuOrder = LiquidMenuOrder.Automatic,
+    dismissBehavior: LiquidMenuActionDismissBehavior = LiquidMenuActionDismissBehavior.Automatic,
+    interactive: Boolean = true,
     flowProgress: Float = 1f,
     onDismissRequest: () -> Unit
 ) {
+    val submenuStack = remember { mutableStateListOf<LiquidMenuItem>() }
+    LaunchedEffect(interactive) {
+        if (!interactive) submenuStack.clear()
+    }
+    val orderedItems = remember(items, menuOrder) {
+        when (menuOrder) {
+            LiquidMenuOrder.Priority -> items.sortedByDescending { if (it.selected) 1 else 0 }
+            LiquidMenuOrder.Fixed, LiquidMenuOrder.Automatic -> items
+        }
+    }
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
@@ -542,8 +536,8 @@ private fun LiquidMenuPanelContent(
     val itemShape = RoundedCornerShape(20.dp) // Concentric: 26.dp outer - 6.dp uniform padding
 
     val currentSubmenu = submenuStack.lastOrNull()
-    val activeHeader = currentSubmenu?.title ?: rootHeader
-    val activeItems = currentSubmenu?.subItems ?: rootItems
+    val activeHeader = currentSubmenu?.title ?: header
+    val activeItems = currentSubmenu?.subItems ?: orderedItems
 
     AnimatedContent(
         targetState = currentSubmenu?.title to activeItems,

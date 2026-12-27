@@ -186,11 +186,7 @@ fun LiquidTabSearchOrb(
     val metaballSpacing = 16.dp
 
     val isSolidMode = surfaceStyle?.variant == LiquidGlassVariant.Solid
-    val glassStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
-        isDark = isDark,
-        interactive = true,
-        borderColor = if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.16f)
-    )
+    val glassStyle = surfaceStyle ?: defaultSearchGlassStyle(isDark)
     val metaballState = rememberLiquidMetaballGroupState(
         spacing = metaballSpacing,
         physics = LiquidMetaballDefaults.physics(bridgeStrength = 1.0f),

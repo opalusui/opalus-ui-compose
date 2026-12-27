@@ -17,6 +17,7 @@ import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,12 +28,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.graphicsLayer
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import io.github.opalusui.opalus.ui.liquid.foundation.frostedGlass
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp as lerpColor
@@ -177,8 +183,10 @@ internal fun sliderFractionToValue(
     fraction: Float,
     valueRange: ClosedFloatingPointRange<Float>
 ): Float {
-    val clamped = fraction.coerceIn(0f, 1f)
-    return valueRange.start + (valueRange.endInclusive - valueRange.start) * clamped
+    // Return the exact endpoints even when subtracting the range loses precision.
+    if (fraction <= 0f) return valueRange.start
+    if (fraction >= 1f) return valueRange.endInclusive
+    return lerp(valueRange.start, valueRange.endInclusive, fraction).coerceIn(valueRange)
 }
 
 internal fun snapSliderFraction(fraction: Float, steps: Int): Float {
@@ -254,8 +262,14 @@ fun LiquidSlider(
     var isSimulatingDrag by remember { mutableStateOf(false) }
     val dragJobHolder = remember { arrayOf<Job?>(null) }
 
-    val trackBackdrop = rememberLayerBackdrop()
-    val combinedBackdrop = rememberCombinedBackdrop(backdrop, trackBackdrop)
+    val quality = LocalLiquidRenderQuality.current
+    val needsTrack by remember(quality, accessibility.reduceTransparency) {
+        derivedStateOf {
+            !accessibility.reduceTransparency && (quality == LiquidRenderQuality.Ultra ||
+                (quality == LiquidRenderQuality.Frosted && pressAnim.value > 0.001f))
+        }
+    }
+    val trackBackdrop = if (needsTrack) rememberLayerBackdrop() else null
     val thumbShape = remember { Capsule() }
     val containerHeight = if (steps > 0) (dimensions.height + 10.dp) else dimensions.height
 
@@ -522,7 +536,7 @@ fun LiquidSlider(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .layerBackdrop(trackBackdrop)
+                        .then(if (trackBackdrop != null) Modifier.layerBackdrop(trackBackdrop) else Modifier)
                         .drawWithContent {
                             val p = pressAnim.value.coerceIn(0f, 1f)
                             val trackH = dimensions.trackHeight.toPx() * lerp(1f, dimensions.activeTrackScaleY, p)
@@ -583,18 +597,33 @@ fun LiquidSlider(
                     val hPx = lerp(idleH, idleH * dimensions.thumbActiveHeightScale, p).roundToInt().coerceAtLeast(1)
                     val placeable = measurable.measure(Constraints.fixed(wPx, hPx))
 
-                    val displayFrac = (if (isSimulatingDrag) simFraction else visualFractionAnim.value).coerceIn(0f, 1f)
-                    val centerX = idleW / 2f + displayFrac * trackUsableSpanPx + overhangAnim.value * totalWidthPx
-                    val xPx = (centerX - wPx / 2f).roundToInt()
-                    val yPx = (trackCenterYPx - hPx / 2f).roundToInt()
                     layout(boxConstraints.maxWidth, boxConstraints.maxHeight) {
+                        val displayFrac = (if (isSimulatingDrag) simFraction else visualFractionAnim.value).coerceIn(0f, 1f)
+                        val centerX = idleW / 2f + displayFrac * trackUsableSpanPx + overhangAnim.value * totalWidthPx
+                        val xPx = (centerX - wPx / 2f).roundToInt()
+                        val yPx = (trackCenterYPx - hPx / 2f).roundToInt()
                         placeable.place(xPx, yPx)
                     }
                 }
 
-                if (accessibility.reduceTransparency) {
+                val thumbMotion: GraphicsLayerScope.() -> Unit = {
+                    val p = pressAnim.value.coerceIn(0f, 1f)
+                    val vel = if (isSimulatingDrag) simVelocity else velocityAnim.value
+                    if (p > 0.001f) {
+                        val speed = (abs(vel) / 2.2f) * p
+                        val stretch = (speed * physics.velocityHorizontalFactor)
+                            .coerceIn(0f, physics.maxVelocityStretch)
+                        scaleX = 1f + stretch
+                        scaleY = (1f - stretch * physics.velocityVerticalFactor).coerceAtLeast(0.76f)
+                    } else {
+                        scaleX = 1f
+                        scaleY = 1f
+                    }
+                }
+                if (trackBackdrop == null) {
                     Box(
                         modifier = thumbModifier
+                            .then(if (accessibility.reduceTransparency) Modifier else Modifier.graphicsLayer(thumbMotion))
                             .background(colors.thumbColor, thumbShape)
                             .border(
                                 width = if (accessibility.increaseContrast) 1.dp else 0.5.dp,
@@ -602,14 +631,28 @@ fun LiquidSlider(
                                 shape = thumbShape
                             )
                     )
+                } else if (quality == LiquidRenderQuality.Frosted) {
+                    Box(
+                        thumbModifier.graphicsLayer(thumbMotion)
+                            .frostedGlass(
+                                rememberCombinedBackdrop(backdrop, trackBackdrop), thumbShape,
+                                colors.thumbColor.copy(alpha = 0.55f), colors.thumbBorderColor, blur = 8.dp,
+                                highContrast = accessibility.increaseContrast
+                            )
+                            .drawBehind {
+                                drawRoundRect(colors.thumbColor, cornerRadius = CornerRadius(size.height / 2f),
+                                    alpha = 1f - pressAnim.value.coerceIn(0f, 1f))
+                            }
+                    )
                 } else {
+                    val gloss = remember { ThumbGloss() }
                     val opticsOverride = LocalLiquidGlassOpticsOverride.current
                     val effectiveAdaptiveLuminance = opticsOverride?.adaptiveLuminance ?: optics.adaptiveLuminance
                     val effectiveChromatic = opticsOverride?.chromaticAberration ?: optics.chromaticAberration
                     Box(
                         modifier = thumbModifier
                             .drawBackdrop(
-                                backdrop = combinedBackdrop,
+                                backdrop = rememberCombinedBackdrop(backdrop, trackBackdrop),
                                 shape = { thumbShape },
                                 effects = {
                                     val p = pressAnim.value.coerceIn(0f, 1f)
@@ -648,32 +691,14 @@ fun LiquidSlider(
                                         alpha = 1f
                                     )
                                 },
-                                layerBlock = {
-                                    val p = pressAnim.value.coerceIn(0f, 1f)
-                                    val vel = if (isSimulatingDrag) simVelocity else velocityAnim.value
-                                    if (p > 0.001f) {
-                                        val speed = (abs(vel) / 2.2f) * p
-                                        val stretch = (speed * physics.velocityHorizontalFactor)
-                                            .coerceIn(0f, physics.maxVelocityStretch)
-                                        scaleX = 1f + stretch
-                                        scaleY = (1f - stretch * physics.velocityVerticalFactor).coerceAtLeast(0.76f)
-                                    } else {
-                                        scaleX = 1f
-                                        scaleY = 1f
-                                    }
-                                },
+                                layerBlock = thumbMotion,
                                 onDrawSurface = {
                                     val p = pressAnim.value.coerceIn(0f, 1f)
                                     drawRect(color = colors.thumbColor, alpha = (1f - p).coerceIn(0f, 1f))
                                     drawRect(color = colors.thumbActiveTint, alpha = p)
                                     if (p > 0.01f) {
                                         drawRect(
-                                            brush = Brush.verticalGradient(
-                                                0.0f to Color.White.copy(alpha = 0.18f * p),
-                                                0.22f to Color.Transparent,
-                                                startY = 0f,
-                                                endY = size.height
-                                            )
+                                            brush = gloss.sheen(p)
                                         )
                                     }
                                 }
@@ -691,13 +716,7 @@ fun LiquidSlider(
                                 }
                                 if (p > 0.001f) {
                                     drawRoundRect(
-                                        brush = Brush.linearGradient(
-                                            0.0f to Color.White.copy(alpha = 0.62f * p),
-                                            0.4f to Color.White.copy(alpha = 0.10f * p),
-                                            1.0f to Color.White.copy(alpha = 0.34f * p),
-                                            start = Offset.Zero,
-                                            end = Offset(size.width, size.height)
-                                        ),
+                                        brush = gloss.rim(p),
                                         cornerRadius = corner,
                                         style = Stroke(width = 0.75.dp.toPx())
                                     )

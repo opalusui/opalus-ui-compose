@@ -38,6 +38,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import io.github.opalusui.i18n.DocsLanguage
@@ -114,7 +116,7 @@ fun StoryPlaygroundShell(
     var accentB by remember { mutableFloatStateOf(255f) }
     var reduceTransparency by remember { mutableStateOf(false) }
     var increaseContrast by remember { mutableStateOf(false) }
-    var solidMode by remember { mutableStateOf(false) }
+    val solidMode = LocalLiquidRenderQuality.current == LiquidRenderQuality.Solid
     var customOpticsEnabled by remember { mutableStateOf(false) }
     var surfaceOpacity by remember { mutableFloatStateOf(0.24f) }
     var blurDp by remember { mutableFloatStateOf(8f) }
@@ -144,13 +146,13 @@ fun StoryPlaygroundShell(
         }
     }
 
-    val toolbarBackdrop = rememberLayerBackdrop()
+    val toolbarBackdrop = if (LocalLiquidRenderQuality.current.usesBackdrop) rememberLayerBackdrop() else null
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .layerBackdrop(toolbarBackdrop),
+                .then(if (toolbarBackdrop != null) Modifier.layerBackdrop(toolbarBackdrop) else Modifier),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
@@ -178,27 +180,6 @@ fun StoryPlaygroundShell(
                                 label = { Text(preset.localizedLabel(lang)) }
                             )
                         }
-                    }
-
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Text(
-                            l10n("Surface:", "材质:", "サーフェス:", "표면:"),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        FilterChip(
-                            selected = !solidMode,
-                            onClick = { solidMode = false },
-                            label = { Text(l10n("Glass", "玻璃", "ガラス", "글래스")) }
-                        )
-                        FilterChip(
-                            selected = solidMode,
-                            onClick = { solidMode = true },
-                            label = { Text(l10n("Solid (100%)", "不透明 (100%)", "不透明 (100%)", "불투명 (100%)")) }
-                        )
                     }
 
                     Row(
@@ -380,7 +361,7 @@ fun StoryPlaygroundShell(
                         )
                     }
                 ) { backdrop ->
-                    val fullBackdrop = rememberCombinedBackdrop(toolbarBackdrop, backdrop)
+                    val fullBackdrop = if (toolbarBackdrop != null) rememberCombinedBackdrop(toolbarBackdrop, backdrop) else backdrop
                     ProvideLiquidBackdrop(fullBackdrop) {
                         LiquidGlassPrewarm(backdrop = fullBackdrop)
                         Column(

@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -18,9 +20,13 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ScaleFactor
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import kotlin.math.abs
@@ -34,6 +40,14 @@ import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.Capsule
+
+// Layout and content clipping must agree at every frame, including fractional slot widths.
+internal fun Density.indicatorSize(dimensions: LiquidTabBarDimensions, slotWidth: Float, press: Float): IntSize {
+    val progress = press.coerceIn(0f, 1f)
+    val width = slotWidth * lerp(1f, dimensions.indicatorActiveWidthScale, progress)
+    val height = lerp(dimensions.indicatorIdleHeight.toPx(), dimensions.indicatorActiveHeight.toPx(), progress)
+    return IntSize(width.roundToInt().coerceAtLeast(1), height.roundToInt().coerceAtLeast(1))
+}
 
 /**
  * iOS HIG 规范：水滴选中指示器 (LiquidSelectionIndicator)
@@ -57,18 +71,6 @@ internal fun LiquidSelectionIndicator(
     metaballGlassBackdrop: Backdrop? = null,
     useSolid: Boolean = false
 ) {
-    val combinedBackdrop = if (metaballGlassBackdrop != null) {
-        rememberCombinedBackdrop(backdrop, metaballGlassBackdrop, dockBackdrop, activeButtonsBackdrop)
-    } else {
-        rememberCombinedBackdrop(backdrop, dockBackdrop, activeButtonsBackdrop)
-    }
-    val lensSupported = activeIndicatorShape.supportsLiquidLens()
-    val indicatorShapeTransition = rememberIndicatorShapeTransition(
-        inactiveShape = inactiveIndicatorShape,
-        activeShape = activeIndicatorShape
-    )
-    val borderPath = remember { Path() }
-
     val indicatorModifier = modifier
         .padding(horizontal = dimensions.horizontalPadding)
         .graphicsLayer {
@@ -81,22 +83,8 @@ internal fun LiquidSelectionIndicator(
             // phase (no recomposition) so Capsule / CurvedCapsule end-caps stay true circular
             // semicircles (r = height / 2) and the Backdrop lens SDF is never non-uniformly
             // stretched vertically into pinched elliptical corners.
-            val rawProgress = state.pressProgress
-            val visualProgress = rawProgress.coerceIn(0f, 1f)
-            val elasticProgress = rawProgress.coerceIn(-0.45f, 1f)
-
-            val idleHeightPx = dimensions.indicatorIdleHeight.toPx()
-            val activeHeightPx = dimensions.indicatorActiveHeight.toPx()
-            val currentHeightPx = lerp(
-                idleHeightPx,
-                activeHeightPx,
-                elasticProgress.coerceIn(0f, 1f)
-            ).roundToInt().coerceAtLeast(1)
-
             val baseWidthPx = constraints.maxWidth.toFloat() / tabsCount
-            val widthScale = lerp(1f, dimensions.indicatorActiveWidthScale, visualProgress)
-            val currentWidthPx = (baseWidthPx * widthScale).roundToInt().coerceAtLeast(1)
-
+            val (currentWidthPx, currentHeightPx) = indicatorSize(dimensions, baseWidthPx, state.pressProgress)
             val placeable = measurable.measure(
                 Constraints.fixed(currentWidthPx, currentHeightPx)
             )
@@ -108,37 +96,38 @@ internal fun LiquidSelectionIndicator(
         }
 
     if (useSolid) {
+        val quality = LocalLiquidRenderQuality.current
+        val solidQuality = quality == LiquidRenderQuality.Solid
+        val frostedQuality = quality == LiquidRenderQuality.Frosted
+        val isDarkPlatter = colors.platterColor.luminance() < 0.45f
+        val pillColor = if (frostedQuality && colors.indicatorIdleColor.alpha < 0.5f) {
+            colors.indicatorIdleColor.copy(
+                alpha = colors.indicatorIdleColor.alpha.coerceAtLeast(if (isDarkPlatter) 0.16f else 0.10f)
+            )
+        } else {
+            colors.indicatorIdleColor
+        }
+        val showShadow = !solidQuality && pillColor.alpha >= 0.7f
         Box(
             modifier = indicatorModifier
                 .graphicsLayer {
-                    val rawProgress = state.pressProgress
-                    val visualProgress = rawProgress.coerceIn(0f, 1f)
-                    val elasticProgress = rawProgress.coerceIn(-0.45f, 1f)
-                    val scale = lerp(1f, physics.indicatorActiveScale, visualProgress)
-                    var sX = scale
-                    var sY = scale
-                    if (elasticProgress < 0f) {
-                        val bottomBounce = elasticProgress * physics.dropletElasticity
-                        sX *= (1f - bottomBounce * 0.22f)
-                        sY *= (1f + bottomBounce * 0.28f).coerceAtLeast(0.65f)
-                    }
-                    if (visualProgress > 0.001f) {
-                        val speed = (abs(state.velocity) / 6f) * visualProgress
-                        val stretch = (speed * physics.velocityHorizontalFactor)
-                            .coerceIn(0f, physics.maxVelocityCoerce)
-                        sX *= (1f + stretch)
-                        sY *= (1f - stretch * physics.velocityVerticalFactor).coerceAtLeast(0.7f)
-                    }
-                    scaleX = sX
-                    scaleY = sY
+                    val stretch = state.simpleIndicatorScale(physics)
+                    scaleX = stretch.scaleX
+                    scaleY = stretch.scaleY
                 }
-                .shadow(
-                    elevation = 2.5.dp,
-                    shape = inactiveIndicatorShape,
-                    ambientColor = Color.Black.copy(alpha = 0.06f),
-                    spotColor = Color.Black.copy(alpha = 0.14f)
+                .then(
+                    if (showShadow) {
+                        Modifier.shadow(
+                            elevation = 2.5.dp,
+                            shape = inactiveIndicatorShape,
+                            ambientColor = Color.Black.copy(alpha = 0.06f),
+                            spotColor = Color.Black.copy(alpha = 0.14f)
+                        )
+                    } else {
+                        Modifier
+                    }
                 )
-                .background(colors.indicatorIdleColor, inactiveIndicatorShape)
+                .background(pillColor, inactiveIndicatorShape)
                 .then(
                     if (dimensions.indicatorBorderWidth > 0.dp && colors.indicatorBorderColor.alpha > 0f) {
                         Modifier.border(dimensions.indicatorBorderWidth, colors.indicatorBorderColor, inactiveIndicatorShape)
@@ -149,6 +138,18 @@ internal fun LiquidSelectionIndicator(
         )
         return
     }
+
+    val combinedBackdrop = if (metaballGlassBackdrop != null) {
+        rememberCombinedBackdrop(backdrop, metaballGlassBackdrop, dockBackdrop, activeButtonsBackdrop)
+    } else {
+        rememberCombinedBackdrop(backdrop, dockBackdrop, activeButtonsBackdrop)
+    }
+    val lensSupported = activeIndicatorShape.supportsLiquidLens()
+    val indicatorShapeTransition = rememberIndicatorShapeTransition(
+        inactiveShape = inactiveIndicatorShape,
+        activeShape = activeIndicatorShape
+    )
+    val borderPath = remember { Path() }
 
     Box(
         modifier = indicatorModifier
@@ -357,4 +358,18 @@ internal fun LiquidSelectionIndicator(
                 }
             }
     )
+}
+
+// The label mask must stretch and bounce about the same center as the visible droplet.
+internal fun LiquidTabBarState.simpleIndicatorScale(physics: LiquidTabBarPhysics): ScaleFactor {
+    val progress = pressProgress.coerceIn(-0.45f, 1f)
+    if (progress < 0f) {
+        val bounce = progress * physics.dropletElasticity
+        return ScaleFactor(1f - bounce * 0.22f, (1f + bounce * 0.28f).coerceAtLeast(0.65f))
+    }
+    val scale = lerp(1f, physics.indicatorActiveScale, progress)
+    val stretch = if (progress > 0.001f) {
+        (abs(velocity) / 6f * progress * physics.velocityHorizontalFactor).coerceIn(0f, physics.maxVelocityCoerce)
+    } else 0f
+    return ScaleFactor(scale * (1f + stretch), scale * (1f - stretch * physics.velocityVerticalFactor).coerceAtLeast(0.7f))
 }

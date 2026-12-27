@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.backdrops.emptyBackdrop
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import com.kyant.shapes.Capsule
 import io.github.opalusui.opalus.ui.liquid.CurvedCapsule
 import io.github.opalusui.i18n.l10n
@@ -82,7 +84,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
     var showPhysicsDialog by remember { mutableStateOf(false) }
     var showExportDialog by remember { mutableStateOf(false) }
 
-    val playgroundBackdrop = rememberLayerBackdrop()
+    val playgroundBackdrop = if (LocalLiquidRenderQuality.current.usesBackdrop) rememberLayerBackdrop() else null
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isMobile = maxWidth < 768.dp
@@ -267,7 +269,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .layerBackdrop(playgroundBackdrop)
+                            .then(if (playgroundBackdrop != null) Modifier.layerBackdrop(playgroundBackdrop) else Modifier)
                     ) {
                         // 1. Long Scrollable Reference Gallery
                         Column(
@@ -345,7 +347,7 @@ fun LiquidDemoPage(isDarkTheme: Boolean) {
                             items = tabs1,
                             selectedTabIndex = { selectedTab1 },
                             onTabSelected = { index, _ -> selectedTab1 = index },
-                            backdrop = playgroundBackdrop,
+                            backdrop = playgroundBackdrop ?: emptyBackdrop(),
                             colors = LiquidTabBarDefaults.colors(
                                 isDark = isDarkTheme,
                                 activeItemColor = MaterialTheme.colorScheme.primary,
