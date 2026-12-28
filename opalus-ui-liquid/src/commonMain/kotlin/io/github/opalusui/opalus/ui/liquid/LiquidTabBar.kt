@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.AbsoluteAlignment
@@ -39,6 +40,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.kyant.backdrop.Backdrop
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.shapes.Capsule
@@ -56,13 +59,15 @@ fun <T> LiquidTabBar(
     items: List<T>,
     selectedTabIndex: () -> Int,
     onTabSelected: (index: Int, item: T) -> Unit,
-    backdrop: Backdrop = emptyBackdrop(),
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     solidSurface: Boolean = false,
-    colors: LiquidTabBarColors = LiquidTabBarDefaults.colors(),
+    colors: LiquidTabBarColors = LiquidTabBarDefaults.colors(
+        isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent
+    ),
     dimensions: LiquidTabBarDimensions = LiquidTabBarDefaults.dimensions(),
-    optics: LiquidTabBarOptics = LiquidTabBarDefaults.optics(),
+    optics: LiquidTabBarOptics = LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark),
     physics: LiquidTabBarPhysics = LiquidTabBarDefaults.physics(),
     events: LiquidTabBarEvents = LiquidTabBarDefaults.events(),
     shapes: LiquidTabBarShapes = LiquidTabBarDefaults.shapes(),
@@ -123,6 +128,14 @@ fun <T> LiquidTabBar(
         val overhangCushionPx = with(density) { physics.overhangCushion.toPx() }
         val tabWidth = with(density) {
             (constraints.maxWidth.toFloat() - padHorizontalPx * 2f) / items.size
+        }
+
+        // Padding rounds each edge to whole pixels. Keep pointer math fractional,
+        // but remeasure only when the visible pixel dimensions change.
+        val contentWidth = (constraints.maxWidth - 2 * padHorizontalPx.roundToInt()).coerceAtLeast(0)
+        val slotWidth = contentWidth.toFloat() / items.size
+        val pixelSize = remember(state, density, dimensions, slotWidth) {
+            derivedStateOf { density.indicatorSize(dimensions, slotWidth, state.visualPressProgress) }
         }
 
         SideEffect {
@@ -240,6 +253,7 @@ fun <T> LiquidTabBar(
                     state = state,
                     tabWidth = tabWidth,
                     tabsCount = items.size,
+                    pixelSize = pixelSize,
                     isLtr = isLtr,
                     inactiveIndicatorShape = inactiveIndicatorShape,
                     activeIndicatorShape = activeIndicatorShape,
@@ -265,7 +279,7 @@ fun <T> LiquidTabBar(
                             .padding(horizontal = dimensions.horizontalPadding)
                             .drawWithContent {
                                 val slot = size.width / items.size
-                                val (w, h) = indicatorSize(dimensions, slot, state.pressProgress)
+                                val (w, h) = pixelSize.value
                                 val position = if (isLtr) state.animatedValue else items.lastIndex - state.animatedValue
                                 val offset = ((slot.roundToInt() - w) / 2f).roundToInt()
                                 val centerX = position * tabWidth + offset + w / 2f
@@ -314,11 +328,13 @@ fun LiquidTabBar(
     items: List<LiquidTabBarItem>,
     selectedTabIndex: () -> Int,
     onTabSelected: (index: Int) -> Unit,
-    backdrop: Backdrop = emptyBackdrop(),
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
     modifier: Modifier = Modifier,
-    colors: LiquidTabBarColors = LiquidTabBarDefaults.colors(),
+    colors: LiquidTabBarColors = LiquidTabBarDefaults.colors(
+        isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent
+    ),
     dimensions: LiquidTabBarDimensions = LiquidTabBarDefaults.dimensions(),
-    optics: LiquidTabBarOptics = LiquidTabBarDefaults.optics(),
+    optics: LiquidTabBarOptics = LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark),
     physics: LiquidTabBarPhysics = LiquidTabBarDefaults.physics(),
     events: LiquidTabBarEvents = LiquidTabBarDefaults.events(),
     state: LiquidTabBarState = rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events),

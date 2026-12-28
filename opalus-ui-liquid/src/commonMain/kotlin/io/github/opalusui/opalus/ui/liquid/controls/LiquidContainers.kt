@@ -61,6 +61,7 @@ data class LiquidListRow(
     val enabled: Boolean = true,
     val leading: (@Composable () -> Unit)? = null,
     val trailing: (@Composable () -> Unit)? = null,
+    val selected: Boolean = false,
     val onClick: (() -> Unit)? = null
 )
 
@@ -75,7 +76,8 @@ fun LiquidList(
     modifier: Modifier = Modifier,
     header: String? = null,
     footer: String? = null,
-    surfaceStyle: LiquidGlassStyle = LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark),
+    surfaceStyle: LiquidGlassStyle = if (LocalLiquidInSheet.current) LiquidGlassDefaults.identity()
+        else LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark),
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     shape: Shape = RoundedRectangle(22.dp),
     dividerHorizontalPadding: Dp = 18.dp,
@@ -187,8 +189,8 @@ fun LiquidList(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = row.title,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Medium,
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Normal,
                                     color = titleColor
                                 )
                                 if (row.subtitle != null) {
@@ -215,6 +217,10 @@ fun LiquidList(
                             }
                         }
 
+                        if (row.selected) {
+                            Text("✓", fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                                color = if (row.enabled) scheme.accent else titleColor)
+                        }
                         if (row.showChevron) {
                             Text(
                                 text = "›",

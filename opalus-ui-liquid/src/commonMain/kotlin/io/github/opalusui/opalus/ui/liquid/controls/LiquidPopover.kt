@@ -5,6 +5,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -61,7 +62,6 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorSchemeDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
@@ -96,25 +96,21 @@ private fun Modifier.popoverTriggerHandoff(progress: () -> Float) = graphicsLaye
     scaleY = scaleX
 }
 
-@Composable
-private fun animatedPopoverStyle(
-    surfaceStyle: LiquidGlassStyle?, triggerSurfaceColor: Color, progress: Float
-): LiquidGlassStyle {
-    val isDark = LiquidTheme.isDark
-    val accessibility = LocalLiquidAccessibility.current
-    val target = surfaceStyle ?: LiquidGlassDefaults.regular(
+internal fun liquidPopupStyle(isDark: Boolean, tint: Color = Color.Unspecified): LiquidGlassStyle =
+    LiquidGlassDefaults.regular(
         isDark = isDark,
+        tint = tint,
         interactive = true,
         surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
         borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
         optics = LiquidGlassOptics(
             blurRadius = 22.dp,
-            refractionHeight = 20.dp,
-            refractionAmount = 22.dp,
+            refractionHeight = 6.dp,
+            refractionAmount = 5.dp,
             depthEffect = true,
             chromaticAberration = true,
             adaptiveLuminance = true,
-            highlightAlpha = if (!isDark) 0.56f else 0.44f,
+            highlightAlpha = if (!isDark) 0.36f else 0.30f,
             shadowRadius = 26.dp,
             shadowOffsetY = 8.dp,
             shadowAlpha = if (!isDark) 0.18f else 0.32f,
@@ -123,10 +119,17 @@ private fun animatedPopoverStyle(
             borderWidth = 0.5.dp
         )
     )
+
+@Composable
+private fun animatedPopoverStyle(
+    surfaceStyle: LiquidGlassStyle?, triggerSurfaceColor: Color, progress: Float
+): LiquidGlassStyle {
+    val isDark = LiquidTheme.isDark
+    val accessibility = LocalLiquidAccessibility.current
+    val target = surfaceStyle ?: liquidPopupStyle(isDark)
     // Resolve target material (including quality tier and optics override) BEFORE
     // interpolating so every mode ramps blur, refraction, border, and shadow smoothly
     // from the trigger without snapping or flashing white.
-    val quality = LiquidTheme.renderQuality
     val resolvedStyle = target.resolveForSurface(accessibility)
     val frostProgress = liquidSmoothstep(0f, 0.65f, progress)
     val colorMorph = liquidSmoothstep(0.04f, 0.62f, progress)
@@ -205,6 +208,25 @@ private class PopoverCardSizeHolder(
 private class PopoverAnchorHolder(
     var rect: Rect = Rect.Zero
 )
+
+/** Menu content owns its row insets; plain popovers keep their normal content padding. */
+@Composable
+fun LiquidPopover(
+    expanded: Boolean,
+    onDismissRequest: () -> Unit,
+    items: List<LiquidMenuItem>,
+    modifier: Modifier = Modifier,
+    trigger: @Composable () -> Unit
+) {
+    LiquidPopover(
+        expanded = expanded, onDismissRequest = onDismissRequest, modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        minWidth = 224.dp, maxWidth = 224.dp, cornerRadius = 24.dp,
+        contentPadding = PaddingValues(0.dp), trigger = trigger
+    ) {
+        LiquidMenuContent(items = items, interactive = expanded, onDismissRequest = onDismissRequest)
+    }
+}
 
 /**
  * iOS 26/27 Liquid Glass popover aligned with SwiftUI `.popover(isPresented:attachmentAnchor:arrowEdge:content:)`
@@ -636,19 +658,16 @@ fun LiquidContextMenu(
         label = "LiquidContextMenuLift"
     )
 
-    val listRows = remember(actions) {
-        actions.map { action ->
-            LiquidListRow(
+    val items = remember(actions, header) {
+        actions.mapIndexed { index, action ->
+            LiquidMenuItem(
                 title = action.title,
                 subtitle = action.subtitle,
                 destructive = action.role == LiquidButtonRole.Destructive,
                 enabled = action.enabled,
-                leading = action.leadingIcon,
-                trailing = action.trailingIcon,
-                onClick = {
-                    expanded = false
-                    action.onClick()
-                }
+                leadingIcon = action.leadingIcon,
+                sectionHeader = if (index == 0) header else null,
+                onClick = action.onClick
             )
         }
     }
@@ -656,17 +675,18 @@ fun LiquidContextMenu(
     LiquidPopover(
         expanded = expanded,
         onDismissRequest = { expanded = false },
-        modifier = modifier,
         edge = LiquidPopoverEdge.Bottom,
         morphFromTrigger = false,
         popupOffset = popupOffset,
         minWidth = menuWidth,
-        maxWidth = menuWidth + 40.dp,
+        maxWidth = menuWidth,
         cornerRadius = 24.dp,
+        contentPadding = PaddingValues(0.dp),
         backdrop = backdrop,
         surfaceStyle = surfaceStyle,
         trigger = {
             Box(
+                contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .liquidSmoothScale(
                         scaleX = { 1f + 0.035f * liftProgress },
@@ -693,16 +713,17 @@ fun LiquidContextMenu(
                             }
                         }
                     }
+                    .sizeIn(minWidth = 44.dp, minHeight = 44.dp)
             ) {
                 content()
             }
         }
     ) {
-        LiquidList(
-            rows = listRows,
-            header = header,
-            surfaceStyle = LiquidGlassDefaults.identity(),
-            shape = RoundedRectangle(14.dp)
+        LiquidMenuRows(
+            items = items,
+            interactive = expanded,
+            onDismissRequest = { expanded = false },
+            trailingIcon = { index -> actions.getOrNull(index)?.trailingIcon?.invoke() }
         )
     }
 }
@@ -926,7 +947,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
     maxWidth: Dp = 320.dp,
     cornerRadius: Dp = 26.dp,
     contentPadding: PaddingValues = PaddingValues(14.dp),
-    isDark: Boolean = true,
+    isDark: Boolean? = null,
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
@@ -1000,8 +1021,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
         }
 
         LiquidTheme(
-            isDark = isDark,
-            colorScheme = colorScheme ?: if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+            colorScheme = colorScheme ?: overlayColorScheme(isDark),
             accessibility = accessibility,
             backdrop = backdrop
         ) {

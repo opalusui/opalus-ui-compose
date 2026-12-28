@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
@@ -64,6 +65,7 @@ internal fun LiquidSelectionIndicator(
     state: LiquidTabBarState,
     tabWidth: Float,
     tabsCount: Int,
+    pixelSize: State<IntSize>,
     isLtr: Boolean,
     inactiveIndicatorShape: Shape,
     activeIndicatorShape: Shape,
@@ -84,7 +86,7 @@ internal fun LiquidSelectionIndicator(
             // semicircles (r = height / 2) and the Backdrop lens SDF is never non-uniformly
             // stretched vertically into pinched elliptical corners.
             val baseWidthPx = constraints.maxWidth.toFloat() / tabsCount
-            val (currentWidthPx, currentHeightPx) = indicatorSize(dimensions, baseWidthPx, state.pressProgress)
+            val (currentWidthPx, currentHeightPx) = pixelSize.value
             val placeable = measurable.measure(
                 Constraints.fixed(currentWidthPx, currentHeightPx)
             )
@@ -150,7 +152,7 @@ internal fun LiquidSelectionIndicator(
         rememberCombinedBackdrop(backdrop, dockBackdrop, activeButtonsBackdrop)
     }
     val lensSupported = activeIndicatorShape.supportsLiquidLens()
-    val indicatorShapeTransition = rememberIndicatorShapeTransition(
+    val indicatorShapeTransition = if (inactiveIndicatorShape == activeIndicatorShape) null else rememberIndicatorShapeTransition(
         inactiveShape = inactiveIndicatorShape,
         activeShape = activeIndicatorShape
     )
@@ -161,10 +163,10 @@ internal fun LiquidSelectionIndicator(
             .drawBackdrop(
                 backdrop = combinedBackdrop,
                 shape = {
-                    indicatorShapeTransition.shape(state.shapeProgress)
+                    indicatorShapeTransition?.shape(state.shapeProgress) ?: inactiveIndicatorShape
                 },
                 effects = {
-                    val visualProgress = state.pressProgress.coerceIn(0f, 1f)
+                    val visualProgress = state.visualPressProgress
                     if (optics.adaptiveLuminance) {
                         vibrancy()
                     }
@@ -186,14 +188,14 @@ internal fun LiquidSelectionIndicator(
                     }
                 },
                 highlight = {
-                    val visualProgress = state.pressProgress.coerceIn(0f, 1f)
+                    val visualProgress = state.visualPressProgress
                     val baseHighlight = if (optics.adaptiveLuminance) Highlight.Ambient else Highlight.Default
                     baseHighlight.copy(
                         alpha = (optics.indicatorHighlightAlpha * visualProgress).coerceAtLeast(0.004f)
                     )
                 },
                 shadow = {
-                    val visualProgress = state.pressProgress.coerceIn(0f, 1f)
+                    val visualProgress = state.visualPressProgress
                     Shadow(
                         radius = optics.indicatorShadowRadius,
                         offset = DpOffset(0.dp, optics.indicatorShadowOffsetY * visualProgress),
@@ -201,7 +203,7 @@ internal fun LiquidSelectionIndicator(
                     )
                 },
                 innerShadow = {
-                    val visualProgress = state.pressProgress.coerceIn(0f, 1f)
+                    val visualProgress = state.visualPressProgress
                     // Keep constant blur radius so the blur ImageFilter is compiled
                     // and cached on the GraphicsLayer once at startup. Only modulate
                     // alpha dynamically, with a 0.004f floor to ensure Direct3D compiles
@@ -239,7 +241,7 @@ internal fun LiquidSelectionIndicator(
                     scaleY = sY
                 },
                 onDrawSurface = {
-                    val visualProgress = state.pressProgress.coerceIn(0f, 1f)
+                    val visualProgress = state.visualPressProgress
                     // 1. 静止态：比 bar 小且贴合圆角的柔和微暗选中槽位底色
                     drawRect(
                         color = colors.indicatorIdleColor,
@@ -263,8 +265,8 @@ internal fun LiquidSelectionIndicator(
                         width = (size.width - strokeWidth).coerceAtLeast(0f),
                         height = (size.height - strokeWidth).coerceAtLeast(0f)
                     )
-                    val alpha = state.pressProgress.coerceIn(0f, 1f)
-                    val currentShape = indicatorShapeTransition.shape(state.shapeProgress)
+                    val alpha = state.visualPressProgress
+                    val currentShape = indicatorShapeTransition?.shape(state.shapeProgress) ?: inactiveIndicatorShape
                     borderPath.reset()
                     if (currentShape is InterpolatedIndicatorShape) {
                         currentShape.populatePath(

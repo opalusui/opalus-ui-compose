@@ -75,8 +75,6 @@ import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothstep
 import io.github.opalusui.opalus.ui.liquid.foundation.rememberLiquidPopupMotion
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.ResolvedLiquidGlassSurface
@@ -259,28 +257,7 @@ fun LiquidMenu(
         LiquidMenuAnchor.TopCenter, LiquidMenuAnchor.BottomCenter -> Alignment.CenterHorizontally
         LiquidMenuAnchor.TopEnd, LiquidMenuAnchor.BottomEnd, LiquidMenuAnchor.CenterEnd -> Alignment.End
     }
-    val elevatedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
-        isDark = isDark,
-        tint = if (tint != Color.Unspecified) tint.copy(alpha = 0.04f) else Color.Unspecified,
-        interactive = true,
-        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
-        borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
-        optics = LiquidGlassOptics(
-            blurRadius = 22.dp,
-            refractionHeight = 20.dp,
-            refractionAmount = 22.dp,
-            depthEffect = true,
-            chromaticAberration = true,
-            adaptiveLuminance = true,
-            highlightAlpha = if (!isDark) 0.56f else 0.44f,
-            shadowRadius = 26.dp,
-            shadowOffsetY = 8.dp,
-            shadowAlpha = if (!isDark) 0.18f else 0.32f,
-            innerShadowRadius = 0.dp,
-            innerShadowAlpha = 0f,
-            borderWidth = 0.5.dp
-        )
-    )
+    val elevatedStyle = surfaceStyle ?: liquidPopupStyle(isDark, if (tint != Color.Unspecified) tint.copy(alpha = 0.04f) else Color.Unspecified)
 
     LiquidPopover(
         expanded = expanded,
@@ -368,27 +345,7 @@ fun LiquidMenu(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val elevatedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
-        isDark = isDark,
-        interactive = true,
-        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.62f) else Color.White.copy(alpha = 0.22f),
-        borderColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.28f),
-        optics = LiquidGlassOptics(
-            blurRadius = 22.dp,
-            refractionHeight = 24.dp,
-            refractionAmount = 28.dp,
-            depthEffect = true,
-            chromaticAberration = true,
-            adaptiveLuminance = true,
-            highlightAlpha = if (!isDark) 0.56f else 0.44f,
-            shadowRadius = 26.dp,
-            shadowOffsetY = 10.dp,
-            shadowAlpha = if (!isDark) 0.18f else 0.32f,
-            innerShadowRadius = 0.dp,
-            innerShadowAlpha = 0f,
-            borderWidth = 0.5.dp
-        )
-    )
+    val elevatedStyle = surfaceStyle ?: liquidPopupStyle(isDark)
 
     // Multi-spring liquid capsule-to-card choreography modeled after mochi-compose & iOS 26/27
     val density = LocalDensity.current
@@ -518,6 +475,20 @@ fun LiquidMenuContent(
     flowProgress: Float = 1f,
     onDismissRequest: () -> Unit
 ) {
+    LiquidMenuRows(items, header, menuOrder, dismissBehavior, interactive, flowProgress, onDismissRequest)
+}
+
+@Composable
+internal fun LiquidMenuRows(
+    items: List<LiquidMenuItem>,
+    header: String? = null,
+    menuOrder: LiquidMenuOrder = LiquidMenuOrder.Automatic,
+    dismissBehavior: LiquidMenuActionDismissBehavior = LiquidMenuActionDismissBehavior.Automatic,
+    interactive: Boolean = true,
+    flowProgress: Float = 1f,
+    onDismissRequest: () -> Unit,
+    trailingIcon: (@Composable (Int) -> Unit)? = null
+) {
     val submenuStack = remember { mutableStateListOf<LiquidMenuItem>() }
     LaunchedEffect(interactive) {
         if (!interactive) submenuStack.clear()
@@ -533,7 +504,7 @@ fun LiquidMenuContent(
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.14f)
     val accentActionColor = if (isDark) scheme.onGlass.copy(alpha = 0.92f) else scheme.accent
-    val itemShape = RoundedCornerShape(20.dp) // Concentric: 26.dp outer - 6.dp uniform padding
+    val itemShape = RoundedCornerShape(18.dp) // 24.dp menu radius minus the 6.dp inset
 
     val currentSubmenu = submenuStack.lastOrNull()
     val activeHeader = currentSubmenu?.title ?: header
@@ -725,7 +696,7 @@ fun LiquidMenuContent(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = item.title,
-                            fontSize = 14.sp,
+                            fontSize = 16.sp,
                             fontWeight = if (item.selected) FontWeight.SemiBold else FontWeight.Medium,
                             color = itemColor
                         )
@@ -738,6 +709,7 @@ fun LiquidMenuContent(
                         }
                     }
 
+                    trailingIcon?.invoke(index)
                     if (item.trailingLabel != null) {
                         Text(
                             text = item.trailingLabel,

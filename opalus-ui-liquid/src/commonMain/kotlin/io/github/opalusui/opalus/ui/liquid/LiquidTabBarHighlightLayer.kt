@@ -50,7 +50,7 @@ internal fun <T> LiquidTabBarHighlightLayer(
                     .fillMaxHeight()
                     .liquidSmoothScale(
                         scaleX = {
-                            lerp(1f, physics.activeItemScale, state.pressProgress.coerceIn(0f, 1f))
+                            lerp(1f, physics.activeItemScale, state.visualPressProgress)
                         },
                         alwaysRaster = true
                     ),

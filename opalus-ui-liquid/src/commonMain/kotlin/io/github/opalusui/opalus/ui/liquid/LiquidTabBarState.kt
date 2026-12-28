@@ -86,6 +86,10 @@ class LiquidTabBarState(
     val pressProgress: Float
         get() = dampedAnimation.pressProgress
 
+    // The spring overshoots both ends. Only the elastic transform needs frames
+    // outside 0..1; the lens, shadows, masks and label scale are already saturated.
+    internal val visualPressProgress by derivedStateOf { pressProgress.coerceIn(0f, 1f) }
+
     val shapeProgress: Float
         get() = dampedAnimation.shapeProgress
 

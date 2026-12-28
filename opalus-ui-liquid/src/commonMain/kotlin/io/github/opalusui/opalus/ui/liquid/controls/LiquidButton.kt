@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
@@ -435,6 +436,21 @@ internal fun Modifier.liquidPressTransform(
     compositingStrategy: CompositingStrategy = CompositingStrategy.Auto
 ): Modifier = this.graphicsLayer {
     this.compositingStrategy = compositingStrategy
+    withLiquidPressTransform(pressState, physics, density) { sx, sy, tx, ty ->
+        scaleX = sx
+        scaleY = sy
+        translationX = tx
+        translationY = ty
+    }
+}
+
+// Share the exact scale and pull between glass layers and vector foregrounds.
+internal inline fun withLiquidPressTransform(
+    pressState: LiquidPressState,
+    physics: LiquidButtonPhysics,
+    density: Float,
+    apply: (Float, Float, Float, Float) -> Unit
+) {
     val p = pressState.pressAnim.value.coerceIn(-0.15f, 1.35f)
     val h = pressState.hoverAnim.value.coerceIn(0f, 1f)
     val effectiveDeformation = if (physics.dragDeformationEnabled) physics.deformationFactor.coerceAtLeast(0f) else 0f
@@ -448,11 +464,10 @@ internal fun Modifier.liquidPressTransform(
     val stretchAmount = physics.maxStretchRatio * effectiveDeformation
     val stretchX = (absX * stretchAmount) - (absY * stretchAmount * 0.45f)
     val stretchY = (absY * stretchAmount) - (absX * stretchAmount * 0.45f)
-    scaleX = (baseScale * (1f + stretchX)).coerceAtLeast(0.85f)
-    scaleY = (baseScale * (1f + stretchY)).coerceAtLeast(0.85f)
+    val sx = (baseScale * (1f + stretchX)).coerceAtLeast(0.85f)
+    val sy = (baseScale * (1f + stretchY)).coerceAtLeast(0.85f)
     val maxPullPx = physics.maxPullOffsetDp * effectiveDeformation * density * (if (pressState.isMetaballManaged) 0.85f else 1f)
-    translationX = px * maxPullPx
-    translationY = py * maxPullPx
+    apply(sx, sy, px * maxPullPx, py * maxPullPx)
 }
 
 internal fun Modifier.liquidSmoothPressTransform(
@@ -693,6 +708,31 @@ internal fun Modifier.liquidPressSheenOverlay(
     }
 }
 
+internal fun DrawScope.drawLiquidPressFill(isDark: Boolean, p: Float, touchPos: Offset) {
+    val baseFill = if (isDark) {
+        Color.White.copy(alpha = 0.16f * p)
+    } else {
+        Color.Black.copy(alpha = 0.08f * p)
+    }
+    drawRect(color = baseFill)
+    val center = if (touchPos == Offset.Unspecified) {
+        Offset(size.width / 2f, size.height / 2f)
+    } else {
+        Offset(
+            x = touchPos.x.coerceIn(0f, size.width),
+            y = touchPos.y.coerceIn(0f, size.height)
+        )
+    }
+    drawRect(
+        brush = Brush.radialGradient(
+            0.0f to Color.White.copy(alpha = (if (isDark) 0.16f else 0.24f) * p),
+            1.0f to Color.Transparent,
+            center = center,
+            radius = size.maxDimension.coerceAtLeast(1f) * 0.85f
+        )
+    )
+}
+
 /**
  * Authentic iOS 26 inset-pill press feedback for segment items inside unified glass capsules
  * (e.g. [LiquidControlGroup] items and [LiquidStepper] halves). Draws a soft inset highlight
@@ -748,30 +788,7 @@ internal fun Modifier.liquidInteractivePress(
                 val highlightPath = Path().apply {
                     addOutline(shape.createOutline(size, layoutDirection, this@drawWithContent))
                 }
-                val baseFill = if (isDark) {
-                    Color.White.copy(alpha = 0.16f * p)
-                } else {
-                    Color.Black.copy(alpha = 0.08f * p)
-                }
-                clipPath(highlightPath) {
-                    drawRect(color = baseFill)
-                    val center = if (touchPos == Offset.Unspecified) {
-                        Offset(size.width / 2f, size.height / 2f)
-                    } else {
-                        Offset(
-                            x = touchPos.x.coerceIn(0f, size.width),
-                            y = touchPos.y.coerceIn(0f, size.height)
-                        )
-                    }
-                    drawRect(
-                        brush = Brush.radialGradient(
-                            0.0f to Color.White.copy(alpha = (if (isDark) 0.16f else 0.24f) * p),
-                            1.0f to Color.Transparent,
-                            center = center,
-                            radius = size.maxDimension.coerceAtLeast(1f) * 0.85f
-                        )
-                    )
-                }
+                clipPath(highlightPath) { drawLiquidPressFill(isDark, p, touchPos) }
             }
             drawContent()
         }

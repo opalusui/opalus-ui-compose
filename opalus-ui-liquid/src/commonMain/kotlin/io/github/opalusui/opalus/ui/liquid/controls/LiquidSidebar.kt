@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -113,7 +116,7 @@ fun LiquidSidebar(
                     if (lastSection != null) Spacer(Modifier.height(6.dp))
                     Text(
                         text = item.section.uppercase(),
-                        fontSize = 11.sp,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = scheme.onGlassSecondary.copy(alpha = 0.72f),
                         letterSpacing = 0.6.sp,
@@ -151,20 +154,20 @@ fun LiquidSidebar(
                             sensoryFeedback(LiquidSensoryFeedback.Selection)
                             onSelect(item)
                         }
-                        .padding(horizontal = 12.dp, vertical = 9.dp),
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     CompositionLocalProvider(LocalContentColor provides fgColor) {
                         if (item.icon != null) {
-                            Box(modifier = Modifier.size(18.dp), contentAlignment = Alignment.Center) {
-                                item.icon.invoke()
+                            Box(modifier = Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+                                ProvideTextStyle(TextStyle(fontSize = 17.sp, lineHeight = 20.sp), item.icon)
                             }
                         }
                         Text(
                             text = item.title,
-                            fontSize = 14.sp,
-                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                            fontSize = 16.sp,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                             color = fgColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -201,48 +204,57 @@ fun LiquidNavigationSplitView(
     sidebarHeader: (@Composable ColumnScope.() -> Unit)? = null,
     sidebarFooter: (@Composable ColumnScope.() -> Unit)? = null,
     sidebarWidth: Dp = 216.dp,
-    initialSidebarVisible: Boolean = true,
+    initialSidebarVisible: Boolean? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null,
     detail: @Composable (toggleSidebar: () -> Unit, isSidebarVisible: Boolean) -> Unit
 ) {
-    var sidebarVisible by remember { mutableStateOf(initialSidebarVisible) }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val compact = maxWidth < 460.dp
+        val availableWidth = (maxWidth - 52.dp).coerceAtLeast(0.dp)
+        var sidebarVisible by remember(compact) { mutableStateOf(initialSidebarVisible ?: !compact) }
 
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.Top
-    ) {
-        AnimatedVisibility(
-            visible = sidebarVisible,
-            enter = expandHorizontally(spring(dampingRatio = 0.86f, stiffness = 360f)) + fadeIn(),
-            exit = shrinkHorizontally(spring(dampingRatio = 0.92f, stiffness = 420f)) + fadeOut()
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top
         ) {
-            LiquidSidebar(
-                items = sidebarItems,
-                selectedId = selectedId,
-                onSelect = onSelect,
-                header = sidebarHeader,
-                footer = sidebarFooter,
-                width = sidebarWidth,
-                backdrop = backdrop,
-                surfaceStyle = surfaceStyle
-            )
-        }
-
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            LiquidIconButton(
-                onClick = { sidebarVisible = !sidebarVisible },
-                style = LiquidButtonStyle.Glass,
-                size = 36.dp,
-                backdrop = backdrop
+            AnimatedVisibility(
+                visible = sidebarVisible,
+                enter = expandHorizontally(spring(dampingRatio = 0.86f, stiffness = 360f)) + fadeIn(),
+                exit = shrinkHorizontally(spring(dampingRatio = 0.92f, stiffness = 420f)) + fadeOut()
             ) {
-                LiquidGlyphSidebar(size = 18.dp)
+                LiquidSidebar(
+                    items = sidebarItems,
+                    selectedId = selectedId,
+                    onSelect = { item ->
+                        onSelect(item)
+                        if (compact) sidebarVisible = false
+                    },
+                    header = sidebarHeader,
+                    footer = sidebarFooter,
+                    width = sidebarWidth.coerceAtMost(availableWidth),
+                    backdrop = backdrop,
+                    surfaceStyle = surfaceStyle
+                )
             }
-            detail({ sidebarVisible = !sidebarVisible }, sidebarVisible)
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                LiquidIconButton(
+                    onClick = { sidebarVisible = !sidebarVisible },
+                    style = LiquidButtonStyle.Glass,
+                    size = 36.dp,
+                    backdrop = backdrop
+                ) {
+                    LiquidGlyphSidebar(size = 18.dp)
+                }
+                if (!compact || !sidebarVisible) {
+                    detail({ sidebarVisible = !sidebarVisible }, sidebarVisible)
+                }
+            }
         }
     }
 }

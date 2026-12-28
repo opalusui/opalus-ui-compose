@@ -2,12 +2,10 @@ package io.github.opalusui.opalus.ui.liquid
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.MutatorMutex
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -21,7 +19,6 @@ import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -48,43 +45,32 @@ class DampedDragAnimation(
     var valueRange: ClosedRange<Float> by mutableStateOf(initialValueRange)
     var physics: LiquidTabBarPhysics by mutableStateOf(initialPhysics)
 
-    private val dragAnimationSpec
-        get() = spring(physics.dragDampingRatio, physics.dragStiffness, visibilityThreshold)
-    private val dockingAnimationSpec
-        get() = spring(physics.dockingDampingRatio, physics.dockingStiffness, visibilityThreshold)
-    private val velocityAnimationSpec: SpringSpec<Float>
-        get() = spring(physics.dragDampingRatio, physics.dragStiffness * 1.5f, visibilityThreshold * 10f)
-    private val growProgressAnimationSpec: SpringSpec<Float>
-        get() = spring(physics.growDampingRatio, physics.growStiffness, 0.001f)
-    private val shrinkProgressAnimationSpec: SpringSpec<Float>
+    // Reuse immutable specs, but keep independent animation values and velocities for interruptions.
+    private class Specs(val config: LiquidTabBarPhysics, threshold: Float) {
+        val velocity = spring(config.dragDampingRatio, config.dragStiffness * 1.5f, threshold * 10f)
+        val grow = spring(config.growDampingRatio, config.growStiffness, 0.001f)
+        private val elasticity = config.dropletElasticity.coerceIn(0f, 1f)
+        val shrink = spring(
+            (config.shrinkDampingRatio * (1.15f - 0.50f * elasticity)).coerceIn(0.35f, 1f),
+            (config.shrinkStiffness * (1.50f - 0.70f * elasticity)).coerceIn(100f, 850f),
+            0.001f
+        )
+        val scaleGrow: AnimationSpec<Float> = config.platterActivationDurationMillis?.let {
+            tween(it.coerceAtLeast(1), easing = FastOutSlowInEasing)
+        } ?: spring(config.growDampingRatio, config.growStiffness * 0.9f, 0.001f)
+        val scaleShrink = spring(config.shrinkDampingRatio, config.shrinkStiffness, 0.001f)
+        val peak = spring<Float>(1f, config.dockingStiffness.coerceAtLeast(360f))
+        val dock = spring<Float>(config.dockingDampingRatio, config.dockingStiffness)
+        val shapeShrink = tween<Float>(240, easing = FastOutSlowInEasing)
+    }
+
+    private var cachedSpecs = Specs(initialPhysics, visibilityThreshold)
+    private val specs: Specs
         get() {
-            val elasticity = physics.dropletElasticity.coerceIn(0f, 1f)
-            val damping = physics.shrinkDampingRatio * (1.15f - 0.50f * elasticity)
-            val stiffness = physics.shrinkStiffness * (1.50f - 0.70f * elasticity)
-            return spring(
-                dampingRatio = damping.coerceIn(0.35f, 1.0f),
-                stiffness = stiffness.coerceIn(100f, 850f),
-                visibilityThreshold = 0.001f
-            )
+            val current = physics
+            if (cachedSpecs.config !== current) cachedSpecs = Specs(current, visibilityThreshold)
+            return cachedSpecs
         }
-    private val scaleXGrowSpec: AnimationSpec<Float>
-        get() = physics.platterActivationDurationMillis?.let { durationMillis ->
-            tween(
-                durationMillis = durationMillis.coerceAtLeast(1),
-                easing = FastOutSlowInEasing
-            )
-        } ?: spring(physics.growDampingRatio, physics.growStiffness * 0.9f, 0.001f)
-    private val scaleYGrowSpec: AnimationSpec<Float>
-        get() = physics.platterActivationDurationMillis?.let { durationMillis ->
-            tween(
-                durationMillis = durationMillis.coerceAtLeast(1),
-                easing = FastOutSlowInEasing
-            )
-        } ?: spring(physics.growDampingRatio, physics.growStiffness * 0.9f, 0.001f)
-    private val scaleXShrinkSpec: SpringSpec<Float>
-        get() = spring(physics.shrinkDampingRatio, physics.shrinkStiffness, 0.001f)
-    private val scaleYShrinkSpec: SpringSpec<Float>
-        get() = spring(physics.shrinkDampingRatio, physics.shrinkStiffness, 0.001f)
 
     private val valueAnimation =
         Animatable(initialValue, visibilityThreshold)
@@ -98,10 +84,6 @@ class DampedDragAnimation(
         Animatable(initialScale, 0.001f)
     private val scaleYAnimation =
         Animatable(initialScale, 0.001f)
-    private val jellyAnimation =
-        Animatable(0f, 0.001f)
-
-    private val mutatorMutex = MutatorMutex()
 
     // Drag simulation is already integrated manually. Keeping its two values in
     // primitive snapshot states avoids invoking Animatable's mutator machinery
@@ -118,7 +100,7 @@ class DampedDragAnimation(
     val scaleX: Float get() = scaleXAnimation.value
     val scaleY: Float get() = scaleYAnimation.value
     val velocity: Float get() = if (dragFrameActive) dragVelocity else velocityAnimation.value
-    val jelly: Float get() = jellyAnimation.value
+    val jelly: Float get() = 0f
 
     val modifier: Modifier = Modifier.pointerInput(Unit) {
         inspectDragGestures(
@@ -149,20 +131,17 @@ class DampedDragAnimation(
         coroutineScope {
             val job = launch {
                 withFrameNanos { }
-                // 1. 预热所有弹簧与补间动画向量化求值器及 JVM 类加载 (Zero GC, Zero JIT hitch on first touch)
-                growProgressAnimationSpec.vectorize(Float.VectorConverter)
-                shrinkProgressAnimationSpec.vectorize(Float.VectorConverter)
-                scaleXGrowSpec.vectorize(Float.VectorConverter)
-                scaleXShrinkSpec.vectorize(Float.VectorConverter)
-                scaleYGrowSpec.vectorize(Float.VectorConverter)
-                scaleYShrinkSpec.vectorize(Float.VectorConverter)
-                dragAnimationSpec.vectorize(Float.VectorConverter)
-                dockingAnimationSpec.vectorize(Float.VectorConverter)
-                velocityAnimationSpec.vectorize(Float.VectorConverter)
+                // Warm each distinct evaluator once before the first gesture.
+                with(specs) {
+                    grow.vectorize(Float.VectorConverter)
+                    shrink.vectorize(Float.VectorConverter)
+                    scaleGrow.vectorize(Float.VectorConverter)
+                    scaleShrink.vectorize(Float.VectorConverter)
+                    dock.vectorize(Float.VectorConverter)
+                    velocity.vectorize(Float.VectorConverter)
+                }
 
-                // 2. 调度微帧：将 Animatable 与 GraphicsLayer 缩放参数微调 0.001f 并等待 1 帧绘制，
-                // 确保 Direct3D 11 / Skiko 完成非恒等缩放矩阵 (scale != 1.0f) 的 RenderTarget 及变换图层构建，
-                // 随后立即微调回静止态并提交，保证首屏在用户交互前彻底完成所有 GPU 图层管线预热。
+                // Exercise non-identity layer transforms for one frame.
                 pressProgressAnimation.snapTo(0.001f)
                 shapeProgressAnimation.snapTo(0.001f)
                 scaleXAnimation.snapTo(initialScale + 0.0001f)
@@ -190,19 +169,19 @@ class DampedDragAnimation(
         dragValue = valueAnimation.value
         dragVelocity = 0f
         dragFrameActive = true
-        val token = ++animationToken
+        animationToken++
         pressJob = animationScope.launch {
             launch {
-                pressProgressAnimation.animateTo(1f, growProgressAnimationSpec)
+                pressProgressAnimation.animateTo(1f, specs.grow)
             }
             launch {
-                shapeProgressAnimation.animateTo(1f, growProgressAnimationSpec)
+                shapeProgressAnimation.animateTo(1f, specs.grow)
             }
             launch {
-                scaleXAnimation.animateTo(physics.platterActiveScaleX, scaleXGrowSpec)
+                scaleXAnimation.animateTo(physics.platterActiveScaleX, specs.scaleGrow)
             }
             launch {
-                scaleYAnimation.animateTo(physics.platterActiveScaleY, scaleYGrowSpec)
+                scaleYAnimation.animateTo(physics.platterActiveScaleY, specs.scaleGrow)
             }
         }
     }
@@ -331,41 +310,22 @@ class DampedDragAnimation(
                     dragFrameActive = false
                 }
                 coroutineScope {
-                    launch { scaleXAnimation.animateTo(initialScale, scaleXShrinkSpec) }
-                    launch { scaleYAnimation.animateTo(initialScale, scaleYShrinkSpec) }
-                    launch { velocityAnimation.animateTo(0f, velocityAnimationSpec) }
-
-                    launch {
-                        val initialDist = abs(valueAnimation.value - target)
-                        if (initialDist > physics.dockingShrinkThreshold) {
-                            withTimeoutOrNull(600L) {
-                                snapshotFlow { valueAnimation.value }
-                                    .filter { abs(it - target) < physics.dockingShrinkThreshold }
-                                    .first()
-                            }
-                        }
-                        // 启动收拢动画：严格从当前状态尺寸直接往回收缩，杜绝任何超出当前尺寸的向外扩张
-                        pressProgressAnimation.animateTo(0f, shrinkProgressAnimationSpec)
+                    launch { scaleXAnimation.animateTo(initialScale, specs.scaleShrink) }
+                    launch { scaleYAnimation.animateTo(initialScale, specs.scaleShrink) }
+                    if (velocityAnimation.value != 0f || velocityAnimation.velocity != 0f) {
+                        launch { velocityAnimation.animateTo(0f, specs.velocity) }
                     }
 
                     launch {
-                        val initialDist = abs(valueAnimation.value - target)
-                        if (initialDist > physics.dockingShrinkThreshold) {
+                        if (abs(valueAnimation.value - target) > physics.dockingShrinkThreshold) {
                             withTimeoutOrNull(600L) {
                                 snapshotFlow { valueAnimation.value }
-                                    .filter { abs(it - target) < physics.dockingShrinkThreshold }
-                                    .first()
+                                    .first { abs(it - target) < physics.dockingShrinkThreshold }
                             }
                         }
-                        // 形状过渡：严格使用平滑单调动画，保证丝滑连续回到 inactive 形状，
-                        // 杜绝因果冻弹簧在 0 附近振荡过冲而在 active 与 inactive 两种形状之间来回闪动
-                        shapeProgressAnimation.animateTo(
-                            targetValue = 0f,
-                            animationSpec = tween(
-                                durationMillis = 240,
-                                easing = FastOutSlowInEasing
-                            )
-                        )
+                        // Start both curves at the same docking threshold. Only size can overshoot.
+                        launch { pressProgressAnimation.animateTo(0f, specs.shrink) }
+                        shapeProgressAnimation.animateTo(0f, specs.shapeShrink)
                     }
 
                     launch {
@@ -381,31 +341,9 @@ class DampedDragAnimation(
 
                         if (abs(dir) > 0f && abs(fixedOvershoot) > 0.005f) {
                             val peakTarget = (target + fixedOvershoot).coerceIn(valueRange)
-                            // 阶段 1：平滑飞向目标吸附点峰值（使用单调临界阻尼 1.0f，绝不产生与距离成正比的多余过冲）
-                            valueAnimation.animateTo(
-                                targetValue = peakTarget,
-                                animationSpec = spring(
-                                    dampingRatio = 1.0f,
-                                    stiffness = physics.dockingStiffness.coerceAtLeast(360f)
-                                )
-                            )
-                            // 阶段 2：以定值冲量从峰值回弹归正到目标槽位（回弹幅度严格为定值，与飞行距离和时长无关）
-                            valueAnimation.animateTo(
-                                targetValue = target,
-                                animationSpec = spring(
-                                    dampingRatio = physics.dockingDampingRatio,
-                                    stiffness = physics.dockingStiffness
-                                )
-                            )
-                        } else {
-                            valueAnimation.animateTo(
-                                targetValue = target,
-                                animationSpec = spring(
-                                    dampingRatio = physics.dockingDampingRatio,
-                                    stiffness = physics.dockingStiffness
-                                )
-                            )
+                            valueAnimation.animateTo(peakTarget, specs.peak)
                         }
+                        valueAnimation.animateTo(target, specs.dock)
                     }
                 }
             } finally {
@@ -418,7 +356,6 @@ class DampedDragAnimation(
                     scaleXAnimation.snapTo(initialScale)
                     scaleYAnimation.snapTo(initialScale)
                     velocityAnimation.snapTo(0f)
-                    jellyAnimation.snapTo(0f)
                     currentSimVelocity = 0f
                     onAnimationSettled(settledTarget.roundToInt())
                 }

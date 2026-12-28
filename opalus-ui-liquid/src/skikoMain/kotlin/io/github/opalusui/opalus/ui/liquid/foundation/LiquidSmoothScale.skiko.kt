@@ -17,7 +17,18 @@ import kotlin.math.abs
 import kotlin.math.ceil
 
 private class SkiaSmoothScaleSurfaceHolder {
+    private var imagePaint: Paint? = null
     private var surface: Surface? = null
+
+    fun paintFor(alpha: Float): Paint {
+        val paint = imagePaint ?: Paint().also {
+            it.isAntiAlias = true
+            imagePaint = it
+        }
+        paint.alpha = (alpha * 255f).toInt()
+        return paint
+    }
+
     private var width: Int = 0
     private var height: Int = 0
 
@@ -36,6 +47,8 @@ private class SkiaSmoothScaleSurfaceHolder {
     }
 
     fun close() {
+        imagePaint?.close()
+        imagePaint = null
         surface?.close()
         surface = null
         width = 0
@@ -139,22 +152,14 @@ internal actual fun Modifier.liquidSmoothScale(
                 canvas.translate(-cx, -cy)
                 val srcRect = Rect.makeWH(pixelW.toFloat(), pixelH.toFloat())
                 val dstRect = Rect.makeWH(w.toFloat(), h.toFloat())
-                val paint = Paint().apply {
-                    isAntiAlias = true
-                    this.alpha = (a * 255f).toInt()
-                }
-                try {
-                    canvas.drawImageRect(
-                        image = snapshot,
-                        src = srcRect,
-                        dst = dstRect,
-                        samplingMode = SamplingMode.LINEAR,
-                        paint = paint,
-                        strict = false
-                    )
-                } finally {
-                    paint.close()
-                }
+                canvas.drawImageRect(
+                    image = snapshot,
+                    src = srcRect,
+                    dst = dstRect,
+                    samplingMode = SamplingMode.LINEAR,
+                    paint = holder.paintFor(a),
+                    strict = false
+                )
             } finally {
                 canvas.restore()
             }

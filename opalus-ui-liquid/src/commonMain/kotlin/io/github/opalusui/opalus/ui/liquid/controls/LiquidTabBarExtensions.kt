@@ -91,8 +91,7 @@ fun LiquidTabBarBottomAccessory(
     LiquidGlassSurface(
         modifier = modifier
             .fillMaxWidth()
-            .height(54.dp)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+            .height(54.dp),
         backdrop = backdrop,
         shape = Capsule(),
         style = resolvedStyle,
@@ -102,7 +101,8 @@ fun LiquidTabBarBottomAccessory(
     ) {
         Row(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
+                .then(if (onClick != null) Modifier.clip(Capsule()).clickable(onClick = onClick) else Modifier)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)

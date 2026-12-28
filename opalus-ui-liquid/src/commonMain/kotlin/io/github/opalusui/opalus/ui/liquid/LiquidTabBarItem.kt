@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -40,6 +43,6 @@ fun LiquidTabItem(
     ) {
         icon()
         Spacer(Modifier.height(spacing))
-        label()
+        ProvideTextStyle(TextStyle(fontSize = 12.sp, lineHeight = 15.sp), label)
     }
 }

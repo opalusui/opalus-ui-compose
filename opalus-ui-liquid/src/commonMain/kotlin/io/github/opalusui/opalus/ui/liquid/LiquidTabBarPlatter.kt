@@ -206,11 +206,10 @@ internal fun <T> LiquidTabBarPlatter(
                         .weight(1f)
                         .fillMaxHeight()
                         .drawWithContent {
-                            val visualProgress = state.pressProgress.coerceIn(0f, 1f)
-                            val elasticProgress = state.pressProgress.coerceIn(-0.45f, 1f)
+                            val visualProgress = state.visualPressProgress
                             val idleH = dimensions.indicatorIdleHeight.toPx()
                             val activeH = dimensions.indicatorActiveHeight.toPx()
-                            val curH = lerp(idleH, activeH, elasticProgress.coerceIn(0f, 1f))
+                            val curH = lerp(idleH, activeH, visualProgress)
                             val curW = tabWidth * lerp(1f, dimensions.indicatorActiveWidthScale, visualProgress)
                             val centerIndex = if (isLtr) {
                                 state.animatedValue

@@ -1,46 +1,7 @@
 package io.github.opalusui.i18n
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.compositionLocalOf
 import io.github.opalusui.NavDestination
 import io.github.opalusui.NavSection
-
-/**
- * Supported display languages for the Opalus UI Docs application:
- * Chinese (Simplified), Japanese, Korean, and English.
- */
-enum class DocsLanguage(
-    val code: String,
-    val shortLabel: String,
-    val nativeName: String
-) {
-    ZH("zh", "中", "中文"),
-    JA("ja", "日", "日本語"),
-    KO("ko", "한", "한국어"),
-    EN("en", "EN", "English")
-}
-
-val LocalDocsLanguage = compositionLocalOf { DocsLanguage.ZH }
-
-fun DocsLanguage.pick(
-    en: String,
-    zh: String,
-    ja: String,
-    ko: String
-): String = when (this) {
-    DocsLanguage.EN -> en
-    DocsLanguage.ZH -> zh
-    DocsLanguage.JA -> ja
-    DocsLanguage.KO -> ko
-}
-
-@Composable
-fun l10n(
-    en: String,
-    zh: String,
-    ja: String,
-    ko: String
-): String = LocalDocsLanguage.current.pick(en = en, zh = zh, ja = ja, ko = ko)
 
 fun NavSection.localizedTitle(lang: DocsLanguage): String = when (this) {
     NavSection.GETTING_STARTED -> lang.pick(
@@ -116,7 +77,7 @@ fun NavDestination.localizedTitle(lang: DocsLanguage): String = when (this) {
     NavDestination.STORY_OVERLAYS -> lang.pick("Sheet, Alert & Dialog", "弹窗、浮层与操作表", "シート・アラート・ダイアログ", "시트, 알림 및 다이얼로그")
     NavDestination.STORY_CONTAINERS -> lang.pick("List & Disclosure", "分组列表与折叠面板", "リストとディスクロージャー", "리스트 및 펼침 패널")
     NavDestination.STORY_PICKERS_POPOVERS -> lang.pick("Pickers, Popover & Editor", "选择器、气泡与多行编辑", "ピッカー・ポップオーバー", "피커, 팝오버 & 에디터")
-    NavDestination.STORY_NAV_STRUCTURE -> lang.pick("Sidebar & Structure", "侧边栏与结构容器", "サイドバー・構造コンテナ", "사이드바 & 구조 컨테이너")
+    NavDestination.STORY_NAV_STRUCTURE -> lang.pick("Sidebar & Split View", "侧边栏与分栏视图", "サイドバーと分割表示", "사이드바 및 분할 보기")
     NavDestination.STORY_DATA_EXTRAS -> lang.pick("Table, Inspector & Tips", "表格、检查器与辅助反馈", "テーブル・インスペクタ", "테이블, 인스펙터 & 팁")
 
     NavDestination.LIQUID -> lang.pick("Liquid Tab Bar", "LiquidTabBar 标签栏", "LiquidTabBar タブバー", "LiquidTabBar 탭 바")

@@ -1,5 +1,7 @@
 package io.github.opalusui.opalus.ui.liquid.controls
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -9,12 +11,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -23,7 +27,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.inset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.input.pointer.pointerInput
@@ -191,6 +202,8 @@ fun LiquidStepper(
         }
     }
 
+    val minusPress = remember { StepperPress() }
+    val plusPress = remember { StepperPress() }
     val outerPressState = rememberLiquidPressState()
     val outerPhysics = physics.buttonPhysics.copy(
         pressedScale = 1.025f,
@@ -203,7 +216,24 @@ fun LiquidStepper(
             .width(dimensions.width)
             .height(dimensions.height)
             .alpha(if (enabled) 1f else 0.45f)
-            .liquidPressTracker(pressState = outerPressState, enabled = enabled, physics = outerPhysics),
+            .liquidPressTracker(pressState = outerPressState, enabled = enabled, physics = outerPhysics, applyTransform = false),
+        // The glass and press fill stretch together, independently of the hit targets.
+        surfaceModifier = Modifier.liquidPressTransform(outerPressState, outerPhysics).drawWithCache {
+            val outline = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+            val left = if (layoutDirection == LayoutDirection.Ltr) minusPress else plusPress
+            val right = if (left === minusPress) plusPress else minusPress
+            val half = size.width / 2f
+            onDrawWithContent {
+                drawContent()
+                val l = left.alpha.value.coerceIn(0f, 1f)
+                val r = right.alpha.value.coerceIn(0f, 1f)
+                if (l > 0.005f || r > 0.005f) clipPath(outline) {
+                    if (l > 0.005f) inset(0f, 0f, half, 0f) { drawLiquidPressFill(isDark, l, left.touch) }
+                    if (r > 0.005f) inset(half, 0f, 0f, 0f) { drawLiquidPressFill(isDark, r, right.touch) }
+                }
+            }
+        },
+        onMetaballManagedChanged = { outerPressState.isMetaballManaged = it },
         backdrop = backdrop,
         shape = shape,
         style = surfaceStyle ?: LiquidGlassDefaults.regular(
@@ -224,10 +254,21 @@ fun LiquidStepper(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .clip(shape),
+                .clip(shape)
+                .drawWithContent {
+                    // Transform the vector strokes once around the capsule center, without
+                    // scaling a cached bitmap or moving the gesture coordinates.
+                    withLiquidPressTransform(outerPressState, outerPhysics, density) { sx, sy, tx, ty ->
+                        withTransform({
+                            translate(tx, ty)
+                            scale(sx, sy, pivot = center)
+                        }) { this@drawWithContent.drawContent() }
+                    }
+                },
             verticalAlignment = Alignment.CenterVertically
         ) {
             StepperHalfButton(
+                press = minusPress,
                 enabled = canDecrement,
                 autoRepeat = autoRepeat,
                 description = "Decrement",
@@ -252,6 +293,7 @@ fun LiquidStepper(
             )
 
             StepperHalfButton(
+                press = plusPress,
                 enabled = canIncrement,
                 autoRepeat = autoRepeat,
                 description = "Increment",
@@ -271,8 +313,14 @@ fun LiquidStepper(
     }
 }
 
+private class StepperPress {
+    val alpha = Animatable(0f, 0.001f)
+    var touch by mutableStateOf(Offset.Unspecified)
+}
+
 @Composable
 private fun StepperHalfButton(
+    press: StepperPress,
     enabled: Boolean,
     autoRepeat: Boolean,
     description: String,
@@ -292,7 +340,6 @@ private fun StepperHalfButton(
     Box(
         modifier = modifier
             .alpha(if (enabled) 1f else 0.32f)
-            .liquidInteractivePress(enabled = enabled, physics = physics.buttonPhysics, shape = RectangleShape)
             .semantics {
                 role = Role.Button
                 contentDescription = description
@@ -309,6 +356,8 @@ private fun StepperHalfButton(
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     down.consume()
+                    press.touch = down.position
+                    scope.launch { press.alpha.animateTo(1f, spring(0.75f, 780f)) }
                     currentOnEditingChanged(true)
                     val downPos = down.position
                     var pointerValid = true
@@ -343,6 +392,7 @@ private fun StepperHalfButton(
                                 pointerValid = false
                                 break
                             }
+                            press.touch = change.position
                             val movedDist = hypot(
                                 (change.position.x - downPos.x).toDouble(),
                                 (change.position.y - downPos.y).toDouble()
@@ -361,6 +411,7 @@ private fun StepperHalfButton(
                         }
                     } finally {
                         repeatJob?.cancel()
+                        scope.launch { press.alpha.animateTo(0f, spring(0.75f, 360f)) }
                         if (releasedCleanly && pointerValid && !steppedByRepeat) {
                             currentOnStep()
                         }

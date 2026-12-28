@@ -24,6 +24,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorSchemeDefaults
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -80,6 +82,15 @@ enum class LiquidSheetDetent(val minHeight: Dp) {
     Large(380.dp)
 }
 
+internal val LocalLiquidInSheet = staticCompositionLocalOf { false }
+
+@Composable
+internal fun overlayColorScheme(isDark: Boolean?) = when (isDark) {
+    null, LiquidTheme.isDark -> LocalLiquidColorScheme.current
+    true -> LiquidColorSchemeDefaults.dark()
+    false -> LiquidColorSchemeDefaults.light()
+}
+
 /**
  * Inline Liquid Glass modal sheet aligned with SwiftUI `.sheet` + `.presentationDetents` on iOS 26/27.
  * Renders inside the host backdrop hierarchy (no detached window) with a top grabber handle,
@@ -112,7 +123,7 @@ fun LiquidSheet(
     val sheetStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
         interactive = true,
-        surfaceColor = if (!isDark) Color.White.copy(alpha = 0.42f) else Color(0xFF1C1C1E).copy(alpha = 0.38f),
+        surfaceColor = if (!isDark) Color(0xFFF9F9FB).copy(alpha = 0.84f) else Color(0xFF242426).copy(alpha = 0.84f),
         optics = LiquidGlassOptics(
             blurRadius = 16.dp,
             refractionHeight = 16.dp,
@@ -151,7 +162,7 @@ fun LiquidSheet(
                     alpha = (p / 0.70f).coerceIn(0f, 1f)
                     translationY = dragOffsetY.value.coerceAtLeast(-16f) + (1f - p) * 56.dp.toPx()
                 }
-                .padding(horizontal = 24.dp, vertical = 28.dp)
+                .padding(horizontal = 12.dp, vertical = 12.dp)
         ) {
             LiquidGlassSurface(
                 modifier = Modifier
@@ -194,8 +205,8 @@ fun LiquidSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                    .padding(horizontal = 12.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (showDragIndicator) {
                     Box(
@@ -212,28 +223,25 @@ fun LiquidSheet(
                 }
 
                 if (title != null) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         Text(
                             text = title,
+                            modifier = Modifier.padding(horizontal = 44.dp),
                             fontSize = 17.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.SemiBold,
                             color = scheme.onGlass
                         )
-                        LiquidButton(
+                        LiquidIconButton(
                             onClick = onDismissRequest,
-                            style = if (sheetStyle.variant == LiquidGlassVariant.Solid) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,
-                            size = LiquidButtonSize.Small
-                        ) {
-                            Text("Done", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        }
+                            modifier = Modifier.align(Alignment.CenterEnd),
+                            size = 36.dp
+                        ) { Text("×", fontSize = 22.sp) }
                     }
                 }
 
-                content()
+                CompositionLocalProvider(LocalLiquidInSheet provides true) {
+                    content()
+                }
             }
         }
         }
@@ -731,7 +739,7 @@ suspend fun SurfaceController.showLiquidAlert(
     message: String? = null,
     icon: (@Composable () -> Unit)? = null,
     actions: List<LiquidAlertAction>,
-    isDark: Boolean = true,
+    isDark: Boolean? = null,
     tint: Color = Color.Unspecified,
     surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop? = null
@@ -758,7 +766,7 @@ suspend fun SurfaceController.showLiquidAlert(
                 state.close()
             }
         }
-        LiquidTheme(isDark = isDark, backdrop = backdrop) {
+        LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -801,7 +809,7 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
     actions: List<LiquidAlertAction>,
     message: String? = null,
     cancelTitle: String = "Cancel",
-    isDark: Boolean = true,
+    isDark: Boolean? = null,
     surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop? = null
 ): Int? = show(
@@ -826,7 +834,7 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
                 state.close()
             }
         }
-        LiquidTheme(isDark = isDark, backdrop = backdrop) {
+        LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -867,7 +875,7 @@ suspend fun SurfaceController.showLiquidSheet(
     title: String? = null,
     detent: LiquidSheetDetent = LiquidSheetDetent.Medium,
     showDragIndicator: Boolean = true,
-    isDark: Boolean = true,
+    isDark: Boolean? = null,
     surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop? = null,
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit
@@ -893,7 +901,7 @@ suspend fun SurfaceController.showLiquidSheet(
                 state.close()
             }
         }
-        LiquidTheme(isDark = isDark, backdrop = backdrop) {
+        LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -904,8 +912,7 @@ suspend fun SurfaceController.showLiquidSheet(
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
-                    ) { dismiss() }
-                    .padding(horizontal = 24.dp, vertical = 20.dp),
+                    ) { dismiss() },
                 contentAlignment = Alignment.BottomCenter
             ) {
                 LiquidSheet(

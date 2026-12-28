@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -197,7 +198,54 @@ internal fun LiquidGlyphSidebar(
 }
 
 @Composable
-internal fun LiquidGlyphInfo(
+fun LiquidGlyphInbox(
+    modifier: Modifier = Modifier,
+    size: Dp = 20.dp,
+    tint: Color = LocalContentColor.current
+) {
+    Canvas(modifier.size(size)) {
+        val u = this.size.minDimension / 20f
+        val stroke = Stroke(1.6f * u, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val path = Path().apply {
+            moveTo(1.5f * u, 10.5f * u)
+            lineTo(4.5f * u, 4 * u)
+            lineTo(15.5f * u, 4 * u)
+            lineTo(18.5f * u, 10.5f * u)
+            lineTo(18.5f * u, 15 * u)
+            quadraticTo(18.5f * u, 16.5f * u, 17 * u, 16.5f * u)
+            lineTo(3 * u, 16.5f * u)
+            quadraticTo(1.5f * u, 16.5f * u, 1.5f * u, 15 * u)
+            close()
+            moveTo(1.5f * u, 10.5f * u)
+            lineTo(6.5f * u, 10.5f * u)
+            cubicTo(7 * u, 14.5f * u, 13 * u, 14.5f * u, 13.5f * u, 10.5f * u)
+            lineTo(18.5f * u, 10.5f * u)
+        }
+        drawPath(path, tint, style = stroke)
+    }
+}
+
+@Composable
+fun LiquidGlyphSettings(
+    modifier: Modifier = Modifier,
+    size: Dp = 20.dp,
+    tint: Color = LocalContentColor.current
+) {
+    Canvas(modifier.size(size)) {
+        val u = this.size.minDimension / 20f
+        val stroke = Stroke(1.6f * u)
+        drawCircle(tint, 6.6f * u, style = stroke)
+        drawCircle(tint, 2.8f * u, style = stroke)
+        repeat(8) { tooth ->
+            rotate(tooth * 45f) {
+                drawLine(tint, Offset(10 * u, 3 * u), Offset(10 * u, 1.9f * u), 2.4f * u, StrokeCap.Round)
+            }
+        }
+    }
+}
+
+@Composable
+fun LiquidGlyphInfo(
     modifier: Modifier = Modifier,
     size: Dp = 18.dp,
     tint: Color = LocalContentColor.current
