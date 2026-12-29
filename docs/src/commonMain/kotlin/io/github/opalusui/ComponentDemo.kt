@@ -178,6 +178,7 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
             val scope = rememberCoroutineScope()
             val glassAnchor = rememberLiquidPopoverAnchor()
             val primaryAnchor = rememberLiquidPopoverAnchor()
+            val textAnchor = rememberLiquidPopoverAnchor()
             val scheme = LocalLiquidColorScheme.current
             val accessibility = LocalLiquidAccessibility.current
             val backdrop = LocalLiquidBackdrop.current
@@ -188,6 +189,7 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
                         edge = LiquidPopoverEdge.Bottom,
                         morphFromTrigger = true,
                         horizontalAlignment = Alignment.CenterHorizontally,
+                        popupOffset = DpOffset(0.dp, 52.dp),
                         minWidth = 224.dp,
                         maxWidth = 224.dp,
                         cornerRadius = 24.dp,
@@ -206,19 +208,32 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(top = 20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(20.dp)
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                    LiquidButton(
+                        onClick = { launchMorph(glassAnchor, Color.Unspecified) },
+                        modifier = Modifier.liquidPopoverAnchor(glassAnchor)
+                    ) { Text(selected) }
+                    LiquidButton(
+                        onClick = { launchMorph(primaryAnchor, scheme.accent) },
+                        modifier = Modifier.liquidPopoverAnchor(primaryAnchor),
+                        style = LiquidButtonStyle.GlassProminent,
+                        tint = scheme.accent
+                    ) { Text(selected) }
+                }
                 LiquidButton(
-                    onClick = { launchMorph(glassAnchor, Color.Unspecified) },
-                    modifier = Modifier.liquidPopoverAnchor(glassAnchor)
-                ) { Text(selected) }
-                LiquidButton(
-                    onClick = { launchMorph(primaryAnchor, scheme.accent) },
-                    modifier = Modifier.liquidPopoverAnchor(primaryAnchor),
-                    style = LiquidButtonStyle.GlassProminent,
+                    onClick = { launchMorph(textAnchor, Color.Transparent) },
+                    modifier = Modifier.liquidPopoverAnchor(textAnchor),
+                    style = LiquidButtonStyle.Plain,
                     tint = scheme.accent
-                ) { Text(selected) }
+                ) {
+                    Text("$selected ▾", fontWeight = FontWeight.SemiBold)
+                }
             }
-            Spacer(Modifier.height(120.dp))
         }
         "LiquidContextMenu" -> LiquidContextMenu(options.mapIndexed { i, name -> LiquidContextMenuAction(name, onClick = { choose(i) }) }) { Text(selected, Modifier.padding(28.dp)) }
         "LiquidAlert" -> { trigger(); LiquidAlert(open, close, "LiquidAlert", actions = actions.take(2)) }
