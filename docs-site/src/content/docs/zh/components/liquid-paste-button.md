@@ -32,11 +32,11 @@ fun LiquidPasteButton(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>onPaste</code> | <code>() -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>label</code> | <code>String</code> | <code>"Paste"</code>
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>onPaste</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates Paste.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>label</code> | <code>String</code> | <code>"Paste"</code> | 控件旁显示的标签。
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code> | 选择控件的展示样式。
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。

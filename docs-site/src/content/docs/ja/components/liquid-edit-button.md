@@ -32,11 +32,11 @@ fun LiquidEditButton(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>isEditing</code> | <code>Boolean</code> | 必須
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isEditing</code> | <code>Boolean</code> | 必須 | Indicates whether edit mode is active.
+<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | Requests a switch between editing and viewing.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | 表示スタイルを選びます。
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

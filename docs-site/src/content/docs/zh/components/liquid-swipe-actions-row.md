@@ -33,10 +33,10 @@ fun LiquidSwipeActionsRow(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
+<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Composable content rendered inside the component.

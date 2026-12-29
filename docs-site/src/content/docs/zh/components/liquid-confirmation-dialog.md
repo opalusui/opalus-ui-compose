@@ -41,17 +41,17 @@ fun LiquidConfirmationDialog(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>visible</code> | <code>Boolean</code> | 必填
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填
-<code>title</code> | <code>String</code> | 必填
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>message</code> | <code>String?</code> | <code>null</code>
-<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | 必填 | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
+<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | Actions available to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
+<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | Text of the cancel action.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidAlertAction
 
@@ -69,12 +69,12 @@ data class LiquidAlertAction(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>title</code> | <code>String</code> | 必填
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>prominent</code> | <code>Boolean</code> | <code>false</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
 
 ### showLiquidConfirmationDialog
 
@@ -94,12 +94,12 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 ): Int?
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>title</code> | <code>String</code> | 必填
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填
-<code>message</code> | <code>String?</code> | <code>null</code>
-<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code>
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | Actions available to the user.
+<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
+<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | Text of the cancel action.
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。

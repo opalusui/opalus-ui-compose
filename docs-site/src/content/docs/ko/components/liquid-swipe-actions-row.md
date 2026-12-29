@@ -33,10 +33,10 @@ fun LiquidSwipeActionsRow(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
+<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | Composable content rendered inside the component.

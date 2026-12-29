@@ -38,17 +38,17 @@ fun LiquidChip(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>selected</code> | <code>Boolean</code> | Required
-<code>onClick</code> | <code>() -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code>
-<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>selected</code> | <code>Boolean</code> | Required | Marks the item as selected.
+<code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
+<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
+<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
+<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required | Label displayed alongside the control.

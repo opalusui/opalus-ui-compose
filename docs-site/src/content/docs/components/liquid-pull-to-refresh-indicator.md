@@ -30,9 +30,9 @@ fun LiquidPullToRefreshIndicator(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>pullProgress</code> | <code>Float</code> | Required
-<code>isRefreshing</code> | <code>Boolean</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>pullProgress</code> | <code>Float</code> | Required | How far the user has pulled toward refresh.
+<code>isRefreshing</code> | <code>Boolean</code> | Required | Shows the refresh animation while work is in progress.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.

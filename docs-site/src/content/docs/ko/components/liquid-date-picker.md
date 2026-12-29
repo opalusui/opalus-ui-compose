@@ -45,21 +45,21 @@ fun LiquidDatePicker(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>date</code> | <code>LiquidLocalDate</code> | 필수
-<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code>
-<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code>
-<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>date</code> | <code>LiquidLocalDate</code> | 필수 | 현재 선택한 날짜입니다.
+<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | 필수 | 날짜를 선택하면 새 날짜를 받습니다.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code> | 시간 선택 시 표시할 시간입니다.
+<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
+<code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code> | 표시 스타일을 선택합니다.
+<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code> | 날짜, 시와 분 또는 둘 다 표시합니다.
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | 팝오버를 열 기본 방향입니다.
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 기준점에서 팝오버의 위치를 조정합니다.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 공간이 부족하면 반대편에 표시합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidLocalDate
 
@@ -76,11 +76,11 @@ data class LiquidLocalDate(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>year</code> | <code>Int</code> | 필수
-<code>month</code> | <code>Int</code> | 필수
-<code>day</code> | <code>Int</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>year</code> | <code>Int</code> | 필수 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 필수 | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | 필수 | Day of the month, starting at 1.
 
 ### LiquidLocalDate.plusMonths
 
@@ -92,9 +92,9 @@ data class LiquidLocalDate(
 fun plusMonths(delta: Int): LiquidLocalDate
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>delta</code> | <code>Int</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>delta</code> | <code>Int</code> | 필수 | Number of months to move forward or backward.
 
 ### LiquidLocalDate.formatShort
 
@@ -122,9 +122,9 @@ companion object
 fun monthName(month: Int): String
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>month</code> | <code>Int</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>month</code> | <code>Int</code> | 필수 | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.isLeapYear
 
@@ -134,9 +134,9 @@ fun monthName(month: Int): String
 fun isLeapYear(year: Int): Boolean
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>year</code> | <code>Int</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>year</code> | <code>Int</code> | 필수 | Calendar year used for date calculations.
 
 ### LiquidLocalDate.Companion.daysInMonth
 
@@ -146,10 +146,10 @@ fun isLeapYear(year: Int): Boolean
 fun daysInMonth(year: Int, month: Int): Int
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>year</code> | <code>Int</code> | 필수
-<code>month</code> | <code>Int</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>year</code> | <code>Int</code> | 필수 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 필수 | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.dayOfWeek
 
@@ -161,11 +161,11 @@ fun daysInMonth(year: Int, month: Int): Int
 fun dayOfWeek(year: Int, month: Int, day: Int): Int
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>year</code> | <code>Int</code> | 필수
-<code>month</code> | <code>Int</code> | 필수
-<code>day</code> | <code>Int</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>year</code> | <code>Int</code> | 필수 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 필수 | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | 필수 | Day of the month, starting at 1.
 
 ### LiquidLocalTime
 
@@ -181,10 +181,10 @@ data class LiquidLocalTime(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>hour</code> | <code>Int</code> | 필수
-<code>minute</code> | <code>Int</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>hour</code> | <code>Int</code> | 필수 | Hour on a 24-hour clock.
+<code>minute</code> | <code>Int</code> | 필수 | Minutes past the hour.
 
 ### LiquidLocalTime.format24h
 

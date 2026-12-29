@@ -35,17 +35,17 @@ fun LiquidControlGroup(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code>
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code>
-<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code>
-<code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code>
-<code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code> | 选择控件的展示样式。
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
+<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | Sets the divider color.
+<code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code> | Controls motion and spring behavior.
+<code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
 
 ### LiquidControlGroupScope
 
@@ -69,12 +69,12 @@ interface LiquidControlGroupScope
     )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
 
 ### LiquidControlGroupScope.Divider
 
@@ -101,14 +101,14 @@ data class LiquidControlGroupDimensions(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code>
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code>
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code>
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code>
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code>
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.
 
 ### LiquidControlGroupDefaults
 
@@ -133,11 +133,11 @@ fun dimensions(
     ): LiquidControlGroupDimensions
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code>
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code>
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code>
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code>
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code>
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.

@@ -32,11 +32,11 @@ fun LiquidPageControl(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>pageCount</code> | <code>Int</code> | 必須
-<code>currentPage</code> | <code>Int</code> | 必須
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>pageCount</code> | <code>Int</code> | 必須 | Total number of pages represented.
+<code>currentPage</code> | <code>Int</code> | 必須 | Index of the currently visible page.
+<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必須 | Receives the requested page index.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

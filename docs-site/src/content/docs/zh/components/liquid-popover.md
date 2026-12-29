@@ -37,13 +37,13 @@ fun LiquidPopover(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
+<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必填 | Entries displayed in order.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Content that opens the popup.
 
 ### LiquidPopover overload
 
@@ -74,25 +74,25 @@ fun LiquidPopover(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code>
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code>
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code>
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code>
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferred side for the popup.
+<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | Animates opening from the trigger shape.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
+<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | Positions the popup horizontally relative to the trigger.
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | Sets the min width.
+<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | Sets the max width.
+<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | Controls how rounded the corners are.
+<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | Insets between the content and its container.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Sets the trigger surface color.
+<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Content that opens the popup.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
 
 ### LiquidPopoverEdge
 
@@ -189,9 +189,9 @@ class LiquidPopoverAnchorState
 fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>state</code> | <code>LiquidPopoverAnchorState</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>state</code> | <code>LiquidPopoverAnchorState</code> | 必填 | Holds state across recompositions.
 
 ### rememberLiquidPopoverAnchor
 
@@ -233,23 +233,23 @@ suspend fun <T> SurfaceController.showLiquidPopover(
 ): T?
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>anchor</code> | <code>LiquidPopoverAnchorState?</code> | <code>null</code>
-<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code>
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code>
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code>
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code>
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code>
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code>
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code>
-<code>colorScheme</code> | <code>LiquidColorScheme?</code> | <code>null</code>
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code>
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: (T?) -&gt; Unit) -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>anchor</code> | <code>LiquidPopoverAnchorState?</code> | <code>null</code> | Reference point for popup positioning.
+<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferred side for the popup.
+<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | Animates opening from the trigger shape.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
+<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | Positions the popup horizontally relative to the trigger.
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | Positions the popup relative to the anchor.
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | Sets the min width.
+<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | Sets the max width.
+<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | Controls how rounded the corners are.
+<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | Insets between the content and its container.
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>colorScheme</code> | <code>LiquidColorScheme?</code> | <code>null</code> | Palette used to resolve theme colors.
+<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | Accessibility settings used when rendering the surface.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Sets the trigger surface color.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
+<code>content</code> | <code>@Composable ColumnScope.(dismiss: (T?) -&gt; Unit) -&gt; Unit</code> | 必填 | Composable content rendered inside the component.

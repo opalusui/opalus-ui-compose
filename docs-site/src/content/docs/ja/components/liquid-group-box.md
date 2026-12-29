@@ -33,12 +33,12 @@ fun LiquidGroupBox(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>title</code> | <code>String?</code> | <code>null</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>cornerRadius</code> | <code>Dp</code> | <code>22.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>cornerRadius</code> | <code>Dp</code> | <code>22.dp</code> | Controls how rounded the corners are.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.

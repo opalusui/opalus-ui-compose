@@ -33,10 +33,10 @@ fun LiquidSwipeActionsRow(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
+<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.

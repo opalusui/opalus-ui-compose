@@ -41,23 +41,23 @@ fun LiquidGauge(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>value</code> | <code>Float</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code>
-<code>style</code> | <code>LiquidGaugeStyle</code> | <code>LiquidGaugeStyle.AccessoryCircular</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code>
-<code>size</code> | <code>Dp</code> | <code>68.dp</code>
-<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code>
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>value</code> | <code>Float</code> | 필수 | Current value displayed by the control.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | Defines the lower and upper bounds of the value.
+<code>style</code> | <code>LiquidGaugeStyle</code> | <code>LiquidGaugeStyle.AccessoryCircular</code> | 표시 스타일을 선택합니다.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | Ordered color stops for the gradient.
+<code>size</code> | <code>Dp</code> | <code>68.dp</code> | Selects the size of the control.
+<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | Sets the stroke width.
+<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | Wraps the control in a glass container.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
+<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
+<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidGaugeStyle
 

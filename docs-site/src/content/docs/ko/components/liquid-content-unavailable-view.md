@@ -34,13 +34,13 @@ fun LiquidContentUnavailableView(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>title</code> | <code>String</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>description</code> | <code>String?</code> | <code>null</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>actionTitle</code> | <code>String?</code> | <code>null</code>
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>description</code> | <code>String?</code> | <code>null</code> | Supporting explanation below the title.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
+<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.

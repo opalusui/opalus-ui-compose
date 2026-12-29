@@ -37,19 +37,19 @@ fun LiquidNavigationSplitView(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수
-<code>selectedId</code> | <code>String</code> | 필수
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code>
-<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수 | Entries in the navigation sidebar.
+<code>selectedId</code> | <code>String</code> | 필수 | Identifies the current selection.
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수 | Receives the chosen item identifier.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the navigation entries.
+<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the navigation entries.
+<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | Sets the sidebar width.
+<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | Sets sidebar visibility on first display.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 필수 | Content for the selected entry.
 
 ### LiquidSidebar
 
@@ -72,17 +72,17 @@ fun LiquidSidebar(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수
-<code>selectedId</code> | <code>String</code> | 필수
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>width</code> | <code>Dp</code> | <code>228.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수 | Entries displayed in order.
+<code>selectedId</code> | <code>String</code> | 필수 | Identifies the current selection.
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수 | Receives the chosen item identifier.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the items.
+<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the items.
+<code>width</code> | <code>Dp</code> | <code>228.dp</code> | Sets the width.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidSidebarItem
 
@@ -101,10 +101,10 @@ data class LiquidSidebarItem(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>id</code> | <code>String</code> | 필수
-<code>title</code> | <code>String</code> | 필수
-<code>section</code> | <code>String?</code> | <code>null</code>
-<code>badge</code> | <code>String?</code> | <code>null</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>id</code> | <code>String</code> | 필수 | Identifies the item across updates.
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>section</code> | <code>String?</code> | <code>null</code> | Groups entries under a heading.
+<code>badge</code> | <code>String?</code> | <code>null</code> | Supplementary marker beside the item.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.

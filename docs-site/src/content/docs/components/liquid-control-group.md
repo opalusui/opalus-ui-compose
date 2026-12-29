@@ -35,17 +35,17 @@ fun LiquidControlGroup(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code>
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code>
-<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code>
-<code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code>
-<code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code> | Selects how the control is presented.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
+<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | Sets the divider color.
+<code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code> | Controls motion and spring behavior.
+<code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidControlGroupScope
 
@@ -69,12 +69,12 @@ interface LiquidControlGroupScope
     )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | Required
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidControlGroupScope.Divider
 
@@ -101,14 +101,14 @@ data class LiquidControlGroupDimensions(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code>
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code>
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code>
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code>
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code>
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.
 
 ### LiquidControlGroupDefaults
 
@@ -133,11 +133,11 @@ fun dimensions(
     ): LiquidControlGroupDimensions
 ```
 
-Parameter | Type | Default
----|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code>
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code>
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code>
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code>
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code>
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.

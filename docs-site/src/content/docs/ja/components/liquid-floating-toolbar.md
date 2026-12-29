@@ -31,13 +31,13 @@ fun LiquidFloatingToolbar(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 必須 | Entries displayed in order.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidNavigationBar
 
@@ -59,16 +59,16 @@ fun LiquidNavigationBar(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code>
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidNavigationTitleMode
 
@@ -119,12 +119,12 @@ data class LiquidToolbarItem(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>id</code> | <code>String</code> | 必須
-<code>label</code> | <code>String</code> | 必須
-<code>prominent</code> | <code>Boolean</code> | <code>false</code>
-<code>destructive</code> | <code>Boolean</code> | <code>false</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>badgeCount</code> | <code>Int</code> | <code>0</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>id</code> | <code>String</code> | 必須 | Identifies the item across updates.
+<code>label</code> | <code>String</code> | 必須 | コントロールに添えるラベル。
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>badgeCount</code> | <code>Int</code> | <code>0</code> | Number shown in the item badge.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.

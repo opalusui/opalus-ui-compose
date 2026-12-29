@@ -31,10 +31,10 @@ fun LiquidLabeledContent(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>label</code> | <code>String</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>value</code> | <code>String?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>label</code> | <code>String</code> | 必須 | コントロールに添えるラベル。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>value</code> | <code>String?</code> | <code>null</code> | Current value displayed by the control.
+<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.

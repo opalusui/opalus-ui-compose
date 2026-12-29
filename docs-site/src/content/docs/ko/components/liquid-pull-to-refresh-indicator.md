@@ -30,9 +30,9 @@ fun LiquidPullToRefreshIndicator(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>pullProgress</code> | <code>Float</code> | 필수
-<code>isRefreshing</code> | <code>Boolean</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>pullProgress</code> | <code>Float</code> | 필수 | How far the user has pulled toward refresh.
+<code>isRefreshing</code> | <code>Boolean</code> | 필수 | Shows the refresh animation while work is in progress.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

@@ -31,10 +31,10 @@ fun LiquidLabeledContent(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>label</code> | <code>String</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>value</code> | <code>String?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>label</code> | <code>String</code> | Required | Label displayed alongside the control.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>value</code> | <code>String?</code> | <code>null</code> | Current value displayed by the control.
+<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.

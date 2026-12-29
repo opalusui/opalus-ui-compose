@@ -34,13 +34,13 @@ fun LiquidInspector(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>visible</code> | <code>Boolean</code> | Required
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>title</code> | <code>String</code> | <code>"Inspector"</code>
-<code>width</code> | <code>Dp</code> | <code>264.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | Required | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>title</code> | <code>String</code> | <code>"Inspector"</code> | Main heading or item caption.
+<code>width</code> | <code>Dp</code> | <code>264.dp</code> | Sets the width.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.

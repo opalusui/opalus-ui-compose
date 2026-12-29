@@ -42,18 +42,18 @@ fun LiquidAlert(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>visible</code> | <code>Boolean</code> | 필수
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수
-<code>title</code> | <code>String</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>message</code> | <code>String?</code> | <code>null</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | <code>emptyList()</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | 필수 | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | Handles a request to close the view.
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | <code>emptyList()</code> | Actions available to the user.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidAlertAction
 
@@ -71,12 +71,12 @@ data class LiquidAlertAction(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>title</code> | <code>String</code> | 필수
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>prominent</code> | <code>Boolean</code> | <code>false</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.
 
 ### showLiquidAlert
 
@@ -97,13 +97,13 @@ suspend fun SurfaceController.showLiquidAlert(
 ): Int?
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>title</code> | <code>String</code> | 필수
-<code>message</code> | <code>String?</code> | <code>null</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 필수
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 필수 | Actions available to the user.
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.

@@ -51,26 +51,26 @@ fun LiquidStepper(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>value</code> | <code>Int</code> | 필수
-<code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code>
-<code>step</code> | <code>Int</code> | <code>1</code>
-<code>wraps</code> | <code>Boolean</code> | <code>false</code>
-<code>autoRepeat</code> | <code>Boolean</code> | <code>true</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code>
-<code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidStepperDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidStepperPhysics</code> | <code>LiquidStepperDefaults.physics()</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>value</code> | <code>Int</code> | 필수 | Current value displayed by the control.
+<code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | 필수 | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code> | Defines the lower and upper bounds of the value.
+<code>step</code> | <code>Int</code> | <code>1</code> | Amount added or subtracted per action.
+<code>wraps</code> | <code>Boolean</code> | <code>false</code> | Cycles to the opposite limit at a boundary.
+<code>autoRepeat</code> | <code>Boolean</code> | <code>true</code> | Repeats the action while held.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests an increase.
+<code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests a decrease.
+<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidStepperDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidStepperPhysics</code> | <code>LiquidStepperDefaults.physics()</code> | Controls motion and spring behavior.
 
 ### LiquidStepperColors
 
@@ -86,12 +86,12 @@ data class LiquidStepperColors(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>surfaceColor</code> | <code>Color</code> | 필수
-<code>borderColor</code> | <code>Color</code> | 필수
-<code>contentColor</code> | <code>Color</code> | 필수
-<code>dividerColor</code> | <code>Color</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>surfaceColor</code> | <code>Color</code> | 필수 | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | 필수 | Sets the border color.
+<code>contentColor</code> | <code>Color</code> | 필수 | Sets the content color.
+<code>dividerColor</code> | <code>Color</code> | 필수 | Sets the divider color.
 
 ### LiquidStepperDimensions
 
@@ -109,14 +109,14 @@ data class LiquidStepperDimensions(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>width</code> | <code>Dp</code> | <code>94.dp</code>
-<code>height</code> | <code>Dp</code> | <code>32.dp</code>
-<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code>
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code>
-<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code>
-<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>width</code> | <code>Dp</code> | <code>94.dp</code> | Sets the width.
+<code>height</code> | <code>Dp</code> | <code>32.dp</code> | Sets the height.
+<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code> | Sets the divider height.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the divider thickness.
+<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code> | Sets the icon size.
+<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code> | Sets the icon stroke width.
 
 ### LiquidStepperPhysics
 
@@ -140,13 +140,13 @@ data class LiquidStepperPhysics(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>initialRepeatDelayMs</code> | <code>Long</code> | <code>450L</code>
-<code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code>
-<code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code>
-<code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code>
-<code>buttonPhysics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonPhysics( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>initialRepeatDelayMs</code> | <code>Long</code> | <code>450L</code> | Wait in milliseconds before repeating.
+<code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code> | Milliseconds between repeated actions.
+<code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code> | Milliseconds between accelerated actions.
+<code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code> | Point at which repetition accelerates.
+<code>buttonPhysics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonPhysics( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code> | Motion settings for the stepper buttons.
 
 ### LiquidStepperDefaults
 
@@ -171,13 +171,13 @@ object LiquidStepperDefaults
     ): LiquidStepperColors
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code>
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code>
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code>
-<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets the border color.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
+<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | Sets the divider color.
 
 ### LiquidStepperDefaults.dimensions
 
@@ -195,9 +195,9 @@ fun dimensions(): LiquidStepperDimensions
 fun optics(isDark: Boolean = false): LiquidGlassOptics
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidStepperDefaults.physics
 

@@ -33,10 +33,10 @@ fun LiquidSwipeActionsRow(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
+<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | Composable content rendered inside the component.

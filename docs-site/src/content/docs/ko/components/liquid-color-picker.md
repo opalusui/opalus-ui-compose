@@ -43,19 +43,19 @@ fun LiquidColorPicker(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>selectedColor</code> | <code>Color</code> | 필수
-<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code>
-<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>selectedColor</code> | <code>Color</code> | 필수 | Color currently shown as selected.
+<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 필수 | Receives the newly selected color.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code> | Enables opacity adjustment.
+<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code> | Colors offered for quick selection.
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | 팝오버를 열 기본 방향입니다.
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 기준점에서 팝오버의 위치를 조정합니다.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 공간이 부족하면 반대편에 표시합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidColorPresets
 

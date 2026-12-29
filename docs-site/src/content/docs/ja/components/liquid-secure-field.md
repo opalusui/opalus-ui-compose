@@ -39,18 +39,18 @@ fun LiquidSecureField(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>value</code> | <code>String</code> | 必須
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>"Password"</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>errorText</code> | <code>String?</code> | <code>null</code>
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code>
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code>
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>value</code> | <code>String</code> | 必須 | Current value displayed by the control.
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | Hint displayed when the input is empty.
+<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
+<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 表示スタイルを選びます。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | Allows switching between masked and visible text.
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

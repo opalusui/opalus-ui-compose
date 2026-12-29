@@ -36,15 +36,15 @@ fun LiquidToast(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>visible</code> | <code>Boolean</code> | 필수
-<code>title</code> | <code>String</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | 필수 | Controls whether the view is shown.
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | Selects the visual emphasis of the notification.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
+<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | Delay in milliseconds before automatic dismissal.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.

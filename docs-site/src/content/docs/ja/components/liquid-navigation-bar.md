@@ -34,13 +34,13 @@ fun LiquidNavigationBar(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code>
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

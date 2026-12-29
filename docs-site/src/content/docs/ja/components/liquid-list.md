@@ -37,18 +37,18 @@ fun LiquidList(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>rows</code> | <code>List&lt;LiquidListRow&gt;</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>footer</code> | <code>String?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>if (LocalLiquidInSheet.current) LiquidGlassDefaults.identity() else LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>shape</code> | <code>Shape</code> | <code>RoundedRectangle(22.dp)</code>
-<code>dividerHorizontalPadding</code> | <code>Dp</code> | <code>18.dp</code>
-<code>centerRows</code> | <code>Boolean</code> | <code>false</code>
-<code>innerHeader</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>rows</code> | <code>List&lt;LiquidListRow&gt;</code> | 必須 | Data displayed as rows.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>footer</code> | <code>String?</code> | <code>null</code> | Content below the items.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>if (LocalLiquidInSheet.current) LiquidGlassDefaults.identity() else LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>shape</code> | <code>Shape</code> | <code>RoundedRectangle(22.dp)</code> | Defines the outline of the surface.
+<code>dividerHorizontalPadding</code> | <code>Dp</code> | <code>18.dp</code> | Sets the divider horizontal padding.
+<code>centerRows</code> | <code>Boolean</code> | <code>false</code> | Centers row content.
+<code>innerHeader</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Header inside the list surface.
 
 ### LiquidListRow
 
@@ -72,18 +72,18 @@ data class LiquidListRow(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>valueText</code> | <code>String?</code> | <code>null</code>
-<code>showChevron</code> | <code>Boolean</code> | <code>false</code>
-<code>destructive</code> | <code>Boolean</code> | <code>false</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>selected</code> | <code>Boolean</code> | <code>false</code>
-<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>valueText</code> | <code>String?</code> | <code>null</code> | Secondary value shown beside the label.
+<code>showChevron</code> | <code>Boolean</code> | <code>false</code> | Shows a navigation arrow.
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>selected</code> | <code>Boolean</code> | <code>false</code> | Marks the item as selected.
+<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
 
 ### LiquidSwipeActionsRow
 
@@ -102,13 +102,13 @@ fun LiquidSwipeActionsRow(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code>
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
+<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
 
 ### LiquidSwipeAction
 
@@ -126,12 +126,12 @@ data class LiquidSwipeAction(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>tint</code> | <code>Color</code> | 必須
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>tint</code> | <code>Color</code> | 必須 | Accent color applied to the control.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
 
 ### LiquidBadge
 
@@ -150,10 +150,10 @@ fun LiquidBadge(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code>
-<code>text</code> | <code>String?</code> | <code>null</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>maxCount</code> | <code>Int</code> | <code>99</code>
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
+<code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.

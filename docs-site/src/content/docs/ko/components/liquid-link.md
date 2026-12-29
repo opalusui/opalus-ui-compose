@@ -32,11 +32,11 @@ fun LiquidLink(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>label</code> | <code>String</code> | 필수
-<code>onOpen</code> | <code>() -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
+<code>onOpen</code> | <code>() -&gt; Unit</code> | 필수 | Handles opening the link.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code> | 표시 스타일을 선택합니다.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

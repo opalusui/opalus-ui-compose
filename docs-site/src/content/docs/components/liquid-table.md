@@ -33,15 +33,15 @@ fun <T> LiquidTable(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | Required
-<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code>
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>rows</code> | <code>List&lt;T&gt;</code> | Required | Data displayed as rows.
+<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | Required | Definitions for the table columns.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | Index of the selected entry.
+<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Handles activation of a row.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
 
 ### LiquidTableColumn
 
@@ -60,10 +60,10 @@ data class LiquidTableColumn<T>(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>title</code> | <code>String</code> | Required
-<code>weight</code> | <code>Float</code> | <code>1f</code>
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code>
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code>
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>weight</code> | <code>Float</code> | <code>1f</code> | Relative share of available column width.
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | Positions the popup relative to the anchor.
+<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | Extracts the value used to sort rows.
+<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | Required | Renders the column value for each row.

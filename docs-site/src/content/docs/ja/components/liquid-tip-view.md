@@ -36,15 +36,15 @@ fun LiquidTipView(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>message</code> | <code>String</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>visible</code> | <code>Boolean</code> | <code>true</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>actionTitle</code> | <code>String?</code> | <code>null</code>
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>message</code> | <code>String</code> | 必須 | Message presented to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>visible</code> | <code>Boolean</code> | <code>true</code> | Controls whether the view is shown.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
+<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
+<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

@@ -44,20 +44,20 @@ fun <T> LiquidPicker(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | Required
-<code>selectedIndex</code> | <code>Int</code> | Required
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required
-<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidPickerStyle</code> | <code>LiquidPickerStyle.Menu</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code>
-<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>items</code> | <code>List&lt;T&gt;</code> | Required | Entries displayed in order.
+<code>selectedIndex</code> | <code>Int</code> | Required | Index of the selected entry.
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required | Receives the newly chosen index.
+<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | Converts each entry to a display label.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>style</code> | <code>LiquidPickerStyle</code> | <code>LiquidPickerStyle.Menu</code> | Selects how the control is presented.
+<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code> | Number of rows visible in the wheel.
+<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code> | Sets the wheel item height.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
 
 ### LiquidPickerStyle
 
@@ -125,22 +125,22 @@ fun <T> LiquidSegmentedControl(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | Required
-<code>selectedIndex</code> | <code>Int</code> | Required
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code>
-<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code>
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code>
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code>
-<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>items</code> | <code>List&lt;T&gt;</code> | Required | Entries displayed in order.
+<code>selectedIndex</code> | <code>Int</code> | Required | Index of the selected entry.
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required | Receives the newly chosen index.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
+<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
+<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | Required | Renders an individual item.
 
 ### LiquidSegmentedControl overload
 
@@ -167,21 +167,21 @@ fun LiquidSegmentedControl(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>items</code> | <code>List&lt;String&gt;</code> | Required
-<code>selectedIndex</code> | <code>Int</code> | Required
-<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code>
-<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code>
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code>
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>items</code> | <code>List&lt;String&gt;</code> | Required | Entries displayed in order.
+<code>selectedIndex</code> | <code>Int</code> | Required | Index of the selected entry.
+<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | Required | Receives the newly chosen index.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
+<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
 
 ### LiquidSegmentedControlColors
 
@@ -200,15 +200,15 @@ data class LiquidSegmentedControlColors(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>containerColor</code> | <code>Color</code> | Required
-<code>containerBorderColor</code> | <code>Color</code> | Required
-<code>selectedPillColor</code> | <code>Color</code> | Required
-<code>selectedActiveTint</code> | <code>Color</code> | Required
-<code>selectedBorderColor</code> | <code>Color</code> | Required
-<code>selectedContentColor</code> | <code>Color</code> | Required
-<code>unselectedContentColor</code> | <code>Color</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>containerColor</code> | <code>Color</code> | Required | Sets the container color.
+<code>containerBorderColor</code> | <code>Color</code> | Required | Sets the container border color.
+<code>selectedPillColor</code> | <code>Color</code> | Required | Sets the selected pill color.
+<code>selectedActiveTint</code> | <code>Color</code> | Required | Sets the selected active tint.
+<code>selectedBorderColor</code> | <code>Color</code> | Required | Sets the selected border color.
+<code>selectedContentColor</code> | <code>Color</code> | Required | Sets the selected content color.
+<code>unselectedContentColor</code> | <code>Color</code> | Required | Sets the unselected content color.
 
 ### LiquidSegmentedControlDimensions
 
@@ -228,16 +228,16 @@ data class LiquidSegmentedControlDimensions(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>46.dp</code>
-<code>platterHeight</code> | <code>Dp</code> | <code>36.dp</code>
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>30.dp</code>
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code>
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code>
-<code>horizontalPadding</code> | <code>Dp</code> | <code>3.dp</code>
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code>
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.5.dp</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>containerHeight</code> | <code>Dp</code> | <code>46.dp</code> | Sets the container height.
+<code>platterHeight</code> | <code>Dp</code> | <code>36.dp</code> | Sets the glass container height.
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>30.dp</code> | Sets the indicator idle height.
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>3.dp</code> | Sets the horizontal padding.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the indicator border width.
 
 ### LiquidSegmentedControlOptics
 
@@ -264,23 +264,23 @@ data class LiquidSegmentedControlOptics(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>platterBlur</code> | <code>Dp</code> | <code>4.dp</code>
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>10.dp</code>
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>6.dp</code>
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.42f</code>
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code>
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>14.dp</code>
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>12.dp</code>
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.56f</code>
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code>
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.dp</code>
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.16f</code>
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code>
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0f</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>platterBlur</code> | <code>Dp</code> | <code>4.dp</code> | Controls blur behind the glass container.
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction height.
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>6.dp</code> | Sets the glass container refraction amount.
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.42f</code> | Sets the glass container highlight opacity.
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | Sets the indicator refraction height minimum.
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>14.dp</code> | Sets the indicator refraction height maximum.
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>12.dp</code> | Sets the indicator refraction amount.
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.56f</code> | Sets the indicator highlight opacity.
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.dp</code> | Moves the indicator shadow vertically.
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.16f</code> | Sets the indicator shadow opacity.
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the indicator inner shadow radius.
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the indicator inner shadow opacity.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidSegmentedControlShapes
 
@@ -294,10 +294,10 @@ data class LiquidSegmentedControlShapes(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the outer container.
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
 
 ### LiquidSegmentedControlDefaults
 
@@ -325,16 +325,16 @@ object LiquidSegmentedControlDefaults
     ): LiquidSegmentedControlColors
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>containerColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f)</code>
-<code>containerBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent</code>
-<code>selectedPillColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f)</code>
-<code>selectedActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.06f)</code>
-<code>selectedBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f)</code>
-<code>selectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black else Color.White</code>
-<code>unselectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>containerColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f)</code> | Sets the container color.
+<code>containerBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent</code> | Sets the container border color.
+<code>selectedPillColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f)</code> | Sets the selected pill color.
+<code>selectedActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.06f)</code> | Sets the selected active tint.
+<code>selectedBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f)</code> | Sets the selected border color.
+<code>selectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black else Color.White</code> | Sets the selected content color.
+<code>unselectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)</code> | Sets the unselected content color.
 
 ### LiquidSegmentedControlDefaults.dimensions
 
@@ -352,9 +352,9 @@ fun dimensions(): LiquidSegmentedControlDimensions
 fun optics(isDark: Boolean = false): LiquidSegmentedControlOptics
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidSegmentedControlDefaults.physics
 
@@ -375,7 +375,7 @@ fun shapes(
     ): LiquidSegmentedControlShapes
 ```
 
-Parameter | Type | Default
----|---|---
-<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the outer container.
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.

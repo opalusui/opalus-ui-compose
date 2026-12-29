@@ -37,19 +37,19 @@ fun LiquidNavigationSplitView(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | Required
-<code>selectedId</code> | <code>String</code> | Required
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code>
-<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | Required | Entries in the navigation sidebar.
+<code>selectedId</code> | <code>String</code> | Required | Identifies the current selection.
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | Required | Receives the chosen item identifier.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the navigation entries.
+<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the navigation entries.
+<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | Sets the sidebar width.
+<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | Sets sidebar visibility on first display.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | Required | Content for the selected entry.
 
 ### LiquidSidebar
 
@@ -72,17 +72,17 @@ fun LiquidSidebar(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | Required
-<code>selectedId</code> | <code>String</code> | Required
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>width</code> | <code>Dp</code> | <code>228.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | Required | Entries displayed in order.
+<code>selectedId</code> | <code>String</code> | Required | Identifies the current selection.
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | Required | Receives the chosen item identifier.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the items.
+<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the items.
+<code>width</code> | <code>Dp</code> | <code>228.dp</code> | Sets the width.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
 
 ### LiquidSidebarItem
 
@@ -101,10 +101,10 @@ data class LiquidSidebarItem(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>id</code> | <code>String</code> | Required
-<code>title</code> | <code>String</code> | Required
-<code>section</code> | <code>String?</code> | <code>null</code>
-<code>badge</code> | <code>String?</code> | <code>null</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>id</code> | <code>String</code> | Required | Identifies the item across updates.
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>section</code> | <code>String?</code> | <code>null</code> | Groups entries under a heading.
+<code>badge</code> | <code>String?</code> | <code>null</code> | Supplementary marker beside the item.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.

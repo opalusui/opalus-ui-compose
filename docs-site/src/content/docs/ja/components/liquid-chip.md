@@ -38,17 +38,17 @@ fun LiquidChip(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>selected</code> | <code>Boolean</code> | 必須
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code>
-<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>selected</code> | <code>Boolean</code> | 必須 | Marks the item as selected.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
+<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
+<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
+<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必須 | コントロールに添えるラベル。

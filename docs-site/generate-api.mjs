@@ -1,3 +1,4 @@
+import {parameterDescription} from './parameter-descriptions.mjs';
 import {catalog,componentLabels} from './catalog.mjs';
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,unlinkSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
@@ -87,10 +88,10 @@ for(const [i,lang] of ['','zh','ja','ko'].entries()) {
       if(r.doc) page+=`<p>${html(clean(r.doc))}</p>\n\n`;
       page+=`[${r.file.split('/').pop()}:${r.num}](https://github.com/opalusui/opalus-ui-compose/blob/main/${r.file}#L${r.num})\n\n\u0060\u0060\u0060kotlin\n${r.sig}\n\u0060\u0060\u0060\n\n`;
       if(!r.params.length)continue;
-      page+=t('Parameter|参数|引数|매개변수')+' | '+t('Type|类型|型|타입')+' | '+t('Default|默认值|既定値|기본값')+'\n---|---|---\n';
+      page+=t('Parameter|参数|引数|매개변수')+' | '+t('Type|类型|型|타입')+' | '+t('Default|默认值|既定値|기본값')+' | '+t('Description|说明|説明|설명')+'\n---|---|---|---\n';
       for(const [name,type,value,doc] of r.params){
         const detail=clean(doc)||clean(r.doc).match(new RegExp(`@(?:param|property) ${name} (.*)`))?.[1];
-        page+=`${code(name)}${detail?'<br>'+html(detail):''} | ${code(type)} | ${value?code(value):t('Required|必填|必須|필수')}\n`;
+        page+=`${code(name)} | ${code(type)} | ${value?code(value):t('Required|必填|必須|필수')} | ${html(parameterDescription(name,i,detail))}\n`;
       }
       page+='\n';
     }

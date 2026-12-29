@@ -36,15 +36,15 @@ fun LiquidTipView(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>title</code> | <code>String</code> | 必填
-<code>message</code> | <code>String</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>visible</code> | <code>Boolean</code> | <code>true</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>actionTitle</code> | <code>String?</code> | <code>null</code>
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>message</code> | <code>String</code> | 必填 | Message presented to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>visible</code> | <code>Boolean</code> | <code>true</code> | Controls whether the view is shown.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
+<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
+<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。

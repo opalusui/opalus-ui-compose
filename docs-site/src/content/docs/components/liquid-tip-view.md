@@ -36,15 +36,15 @@ fun LiquidTipView(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>title</code> | <code>String</code> | Required
-<code>message</code> | <code>String</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>visible</code> | <code>Boolean</code> | <code>true</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>actionTitle</code> | <code>String?</code> | <code>null</code>
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>message</code> | <code>String</code> | Required | Message presented to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>visible</code> | <code>Boolean</code> | <code>true</code> | Controls whether the view is shown.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
+<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
+<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.

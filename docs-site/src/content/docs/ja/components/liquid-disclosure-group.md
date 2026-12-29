@@ -35,14 +35,14 @@ fun LiquidDisclosureGroup(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>expanded</code> | <code>Boolean</code> | 必須
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>expanded</code> | <code>Boolean</code> | 必須 | Controls whether the content is open.
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | Receives the requested open or closed state.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.

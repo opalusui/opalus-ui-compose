@@ -39,21 +39,21 @@ fun LiquidGlassSurface(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)</code>
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code>
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LocalLiquidAccessibility.current</code>
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.Center</code>
-<code>scaleObserver</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>overlayModifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>surfaceModifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>isolateBackdrop</code> | <code>Boolean</code> | <code>false</code>
-<code>onMetaballManagedChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)</code> | 选择控件的展示样式。
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
+<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LocalLiquidAccessibility.current</code> | Accessibility settings used when rendering the surface.
+<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | Positions content inside the container.
+<code>scaleObserver</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Observes changes to the rendered scale.
+<code>overlayModifier</code> | <code>Modifier</code> | <code>Modifier</code> | Applies layout or drawing changes to the overlay.
+<code>surfaceModifier</code> | <code>Modifier</code> | <code>Modifier</code> | Applies modifiers to the surface layer.
+<code>isolateBackdrop</code> | <code>Boolean</code> | <code>false</code> | Separates background sampling from surrounding surfaces.
+<code>onMetaballManagedChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports changes in metaball management.
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
 
 ### liquidGlass
 
@@ -72,14 +72,14 @@ fun Modifier.liquidGlass(
 ): Modifier
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>backdrop</code> | <code>Backdrop</code> | 必填
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>style</code> | <code>LiquidGlassStyle</code> | 必填
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code>
-<code>isMetaballManaged</code> | <code>Boolean</code> | <code>false</code>
-<code>drawShadow</code> | <code>Boolean</code> | <code>true</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>backdrop</code> | <code>Backdrop</code> | 必填 | 提供玻璃效果采样的背景。
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>style</code> | <code>LiquidGlassStyle</code> | 必填 | 选择控件的展示样式。
+<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | Accessibility settings used when rendering the surface.
+<code>isMetaballManaged</code> | <code>Boolean</code> | <code>false</code> | Indicates whether the metaball container manages this surface.
+<code>drawShadow</code> | <code>Boolean</code> | <code>true</code> | Enables the outer shadow.
 
 ### LiquidGlassStyle
 
@@ -101,16 +101,16 @@ data class LiquidGlassStyle(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>variant</code> | <code>LiquidGlassVariant</code> | 必填
-<code>surfaceColor</code> | <code>Color</code> | 必填
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics()</code>
-<code>interactive</code> | <code>Boolean</code> | <code>false</code>
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code>
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>variant</code> | <code>LiquidGlassVariant</code> | 必填 | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | 必填 | Sets the surface color.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets the border color.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassVariant
 
@@ -189,22 +189,22 @@ data class LiquidGlassOptics(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>10.dp</code>
-<code>refractionHeight</code> | <code>Dp</code> | <code>12.dp</code>
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code>
-<code>depthEffect</code> | <code>Boolean</code> | <code>true</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code>
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code>
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code>
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code>
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code>
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code>
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code>
-<code>surfaceAlpha</code><br>Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha. | <code>Float</code> | <code>Float.NaN</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>blurRadius</code> | <code>Dp</code> | <code>10.dp</code> | Controls how strongly the background is blurred.
+<code>refractionHeight</code> | <code>Dp</code> | <code>12.dp</code> | Depth of the refracting edge of the glass.
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
+<code>depthEffect</code> | <code>Boolean</code> | <code>true</code> | Controls the appearance of depth.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | Sets the highlight opacity.
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Shifts the shadow vertically.
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | Sets the shadow opacity.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
+<code>surfaceAlpha</code> | <code>Float</code> | <code>Float.NaN</code> | Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha.
 
 ### LiquidGlassDefaults
 
@@ -243,15 +243,15 @@ fun regular(
     ): LiquidGlassStyle
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>interactive</code> | <code>Boolean</code> | <code>false</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code>
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code>
-<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.clear
 
@@ -285,16 +285,16 @@ fun clear(
     ): LiquidGlassStyle
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>interactive</code> | <code>Boolean</code> | <code>false</code>
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code>
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code>
-<code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.prominent
 
@@ -323,15 +323,15 @@ fun prominent(
     ): LiquidGlassStyle
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code>
-<code>interactive</code> | <code>Boolean</code> | <code>false</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code>
-<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code>
-<code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | Sets the accent color.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
+<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | Sets the border color.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.frosted
 
@@ -362,15 +362,15 @@ fun frosted(
     ): LiquidGlassStyle
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>interactive</code> | <code>Boolean</code> | <code>false</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code>
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code>
-<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | Sets the border color.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.solid
 
@@ -401,12 +401,12 @@ fun solid(
     ): LiquidGlassStyle
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code>
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | Sets the border color.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
 
 ### LiquidGlassDefaults.identity
 

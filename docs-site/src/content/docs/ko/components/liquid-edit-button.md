@@ -32,11 +32,11 @@ fun LiquidEditButton(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>isEditing</code> | <code>Boolean</code> | 필수
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isEditing</code> | <code>Boolean</code> | 필수 | Indicates whether edit mode is active.
+<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Requests a switch between editing and viewing.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | 표시 스타일을 선택합니다.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

@@ -37,16 +37,16 @@ fun LiquidTabSearchOrb(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 必須
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須
-<code>query</code> | <code>String</code> | 必須
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code>
-<code>height</code> | <code>Dp</code> | <code>54.dp</code>
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code>
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 必須 | Controls whether the content is open.
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | Receives the requested open or closed state.
+<code>query</code> | <code>String</code> | 必須 | Current search text.
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必須 | Receives edited search text.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

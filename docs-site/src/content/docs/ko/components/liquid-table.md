@@ -33,15 +33,15 @@ fun <T> LiquidTable(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 필수
-<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code>
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>rows</code> | <code>List&lt;T&gt;</code> | 필수 | Data displayed as rows.
+<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 필수 | Definitions for the table columns.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | Index of the selected entry.
+<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Handles activation of a row.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidTableColumn
 
@@ -60,10 +60,10 @@ data class LiquidTableColumn<T>(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>title</code> | <code>String</code> | 필수
-<code>weight</code> | <code>Float</code> | <code>1f</code>
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code>
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code>
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>weight</code> | <code>Float</code> | <code>1f</code> | Relative share of available column width.
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | Positions the popup relative to the anchor.
+<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | Extracts the value used to sort rows.
+<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 필수 | Renders the column value for each row.

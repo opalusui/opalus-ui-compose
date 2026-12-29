@@ -36,16 +36,16 @@ fun LiquidContextMenu(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code>
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 필수 | Actions available to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
 
 ### LiquidContextMenuAction
 
@@ -66,12 +66,12 @@ data class LiquidContextMenuAction(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>title</code> | <code>String</code> | 필수
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.

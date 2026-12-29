@@ -49,26 +49,26 @@ fun LiquidStepper(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>value</code> | <code>Int</code> | Required
-<code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code>
-<code>step</code> | <code>Int</code> | <code>1</code>
-<code>wraps</code> | <code>Boolean</code> | <code>false</code>
-<code>autoRepeat</code> | <code>Boolean</code> | <code>true</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code>
-<code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidStepperDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidStepperPhysics</code> | <code>LiquidStepperDefaults.physics()</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>value</code> | <code>Int</code> | Required | Current value displayed by the control.
+<code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | Required | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code> | Defines the lower and upper bounds of the value.
+<code>step</code> | <code>Int</code> | <code>1</code> | Amount added or subtracted per action.
+<code>wraps</code> | <code>Boolean</code> | <code>false</code> | Cycles to the opposite limit at a boundary.
+<code>autoRepeat</code> | <code>Boolean</code> | <code>true</code> | Repeats the action while held.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests an increase.
+<code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests a decrease.
+<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidStepperDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidStepperPhysics</code> | <code>LiquidStepperDefaults.physics()</code> | Controls motion and spring behavior.
 
 ### LiquidStepperColors
 
@@ -84,12 +84,12 @@ data class LiquidStepperColors(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>surfaceColor</code> | <code>Color</code> | Required
-<code>borderColor</code> | <code>Color</code> | Required
-<code>contentColor</code> | <code>Color</code> | Required
-<code>dividerColor</code> | <code>Color</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | Required | Sets the border color.
+<code>contentColor</code> | <code>Color</code> | Required | Sets the content color.
+<code>dividerColor</code> | <code>Color</code> | Required | Sets the divider color.
 
 ### LiquidStepperDimensions
 
@@ -107,14 +107,14 @@ data class LiquidStepperDimensions(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>width</code> | <code>Dp</code> | <code>94.dp</code>
-<code>height</code> | <code>Dp</code> | <code>32.dp</code>
-<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code>
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code>
-<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code>
-<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>width</code> | <code>Dp</code> | <code>94.dp</code> | Sets the width.
+<code>height</code> | <code>Dp</code> | <code>32.dp</code> | Sets the height.
+<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code> | Sets the divider height.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the divider thickness.
+<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code> | Sets the icon size.
+<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code> | Sets the icon stroke width.
 
 ### LiquidStepperPhysics
 
@@ -138,13 +138,13 @@ data class LiquidStepperPhysics(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>initialRepeatDelayMs</code> | <code>Long</code> | <code>450L</code>
-<code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code>
-<code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code>
-<code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code>
-<code>buttonPhysics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonPhysics( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>initialRepeatDelayMs</code> | <code>Long</code> | <code>450L</code> | Wait in milliseconds before repeating.
+<code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code> | Milliseconds between repeated actions.
+<code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code> | Milliseconds between accelerated actions.
+<code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code> | Point at which repetition accelerates.
+<code>buttonPhysics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonPhysics( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code> | Motion settings for the stepper buttons.
 
 ### LiquidStepperDefaults
 
@@ -169,13 +169,13 @@ object LiquidStepperDefaults
     ): LiquidStepperColors
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code>
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code>
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code>
-<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets the border color.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
+<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | Sets the divider color.
 
 ### LiquidStepperDefaults.dimensions
 
@@ -193,9 +193,9 @@ fun dimensions(): LiquidStepperDimensions
 fun optics(isDark: Boolean = false): LiquidGlassOptics
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidStepperDefaults.physics
 

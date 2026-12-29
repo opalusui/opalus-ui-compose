@@ -38,17 +38,17 @@ fun LiquidChip(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>selected</code> | <code>Boolean</code> | 필수
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code>
-<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>selected</code> | <code>Boolean</code> | 필수 | Marks the item as selected.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
+<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
+<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
+<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.

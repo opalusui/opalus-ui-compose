@@ -31,10 +31,10 @@ fun LiquidLabeledContent(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>label</code> | <code>String</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>value</code> | <code>String?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>value</code> | <code>String?</code> | <code>null</code> | Current value displayed by the control.
+<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.

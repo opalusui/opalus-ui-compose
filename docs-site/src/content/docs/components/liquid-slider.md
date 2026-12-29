@@ -53,26 +53,26 @@ fun LiquidSlider(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>value</code> | <code>Float</code> | Required
-<code>onValueChange</code> | <code>(Float) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code>
-<code>steps</code> | <code>Int</code> | <code>0</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>onValueChangeFinished</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>onStepCrossed</code> | <code>((stepIndex: Int) -&gt; Unit)?</code> | <code>null</code>
-<code>onBoundaryReached</code> | <code>((LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code>
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>colors</code> | <code>LiquidSliderColors</code> | <code>LiquidSliderDefaults.colors( activeTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code>
-<code>dimensions</code> | <code>LiquidSliderDimensions</code> | <code>LiquidSliderDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidSliderOptics</code> | <code>LiquidSliderDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidSliderPhysics</code> | <code>LiquidSliderDefaults.physics()</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>value</code> | <code>Float</code> | Required | Current value displayed by the control.
+<code>onValueChange</code> | <code>(Float) -&gt; Unit</code> | Required | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | Defines the lower and upper bounds of the value.
+<code>steps</code> | <code>Int</code> | <code>0</code> | Number of intermediate stops; zero allows continuous input.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
+<code>onValueChangeFinished</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs after the user finishes changing the value.
+<code>onStepCrossed</code> | <code>((stepIndex: Int) -&gt; Unit)?</code> | <code>null</code> | Reports crossing a discrete step.
+<code>onBoundaryReached</code> | <code>((LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | Reports reaching a range limit.
+<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
+<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>colors</code> | <code>LiquidSliderColors</code> | <code>LiquidSliderDefaults.colors( activeTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidSliderDimensions</code> | <code>LiquidSliderDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidSliderOptics</code> | <code>LiquidSliderDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidSliderPhysics</code> | <code>LiquidSliderDefaults.physics()</code> | Controls motion and spring behavior.
 
 ### LiquidSliderColors
 
@@ -90,14 +90,14 @@ data class LiquidSliderColors(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>activeTrackColor</code> | <code>Color</code> | Required
-<code>inactiveTrackColor</code> | <code>Color</code> | Required
-<code>tickColor</code> | <code>Color</code> | Required
-<code>thumbColor</code> | <code>Color</code> | Required
-<code>thumbActiveTint</code> | <code>Color</code> | Required
-<code>thumbBorderColor</code> | <code>Color</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>activeTrackColor</code> | <code>Color</code> | Required | Sets the active track color.
+<code>inactiveTrackColor</code> | <code>Color</code> | Required | Sets the inactive track color.
+<code>tickColor</code> | <code>Color</code> | Required | Sets the tick color.
+<code>thumbColor</code> | <code>Color</code> | Required | Sets the handle color.
+<code>thumbActiveTint</code> | <code>Color</code> | Required | Sets the handle active tint.
+<code>thumbBorderColor</code> | <code>Color</code> | Required | Sets the handle border color.
 
 ### LiquidSliderDimensions
 
@@ -119,16 +119,16 @@ data class LiquidSliderDimensions(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>height</code> | <code>Dp</code> | <code>40.dp</code>
-<code>trackHeight</code> | <code>Dp</code> | <code>5.dp</code>
-<code>activeTrackScaleY</code> | <code>Float</code> | <code>1.20f</code>
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code>
-<code>thumbIdleHeight</code> | <code>Dp</code> | <code>24.dp</code>
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code>
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.28f</code>
-<code>tickTopGap</code> | <code>Dp</code> | <code>3.dp</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>height</code> | <code>Dp</code> | <code>40.dp</code> | Sets the height.
+<code>trackHeight</code> | <code>Dp</code> | <code>5.dp</code> | Sets the track height.
+<code>activeTrackScaleY</code> | <code>Float</code> | <code>1.20f</code> | Scales the active track vertically.
+<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets the handle idle width.
+<code>thumbIdleHeight</code> | <code>Dp</code> | <code>24.dp</code> | Sets the handle idle height.
+<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets the handle active width scale.
+<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.28f</code> | Sets the handle active height scale.
+<code>tickTopGap</code> | <code>Dp</code> | <code>3.dp</code> | Space above the tick marks.
 
 ### LiquidSliderOptics
 
@@ -151,19 +151,19 @@ data class LiquidSliderOptics(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code>
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>12.5.dp</code>
-<code>refractionAmount</code> | <code>Dp</code> | <code>9.5.dp</code>
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code>
-<code>shadowRadius</code> | <code>Dp</code> | <code>5.dp</code>
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code>
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.10f</code>
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.dp</code>
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.03f</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>refractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | Sets the refraction height minimum.
+<code>refractionHeightMax</code> | <code>Dp</code> | <code>12.5.dp</code> | Sets the refraction height maximum.
+<code>refractionAmount</code> | <code>Dp</code> | <code>9.5.dp</code> | Controls how far the glass distorts the sampled background.
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | Sets the highlight opacity.
+<code>shadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets the shadow radius.
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | Shifts the shadow vertically.
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.10f</code> | Sets the shadow opacity.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.dp</code> | Sets the inner shadow radius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.03f</code> | Sets the inner shadow opacity.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidSliderPhysics
 
@@ -187,20 +187,20 @@ data class LiquidSliderPhysics(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code>
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code>
-<code>growStiffness</code> | <code>Float</code> | <code>1280f</code>
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code>
-<code>shrinkStiffness</code> | <code>Float</code> | <code>115f</code>
-<code>overhangReturnDampingRatio</code> | <code>Float</code> | <code>0.96f</code>
-<code>overhangReturnStiffness</code> | <code>Float</code> | <code>320f</code>
-<code>dragStiffness</code> | <code>Float</code> | <code>95f</code>
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.52f</code>
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.16f</code>
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code>
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.08f</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly grow oscillations fade.
+<code>growStiffness</code> | <code>Float</code> | <code>1280f</code> | Controls spring strength during grow.
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly shrink oscillations fade.
+<code>shrinkStiffness</code> | <code>Float</code> | <code>115f</code> | Controls spring strength during shrink.
+<code>overhangReturnDampingRatio</code> | <code>Float</code> | <code>0.96f</code> | Controls how quickly overhang return oscillations fade.
+<code>overhangReturnStiffness</code> | <code>Float</code> | <code>320f</code> | Controls spring strength during overhang return.
+<code>dragStiffness</code> | <code>Float</code> | <code>95f</code> | Controls spring strength during drag.
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.52f</code> | Controls how quickly drag oscillations fade.
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.16f</code> | Scales horizontal deformation with velocity.
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | Scales vertical deformation with velocity.
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.08f</code> | Caps stretching caused by motion.
 
 ### LiquidSliderDefaults
 
@@ -227,15 +227,15 @@ object LiquidSliderDefaults
     ): LiquidSliderColors
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>activeTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code>
-<code>inactiveTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.24f) else Color.White.copy(alpha = 0.28f)</code>
-<code>tickColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.35f)</code>
-<code>thumbColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFFF2F4F7)</code>
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code>
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.85f else 0.50f)</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>activeTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Sets the active track color.
+<code>inactiveTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.24f) else Color.White.copy(alpha = 0.28f)</code> | Sets the inactive track color.
+<code>tickColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.35f)</code> | Sets the tick color.
+<code>thumbColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFFF2F4F7)</code> | Sets the handle color.
+<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the handle active tint.
+<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.85f else 0.50f)</code> | Sets the handle border color.
 
 ### LiquidSliderDefaults.dimensions
 
@@ -253,9 +253,9 @@ fun dimensions(): LiquidSliderDimensions
 fun optics(isDark: Boolean = false): LiquidSliderOptics
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidSliderDefaults.physics
 

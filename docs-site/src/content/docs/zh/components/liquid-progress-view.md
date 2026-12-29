@@ -41,21 +41,21 @@ fun LiquidProgressView(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>progress</code> | <code>Float?</code> | <code>null</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidProgressStyle</code> | <code>LiquidProgressStyle.Linear</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>colors</code> | <code>LiquidProgressColors</code> | <code>LiquidProgressDefaults.colors( tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code>
-<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code>
-<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code>
-<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code>
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>progress</code> | <code>Float?</code> | <code>null</code> | Fraction of the task completed.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>style</code> | <code>LiquidProgressStyle</code> | <code>LiquidProgressStyle.Linear</code> | 选择控件的展示样式。
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>colors</code> | <code>LiquidProgressColors</code> | <code>LiquidProgressDefaults.colors( tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | Sets the palette for the different visual states.
+<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | Sets the track height.
+<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | Sets the circular size.
+<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | Sets the stroke width.
+<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code> | Wraps the control in a glass container.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 控件旁显示的标签。
+<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidProgressStyle
 
@@ -97,10 +97,10 @@ data class LiquidProgressColors(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>indicatorColor</code> | <code>Color</code> | 必填
-<code>trackColor</code> | <code>Color</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>indicatorColor</code> | <code>Color</code> | 必填 | Sets the indicator color.
+<code>trackColor</code> | <code>Color</code> | 必填 | Sets the track color.
 
 ### LiquidProgressDefaults
 
@@ -123,8 +123,8 @@ object LiquidProgressDefaults
     ): LiquidProgressColors
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code>
-<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Accent color applied to the control.
+<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | Sets the track color.

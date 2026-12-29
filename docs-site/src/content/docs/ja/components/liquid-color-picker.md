@@ -43,19 +43,19 @@ fun LiquidColorPicker(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>selectedColor</code> | <code>Color</code> | 必須
-<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code>
-<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>selectedColor</code> | <code>Color</code> | 必須 | Color currently shown as selected.
+<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 必須 | Receives the newly selected color.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
+<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code> | Enables opacity adjustment.
+<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code> | Colors offered for quick selection.
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | ポップオーバーを開く優先方向。
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 基準位置からのポップオーバーの移動量。
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空きが足りない場合に反対側へ表示します。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidColorPresets
 

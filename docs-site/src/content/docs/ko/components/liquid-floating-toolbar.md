@@ -31,13 +31,13 @@ fun LiquidFloatingToolbar(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 필수 | Entries displayed in order.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidNavigationBar
 
@@ -59,16 +59,16 @@ fun LiquidNavigationBar(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>title</code> | <code>String</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code>
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidNavigationTitleMode
 
@@ -119,12 +119,12 @@ data class LiquidToolbarItem(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>id</code> | <code>String</code> | 필수
-<code>label</code> | <code>String</code> | 필수
-<code>prominent</code> | <code>Boolean</code> | <code>false</code>
-<code>destructive</code> | <code>Boolean</code> | <code>false</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>badgeCount</code> | <code>Int</code> | <code>0</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>id</code> | <code>String</code> | 필수 | Identifies the item across updates.
+<code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>badgeCount</code> | <code>Int</code> | <code>0</code> | Number shown in the item badge.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.

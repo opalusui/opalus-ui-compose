@@ -45,18 +45,18 @@ fun LiquidIconButton(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code>
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>shape</code> | <code>Shape</code> | <code>CircleShape</code>
-<code>size</code> | <code>Dp</code> | <code>44.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code>
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 选择控件的展示样式。
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>shape</code> | <code>Shape</code> | <code>CircleShape</code> | Defines the outline of the surface.
+<code>size</code> | <code>Dp</code> | <code>44.dp</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | Sets the palette for the different visual states.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | Controls motion and spring behavior.
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.

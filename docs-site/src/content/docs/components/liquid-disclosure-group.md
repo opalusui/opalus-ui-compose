@@ -35,14 +35,14 @@ fun LiquidDisclosureGroup(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>title</code> | <code>String</code> | Required
-<code>expanded</code> | <code>Boolean</code> | Required
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>expanded</code> | <code>Boolean</code> | Required | Controls whether the content is open.
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested open or closed state.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.

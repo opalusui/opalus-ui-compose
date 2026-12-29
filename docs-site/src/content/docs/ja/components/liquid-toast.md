@@ -36,15 +36,15 @@ fun LiquidToast(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>visible</code> | <code>Boolean</code> | 必須
-<code>title</code> | <code>String</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code>
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | 必須 | Controls whether the view is shown.
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | Selects the visual emphasis of the notification.
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
+<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | Delay in milliseconds before automatic dismissal.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

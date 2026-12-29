@@ -36,16 +36,16 @@ fun LiquidContextMenu(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code>
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必填 | Actions available to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
 
 ### LiquidContextMenuAction
 
@@ -66,12 +66,12 @@ data class LiquidContextMenuAction(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>title</code> | <code>String</code> | 必填
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.

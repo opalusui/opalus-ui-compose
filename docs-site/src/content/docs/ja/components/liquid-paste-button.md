@@ -32,11 +32,11 @@ fun LiquidPasteButton(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>onPaste</code> | <code>() -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>label</code> | <code>String</code> | <code>"Paste"</code>
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>onPaste</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates Paste.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>label</code> | <code>String</code> | <code>"Paste"</code> | コントロールに添えるラベル。
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code> | 表示スタイルを選びます。
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

@@ -41,23 +41,23 @@ fun LiquidGauge(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>value</code> | <code>Float</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code>
-<code>style</code> | <code>LiquidGaugeStyle</code> | <code>LiquidGaugeStyle.AccessoryCircular</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code>
-<code>size</code> | <code>Dp</code> | <code>68.dp</code>
-<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code>
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>value</code> | <code>Float</code> | 必填 | Current value displayed by the control.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | Defines the lower and upper bounds of the value.
+<code>style</code> | <code>LiquidGaugeStyle</code> | <code>LiquidGaugeStyle.AccessoryCircular</code> | 选择控件的展示样式。
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | Ordered color stops for the gradient.
+<code>size</code> | <code>Dp</code> | <code>68.dp</code> | Selects the size of the control.
+<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | Sets the stroke width.
+<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | Wraps the control in a glass container.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 控件旁显示的标签。
+<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
+<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
+<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidGaugeStyle
 

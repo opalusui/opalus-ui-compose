@@ -33,13 +33,13 @@ fun LiquidMetaballContainer(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code>
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | Holds state across recompositions.
+<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | Positions content inside the container.
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
 
 ### liquidMetaball
 
@@ -63,19 +63,19 @@ fun Modifier.liquidMetaball(
 ): Modifier
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須
-<code>key</code> | <code>Any?</code> | <code>null</code>
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code>
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>tint</code> | <code>Color?</code> | <code>null</code>
-<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code>
-<code>zIndex</code> | <code>Float</code> | <code>0f</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code>
-<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code>
-<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | Holds state across recompositions.
+<code>key</code> | <code>Any?</code> | <code>null</code> | Stable identifier for a shape.
+<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | Groups shapes that can merge.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>tint</code> | <code>Color?</code> | <code>null</code> | Accent color applied to the control.
+<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | Adjusts the smoothness of the bridge between shapes.
+<code>zIndex</code> | <code>Float</code> | <code>0f</code> | Sets drawing order for overlapping shapes.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | Shifts the element from its layout position.
+<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Resizes the rendered shape.
+<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Sets opacity from transparent to opaque.
 
 ### liquidMetaballHost
 
@@ -90,10 +90,10 @@ fun Modifier.liquidMetaballHost(
 ): Modifier
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | Holds state across recompositions.
+<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
 
 ### LiquidMetaballGroupState
 
@@ -113,14 +113,14 @@ class LiquidMetaballGroupState(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 必須
-<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code>
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code>
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code>
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code>
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>animationScope</code> | <code>CoroutineScope</code> | 必須 | Coroutine scope for running animations.
+<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Starting spacing before updates.
+<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Starting colors before updates.
+<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Starting optics before updates.
+<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Starting physics before updates.
+<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Event handlers registered when state is created.
 
 ### LiquidMetaballGroupState.spacing
 
@@ -188,10 +188,10 @@ val clusterCount: Int
 fun mergeProgress(keyA: Any, keyB: Any): Float
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>keyA</code> | <code>Any</code> | 必須
-<code>keyB</code> | <code>Any</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>keyA</code> | <code>Any</code> | 必須 | Identifies the first shape in the pair.
+<code>keyB</code> | <code>Any</code> | 必須 | Identifies the second shape in the pair.
 
 ### LiquidMetaballGroupState.isMerged
 
@@ -203,10 +203,10 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 fun isMerged(keyA: Any, keyB: Any): Boolean
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>keyA</code> | <code>Any</code> | 必須
-<code>keyB</code> | <code>Any</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>keyA</code> | <code>Any</code> | 必須 | Identifies the first shape in the pair.
+<code>keyB</code> | <code>Any</code> | 必須 | Identifies the second shape in the pair.
 
 ### LiquidMetaballGroupState.prewarm
 
@@ -235,13 +235,13 @@ fun rememberLiquidMetaballGroupState(
 ): LiquidMetaballGroupState
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>spacing</code> | <code>Dp</code> | <code>24.dp</code>
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code>
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code>
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code>
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | Gap between adjacent elements.
+<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Sets the palette for the different visual states.
+<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Controls motion and spring behavior.
+<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Handlers for merge and separation events.
 
 ### LiquidMetaballColors
 
@@ -260,13 +260,13 @@ data class LiquidMetaballColors(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>surfaceColor</code> | <code>Color</code> | 必須
-<code>borderColor</code> | <code>Color</code> | 必須
-<code>highlightColor</code> | <code>Color</code> | 必須
-<code>shadowColor</code> | <code>Color</code> | 必須
-<code>innerShadowColor</code> | <code>Color</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>surfaceColor</code> | <code>Color</code> | 必須 | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | 必須 | Sets the border color.
+<code>highlightColor</code> | <code>Color</code> | 必須 | Sets the highlight color.
+<code>shadowColor</code> | <code>Color</code> | 必須 | Sets the shadow color.
+<code>innerShadowColor</code> | <code>Color</code> | 必須 | Sets the inner shadow color.
 
 ### LiquidMetaballDefaultUnion
 
@@ -303,14 +303,14 @@ fun colors(
     ): LiquidMetaballColors
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code>
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code>
-<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code>
-<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code>
-<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | Sets the surface color.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
+<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | Sets the highlight color.
+<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the shadow color.
+<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the inner shadow color.
 
 ### LiquidMetaballDefaults.optics
 
@@ -339,26 +339,26 @@ fun optics(
     ): LiquidMetaballOptics
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code>
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code>
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code>
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code>
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code>
-<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code>
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code>
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code>
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code>
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code>
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code>
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code>
-<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code>
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code>
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | Controls how strongly the background is blurred.
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
+<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | Sets the highlight opacity.
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | Sets the highlight width.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
+<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | Sets the shadow opacity.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidMetaballDefaults.physics
 
@@ -374,13 +374,13 @@ fun physics(
     ): LiquidMetaballPhysics
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code>
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code>
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code>
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code>
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | Controls the connection between nearby shapes.
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | Reduces deformation as shapes overlap.
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | Threshold for reporting a merge.
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | Controls stretching in response to speed.
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | Caps stretching caused by motion.
 
 ### LiquidMetaballDefaults.events
 
@@ -404,10 +404,10 @@ data class LiquidMetaballEvents(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code>
-<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes merge.
+<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes separate.
 
 ### LiquidMetaballOptics
 
@@ -438,25 +438,25 @@ data class LiquidMetaballOptics(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code>
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code>
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code>
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code>
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code>
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code>
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code>
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code>
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code>
-<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code>
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code>
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code>
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code>
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code>
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | Controls how strongly the background is blurred.
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | Sets the highlight opacity.
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | Sets the highlight width.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the border width.
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the shadow opacity.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets the inner shadow radius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | Sets the inner shadow opacity.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidMetaballPhysics
 
@@ -497,10 +497,10 @@ data class LiquidMetaballPhysics(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>bridgeStrength</code><br>液桥饱满度系数：相对于组 `spacing` 的平滑半径缩放倍率。 值越大液桥越宽润饱满，默认 0.72f 在 `gap &lt;= spacing` 时刚好自然吸合。 | <code>Float</code> | <code>0.72f</code>
-<code>overlapDamping</code><br>重叠抗膨胀阻尼 [0f..1f]： 1.0f 表示通过表面法线夹角门控完全抑制重叠/嵌套时的多余鼓包，只保留凹角与液桥融合； 0.0f 表示纯体积叠加融合。 | <code>Float</code> | <code>1.0f</code>
-<code>mergeEventThreshold</code><br>融合/分离事件触发阈值（基于归一化 `mergeProgress` 0f..1f）。 | <code>Float</code> | <code>0.35f</code>
-<code>velocityStretchFactor</code><br>运动速度引起的液滴微拉伸系数（0f 关闭，建议 0.08f ~ 0.18f）。 | <code>Float</code> | <code>0.12f</code>
-<code>maxVelocityStretch</code><br>速度形变最大拉伸比例上限。 | <code>Float</code> | <code>0.22f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 液桥饱满度系数：相对于组 `spacing` 的平滑半径缩放倍率。 值越大液桥越宽润饱满，默认 0.72f 在 `gap &lt;= spacing` 时刚好自然吸合。
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重叠抗膨胀阻尼 [0f..1f]： 1.0f 表示通过表面法线夹角门控完全抑制重叠/嵌套时的多余鼓包，只保留凹角与液桥融合； 0.0f 表示纯体积叠加融合。
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 融合/分离事件触发阈值（基于归一化 `mergeProgress` 0f..1f）。
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 运动速度引起的液滴微拉伸系数（0f 关闭，建议 0.08f ~ 0.18f）。
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 速度形变最大拉伸比例上限。

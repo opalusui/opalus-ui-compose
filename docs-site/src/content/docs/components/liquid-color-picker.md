@@ -43,19 +43,19 @@ fun LiquidColorPicker(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>selectedColor</code> | <code>Color</code> | Required
-<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code>
-<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>selectedColor</code> | <code>Color</code> | Required | Color currently shown as selected.
+<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | Required | Receives the newly selected color.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code> | Enables opacity adjustment.
+<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code> | Colors offered for quick selection.
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferred side of the trigger for the popover.
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popover from its anchored position.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | Allows the popup to switch sides when space is limited.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
 
 ### LiquidColorPresets
 

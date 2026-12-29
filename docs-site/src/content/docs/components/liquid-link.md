@@ -32,11 +32,11 @@ fun LiquidLink(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>label</code> | <code>String</code> | Required
-<code>onOpen</code> | <code>() -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>label</code> | <code>String</code> | Required | Label displayed alongside the control.
+<code>onOpen</code> | <code>() -&gt; Unit</code> | Required | Handles opening the link.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code> | Selects how the control is presented.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.

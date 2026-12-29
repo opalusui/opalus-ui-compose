@@ -45,21 +45,21 @@ fun LiquidDatePicker(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>date</code> | <code>LiquidLocalDate</code> | 必填
-<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code>
-<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code>
-<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>date</code> | <code>LiquidLocalDate</code> | 必填 | 当前选中的日期。
+<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | 必填 | 用户选择日期时回传新日期。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code> | 启用时间选择时显示的时间。
+<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code> | 小时或分钟变化时回传新时间，省略则不通知。
+<code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
+<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code> | 选择控件的展示样式。
+<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code> | 选择仅日期、仅时分或同时显示日期和时间。
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | 弹层优先显示在触发控件的哪一侧。
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 相对锚点调整弹层的水平和垂直位置。
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidLocalDate
 
@@ -76,11 +76,11 @@ data class LiquidLocalDate(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>year</code> | <code>Int</code> | 必填
-<code>month</code> | <code>Int</code> | 必填
-<code>day</code> | <code>Int</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必填 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 必填 | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | 必填 | Day of the month, starting at 1.
 
 ### LiquidLocalDate.plusMonths
 
@@ -92,9 +92,9 @@ data class LiquidLocalDate(
 fun plusMonths(delta: Int): LiquidLocalDate
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>delta</code> | <code>Int</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>delta</code> | <code>Int</code> | 必填 | Number of months to move forward or backward.
 
 ### LiquidLocalDate.formatShort
 
@@ -122,9 +122,9 @@ companion object
 fun monthName(month: Int): String
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>month</code> | <code>Int</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>month</code> | <code>Int</code> | 必填 | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.isLeapYear
 
@@ -134,9 +134,9 @@ fun monthName(month: Int): String
 fun isLeapYear(year: Int): Boolean
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>year</code> | <code>Int</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必填 | Calendar year used for date calculations.
 
 ### LiquidLocalDate.Companion.daysInMonth
 
@@ -146,10 +146,10 @@ fun isLeapYear(year: Int): Boolean
 fun daysInMonth(year: Int, month: Int): Int
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>year</code> | <code>Int</code> | 必填
-<code>month</code> | <code>Int</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必填 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 必填 | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.dayOfWeek
 
@@ -161,11 +161,11 @@ fun daysInMonth(year: Int, month: Int): Int
 fun dayOfWeek(year: Int, month: Int, day: Int): Int
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>year</code> | <code>Int</code> | 必填
-<code>month</code> | <code>Int</code> | 必填
-<code>day</code> | <code>Int</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必填 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 必填 | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | 必填 | Day of the month, starting at 1.
 
 ### LiquidLocalTime
 
@@ -181,10 +181,10 @@ data class LiquidLocalTime(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>hour</code> | <code>Int</code> | 必填
-<code>minute</code> | <code>Int</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>hour</code> | <code>Int</code> | 必填 | Hour on a 24-hour clock.
+<code>minute</code> | <code>Int</code> | 必填 | Minutes past the hour.
 
 ### LiquidLocalTime.format24h
 

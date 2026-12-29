@@ -33,15 +33,15 @@ fun <T> LiquidTable(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 必填
-<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code>
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>rows</code> | <code>List&lt;T&gt;</code> | 必填 | Data displayed as rows.
+<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 必填 | Definitions for the table columns.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | Index of the selected entry.
+<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Handles activation of a row.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidTableColumn
 
@@ -60,10 +60,10 @@ data class LiquidTableColumn<T>(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>title</code> | <code>String</code> | 必填
-<code>weight</code> | <code>Float</code> | <code>1f</code>
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code>
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code>
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>weight</code> | <code>Float</code> | <code>1f</code> | Relative share of available column width.
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | Positions the popup relative to the anchor.
+<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | Extracts the value used to sort rows.
+<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必填 | Renders the column value for each row.

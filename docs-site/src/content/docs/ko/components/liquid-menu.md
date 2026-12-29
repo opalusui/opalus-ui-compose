@@ -53,28 +53,28 @@ fun LiquidMenu(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>menuWidth</code> | <code>Dp</code> | <code>240.dp</code>
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code>
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code>
-<code>primaryAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>triggerStyle</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code>
-<code>triggerSize</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code>
-<code>triggerRole</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code>
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code>
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 필수 | Controls whether the content is open.
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Receives the requested open or closed state.
+<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 필수 | Entries displayed in order.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>menuWidth</code> | <code>Dp</code> | <code>240.dp</code> | Sets the menu width.
+<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
+<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
+<code>primaryAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Action for direct activation of the trigger.
+<code>triggerStyle</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Appearance of the button that opens the menu.
+<code>triggerSize</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code> | Size of the menu button.
+<code>triggerRole</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role of the menu button.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | Animates opening from the trigger shape.
+<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | Reference point for popup positioning.
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 공간이 부족하면 반대편에 표시합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 필수 | Content that opens the popup.
 
 ### LiquidMenu overload
 
@@ -99,19 +99,19 @@ fun LiquidMenu(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>width</code> | <code>Dp</code> | <code>240.dp</code>
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code>
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 필수 | Controls whether the content is open.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | Handles a request to close the view.
+<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 필수 | Entries displayed in order.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>width</code> | <code>Dp</code> | <code>240.dp</code> | Sets the width.
+<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
+<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | Reference point for popup positioning.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidMenuContent
 
@@ -132,15 +132,15 @@ fun LiquidMenuContent(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 필수
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code>
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code>
-<code>interactive</code> | <code>Boolean</code> | <code>true</code>
-<code>flowProgress</code> | <code>Float</code> | <code>1f</code>
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 필수 | Entries displayed in order.
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
+<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
+<code>interactive</code> | <code>Boolean</code> | <code>true</code> | Enables visual responses to interaction.
+<code>flowProgress</code> | <code>Float</code> | <code>1f</code> | Progress of the menu transition.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | Handles a request to close the view.
 
 ### LiquidMenuItem
 
@@ -165,19 +165,19 @@ data class LiquidMenuItem(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>title</code> | <code>String</code> | 필수
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingLabel</code> | <code>String?</code> | <code>null</code>
-<code>selected</code> | <code>Boolean</code> | <code>false</code>
-<code>destructive</code> | <code>Boolean</code> | <code>false</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>sectionHeader</code> | <code>String?</code> | <code>null</code>
-<code>subItems</code> | <code>List&lt;LiquidMenuItem&gt;</code> | <code>emptyList()</code>
-<code>dismissOnClick</code> | <code>Boolean?</code> | <code>null</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | <code>{}</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
+<code>trailingLabel</code> | <code>String?</code> | <code>null</code> | Additional label at the end of an item.
+<code>selected</code> | <code>Boolean</code> | <code>false</code> | Marks the item as selected.
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>sectionHeader</code> | <code>String?</code> | <code>null</code> | Heading for a group of items.
+<code>subItems</code> | <code>List&lt;LiquidMenuItem&gt;</code> | <code>emptyList()</code> | Entries in the nested menu.
+<code>dismissOnClick</code> | <code>Boolean?</code> | <code>null</code> | Closes the menu after activation.
+<code>onClick</code> | <code>() -&gt; Unit</code> | <code>{}</code> | Runs when the user activates the item.
 
 ### LiquidMenuOrder
 
@@ -232,10 +232,10 @@ enum class LiquidMenuAnchor(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>originX</code> | <code>Float</code> | 필수
-<code>originY</code> | <code>Float</code> | 필수
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>originX</code> | <code>Float</code> | 필수 | Horizontal pivot for the transition.
+<code>originY</code> | <code>Float</code> | 필수 | Vertical pivot for the transition.
 
 ### LiquidMenuAnchor.TopStart
 

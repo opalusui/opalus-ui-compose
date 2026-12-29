@@ -30,9 +30,9 @@ fun LiquidPullToRefreshIndicator(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>pullProgress</code> | <code>Float</code> | 必填
-<code>isRefreshing</code> | <code>Boolean</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>pullProgress</code> | <code>Float</code> | 必填 | How far the user has pulled toward refresh.
+<code>isRefreshing</code> | <code>Boolean</code> | 必填 | Shows the refresh animation while work is in progress.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。

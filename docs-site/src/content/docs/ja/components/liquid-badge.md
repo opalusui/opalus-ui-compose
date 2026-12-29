@@ -31,10 +31,10 @@ fun LiquidBadge(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code>
-<code>text</code> | <code>String?</code> | <code>null</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>maxCount</code> | <code>Int</code> | <code>99</code>
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
+<code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.

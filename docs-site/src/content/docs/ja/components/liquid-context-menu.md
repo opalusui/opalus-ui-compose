@@ -36,16 +36,16 @@ fun LiquidContextMenu(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code>
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必須 | Actions available to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
 
 ### LiquidContextMenuAction
 
@@ -66,12 +66,12 @@ data class LiquidContextMenuAction(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.

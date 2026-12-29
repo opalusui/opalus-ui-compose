@@ -36,16 +36,16 @@ fun LiquidContextMenu(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>header</code> | <code>String?</code> | <code>null</code>
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code>
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | Required | Actions available to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidContextMenuAction
 
@@ -66,12 +66,12 @@ data class LiquidContextMenuAction(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>title</code> | <code>String</code> | Required
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
+<code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.

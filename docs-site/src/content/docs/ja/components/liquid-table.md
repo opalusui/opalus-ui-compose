@@ -33,15 +33,15 @@ fun <T> LiquidTable(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 必須
-<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code>
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>rows</code> | <code>List&lt;T&gt;</code> | 必須 | Data displayed as rows.
+<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 必須 | Definitions for the table columns.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | Index of the selected entry.
+<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Handles activation of a row.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidTableColumn
 
@@ -60,10 +60,10 @@ data class LiquidTableColumn<T>(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>weight</code> | <code>Float</code> | <code>1f</code>
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code>
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code>
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>weight</code> | <code>Float</code> | <code>1f</code> | Relative share of available column width.
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | Positions the popup relative to the anchor.
+<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | Extracts the value used to sort rows.
+<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必須 | Renders the column value for each row.

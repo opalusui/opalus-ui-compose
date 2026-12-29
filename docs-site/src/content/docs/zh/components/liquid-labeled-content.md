@@ -31,10 +31,10 @@ fun LiquidLabeledContent(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>label</code> | <code>String</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>value</code> | <code>String?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>value</code> | <code>String?</code> | <code>null</code> | Current value displayed by the control.
+<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.

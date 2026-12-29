@@ -41,17 +41,17 @@ fun LiquidConfirmationDialog(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>visible</code> | <code>Boolean</code> | Required
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required
-<code>title</code> | <code>String</code> | Required
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>message</code> | <code>String?</code> | <code>null</code>
-<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | Required | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | Required | Actions available to the user.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
+<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | Text of the cancel action.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
 
 ### LiquidAlertAction
 
@@ -69,12 +69,12 @@ data class LiquidAlertAction(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>title</code> | <code>String</code> | Required
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>prominent</code> | <code>Boolean</code> | <code>false</code>
-<code>onClick</code> | <code>() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
+<code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
 
 ### showLiquidConfirmationDialog
 
@@ -94,12 +94,12 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 ): Int?
 ```
 
-Parameter | Type | Default
----|---|---
-<code>title</code> | <code>String</code> | Required
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | Required
-<code>message</code> | <code>String?</code> | <code>null</code>
-<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code>
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>title</code> | <code>String</code> | Required | Main heading or item caption.
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | Required | Actions available to the user.
+<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
+<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | Text of the cancel action.
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Provides the background sampled for glass effects.

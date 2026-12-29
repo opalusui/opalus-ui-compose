@@ -30,9 +30,9 @@ fun LiquidPullToRefreshIndicator(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>pullProgress</code> | <code>Float</code> | 必須
-<code>isRefreshing</code> | <code>Boolean</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>pullProgress</code> | <code>Float</code> | 必須 | How far the user has pulled toward refresh.
+<code>isRefreshing</code> | <code>Boolean</code> | 必須 | Shows the refresh animation while work is in progress.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

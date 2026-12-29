@@ -47,20 +47,20 @@ fun LiquidToggle(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>checked</code> | <code>Boolean</code> | 必填
-<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>colors</code> | <code>LiquidToggleColors</code> | <code>LiquidToggleDefaults.colors( checkedTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.success )</code>
-<code>dimensions</code> | <code>LiquidToggleDimensions</code> | <code>LiquidToggleDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidToggleOptics</code> | <code>LiquidToggleDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidTogglePhysics</code> | <code>LiquidToggleDefaults.physics()</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>checked</code> | <code>Boolean</code> | 必填 | Current on or off state.
+<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | Receives the requested toggle state.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
+<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports crossing the switching threshold.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>colors</code> | <code>LiquidToggleColors</code> | <code>LiquidToggleDefaults.colors( checkedTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.success )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidToggleDimensions</code> | <code>LiquidToggleDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidToggleOptics</code> | <code>LiquidToggleDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidTogglePhysics</code> | <code>LiquidToggleDefaults.physics()</code> | Controls motion and spring behavior.
 
 ### LiquidToggleColors
 
@@ -78,14 +78,14 @@ data class LiquidToggleColors(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>checkedTrackColor</code> | <code>Color</code> | 必填
-<code>uncheckedTrackColor</code> | <code>Color</code> | 必填
-<code>trackBorderColor</code> | <code>Color</code> | 必填
-<code>thumbColor</code> | <code>Color</code> | 必填
-<code>thumbActiveTint</code> | <code>Color</code> | 必填
-<code>thumbBorderColor</code> | <code>Color</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>checkedTrackColor</code> | <code>Color</code> | 必填 | Sets the checked track color.
+<code>uncheckedTrackColor</code> | <code>Color</code> | 必填 | Sets the unchecked track color.
+<code>trackBorderColor</code> | <code>Color</code> | 必填 | Sets the track border color.
+<code>thumbColor</code> | <code>Color</code> | 必填 | Sets the handle color.
+<code>thumbActiveTint</code> | <code>Color</code> | 必填 | Sets the handle active tint.
+<code>thumbBorderColor</code> | <code>Color</code> | 必填 | Sets the handle border color.
 
 ### LiquidToggleDimensions
 
@@ -105,14 +105,14 @@ data class LiquidToggleDimensions(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code>
-<code>height</code> | <code>Dp</code> | <code>28.dp</code>
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code>
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code>
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code>
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>width</code> | <code>Dp</code> | <code>64.dp</code> | Sets the width.
+<code>height</code> | <code>Dp</code> | <code>28.dp</code> | Sets the height.
+<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | Sets the handle padding.
+<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets the handle idle width.
+<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets the handle active width scale.
+<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | Sets the handle active height scale.
 
 ### LiquidToggleOptics
 
@@ -135,19 +135,19 @@ data class LiquidToggleOptics(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code>
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code>
-<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code>
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code>
-<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code>
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code>
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code>
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code>
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code> | Sets the refraction height minimum.
+<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code> | Sets the refraction height maximum.
+<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code> | Controls how far the glass distorts the sampled background.
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | Sets the highlight opacity.
+<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code> | Sets the shadow radius.
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | Shifts the shadow vertically.
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code> | Sets the shadow opacity.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code> | Sets the inner shadow radius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code> | Sets the inner shadow opacity.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidTogglePhysics
 
@@ -173,22 +173,22 @@ data class LiquidTogglePhysics(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code>
-<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code>
-<code>slideStiffness</code> | <code>Float</code> | <code>200f</code>
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code>
-<code>growStiffness</code> | <code>Float</code> | <code>1350f</code>
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code>
-<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code>
-<code>dragStiffness</code> | <code>Float</code> | <code>88f</code>
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code>
-<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code>
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code>
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code>
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code>
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code> | Drag distance in pixels required to trigger a change.
+<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly slide oscillations fade.
+<code>slideStiffness</code> | <code>Float</code> | <code>200f</code> | Controls spring strength during slide.
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly grow oscillations fade.
+<code>growStiffness</code> | <code>Float</code> | <code>1350f</code> | Controls spring strength during grow.
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly shrink oscillations fade.
+<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code> | Controls spring strength during shrink.
+<code>dragStiffness</code> | <code>Float</code> | <code>88f</code> | Controls spring strength during drag.
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code> | Controls how quickly drag oscillations fade.
+<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code> | Limits movement beyond the track.
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code> | Controls how momentum affects settling.
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code> | Scales horizontal deformation with velocity.
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | Scales vertical deformation with velocity.
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code> | Caps stretching caused by motion.
 
 ### LiquidToggleDefaults
 
@@ -215,15 +215,15 @@ object LiquidToggleDefaults
     ): LiquidToggleColors
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>checkedTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.success</code>
-<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code>
-<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code>
-<code>thumbColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.controlThumb</code>
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code>
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>checkedTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.success</code> | Sets the checked track color.
+<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | Sets the unchecked track color.
+<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | Sets the track border color.
+<code>thumbColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.controlThumb</code> | Sets the handle color.
+<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the handle active tint.
+<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | Sets the handle border color.
 
 ### LiquidToggleDefaults.dimensions
 
@@ -240,14 +240,14 @@ fun dimensions(
     ): LiquidToggleDimensions
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code>
-<code>height</code> | <code>Dp</code> | <code>28.dp</code>
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code>
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code>
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code>
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>width</code> | <code>Dp</code> | <code>64.dp</code> | Sets the width.
+<code>height</code> | <code>Dp</code> | <code>28.dp</code> | Sets the height.
+<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | Sets the handle padding.
+<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets the handle idle width.
+<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets the handle active width scale.
+<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | Sets the handle active height scale.
 
 ### LiquidToggleDefaults.optics
 
@@ -257,9 +257,9 @@ fun dimensions(
 fun optics(isDark: Boolean = false): LiquidToggleOptics
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidToggleDefaults.physics
 

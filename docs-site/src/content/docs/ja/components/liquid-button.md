@@ -57,24 +57,24 @@ fun LiquidButton(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LocalLiquidControlSize.current.toButtonSize()</code>
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>borderShape</code> | <code>LiquidButtonBorderShape</code> | <code>LiquidButtonBorderShape.Automatic</code>
-<code>repeatBehavior</code> | <code>LiquidButtonRepeatBehavior</code> | <code>LiquidButtonRepeatBehavior.Automatic</code>
-<code>shape</code> | <code>Shape</code> | <code>borderShape.toComposeShape(Capsule())</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code>
-<code>dimensions</code> | <code>LiquidButtonDimensions</code> | <code>LiquidButtonDefaults.dimensions(size)</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code>
-<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 表示スタイルを選びます。
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LocalLiquidControlSize.current.toButtonSize()</code> | Selects the size of the control.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderShape</code> | <code>LiquidButtonBorderShape</code> | <code>LiquidButtonBorderShape.Automatic</code> | Determines the outline of the button.
+<code>repeatBehavior</code> | <code>LiquidButtonRepeatBehavior</code> | <code>LiquidButtonRepeatBehavior.Automatic</code> | Controls repeated activation while held.
+<code>shape</code> | <code>Shape</code> | <code>borderShape.toComposeShape(Capsule())</code> | Defines the outline of the surface.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidButtonDimensions</code> | <code>LiquidButtonDefaults.dimensions(size)</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | Controls motion and spring behavior.
+<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
 
 ### LiquidIconButton
 
@@ -107,21 +107,21 @@ fun LiquidIconButton(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code>
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>shape</code> | <code>Shape</code> | <code>CircleShape</code>
-<code>size</code> | <code>Dp</code> | <code>44.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code>
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code>
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 表示スタイルを選びます。
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>shape</code> | <code>Shape</code> | <code>CircleShape</code> | Defines the outline of the surface.
+<code>size</code> | <code>Dp</code> | <code>44.dp</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | Sets the palette for the different visual states.
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | Controls motion and spring behavior.
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
 
 ### LiquidButtonStyle
 
@@ -366,9 +366,9 @@ data object Circle : LiquidButtonBorderShape
 data class RoundedRectangle(val cornerRadius: Dp = 14.dp) : LiquidButtonBorderShape
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>cornerRadius</code> | <code>Dp</code> | <code>14.dp</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>cornerRadius</code> | <code>Dp</code> | <code>14.dp</code> | Controls how rounded the corners are.
 
 ### LiquidButtonColors
 
@@ -390,18 +390,18 @@ data class LiquidButtonColors(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>glassSurface</code> | <code>Color</code> | 必須
-<code>prominentSurface</code> | <code>Color</code> | 必須
-<code>secondarySurface</code> | <code>Color</code> | 必須
-<code>clearSurface</code> | <code>Color</code> | 必須
-<code>tintedSurface</code> | <code>Color</code> | 必須
-<code>borderColor</code> | <code>Color</code> | 必須
-<code>prominentBorderColor</code> | <code>Color</code> | 必須
-<code>contentColor</code> | <code>Color</code> | 必須
-<code>prominentContentColor</code> | <code>Color</code> | 必須
-<code>tintedContentColor</code> | <code>Color</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>glassSurface</code> | <code>Color</code> | 必須 | Glass style for the standard button.
+<code>prominentSurface</code> | <code>Color</code> | 必須 | Surface style for emphasized actions.
+<code>secondarySurface</code> | <code>Color</code> | 必須 | Surface style for secondary actions.
+<code>clearSurface</code> | <code>Color</code> | 必須 | Surface style for clear buttons.
+<code>tintedSurface</code> | <code>Color</code> | 必須 | Surface style for tinted buttons.
+<code>borderColor</code> | <code>Color</code> | 必須 | Sets the border color.
+<code>prominentBorderColor</code> | <code>Color</code> | 必須 | Sets the prominent border color.
+<code>contentColor</code> | <code>Color</code> | 必須 | Sets the content color.
+<code>prominentContentColor</code> | <code>Color</code> | 必須 | Sets the prominent content color.
+<code>tintedContentColor</code> | <code>Color</code> | 必須 | Sets the tinted content color.
 
 ### LiquidButtonDimensions
 
@@ -417,12 +417,12 @@ data class LiquidButtonDimensions(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>minHeight</code> | <code>Dp</code> | 必須
-<code>minWidth</code> | <code>Dp</code> | 必須
-<code>contentPadding</code> | <code>PaddingValues</code> | 必須
-<code>spacing</code> | <code>Dp</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>minHeight</code> | <code>Dp</code> | 必須 | Sets the min height.
+<code>minWidth</code> | <code>Dp</code> | 必須 | Sets the min width.
+<code>contentPadding</code> | <code>PaddingValues</code> | 必須 | Insets between the content and its container.
+<code>spacing</code> | <code>Dp</code> | 必須 | Gap between adjacent elements.
 
 ### LiquidButtonPhysics
 
@@ -445,19 +445,19 @@ data class LiquidButtonPhysics(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code>
-<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code>
-<code>pressStiffness</code> | <code>Float</code> | <code>500f</code>
-<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code>
-<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code>
-<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code>
-<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code>
-<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code>
-<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code>
-<code>deformationFactor</code> | <code>Float</code> | <code>1f</code>
-<code>glowFactor</code> | <code>Float</code> | <code>1f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets the pressed scale.
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Controls how quickly press oscillations fade.
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Controls spring strength during press.
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets the highlight sheen opacity.
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Controls how quickly release oscillations fade.
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Controls spring strength during release.
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | Controls how much the shape deforms during interaction.
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | Controls the intensity of the glow.
 
 ### LiquidButtonDefaults
 
@@ -493,20 +493,20 @@ object LiquidButtonDefaults
     ): LiquidButtonColors
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>accentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code>
-<code>glassSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code>
-<code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code>
-<code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code>
-<code>clearSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassClearSurface</code>
-<code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code>
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code>
-<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code>
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code>
-<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code>
-<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>accentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Sets the accent color.
+<code>glassSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Glass style for the standard button.
+<code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | Surface style for emphasized actions.
+<code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | Surface style for secondary actions.
+<code>clearSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassClearSurface</code> | Surface style for clear buttons.
+<code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | Surface style for tinted buttons.
+<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets the border color.
+<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | Sets the prominent border color.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
+<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | Sets the prominent content color.
+<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | Sets the tinted content color.
 
 ### LiquidButtonDefaults.dimensions
 
@@ -516,9 +516,9 @@ object LiquidButtonDefaults
 fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDimensions
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code> | Selects the size of the control.
 
 ### LiquidButtonDefaults.optics
 
@@ -528,9 +528,9 @@ fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDi
 fun optics(isDark: Boolean = false): LiquidGlassOptics
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidButtonDefaults.physics
 
@@ -552,16 +552,16 @@ fun physics(
     ): LiquidButtonPhysics
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code>
-<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code>
-<code>pressStiffness</code> | <code>Float</code> | <code>500f</code>
-<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code>
-<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code>
-<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code>
-<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code>
-<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code>
-<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code>
-<code>deformationFactor</code> | <code>Float</code> | <code>1f</code>
-<code>glowFactor</code> | <code>Float</code> | <code>1f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets the pressed scale.
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Controls how quickly press oscillations fade.
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Controls spring strength during press.
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets the highlight sheen opacity.
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Controls how quickly release oscillations fade.
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Controls spring strength during release.
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | Controls how much the shape deforms during interaction.
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | Controls the intensity of the glow.

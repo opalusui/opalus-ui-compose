@@ -32,11 +32,11 @@ fun LiquidPageControl(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>pageCount</code> | <code>Int</code> | Required
-<code>currentPage</code> | <code>Int</code> | Required
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>pageCount</code> | <code>Int</code> | Required | Total number of pages represented.
+<code>currentPage</code> | <code>Int</code> | Required | Index of the currently visible page.
+<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | Required | Receives the requested page index.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.

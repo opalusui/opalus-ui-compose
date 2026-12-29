@@ -52,34 +52,34 @@ fun LiquidSearchBar(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>query</code> | <code>String</code> | 必填
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>isPresented</code> | <code>Boolean?</code> | <code>null</code>
-<code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>showCancelButton</code> | <code>Boolean</code> | <code>true</code>
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code>
-<code>cancelPosition</code> | <code>LiquidSearchCancelPosition</code> | <code>LiquidSearchCancelPosition.End</code>
-<code>tokens</code> | <code>List&lt;LiquidSearchToken&gt;</code> | <code>emptyList()</code>
-<code>onTokenRemove</code> | <code>((LiquidSearchToken) -&gt; Unit)?</code> | <code>null</code>
-<code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code>
-<code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code>
-<code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code>
-<code>scopeActivation</code> | <code>LiquidSearchScopeActivation</code> | <code>LiquidSearchScopeActivation.OnSearchPresentation</code>
-<code>suggestions</code> | <code>List&lt;LiquidSearchSuggestion&gt;</code> | <code>emptyList()</code>
-<code>onSuggestionSelected</code> | <code>((LiquidSearchSuggestion) -&gt; Unit)?</code> | <code>null</code>
-<code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code>
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>height</code> | <code>Dp</code> | <code>44.dp</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>query</code> | <code>String</code> | 必填 | Current search text.
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | Receives edited search text.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>isPresented</code> | <code>Boolean?</code> | <code>null</code> | Controls whether search is presented.
+<code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Receives the requested search presentation state.
+<code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | Displays a button to end search.
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>cancelPosition</code> | <code>LiquidSearchCancelPosition</code> | <code>LiquidSearchCancelPosition.End</code> | Placement of the cancel button.
+<code>tokens</code> | <code>List&lt;LiquidSearchToken&gt;</code> | <code>emptyList()</code> | Search terms displayed as individual tokens.
+<code>onTokenRemove</code> | <code>((LiquidSearchToken) -&gt; Unit)?</code> | <code>null</code> | Handles removal of a search token.
+<code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | Available search categories.
+<code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | Index of the current search category.
+<code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | Receives the chosen search category.
+<code>scopeActivation</code> | <code>LiquidSearchScopeActivation</code> | <code>LiquidSearchScopeActivation.OnSearchPresentation</code> | Controls when search categories appear.
+<code>suggestions</code> | <code>List&lt;LiquidSearchSuggestion&gt;</code> | <code>emptyList()</code> | Completions offered for the query.
+<code>onSuggestionSelected</code> | <code>((LiquidSearchSuggestion) -&gt; Unit)?</code> | <code>null</code> | Handles selection of a search suggestion.
+<code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Starts the app’s voice input action.
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
+<code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles cancellation of search.
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidSearchToken
 
@@ -96,11 +96,11 @@ data class LiquidSearchToken(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>id</code> | <code>String</code> | 必填
-<code>label</code> | <code>String</code> | 必填
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>id</code> | <code>String</code> | 必填 | Identifies the item across updates.
+<code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 
 ### LiquidSearchSuggestion
 
@@ -118,12 +118,12 @@ data class LiquidSearchSuggestion(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>title</code> | <code>String</code> | 必填
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>completionText</code> | <code>String</code> | <code>title</code>
-<code>token</code> | <code>LiquidSearchToken?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>completionText</code> | <code>String</code> | <code>title</code> | Text used to complete the query.
+<code>token</code> | <code>LiquidSearchToken?</code> | <code>null</code> | Token associated with the search entry.
 
 ### LiquidSearchScopeActivation
 

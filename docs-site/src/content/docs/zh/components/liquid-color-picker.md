@@ -43,19 +43,19 @@ fun LiquidColorPicker(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>selectedColor</code> | <code>Color</code> | 必填
-<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code>
-<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>selectedColor</code> | <code>Color</code> | 必填 | Color currently shown as selected.
+<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 必填 | Receives the newly selected color.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
+<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code> | Enables opacity adjustment.
+<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code> | Colors offered for quick selection.
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | 弹层优先显示在触发控件的哪一侧。
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 相对锚点调整弹层的水平和垂直位置。
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidColorPresets
 

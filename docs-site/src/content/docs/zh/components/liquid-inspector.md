@@ -34,13 +34,13 @@ fun LiquidInspector(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>visible</code> | <code>Boolean</code> | 必填
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>title</code> | <code>String</code> | <code>"Inspector"</code>
-<code>width</code> | <code>Dp</code> | <code>264.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | 必填 | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>title</code> | <code>String</code> | <code>"Inspector"</code> | Main heading or item caption.
+<code>width</code> | <code>Dp</code> | <code>264.dp</code> | Sets the width.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.

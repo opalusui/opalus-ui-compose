@@ -37,16 +37,16 @@ fun LiquidTabSearchOrb(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수
-<code>query</code> | <code>String</code> | 필수
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code>
-<code>height</code> | <code>Dp</code> | <code>54.dp</code>
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code>
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 필수 | Controls whether the content is open.
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Receives the requested open or closed state.
+<code>query</code> | <code>String</code> | 필수 | Current search text.
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives edited search text.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.

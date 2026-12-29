@@ -34,13 +34,13 @@ fun LiquidInspector(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>visible</code> | <code>Boolean</code> | 必須
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>title</code> | <code>String</code> | <code>"Inspector"</code>
-<code>width</code> | <code>Dp</code> | <code>264.dp</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | 必須 | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | Handles a request to close the view.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>title</code> | <code>String</code> | <code>"Inspector"</code> | Main heading or item caption.
+<code>width</code> | <code>Dp</code> | <code>264.dp</code> | Sets the width.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.

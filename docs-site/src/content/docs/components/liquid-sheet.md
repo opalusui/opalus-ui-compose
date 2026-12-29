@@ -55,17 +55,17 @@ fun LiquidSheet(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>visible</code> | <code>Boolean</code> | Required
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>title</code> | <code>String?</code> | <code>null</code>
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code>
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | Required | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSheetDetent
 
@@ -77,9 +77,9 @@ Parameter | Type | Default
 enum class LiquidSheetDetent(val minHeight: Dp)
 ```
 
-Parameter | Type | Default
----|---|---
-<code>minHeight</code> | <code>Dp</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>minHeight</code> | <code>Dp</code> | Required | Sets the min height.
 
 ### LiquidSheetDetent.Compact
 
@@ -129,12 +129,12 @@ suspend fun SurfaceController.showLiquidSheet(
 ): Unit?
 ```
 
-Parameter | Type | Default
----|---|---
-<code>title</code> | <code>String?</code> | <code>null</code>
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code>
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code>
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code>
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Provides the background sampled for glass effects.
+<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | Required | Composable content rendered inside the component.

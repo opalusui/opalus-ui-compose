@@ -40,19 +40,19 @@ fun LiquidTextEditor(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>value</code> | <code>String</code> | 必須
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>""</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code>
-<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code>
-<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code>
-<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code>
-<code>characterLimit</code> | <code>Int?</code> | <code>null</code>
-<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>value</code> | <code>String</code> | 必須 | Current value displayed by the control.
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
+<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | Sets the min height.
+<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | Sets the max height.
+<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | Controls how rounded the corners are.
+<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | Maximum input length.
+<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | Typography for the editable text.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

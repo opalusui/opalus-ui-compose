@@ -37,16 +37,16 @@ fun LiquidTabSearchOrb(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填
-<code>query</code> | <code>String</code> | 必填
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code>
-<code>height</code> | <code>Dp</code> | <code>54.dp</code>
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code>
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | Receives the requested open or closed state.
+<code>query</code> | <code>String</code> | 必填 | Current search text.
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | Receives edited search text.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。

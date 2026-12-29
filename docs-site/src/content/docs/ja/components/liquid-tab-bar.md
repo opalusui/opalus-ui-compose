@@ -48,28 +48,28 @@ fun <T> LiquidTabBar(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必須
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須
-<code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code>
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code>
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code>
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code>
-<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code>
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code>
-<code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 必須
-<code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code>
-<code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code>
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape</code>
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | Entries displayed in order.
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須 | Index of the active tab.
+<code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | Receives the chosen tab index.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
+<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
+<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | Defines the outlines of the container and indicator.
+<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
+<code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 必須 | Renders a tab in its resting state.
+<code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | Renders an active tab.
+<code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | Outline of the tab bar.
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape</code> | Indicator outline at rest.
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape</code> | Indicator outline during interaction.
 
 ### LiquidTabBar overload
 
@@ -100,23 +100,23 @@ fun LiquidTabBar(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 必須
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須
-<code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 必須
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code>
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code>
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code>
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code>
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code>
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code>
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code>
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 必須 | Entries displayed in order.
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須 | Index of the active tab.
+<code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 必須 | Receives the chosen tab index.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
+<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
 
 ### LiquidTabItem
 
@@ -134,12 +134,12 @@ fun LiquidTabItem(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code>
-<code>label</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>spacing</code> | <code>Dp</code> | <code>2.dp</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Icon displayed with the content.
+<code>label</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | コントロールに添えるラベル。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>spacing</code> | <code>Dp</code> | <code>2.dp</code> | Gap between adjacent elements.
 
 ### LiquidTabBarItem
 
@@ -155,10 +155,10 @@ data class LiquidTabBarItem(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>inactive</code> | <code>@Composable () -&gt; Unit</code> | 必須
-<code>active</code> | <code>@Composable () -&gt; Unit</code> | <code>inactive</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>inactive</code> | <code>@Composable () -&gt; Unit</code> | 必須 | Content or appearance at rest.
+<code>active</code> | <code>@Composable () -&gt; Unit</code> | <code>inactive</code> | Content or appearance during interaction.
 
 ### LiquidTabBarBottomAccessory
 
@@ -180,16 +180,16 @@ fun LiquidTabBarBottomAccessory(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>title</code> | <code>String</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>subtitle</code> | <code>String?</code> | <code>null</code>
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code>
-<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidTabSearchOrb
 
@@ -214,19 +214,19 @@ fun LiquidTabSearchOrb(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>expanded</code> | <code>Boolean</code> | 必須
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須
-<code>query</code> | <code>String</code> | 必須
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code>
-<code>height</code> | <code>Dp</code> | <code>54.dp</code>
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code>
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>expanded</code> | <code>Boolean</code> | 必須 | Controls whether the content is open.
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | Receives the requested open or closed state.
+<code>query</code> | <code>String</code> | 必須 | Current search text.
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必須 | Receives edited search text.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidPageControl
 
@@ -246,14 +246,14 @@ fun LiquidPageControl(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>pageCount</code> | <code>Int</code> | 必須
-<code>currentPage</code> | <code>Int</code> | 必須
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>pageCount</code> | <code>Int</code> | 必須 | Total number of pages represented.
+<code>currentPage</code> | <code>Int</code> | 必須 | Index of the currently visible page.
+<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必須 | Receives the requested page index.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidTabBarState
 
@@ -272,13 +272,13 @@ class LiquidTabBarState(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 必須
-<code>initialIndex</code> | <code>Int</code> | 必須
-<code>tabsCount</code> | <code>Int</code> | 必須
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code>
-<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>animationScope</code> | <code>CoroutineScope</code> | 必須 | Coroutine scope for running animations.
+<code>initialIndex</code> | <code>Int</code> | 必須 | Tab selected on initialization.
+<code>tabsCount</code> | <code>Int</code> | 必須 | Number of tabs available.
+<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Starting physics before updates.
+<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Event handlers registered when state is created.
 
 ### LiquidTabBarState.currentIndex
 
@@ -338,9 +338,9 @@ val dampedAnimation = DampedDragAnimation(
 fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 必須 | Replaces the motion settings.
 
 ### LiquidTabBarState.updateEvents
 
@@ -350,9 +350,9 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 fun updateEvents(newEvents: LiquidTabBarEvents)
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 必須 | Replaces the event handlers.
 
 ### LiquidTabBarState.prewarm
 
@@ -372,11 +372,11 @@ suspend fun prewarm()
 fun updateOverhangBounds(tabWidth: Float, maxOverhangPx: Float, overhangCushionPx: Float = 0f)
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>tabWidth</code> | <code>Float</code> | 必須
-<code>maxOverhangPx</code> | <code>Float</code> | 必須
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>tabWidth</code> | <code>Float</code> | 必須 | Sets the tab width.
+<code>maxOverhangPx</code> | <code>Float</code> | 必須 | Maximum travel past an edge in pixels.
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
 
 ### LiquidTabBarState.animatedValue
 
@@ -458,13 +458,13 @@ fun computeRawTarget(
     ): Float
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>x</code> | <code>Float</code> | 必須
-<code>totalWidth</code> | <code>Float</code> | 必須
-<code>tabWidth</code> | <code>Float</code> | 必須
-<code>padHorizontalPx</code> | <code>Float</code> | 必須
-<code>isLtr</code> | <code>Boolean</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>x</code> | <code>Float</code> | 必須 | Horizontal coordinate used for tab hit testing.
+<code>totalWidth</code> | <code>Float</code> | 必須 | Sets the total width.
+<code>tabWidth</code> | <code>Float</code> | 必須 | Sets the tab width.
+<code>padHorizontalPx</code> | <code>Float</code> | 必須 | Horizontal inset in pixels.
+<code>isLtr</code> | <code>Boolean</code> | 必須 | Uses left-to-right tab order.
 
 ### LiquidTabBarState.computeTargetFromPointer
 
@@ -483,14 +483,14 @@ fun computeTargetFromPointer(
     ): Float
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>x</code> | <code>Float</code> | 必須
-<code>totalWidth</code> | <code>Float</code> | 必須
-<code>tabWidth</code> | <code>Float</code> | 必須
-<code>padHorizontalPx</code> | <code>Float</code> | 必須
-<code>isLtr</code> | <code>Boolean</code> | 必須
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>x</code> | <code>Float</code> | 必須 | Horizontal coordinate used for tab hit testing.
+<code>totalWidth</code> | <code>Float</code> | 必須 | Sets the total width.
+<code>tabWidth</code> | <code>Float</code> | 必須 | Sets the tab width.
+<code>padHorizontalPx</code> | <code>Float</code> | 必須 | Horizontal inset in pixels.
+<code>isLtr</code> | <code>Boolean</code> | 必須 | Uses left-to-right tab order.
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
 
 ### LiquidTabBarState.computeSlotFromPointer
 
@@ -508,13 +508,13 @@ fun computeSlotFromPointer(
     ): Int
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>x</code> | <code>Float</code> | 必須
-<code>totalWidth</code> | <code>Float</code> | 必須
-<code>tabWidth</code> | <code>Float</code> | 必須
-<code>padHorizontalPx</code> | <code>Float</code> | 必須
-<code>isLtr</code> | <code>Boolean</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>x</code> | <code>Float</code> | 必須 | Horizontal coordinate used for tab hit testing.
+<code>totalWidth</code> | <code>Float</code> | 必須 | Sets the total width.
+<code>tabWidth</code> | <code>Float</code> | 必須 | Sets the tab width.
+<code>padHorizontalPx</code> | <code>Float</code> | 必須 | Horizontal inset in pixels.
+<code>isLtr</code> | <code>Boolean</code> | 必須 | Uses left-to-right tab order.
 
 ### LiquidTabBarState.onPointerDown
 
@@ -534,15 +534,15 @@ fun onPointerDown(
     )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>x</code> | <code>Float</code> | 必須
-<code>totalWidth</code> | <code>Float</code> | 必須
-<code>tabWidth</code> | <code>Float</code> | 必須
-<code>padHorizontalPx</code> | <code>Float</code> | 必須
-<code>isLtr</code> | <code>Boolean</code> | 必須
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code>
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>x</code> | <code>Float</code> | 必須 | Horizontal coordinate used for tab hit testing.
+<code>totalWidth</code> | <code>Float</code> | 必須 | Sets the total width.
+<code>tabWidth</code> | <code>Float</code> | 必須 | Sets the tab width.
+<code>padHorizontalPx</code> | <code>Float</code> | 必須 | Horizontal inset in pixels.
+<code>isLtr</code> | <code>Boolean</code> | 必須 | Uses left-to-right tab order.
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
 
 ### LiquidTabBarState.onPointerMove
 
@@ -562,15 +562,15 @@ fun onPointerMove(
     )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>x</code> | <code>Float</code> | 必須
-<code>totalWidth</code> | <code>Float</code> | 必須
-<code>tabWidth</code> | <code>Float</code> | 必須
-<code>padHorizontalPx</code> | <code>Float</code> | 必須
-<code>isLtr</code> | <code>Boolean</code> | 必須
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code>
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>x</code> | <code>Float</code> | 必須 | Horizontal coordinate used for tab hit testing.
+<code>totalWidth</code> | <code>Float</code> | 必須 | Sets the total width.
+<code>tabWidth</code> | <code>Float</code> | 必須 | Sets the tab width.
+<code>padHorizontalPx</code> | <code>Float</code> | 必須 | Horizontal inset in pixels.
+<code>isLtr</code> | <code>Boolean</code> | 必須 | Uses left-to-right tab order.
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
 
 ### LiquidTabBarState.onPointerUp
 
@@ -589,14 +589,14 @@ fun onPointerUp(
     )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>lastX</code> | <code>Float</code> | 必須
-<code>totalWidth</code> | <code>Float</code> | 必須
-<code>tabWidth</code> | <code>Float</code> | 必須
-<code>padHorizontalPx</code> | <code>Float</code> | 必須
-<code>isLtr</code> | <code>Boolean</code> | 必須
-<code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>lastX</code> | <code>Float</code> | 必須 | Previous horizontal pointer position.
+<code>totalWidth</code> | <code>Float</code> | 必須 | Sets the total width.
+<code>tabWidth</code> | <code>Float</code> | 必須 | Sets the tab width.
+<code>padHorizontalPx</code> | <code>Float</code> | 必須 | Horizontal inset in pixels.
+<code>isLtr</code> | <code>Boolean</code> | 必須 | Uses left-to-right tab order.
+<code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | 必須 | Receives the chosen tab index.
 
 ### LiquidTabBarState.animateToTab
 
@@ -608,9 +608,9 @@ fun onPointerUp(
 fun animateToTab(index: Int)
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>index</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>index</code> | <code>Int</code> | 必須 | Position of the target tab.
 
 ### rememberLiquidTabBarState
 
@@ -628,12 +628,12 @@ fun rememberLiquidTabBarState(
 ): LiquidTabBarState
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須
-<code>tabsCount</code> | <code>Int</code> | 必須
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code>
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須 | Index of the active tab.
+<code>tabsCount</code> | <code>Int</code> | 必須 | Number of tabs available.
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
 
 ### LiquidTabBarEvents
 
@@ -706,17 +706,17 @@ data class LiquidTabBarEvents(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>onDropletActivated</code><br>手指或光标按下瞬间，水滴从静态膨胀并进入激活态时触发 @param index 按下时所在的初始 Tab 槽位索引 | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code>
-<code>onDropletDeactivated</code><br>手指或光标抬起松开时触发，水滴退出拖拽状态并开始收拢 @param finalIndex 最终决策选中的目标 Tab 槽位索引 | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code>
-<code>onTabCrossed</code><br>水滴几何中心在拖拽穿行过程中，跨过相邻两个槽位的中线分界时触发 适合在此处触发系统的轻微触感振动 (Tick / Haptic) 或音效 @param fromIndex 离开的槽位索引 @param toIndex 进入的槽位索引 | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code>
-<code>onSlotHovered</code><br>拖拽中途水滴当前悬停对齐的潜在落点槽位发生改变时触发 @param slotIndex 当前光标若松开将会落入的槽位索引 | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code>
-<code>onBoundaryReached</code><br>水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End) | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code>
-<code>onMaxOverhangReached</code><br>水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘 | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code>
-<code>onBoundaryPull</code><br>水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f) | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code>
-<code>onDockingStarted</code><br>松手后水滴确定目标并启动平滑飞行吸附弹簧动画时触发 @param targetIndex 目标槽位索引 | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code>
-<code>onDockingSettled</code><br>水滴完成定值冲量偏转、欠阻尼果冻回弹并完全恢复静止（物理速度衰减归零）时触发 标志着一次完整交互生命周期的结束 @param settledIndex 最终归正停靠的槽位索引 | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>onDropletActivated</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标按下瞬间，水滴从静态膨胀并进入激活态时触发 @param index 按下时所在的初始 Tab 槽位索引
+<code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标抬起松开时触发，水滴退出拖拽状态并开始收拢 @param finalIndex 最终决策选中的目标 Tab 槽位索引
+<code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴几何中心在拖拽穿行过程中，跨过相邻两个槽位的中线分界时触发 适合在此处触发系统的轻微触感振动 (Tick / Haptic) 或音效 @param fromIndex 离开的槽位索引 @param toIndex 进入的槽位索引
+<code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 拖拽中途水滴当前悬停对齐的潜在落点槽位发生改变时触发 @param slotIndex 当前光标若松开将会落入的槽位索引
+<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End)
+<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘
+<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f)
+<code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 松手后水滴确定目标并启动平滑飞行吸附弹簧动画时触发 @param targetIndex 目标槽位索引
+<code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴完成定值冲量偏转、欠阻尼果冻回弹并完全恢复静止（物理速度衰减归零）时触发 标志着一次完整交互生命周期的结束 @param settledIndex 最终归正停靠的槽位索引
 
 ### LiquidBoundaryEdge
 
@@ -763,11 +763,11 @@ data class LiquidTabBarShapes(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline at rest.
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline during interaction.
 
 ### LiquidTabBarColors
 
@@ -788,15 +788,15 @@ data class LiquidTabBarColors(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>platterColor</code> | <code>Color</code> | 必須
-<code>platterBorderColor</code> | <code>Color</code> | 必須
-<code>indicatorIdleColor</code> | <code>Color</code> | 必須
-<code>indicatorActiveTint</code> | <code>Color</code> | 必須
-<code>indicatorBorderColor</code> | <code>Color</code> | 必須
-<code>activeItemColor</code> | <code>Color</code> | 必須
-<code>inactiveItemColor</code> | <code>Color</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>platterColor</code> | <code>Color</code> | 必須 | Sets the glass container color.
+<code>platterBorderColor</code> | <code>Color</code> | 必須 | Sets the glass container border color.
+<code>indicatorIdleColor</code> | <code>Color</code> | 必須 | Sets the indicator idle color.
+<code>indicatorActiveTint</code> | <code>Color</code> | 必須 | Sets the indicator active tint.
+<code>indicatorBorderColor</code> | <code>Color</code> | 必須 | Sets the indicator border color.
+<code>activeItemColor</code> | <code>Color</code> | 必須 | Sets the active item color.
+<code>inactiveItemColor</code> | <code>Color</code> | 必須 | Sets the inactive item color.
 
 ### LiquidTabBarDimensions
 
@@ -818,16 +818,16 @@ data class LiquidTabBarDimensions(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code>
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code>
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code>
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code>
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code>
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code>
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code>
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
 
 ### LiquidTabBarDimensions.indicatorActiveHeight
 
@@ -867,23 +867,23 @@ data class LiquidTabBarOptics(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code>
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code>
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code>
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code>
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code>
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code>
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code>
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code>
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code>
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code>
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code>
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code>
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | Sets the glass container highlight opacity.
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | Sets the indicator highlight opacity.
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | Sets the indicator shadow opacity.
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidTabBarPhysics
 
@@ -938,35 +938,35 @@ data class LiquidTabBarPhysics(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code>
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code>
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code>
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code>
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code>
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code>
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code>
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code>
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code>
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code>
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code>
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code>
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code>
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code>
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code>
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code>
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code>
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code>
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code>
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code>
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code>
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code>
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code>
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code>
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code>
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code>
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
+<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
+<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
+<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
+<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
+<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
+<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
+<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
+<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
+<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
+<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
 
 ### LiquidTabBarPhysics.platterActiveScale
 
@@ -1005,16 +1005,16 @@ fun colors(
     ): LiquidTabBarColors
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code>
-<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code>
-<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code>
-<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code>
-<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code>
-<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code>
-<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | Sets the glass container color.
+<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | Sets the glass container border color.
+<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator idle color.
+<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the indicator active tint.
+<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator border color.
+<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | Sets the active item color.
+<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | Sets the inactive item color.
 
 ### LiquidTabBarDefaults.dimensions
 
@@ -1035,16 +1035,16 @@ fun dimensions(
     ): LiquidTabBarDimensions
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code>
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code>
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code>
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code>
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code>
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code>
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code>
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
 
 ### LiquidTabBarDefaults.optics
 
@@ -1073,24 +1073,24 @@ fun optics(
     ): LiquidTabBarOptics
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code>
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code>
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code>
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code>
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code>
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code>
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code>
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code>
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code>
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code>
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code>
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code>
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code>
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code>
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code>
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | Sets the glass container highlight opacity.
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | Sets the indicator highlight opacity.
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | Sets the indicator shadow opacity.
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidTabBarDefaults.physics
 
@@ -1130,35 +1130,35 @@ fun physics(
     ): LiquidTabBarPhysics
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code>
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code>
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code>
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code>
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code>
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code>
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code>
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code>
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code>
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code>
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code>
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code>
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code>
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code>
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code>
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code>
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code>
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code>
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code>
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code>
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code>
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code>
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code>
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code>
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code>
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code>
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
+<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
+<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
+<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
+<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
+<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
+<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
+<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
+<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
+<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
+<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
 
 ### LiquidTabBarDefaults.shapes
 
@@ -1175,12 +1175,12 @@ fun shapes(
     ): LiquidTabBarShapes
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code>
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code>
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
 
 ### LiquidTabBarDefaults.events
 

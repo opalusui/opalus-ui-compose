@@ -45,21 +45,21 @@ fun LiquidDatePicker(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>date</code> | <code>LiquidLocalDate</code> | 必須
-<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | 必須
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code>
-<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code>
-<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>date</code> | <code>LiquidLocalDate</code> | 必須 | 現在選択中の日付。
+<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | 必須 | 日付の選択時に新しい日付を受け取ります。
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code> | 時刻選択時に表示する時刻。
+<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code> | 時または分の変更時に新しい時刻を受け取ります。
+<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
+<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code> | 表示スタイルを選びます。
+<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code> | 日付、時分、または両方を表示します。
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | ポップオーバーを開く優先方向。
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 基準位置からのポップオーバーの移動量。
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空きが足りない場合に反対側へ表示します。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidLocalDate
 
@@ -76,11 +76,11 @@ data class LiquidLocalDate(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>year</code> | <code>Int</code> | 必須
-<code>month</code> | <code>Int</code> | 必須
-<code>day</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | 必須 | Day of the month, starting at 1.
 
 ### LiquidLocalDate.plusMonths
 
@@ -92,9 +92,9 @@ data class LiquidLocalDate(
 fun plusMonths(delta: Int): LiquidLocalDate
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>delta</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>delta</code> | <code>Int</code> | 必須 | Number of months to move forward or backward.
 
 ### LiquidLocalDate.formatShort
 
@@ -122,9 +122,9 @@ companion object
 fun monthName(month: Int): String
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>month</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.isLeapYear
 
@@ -134,9 +134,9 @@ fun monthName(month: Int): String
 fun isLeapYear(year: Int): Boolean
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>year</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
 
 ### LiquidLocalDate.Companion.daysInMonth
 
@@ -146,10 +146,10 @@ fun isLeapYear(year: Int): Boolean
 fun daysInMonth(year: Int, month: Int): Int
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>year</code> | <code>Int</code> | 必須
-<code>month</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.dayOfWeek
 
@@ -161,11 +161,11 @@ fun daysInMonth(year: Int, month: Int): Int
 fun dayOfWeek(year: Int, month: Int, day: Int): Int
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>year</code> | <code>Int</code> | 必須
-<code>month</code> | <code>Int</code> | 必須
-<code>day</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | 必須 | Day of the month, starting at 1.
 
 ### LiquidLocalTime
 
@@ -181,10 +181,10 @@ data class LiquidLocalTime(
 )
 ```
 
-引数 | 型 | 既定値
----|---|---
-<code>hour</code> | <code>Int</code> | 必須
-<code>minute</code> | <code>Int</code> | 必須
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>hour</code> | <code>Int</code> | 必須 | Hour on a 24-hour clock.
+<code>minute</code> | <code>Int</code> | 必須 | Minutes past the hour.
 
 ### LiquidLocalTime.format24h
 

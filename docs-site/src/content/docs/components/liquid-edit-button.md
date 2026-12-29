@@ -32,11 +32,11 @@ fun LiquidEditButton(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isEditing</code> | <code>Boolean</code> | Required
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code>
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isEditing</code> | <code>Boolean</code> | Required | Indicates whether edit mode is active.
+<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | Required | Requests a switch between editing and viewing.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | Selects how the control is presented.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.

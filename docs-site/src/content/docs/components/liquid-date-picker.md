@@ -45,21 +45,21 @@ fun LiquidDatePicker(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>date</code> | <code>LiquidLocalDate</code> | Required
-<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code>
-<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code>
-<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code>
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code>
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code>
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>date</code> | <code>LiquidLocalDate</code> | Required | Currently selected calendar date.
+<code>onDateChange</code> | <code>(LiquidLocalDate) -&gt; Unit</code> | Required | Receives the new date when the user selects a day.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>time</code> | <code>LiquidLocalTime</code> | <code>LiquidLocalTime(9, 41)</code> | Time shown when time selection is enabled.
+<code>onTimeChange</code> | <code>((LiquidLocalTime) -&gt; Unit)?</code> | <code>null</code> | Receives hour or minute changes. Omit to skip notifications.
+<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>style</code> | <code>LiquidDatePickerStyle</code> | <code>LiquidDatePickerStyle.Compact</code> | Selects how the control is presented.
+<code>components</code> | <code>LiquidDatePickerComponents</code> | <code>LiquidDatePickerComponents.Date</code> | Shows the date, hours and minutes, or both.
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferred side of the trigger for the popover.
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popover from its anchored position.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | Allows the popup to switch sides when space is limited.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
 
 ### LiquidLocalDate
 
@@ -76,11 +76,11 @@ data class LiquidLocalDate(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>year</code> | <code>Int</code> | Required
-<code>month</code> | <code>Int</code> | Required
-<code>day</code> | <code>Int</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>year</code> | <code>Int</code> | Required | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | Required | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | Required | Day of the month, starting at 1.
 
 ### LiquidLocalDate.plusMonths
 
@@ -92,9 +92,9 @@ Parameter | Type | Default
 fun plusMonths(delta: Int): LiquidLocalDate
 ```
 
-Parameter | Type | Default
----|---|---
-<code>delta</code> | <code>Int</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>delta</code> | <code>Int</code> | Required | Number of months to move forward or backward.
 
 ### LiquidLocalDate.formatShort
 
@@ -122,9 +122,9 @@ companion object
 fun monthName(month: Int): String
 ```
 
-Parameter | Type | Default
----|---|---
-<code>month</code> | <code>Int</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>month</code> | <code>Int</code> | Required | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.isLeapYear
 
@@ -134,9 +134,9 @@ Parameter | Type | Default
 fun isLeapYear(year: Int): Boolean
 ```
 
-Parameter | Type | Default
----|---|---
-<code>year</code> | <code>Int</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>year</code> | <code>Int</code> | Required | Calendar year used for date calculations.
 
 ### LiquidLocalDate.Companion.daysInMonth
 
@@ -146,10 +146,10 @@ Parameter | Type | Default
 fun daysInMonth(year: Int, month: Int): Int
 ```
 
-Parameter | Type | Default
----|---|---
-<code>year</code> | <code>Int</code> | Required
-<code>month</code> | <code>Int</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>year</code> | <code>Int</code> | Required | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | Required | Month number, from 1 to 12.
 
 ### LiquidLocalDate.Companion.dayOfWeek
 
@@ -161,11 +161,11 @@ Parameter | Type | Default
 fun dayOfWeek(year: Int, month: Int, day: Int): Int
 ```
 
-Parameter | Type | Default
----|---|---
-<code>year</code> | <code>Int</code> | Required
-<code>month</code> | <code>Int</code> | Required
-<code>day</code> | <code>Int</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>year</code> | <code>Int</code> | Required | Calendar year used for date calculations.
+<code>month</code> | <code>Int</code> | Required | Month number, from 1 to 12.
+<code>day</code> | <code>Int</code> | Required | Day of the month, starting at 1.
 
 ### LiquidLocalTime
 
@@ -181,10 +181,10 @@ data class LiquidLocalTime(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>hour</code> | <code>Int</code> | Required
-<code>minute</code> | <code>Int</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>hour</code> | <code>Int</code> | Required | Hour on a 24-hour clock.
+<code>minute</code> | <code>Int</code> | Required | Minutes past the hour.
 
 ### LiquidLocalTime.format24h
 

@@ -45,29 +45,29 @@ fun LiquidTextField(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>value</code> | <code>String</code> | 필수
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>""</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>errorText</code> | <code>String?</code> | <code>null</code>
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code>
-<code>singleLine</code> | <code>Boolean</code> | <code>true</code>
-<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code>
-<code>showClearButton</code> | <code>Boolean</code> | <code>true</code>
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code>
-<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code>
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code>
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>value</code> | <code>String</code> | 필수 | Current value displayed by the control.
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 표시 스타일을 선택합니다.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
+<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | Restricts input to one line.
+<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | Maximum number of visible lines.
+<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | Offers a shortcut to erase the input.
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
+<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | Formats displayed text without altering the stored value.
+<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | Configures the keyboard and its action key.
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
+<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | Sets the min height.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidTextFieldStyle
 

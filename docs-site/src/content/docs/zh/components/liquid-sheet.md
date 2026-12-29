@@ -55,17 +55,17 @@ fun LiquidSheet(
 )
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>visible</code> | <code>Boolean</code> | 必填
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>title</code> | <code>String?</code> | <code>null</code>
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code>
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>visible</code> | <code>Boolean</code> | 必填 | Controls whether the view is shown.
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
+<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
 
 ### LiquidSheetDetent
 
@@ -77,9 +77,9 @@ fun LiquidSheet(
 enum class LiquidSheetDetent(val minHeight: Dp)
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>minHeight</code> | <code>Dp</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>minHeight</code> | <code>Dp</code> | 必填 | Sets the min height.
 
 ### LiquidSheetDetent.Compact
 
@@ -129,12 +129,12 @@ suspend fun SurfaceController.showLiquidSheet(
 ): Unit?
 ```
 
-参数 | 类型 | 默认值
----|---|---
-<code>title</code> | <code>String?</code> | <code>null</code>
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code>
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code>
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code>
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | 必填
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
+<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | 必填 | Composable content rendered inside the component.

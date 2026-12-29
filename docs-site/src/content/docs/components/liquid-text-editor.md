@@ -40,19 +40,19 @@ fun LiquidTextEditor(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>value</code> | <code>String</code> | Required
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>""</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code>
-<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code>
-<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code>
-<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code>
-<code>characterLimit</code> | <code>Int?</code> | <code>null</code>
-<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>value</code> | <code>String</code> | Required | Current value displayed by the control.
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
+<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | Sets the min height.
+<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | Sets the max height.
+<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | Controls how rounded the corners are.
+<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | Maximum input length.
+<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | Typography for the editable text.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.

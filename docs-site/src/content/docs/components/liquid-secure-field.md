@@ -39,18 +39,18 @@ fun LiquidSecureField(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>value</code> | <code>String</code> | Required
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>placeholder</code> | <code>String</code> | <code>"Password"</code>
-<code>label</code> | <code>String?</code> | <code>null</code>
-<code>errorText</code> | <code>String?</code> | <code>null</code>
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code>
-<code>enabled</code> | <code>Boolean</code> | <code>true</code>
-<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code>
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code>
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>value</code> | <code>String</code> | Required | Current value displayed by the control.
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives the proposed new value.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | Hint displayed when the input is empty.
+<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | Selects how the control is presented.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | Allows switching between masked and visible text.
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.

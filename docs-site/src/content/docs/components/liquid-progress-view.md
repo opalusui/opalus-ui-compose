@@ -41,21 +41,21 @@ fun LiquidProgressView(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>progress</code> | <code>Float?</code> | <code>null</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>style</code> | <code>LiquidProgressStyle</code> | <code>LiquidProgressStyle.Linear</code>
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code>
-<code>colors</code> | <code>LiquidProgressColors</code> | <code>LiquidProgressDefaults.colors( tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code>
-<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code>
-<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code>
-<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code>
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code>
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code>
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code>
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>progress</code> | <code>Float?</code> | <code>null</code> | Fraction of the task completed.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>style</code> | <code>LiquidProgressStyle</code> | <code>LiquidProgressStyle.Linear</code> | Selects how the control is presented.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>colors</code> | <code>LiquidProgressColors</code> | <code>LiquidProgressDefaults.colors( tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | Sets the palette for the different visual states.
+<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | Sets the track height.
+<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | Sets the circular size.
+<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | Sets the stroke width.
+<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code> | Wraps the control in a glass container.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Label displayed alongside the control.
+<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
 
 ### LiquidProgressStyle
 
@@ -97,10 +97,10 @@ data class LiquidProgressColors(
 )
 ```
 
-Parameter | Type | Default
----|---|---
-<code>indicatorColor</code> | <code>Color</code> | Required
-<code>trackColor</code> | <code>Color</code> | Required
+Parameter | Type | Default | Description
+---|---|---|---
+<code>indicatorColor</code> | <code>Color</code> | Required | Sets the indicator color.
+<code>trackColor</code> | <code>Color</code> | Required | Sets the track color.
 
 ### LiquidProgressDefaults
 
@@ -123,8 +123,8 @@ object LiquidProgressDefaults
     ): LiquidProgressColors
 ```
 
-Parameter | Type | Default
----|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code>
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code>
-<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code>
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Accent color applied to the control.
+<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | Sets the track color.

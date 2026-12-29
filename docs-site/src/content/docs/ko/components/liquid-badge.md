@@ -31,10 +31,10 @@ fun LiquidBadge(
 )
 ```
 
-매개변수 | 타입 | 기본값
----|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code>
-<code>text</code> | <code>String?</code> | <code>null</code>
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code>
-<code>maxCount</code> | <code>Int</code> | <code>99</code>
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code>
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
+<code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.
