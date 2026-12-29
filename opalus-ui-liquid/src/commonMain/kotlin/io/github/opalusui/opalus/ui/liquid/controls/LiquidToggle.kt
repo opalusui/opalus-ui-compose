@@ -71,7 +71,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -212,7 +213,7 @@ fun LiquidToggle(
     physics: LiquidTogglePhysics = LiquidToggleDefaults.physics()
 ) {
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val currentChecked by rememberUpdatedState(checked)
@@ -334,6 +335,7 @@ fun LiquidToggle(
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         down.consume()
+                        haptics.prepare(LiquidHapticSource.Toggle, LiquidSensoryFeedback.Selection)
 
                         settleJobHolder[0]?.cancel()
                         dragJobHolder[0]?.cancel()
@@ -392,12 +394,12 @@ fun LiquidToggle(
                                     if (!trackOn && latestPointerFraction >= 0.85f) {
                                         trackOn = true
                                         lastFeedbackOn = true
-                                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                        haptics.perform(LiquidHapticSource.Toggle, LiquidSensoryFeedback.Selection, toggleState = true)
                                         currentOnThresholdCrossed?.invoke(true)
                                     } else if (trackOn && latestPointerFraction <= 0.15f) {
                                         trackOn = false
                                         lastFeedbackOn = false
-                                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                        haptics.perform(LiquidHapticSource.Toggle, LiquidSensoryFeedback.Selection, toggleState = false)
                                         currentOnThresholdCrossed?.invoke(false)
                                     }
                                 }
@@ -412,7 +414,7 @@ fun LiquidToggle(
                             if (nextChecked != currentChecked) {
                                 // Fire haptic once per state flip: skip duplicate if mid-drag already fired for this side
                                 if (lastFeedbackOn != nextChecked) {
-                                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                    haptics.perform(LiquidHapticSource.Toggle, LiquidSensoryFeedback.Selection, toggleState = nextChecked)
                                 }
                                 currentOnCheckedChange(nextChecked)
                             }

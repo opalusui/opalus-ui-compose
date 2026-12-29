@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.input.pointer.PointerEventType
@@ -77,7 +78,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidPopupFrame
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothstep
@@ -91,8 +93,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 
 private fun Modifier.popoverTriggerHandoff(progress: () -> Float) = graphicsLayer {
-    // Keep the layer at the trigger bounds. Expanding it can leave the button
-    // background visible behind the moving platter on desktop.
+    // ModulateAlpha avoids allocating a trigger-bounds offscreen buffer while translucent,
+    // preventing rectangular clipping of the button's outer shadow during handoff.
+    compositingStrategy = CompositingStrategy.ModulateAlpha
     val handoff = progress().coerceIn(0f, 1f)
     alpha = 1f - handoff
     scaleX = lerp(1f, 0.88f, handoff)
@@ -160,6 +163,11 @@ private class PopoverCardSizeHolder(
 
 private class PopoverAnchorHolder(
     var rect: Rect = Rect.Zero,
+    var size: IntSize = IntSize.Zero
+)
+
+private class PopoverHostBoundsHolder(
+    var originInRoot: Offset = Offset.Zero,
     var size: IntSize = IntSize.Zero
 )
 
@@ -552,6 +560,7 @@ internal fun LiquidPopoverImpl(
                                 modifier = Modifier
                                     .graphicsLayer {
                                         clip = false
+                                        compositingStrategy = CompositingStrategy.ModulateAlpha
                                         val frame = resolveFrame(cardSizeHolder.width, cardSizeHolder.height)
                                         val retreatScale = 1f - 0.035f * childRetreatState.value
                                         alpha = frame.surfaceAlpha
@@ -658,7 +667,7 @@ fun LiquidContextMenu(
     content: @Composable () -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
 
     val liftProgressState = animateFloatAsState(
         targetValue = if (expanded) 1f else 0f,
@@ -705,7 +714,7 @@ fun LiquidContextMenu(
                     .pointerInput(Unit) {
                         detectTapGestures(
                             onLongPress = {
-                                sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                haptics.perform(LiquidHapticSource.ContextMenu, LiquidSensoryFeedback.Impact)
                                 expanded = true
                             }
                         )
@@ -716,7 +725,7 @@ fun LiquidContextMenu(
                                 val event = awaitPointerEvent()
                                 if (event.type == PointerEventType.Press && event.buttons.isSecondaryPressed) {
                                     event.changes.forEach { it.consume() }
-                                    sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                    haptics.perform(LiquidHapticSource.ContextMenu, LiquidSensoryFeedback.Impact)
                                     expanded = true
                                 }
                             }
@@ -971,8 +980,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
         val density = LocalDensity.current
         var shown by remember { mutableStateOf(false) }
         var isClosing by remember { mutableStateOf(false) }
-        var hostOriginInRoot by remember { mutableStateOf(Offset.Zero) }
-        var hostSize by remember { mutableStateOf(IntSize.Zero) }
+        val hostBoundsHolder = remember { PopoverHostBoundsHolder() }
         val cardSizeHolder = remember { PopoverCardSizeHolder() }
 
         val hasAnchor = anchor != null &&
@@ -1036,7 +1044,8 @@ suspend fun <T> SurfaceController.showLiquidPopover(
         LiquidTheme(
             colorScheme = colorScheme ?: overlayColorScheme(isDark),
             accessibility = accessibility,
-            backdrop = backdrop
+            backdrop = backdrop,
+            prewarmShaders = false
         ) {
             val themeIsDark = LiquidTheme.isDark
             val scheme = LocalLiquidColorScheme.current
@@ -1062,13 +1071,13 @@ suspend fun <T> SurfaceController.showLiquidPopover(
             fun resolveFrame(targetW: Int, targetH: Int): LiquidPopupFrame {
                 val safeW = targetW.coerceAtLeast(1)
                 val safeH = targetH.coerceAtLeast(1)
-                val hostW = hostSize.width.coerceAtLeast(safeW)
-                val hostH = hostSize.height.coerceAtLeast(safeH)
+                val hostW = hostBoundsHolder.size.width.coerceAtLeast(safeW)
+                val hostH = hostBoundsHolder.size.height.coerceAtLeast(safeH)
                 val targetTopLeft: IntOffset
                 val effectiveAnchorRect: Rect
                 val activeAnchor = anchor?.takeIf { it.boundsInRoot.width > 0f && it.boundsInRoot.height > 0f }
                 if (activeAnchor != null) {
-                    val localAnchor = activeAnchor.boundsInRoot.translate(-hostOriginInRoot)
+                    val localAnchor = activeAnchor.boundsInRoot.translate(-hostBoundsHolder.originInRoot)
                     val anchorIntRect = IntRect(
                         left = localAnchor.left.roundToInt(),
                         top = localAnchor.top.roundToInt(),
@@ -1120,20 +1129,20 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                     .fillMaxSize()
                     .onGloballyPositioned { coords ->
                         if (coords.isAttached) {
-                            hostOriginInRoot = coords.positionInRoot()
-                            hostSize = coords.size
+                            hostBoundsHolder.originInRoot = coords.positionInRoot()
+                            hostBoundsHolder.size = coords.size
                         }
                     }
                     .pointerInput(Unit) {
                         detectTapGestures { dismissWith(null) }
                     }
             ) {
-                val ready = hostSize.width > 0 && hostSize.height > 0
                 ResolvedLiquidGlassSurface(
                     modifier = Modifier
                         .graphicsLayer {
                             clip = false
-                            if (!ready) {
+                            compositingStrategy = CompositingStrategy.ModulateAlpha
+                            if (hostBoundsHolder.size.width <= 0 || hostBoundsHolder.size.height <= 0) {
                                 alpha = 0f
                             } else {
                                 val frame = resolveFrame(cardSizeHolder.width, cardSizeHolder.height)

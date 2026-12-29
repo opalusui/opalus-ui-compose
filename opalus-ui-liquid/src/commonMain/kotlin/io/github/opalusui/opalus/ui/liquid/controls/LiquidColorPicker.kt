@@ -42,7 +42,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -125,7 +126,7 @@ fun LiquidColorPicker(
     surfaceStyle: LiquidGlassStyle? = null
 ) {
     val scheme = LocalLiquidColorScheme.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     var expanded by remember { mutableStateOf(false) }
     var tabIndex by remember { mutableStateOf(0) }
     val initialHsv = remember { rgbToHsv(selectedColor) }
@@ -188,7 +189,7 @@ fun LiquidColorPicker(
                         .clip(CircleShape)
                         .background(selectedColor)
                         .clickable {
-                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                            haptics.perform(LiquidHapticSource.ColorPicker, LiquidSensoryFeedback.Selection)
                             expanded = !expanded
                         }
                 )
@@ -228,7 +229,7 @@ fun LiquidColorPicker(
                                                 }
                                             )
                                             .clickable {
-                                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                                haptics.perform(LiquidHapticSource.ColorPicker, LiquidSensoryFeedback.Selection)
                                                 onColorChange(swatch.copy(alpha = selectedColor.alpha))
                                             }
                                     )

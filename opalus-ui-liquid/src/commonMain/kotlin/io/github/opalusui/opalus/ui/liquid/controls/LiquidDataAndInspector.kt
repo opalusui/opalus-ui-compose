@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -59,7 +60,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -88,10 +90,11 @@ fun LiquidSwipeActionsRow(
 ) {
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val maxLeadPx = with(density) { (actionWidth * leadingActions.size + 8.dp).toPx() }
     val maxTrailPx = with(density) { (actionWidth * trailingActions.size + 8.dp).toPx() }
     val offsetX = remember { Animatable(0f) }
+    var thresholdFiredSide by remember { mutableIntStateOf(0) }
 
     Box(modifier = modifier.fillMaxWidth()) {
         if (leadingActions.isNotEmpty() && offsetX.value > 1f) {
@@ -107,7 +110,7 @@ fun LiquidSwipeActionsRow(
                         action = action,
                         width = actionWidth,
                         onInvoke = {
-                            sensoryFeedback(LiquidSensoryFeedback.Impact)
+                            haptics.perform(LiquidHapticSource.SwipeActionInvoke, LiquidSensoryFeedback.Impact)
                             action.onClick()
                             scope.launch { offsetX.animateTo(0f, spring(dampingRatio = 0.8f, stiffness = 400f)) }
                         }
@@ -129,7 +132,7 @@ fun LiquidSwipeActionsRow(
                         action = action,
                         width = actionWidth,
                         onInvoke = {
-                            sensoryFeedback(LiquidSensoryFeedback.Impact)
+                            haptics.perform(LiquidHapticSource.SwipeActionInvoke, LiquidSensoryFeedback.Impact)
                             action.onClick()
                             scope.launch { offsetX.animateTo(0f, spring(dampingRatio = 0.8f, stiffness = 400f)) }
                         }
@@ -144,7 +147,11 @@ fun LiquidSwipeActionsRow(
                 .offset { IntOffset(offsetX.value.roundToInt(), 0) }
                 .pointerInput(maxLeadPx, maxTrailPx) {
                     detectHorizontalDragGestures(
+                        onDragStart = {
+                            haptics.prepare(LiquidHapticSource.SwipeActionThreshold, LiquidSensoryFeedback.Impact)
+                        },
                         onDragEnd = {
+                            thresholdFiredSide = 0
                             val target = when {
                                 leadingActions.isNotEmpty() && offsetX.value > maxLeadPx * 0.42f -> maxLeadPx
                                 trailingActions.isNotEmpty() && offsetX.value < -maxTrailPx * 0.42f -> -maxTrailPx
@@ -155,6 +162,7 @@ fun LiquidSwipeActionsRow(
                             }
                         },
                         onDragCancel = {
+                            thresholdFiredSide = 0
                             scope.launch {
                                 offsetX.animateTo(0f, spring(dampingRatio = 0.8f, stiffness = 400f))
                             }
@@ -164,6 +172,17 @@ fun LiquidSwipeActionsRow(
                         val minX = if (trailingActions.isNotEmpty()) -maxTrailPx else 0f
                         val maxX = if (leadingActions.isNotEmpty()) maxLeadPx else 0f
                         val next = (offsetX.value + dragAmount).coerceIn(minX, maxX)
+                        val leadThreshold = maxLeadPx * 0.42f
+                        val trailThreshold = maxTrailPx * 0.42f
+                        if (leadingActions.isNotEmpty() && next > leadThreshold && thresholdFiredSide != 1) {
+                            thresholdFiredSide = 1
+                            haptics.perform(LiquidHapticSource.SwipeActionThreshold, LiquidSensoryFeedback.Impact)
+                        } else if (trailingActions.isNotEmpty() && next < -trailThreshold && thresholdFiredSide != -1) {
+                            thresholdFiredSide = -1
+                            haptics.perform(LiquidHapticSource.SwipeActionThreshold, LiquidSensoryFeedback.Impact)
+                        } else if (kotlin.math.abs(next) < minOf(maxLeadPx, maxTrailPx) * 0.25f) {
+                            thresholdFiredSide = 0
+                        }
                         scope.launch { offsetX.snapTo(next) }
                     }
                 }
@@ -316,7 +335,7 @@ fun <T> LiquidTable(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
     val selectedRowBg = if (!isDark) scheme.accent.copy(alpha = 0.12f) else scheme.accent.copy(alpha = 0.22f)
 
@@ -369,7 +388,7 @@ fun <T> LiquidTable(
                             .then(
                                 if (sortable) {
                                     Modifier.clickable {
-                                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                        haptics.perform(LiquidHapticSource.ListRow, LiquidSensoryFeedback.Selection)
                                         if (sortColIndex == colIdx) {
                                             sortAscending = !sortAscending
                                         } else {
@@ -425,7 +444,7 @@ fun <T> LiquidTable(
                         .then(
                             if (onRowClick != null) {
                                 Modifier.clickable {
-                                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                    haptics.perform(LiquidHapticSource.ListRow, LiquidSensoryFeedback.Selection)
                                     onRowClick(origIdx, item)
                                 }
                             } else {

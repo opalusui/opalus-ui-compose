@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -20,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
@@ -27,6 +30,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
@@ -36,8 +40,9 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.modifier.ModifierLocalModifierNode
 import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.LayoutAwareModifierNode
@@ -59,9 +64,14 @@ import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.Capsule
 import com.kyant.shapes.RoundedRectangle
+import io.github.opalusui.opalus.ui.liquid.CurvedCapsule
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballBindingHandoff
+import io.github.opalusui.opalus.ui.liquid.LiquidMetaballContainer
+import io.github.opalusui.opalus.ui.liquid.LiquidMetaballDefaults
 import io.github.opalusui.opalus.ui.liquid.LiquidMetaballTargetConfig
 import io.github.opalusui.opalus.ui.liquid.ModifierLocalLiquidMetaballBinding
+import io.github.opalusui.opalus.ui.liquid.liquidMetaball
+import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
 import io.github.opalusui.opalus.ui.liquid.supportsLiquidLens
 
 /**
@@ -328,7 +338,7 @@ internal class LiquidSurfaceMorph(
 
     fun frostProgress(): Float = liquidSmoothstep(0f, 0.65f, progress())
     fun colorMorph(): Float = liquidSmoothstep(0.04f, 0.62f, progress())
-    fun shadowProgress(): Float = liquidSmoothstep(0.18f, 0.88f, progress())
+    fun shadowProgress(): Float = liquidSmoothstep(0.05f, 0.85f, progress())
 
     fun morphedSurfaceColor(target: Color): Color =
         if (hasTriggerColor) lerpColor(triggerSurfaceColor, target, colorMorph()) else target
@@ -415,7 +425,7 @@ private fun Modifier.renderLiquidGlass(
                 if (drawShadow && shadowElev > 0.dp) {
                     Modifier.graphicsLayer {
                         val sp = morph.shadowProgress()
-                        shadowElevation = if (sp > 0.001f) shadowElev.toPx() else 0f
+                        shadowElevation = shadowElev.toPx() * sp
                         this.shape = shape
                         clip = false
                         val tint = Color.Black.copy(alpha = (style.optics.shadowAlpha * sp).coerceIn(0f, 1f))
@@ -683,14 +693,17 @@ private fun Modifier.renderLiquidGlass(
 private var liquidGlassPipelinePrewarmed = false
 
 /**
- * Warm-up node that triggers Skia/Metal/DirectX compilation of ALL shared Liquid Glass
- * RenderEffect pipelines (`vibrancy` + `blur` + `lens` with/without chromatic aberration,
- * `lens`-only indicator pipelines, `Shadow`, `InnerShadow`, and `shadowElevation`) once per
- * process, then automatically unmounts itself after 3 rendered frames for zero steady-state cost.
+ * Warm-up node that triggers Skia/Metal/Vulkan/HWUI compilation of ALL shared Liquid Glass
+ * shader pipelines once per process, staggered across a few startup frames, then automatically
+ * unmounts itself for zero steady-state cost:
+ * 1. `Capsule` + `blur` + `lens` (Button, TabBarPlatter, Sheet, Alert)
+ * 2. `RoundedRectangle(24.dp)` + `blur(22.dp)` + chromatic `lens` + `isolateBackdrop` + `shadowElevation` + `alpha < 1f` (Popover, Menu)
+ * 3. `Capsule` + `CurvedCapsule` lens-only + `InnerShadow` + Path Stencil & Cover (NavTab/TabBar indicator, Slider, Toggle)
+ * 4. `LiquidMetaballContainer` 2-droplet fusion (`LiquidMetaballShader` SkSL/AGSL — SearchBar, NavTab)
  *
- * Place inside a root `Box` (ideally behind an opaque background with `alpha = 1f`, or inside a
- * [LiquidBackdropBox] with the default `alpha = 0.01f`). Uses a real `64dp × 48dp` layout size
- * (never `0×0` or `1dp`) so `kyant-backdrop` and Skia/Metal never cull the `lens`/`blur` passes.
+ * Place as a top-level overlay child inside a root `Box` (not occluded behind an opaque background,
+ * so Android HWUI / iOS Metal never occlusion-cull it). At `alpha = 0.004f` (~1/255) it is
+ * invisible to the eye and unmounts automatically after ~6 frames.
  */
 @Composable
 fun LiquidGlassPrewarm(
@@ -700,23 +713,60 @@ fun LiquidGlassPrewarm(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    if (liquidGlassPipelinePrewarmed || accessibility.reduceTransparency || LiquidTheme.renderQuality != LiquidRenderQuality.Liquid) {
+    val isLiquidQuality = !accessibility.reduceTransparency && LiquidTheme.renderQuality == LiquidRenderQuality.Liquid
+    if (liquidGlassPipelinePrewarmed) {
         return
     }
-    var mounted by remember { mutableStateOf(true) }
-    LaunchedEffect(Unit) {
-        // Wait 3 frames so Compose + Skia/Metal flushes the GPU command buffer and persists PSOs.
+    var stage by remember { mutableStateOf(-1) }
+    LaunchedEffect(isLiquidQuality) {
+        // Wait 2 frames so the initial screen paints cleanly first, then stagger compilation
+        // across frames (3 frames per stage) so every GPU command buffer actually flushes into
+        // the OS Metal/Vulkan/HWUI shader disk cache before advancing.
         withFrameNanos { }
         withFrameNanos { }
-        withFrameNanos { }
+        stage = 0
+        repeat(3) { withFrameNanos { } }
+        if (!isLiquidQuality) {
+            liquidGlassPipelinePrewarmed = true
+            stage = 3
+            return@LaunchedEffect
+        }
+        stage = 1
+        repeat(3) { withFrameNanos { } }
+        stage = 2
+        repeat(3) { withFrameNanos { } }
         liquidGlassPipelinePrewarmed = true
-        mounted = false
+        stage = 3
     }
-    if (!mounted) return
+    if (stage < 0 || stage >= 3) return
 
     val needsSelfBackdrop = backdrop === emptyBackdrop()
     val selfBackdrop = if (needsSelfBackdrop) rememberLayerBackdrop() else null
     val activeBackdrop = selfBackdrop ?: backdrop
+    val popupShape = remember { RoundedRectangle(24.dp) }
+    val solidPrewarmMorph = remember(isDark) {
+        LiquidSurfaceMorph(Color.Unspecified, isDark) { 0.8f }
+    }
+    val solidPrewarmStyle = remember(isDark) {
+        LiquidGlassDefaults.solid(
+            isDark = isDark,
+            optics = LiquidGlassOptics(
+                blurRadius = 0.dp,
+                refractionHeight = 0.dp,
+                refractionAmount = 0.dp,
+                depthEffect = false,
+                chromaticAberration = false,
+                adaptiveLuminance = false,
+                highlightAlpha = 0f,
+                shadowRadius = 26.dp,
+                shadowOffsetY = 8.dp,
+                shadowAlpha = 0.18f,
+                innerShadowRadius = 0.dp,
+                innerShadowAlpha = 0f,
+                borderWidth = 0.5.dp
+            )
+        )
+    }
 
     val popupStyle = remember(isDark) {
         LiquidGlassDefaults.regular(
@@ -771,68 +821,140 @@ fun LiquidGlassPrewarm(
         modifier.size(64.dp, 48.dp)
     }
 
-    Box(modifier = containerModifier) {
-        if (selfBackdrop != null) {
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .layerBackdrop(selfBackdrop)
-                    .background(if (isDark) Color(0xFF1C1C1E) else Color(0xFFF2F2F7))
-            )
-        }
-        // 1. Capsule + blur + lens (no chromatic): LiquidButton, LiquidTabBarPlatter, Sheet, Alert
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .liquidGlass(
-                    backdrop = activeBackdrop,
-                    shape = Capsule(),
-                    style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
-                    accessibility = accessibility
-                )
-        )
-        // 2. RoundedRectangle(24.dp) + blur(22.dp) + lens (chromatic) + outer shadowElevation: LiquidPopover, LiquidMenu
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .graphicsLayer {
-                    shadowElevation = 11.7.dp.toPx()
-                    shape = RoundedRectangle(24.dp)
-                    clip = false
-                    val tint = Color.Black.copy(alpha = 0.18f)
-                    ambientShadowColor = tint
-                    spotShadowColor = tint
+    // Outer Layout reports 0×0 so it never shifts siblings in Column/Row/Box, while measuring
+    // the inner Box at a real 64dp × 48dp with non-empty window bounds so kyant-backdrop and
+    // Skia/Metal/HWUI never cull the shader compilation passes.
+    Layout(
+        content = {
+            Box(modifier = containerModifier) {
+                if (selfBackdrop != null) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .layerBackdrop(selfBackdrop)
+                            .background(if (isDark) Color(0xFF1C1C1E) else Color(0xFFF2F2F7))
+                    )
                 }
-                .liquidGlass(
-                    backdrop = activeBackdrop,
-                    shape = RoundedRectangle(24.dp),
-                    style = popupStyle,
-                    accessibility = accessibility,
-                    drawShadow = false
-                )
-        )
-        // 3. Capsule + lens-only (no blur, with InnerShadow, no chromatic): NavTab/TabBar indicator, Slider, Toggle
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .liquidGlass(
-                    backdrop = activeBackdrop,
-                    shape = Capsule(),
-                    style = indicatorNoChromaticStyle,
-                    accessibility = accessibility
-                )
-        )
-        // 4. Capsule + lens-only (no blur, with InnerShadow + chromatic): NavTab/TabBar chromatic indicator
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .liquidGlass(
-                    backdrop = activeBackdrop,
-                    shape = Capsule(),
-                    style = indicatorChromaticStyle,
-                    accessibility = accessibility
-                )
-        )
+                when (stage) {
+                    0 -> {
+                        // Stage 0:
+                        // 1) Solid RoundedRectangle(24.dp) Path fill + Stroke + Shadow + Path Clip + Text
+                        //    (warms Skia Path/Clip/Shadow pipelines used in BOTH Solid and Liquid popovers)
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .graphicsLayer {
+                                    this.alpha = 0.95f
+                                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                                }
+                                .renderLiquidGlass(
+                                    backdrop = activeBackdrop,
+                                    shape = popupShape,
+                                    style = solidPrewarmStyle,
+                                    accessibility = accessibility,
+                                    quality = LiquidRenderQuality.Solid,
+                                    morph = solidPrewarmMorph
+                                )
+                                .clip(popupShape)
+                        ) {
+                            Text("A")
+                        }
+                        if (isLiquidQuality) {
+                            // 2) Capsule regular + Popover/Menu (blur 22dp + chromatic + isolateBackdrop + shadowElevation + clip)
+                            Box(
+                                modifier = Modifier
+                                    .matchParentSize()
+                                    .liquidGlass(
+                                        backdrop = activeBackdrop,
+                                        shape = Capsule(),
+                                        style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
+                                        accessibility = accessibility
+                                    )
+                            )
+                            val popupBackdrop = rememberLayerBackdrop()
+                            Box(
+                                modifier = Modifier
+                                    .matchParentSize()
+                                    .graphicsLayer {
+                                        this.alpha = 0.95f
+                                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                                        shadowElevation = 11.7.dp.toPx()
+                                        shape = popupShape
+                                        clip = false
+                                        val tint = Color.Black.copy(alpha = 0.18f)
+                                        ambientShadowColor = tint
+                                        spotShadowColor = tint
+                                    }
+                                    .layerBackdrop(popupBackdrop)
+                                    .liquidGlass(
+                                        backdrop = activeBackdrop,
+                                        shape = popupShape,
+                                        style = popupStyle,
+                                        accessibility = accessibility,
+                                        drawShadow = false
+                                    )
+                            )
+                        }
+                    }
+                    1 -> {
+                        // Stage 1: NavTab/Slider/Toggle lens-only + InnerShadow (Capsule + CurvedCapsule Path Stencil & Cover)
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .liquidGlass(
+                                    backdrop = activeBackdrop,
+                                    shape = Capsule(),
+                                    style = indicatorNoChromaticStyle,
+                                    accessibility = accessibility
+                                )
+                        )
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .liquidGlass(
+                                    backdrop = activeBackdrop,
+                                    shape = CurvedCapsule(2.dp),
+                                    style = indicatorChromaticStyle,
+                                    accessibility = accessibility
+                                )
+                        )
+                    }
+                    2 -> {
+                        // Stage 2: LiquidMetaballShader (350-line SkSL/AGSL 2-droplet SDF + refraction)
+                        val metaballState = rememberLiquidMetaballGroupState(
+                            spacing = 18.dp,
+                            physics = LiquidMetaballDefaults.physics(bridgeStrength = 1.0f, velocityStretchFactor = 0f),
+                            colors = LiquidMetaballDefaults.colors(isDark = isDark),
+                            optics = LiquidMetaballDefaults.optics(isDark = isDark)
+                        )
+                        LiquidMetaballContainer(
+                            state = metaballState,
+                            backdrop = activeBackdrop,
+                            modifier = Modifier.matchParentSize()
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .liquidMetaball(state = metaballState, key = "prewarmA", unionId = "prewarm")
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .offset(x = 30.dp)
+                                    .size(28.dp)
+                                    .liquidMetaball(state = metaballState, key = "prewarmB", unionId = "prewarm")
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    ) { measurables, _ ->
+        val w = 64.dp.roundToPx()
+        val h = 48.dp.roundToPx()
+        val placeable = measurables.first().measure(Constraints.fixed(w, h))
+        layout(0, 0) {
+            placeable.place(0, 0)
+        }
     }
 }
 
@@ -944,7 +1066,7 @@ internal fun ResolvedLiquidGlassSurface(
                             if (morph != null) {
                                 Modifier.graphicsLayer {
                                     val sp = morph.shadowProgress()
-                                    shadowElevation = if (sp > 0.001f) outerShadowElev.toPx() else 0f
+                                    shadowElevation = outerShadowElev.toPx() * sp
                                     this.shape = shape
                                     clip = false
                                     val tint = Color.Black.copy(alpha = (effectiveStyle.optics.shadowAlpha * sp).coerceIn(0f, 1f))

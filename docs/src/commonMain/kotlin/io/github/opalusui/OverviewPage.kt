@@ -43,7 +43,8 @@ fun OverviewPage(
     onNavigateToLiquid: () -> Unit,
     onNavigateToMetaball: () -> Unit,
     onNavigateToDialogs: () -> Unit,
-    onNavigateToControls: () -> Unit = {}
+    onNavigateToControls: () -> Unit = {},
+    onNavigateToHaptics: () -> Unit = {}
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isMobile = maxWidth < 768.dp
@@ -103,6 +104,7 @@ fun OverviewPage(
                     val btnControls = l10n("Explore Liquid Controls", "探索流体控件库", "リキッドコントロールを見る", "리퀴드 컨트롤 탐색")
                     val btnTabBar = l10n("Explore LiquidTabBar", "探索流体标签栏", "LiquidTabBar を見る", "LiquidTabBar 탐색")
                     val btnMetaball = l10n("Explore Liquid Metaball", "探索流体融球引擎", "Liquid Metaball を見る", "Liquid Metaball 탐색")
+                    val btnHaptics = l10n("Native Haptics", "原生触觉马达", "ネイティブ触覚", "네이티브 햅틱")
                     val btnDialogs = l10n("Explore Dialogs System", "探索异步弹窗系统", "ダイアログシステムを見る", "다이얼로그 시스템 탐색")
 
                     if (isMobile) {
@@ -137,6 +139,17 @@ fun OverviewPage(
                                 Text(
                                     text = btnMetaball,
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                            }
+
+                            Button(
+                                onClick = onNavigateToHaptics,
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                            ) {
+                                Text(
+                                    text = btnHaptics,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
                             }
 
@@ -180,6 +193,16 @@ fun OverviewPage(
                                 Text(
                                     text = btnMetaball,
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
+                                )
+                            }
+
+                            Button(
+                                onClick = onNavigateToHaptics,
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+                            ) {
+                                Text(
+                                    text = btnHaptics,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
                             }
 
@@ -392,12 +415,12 @@ fun OverviewPage(
                         ja = "高精度な速度トラッキングとバネ減衰により、自然な伸縮と慣性を表現。",
                         ko = "정밀 속도 추적과 감쇠 스프링 애니메이션으로 자연스러운 신축 및 관성을 구현합니다."
                     )
-                    val p4Title = l10n("Pure Multiplatform", "纯跨平台架构", "純粋マルチプラットフォーム", "순수 멀티플랫폼")
+                    val p4Title = l10n("Native Haptics & Quality", "原生马达与三档画质", "ネイティブ触覚と画質", "네이티브 햅틱 및 화질")
                     val p4Desc = l10n(
-                        en = "Runs natively across Android, Desktop JVM, iOS, and Web (Wasm / JS).",
-                        zh = "原生运行于 Android、Desktop JVM、iOS 与 Web (Wasm / JS) 全平台。",
-                        ja = "Android、Desktop JVM、iOS、Web (Wasm / JS) でネイティブ動作します。",
-                        ko = "Android, Desktop JVM, iOS, Web (Wasm / JS) 전 플랫폼에서 네이티브로 동작합니다."
+                        en = "iOS UIKit Taptic Engine & zero-permission Android haptics (`AppleNative` default) plus 3-tier `Liquid` / `Frosted` / `Solid` rendering with automatic shader prewarming.",
+                        zh = "内置 iOS UIKit Taptic Engine 与免权限 Android 触感（默认 `AppleNative`），支持 `Liquid` / `Frosted` / `Solid` 三档画质与自动着色器预热。",
+                        ja = "iOS UIKit Taptic Engine と権限不要 Android 触覚（`AppleNative` 既定）に加え、`Liquid` / `Frosted` / `Solid` 3 段階画質と自動シェーダー事前準備を内蔵。",
+                        ko = "iOS UIKit Taptic Engine 및 권한 불필요 Android 햅틱(`AppleNative` 기본)과 `Liquid` / `Frosted` / `Solid` 3단계 화질 및 자동 셰이더 예열을 지원합니다."
                     )
 
                     if (isMobile) {

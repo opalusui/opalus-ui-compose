@@ -45,11 +45,14 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import com.kyant.backdrop.backdrops.emptyBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.shapes.Capsule
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
 import kotlin.math.roundToInt
+
+internal val LocalLiquidTabBarIsSegmentedControl = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 /**
  * iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)
@@ -85,20 +88,31 @@ fun <T> LiquidTabBar(
     val quality = LocalLiquidRenderQuality.current
     val useSolid = solidSurface || accessibility.reduceTransparency || !quality.usesBackdrop
     val simpleIndicator = useSolid || quality == LiquidRenderQuality.Frosted
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
-    val bridgedEvents = remember(events, sensoryFeedback) {
+    val haptics = LocalLiquidHapticsController.current
+    val isSegmented = LocalLiquidTabBarIsSegmentedControl.current
+    val crossSource = if (isSegmented) LiquidHapticSource.SegmentedControl else LiquidHapticSource.TabBarCross
+    val commitSource = if (isSegmented) LiquidHapticSource.SegmentedControl else LiquidHapticSource.TabBarCommit
+    val bridgedEvents = remember(events, haptics, crossSource, commitSource) {
         events.copy(
+            onDropletActivated = { index ->
+                haptics.prepare(crossSource, LiquidSensoryFeedback.Selection)
+                events.onDropletActivated?.invoke(index)
+            },
             onTabCrossed = { from, to ->
-                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                haptics.perform(crossSource, LiquidSensoryFeedback.Selection)
                 events.onTabCrossed?.invoke(from, to)
             },
             onBoundaryReached = { edge ->
-                sensoryFeedback(LiquidSensoryFeedback.Impact)
+                haptics.perform(commitSource, LiquidSensoryFeedback.Impact)
                 events.onBoundaryReached?.invoke(edge)
             },
             onMaxOverhangReached = { edge ->
-                sensoryFeedback(LiquidSensoryFeedback.Impact)
+                haptics.perform(commitSource, LiquidSensoryFeedback.Impact)
                 events.onMaxOverhangReached?.invoke(edge)
+            },
+            onDropletDeactivated = { finalIndex ->
+                haptics.perform(commitSource, LiquidSensoryFeedback.Impact)
+                events.onDropletDeactivated?.invoke(finalIndex)
             }
         )
     }

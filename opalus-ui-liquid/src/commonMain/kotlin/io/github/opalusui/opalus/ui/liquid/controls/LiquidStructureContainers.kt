@@ -42,7 +42,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 
 /**
  * Empty / error / no-results placeholder aligned with SwiftUI `ContentUnavailableView`.
@@ -230,7 +231,7 @@ fun LiquidPageControl(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val safePage = currentPage.coerceIn(0, pageCount - 1)
 
     LiquidGlassSurface(
@@ -266,7 +267,7 @@ fun LiquidPageControl(
                         .background(dotColor)
                         .clickable {
                             if (index != safePage) {
-                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                haptics.perform(LiquidHapticSource.PageControl, LiquidSensoryFeedback.Selection)
                                 onPageSelected(index)
                             }
                         }

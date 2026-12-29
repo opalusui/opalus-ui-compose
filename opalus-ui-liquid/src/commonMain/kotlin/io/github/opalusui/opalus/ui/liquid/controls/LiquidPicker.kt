@@ -50,7 +50,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
@@ -212,7 +213,7 @@ internal fun <T> LiquidWheelColumn(
     itemHeight: Dp = 36.dp
 ) {
     val scheme = LocalLiquidColorScheme.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val scope = rememberCoroutineScope()
     val safeSelected = selectedIndex.coerceIn(0, items.lastIndex.coerceAtLeast(0))
     val currentSelectedIndex by rememberUpdatedState(safeSelected)
@@ -237,9 +238,15 @@ internal fun <T> LiquidWheelColumn(
         }
     }
 
+    LaunchedEffect(listState.isScrollInProgress) {
+        if (enabled && listState.isScrollInProgress) {
+            haptics.prepare(LiquidHapticSource.PickerWheel, LiquidSensoryFeedback.Selection)
+        }
+    }
+
     LaunchedEffect(centeredIndex) {
         if (enabled && items.isNotEmpty() && centeredIndex != currentSelectedIndex && listState.isScrollInProgress) {
-            sensoryFeedback(LiquidSensoryFeedback.Selection)
+            haptics.perform(LiquidHapticSource.PickerWheel, LiquidSensoryFeedback.Selection)
             currentOnSelectedIndexChange(centeredIndex, items[centeredIndex])
         }
     }
@@ -264,7 +271,7 @@ internal fun <T> LiquidWheelColumn(
                     onDragEnd = {
                         val target = centeredIndex.coerceIn(0, items.lastIndex)
                         if (target != currentSelectedIndex) {
-                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                            haptics.perform(LiquidHapticSource.PickerWheel, LiquidSensoryFeedback.Selection)
                             currentOnSelectedIndexChange(target, items[target])
                         }
                         scope.launch { listState.animateScrollToItem(target) }
@@ -291,7 +298,7 @@ internal fun <T> LiquidWheelColumn(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
                     ) {
-                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                        haptics.perform(LiquidHapticSource.PickerWheel, LiquidSensoryFeedback.Selection)
                         currentOnSelectedIndexChange(idx, items[idx])
                         scope.launch { listState.animateScrollToItem(idx) }
                     }

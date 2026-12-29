@@ -46,7 +46,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 
 /**
  * Row item model for [LiquidList], aligned with SwiftUI `List` / `Form` inset-grouped rows.
@@ -87,7 +88,7 @@ fun LiquidList(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
 
     Column(
@@ -153,7 +154,8 @@ fun LiquidList(
                                             interactionSource = remember { MutableInteractionSource() },
                                             indication = null
                                         ) {
-                                            sensoryFeedback(
+                                            haptics.perform(
+                                                LiquidHapticSource.ListRow,
                                                 if (row.destructive) LiquidSensoryFeedback.Warning
                                                 else LiquidSensoryFeedback.Selection
                                             )
@@ -274,7 +276,7 @@ fun LiquidDisclosureGroup(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
 
     val chevronRotation by animateFloatAsState(
@@ -300,7 +302,7 @@ fun LiquidDisclosureGroup(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
                     ) {
-                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                        haptics.perform(LiquidHapticSource.DisclosureGroup, LiquidSensoryFeedback.Selection)
                         onExpandedChange(!expanded)
                     }
                     .padding(horizontal = 16.dp, vertical = 13.dp),

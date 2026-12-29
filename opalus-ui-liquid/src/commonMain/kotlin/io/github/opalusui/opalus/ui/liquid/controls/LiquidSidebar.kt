@@ -53,7 +53,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 
 /**
  * Navigation item descriptor for [LiquidSidebar] / [LiquidNavigationSplitView].
@@ -86,7 +87,7 @@ fun LiquidSidebar(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val resolvedStyle = surfaceStyle ?: LiquidGlassDefaults.frosted(isDark = isDark)
 
     LiquidGlassSurface(
@@ -151,7 +152,7 @@ fun LiquidSidebar(
                         .clip(Capsule())
                         .background(bgColor)
                         .clickable {
-                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                            haptics.perform(LiquidHapticSource.ListRow, LiquidSensoryFeedback.Selection)
                             onSelect(item)
                         }
                         .padding(horizontal = 12.dp, vertical = 10.dp),

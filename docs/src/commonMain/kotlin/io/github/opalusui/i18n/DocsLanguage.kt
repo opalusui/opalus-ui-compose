@@ -54,6 +54,7 @@ fun NavDestination.localizedTitle(lang: DocsLanguage): String = when (this) {
     NavDestination.INSTALLATION -> lang.pick("Installation", "安装与配置", "インストール", "설치 및 설정")
 
     NavDestination.STORY_THEME -> lang.pick("LiquidTheme & Backdrop", "LiquidTheme 主题与背景", "LiquidTheme と背景", "LiquidTheme 및 배경")
+    NavDestination.STORY_HAPTICS -> lang.pick("Native Haptics", "原生触觉马达", "ネイティブ触覚", "네이티브 햅틱")
     NavDestination.STORY_GLASS_SURFACE -> lang.pick("LiquidGlassSurface", "LiquidGlassSurface 玻璃表面", "LiquidGlassSurface", "LiquidGlassSurface")
     NavDestination.STORY_LAYOUT_EFFECTS -> lang.pick("Concentric & ScrollEdge", "同心圆角与滚动边缘", "同心角丸とスクロール端", "동심 모서리 및 스크롤 엣지")
 
@@ -90,6 +91,7 @@ fun NavDestination.localizedBadge(lang: DocsLanguage): String = when (this) {
     NavDestination.CONTROLS -> lang.pick("Live", "实时", "ライブ", "라이브")
     NavDestination.INSTALLATION -> "v0.3.10"
     NavDestination.STORY_THEME -> lang.pick("Theme", "主题", "テーマ", "테마")
+    NavDestination.STORY_HAPTICS -> lang.pick("Taptic", "马达", "触覚", "햅틱")
     NavDestination.STORY_GLASS_SURFACE -> lang.pick("Material", "材质", "マテリアル", "재질")
     NavDestination.STORY_LAYOUT_EFFECTS -> lang.pick("Layout", "布局", "レイアウト", "레이아웃")
     NavDestination.STORY_BUTTON -> "SwiftUI"

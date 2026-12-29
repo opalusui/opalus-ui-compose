@@ -59,7 +59,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 
 /**
  * Shape & surface style aligned with SwiftUI `TextFieldStyle`.
@@ -197,7 +198,7 @@ private fun LiquidTextFieldImpl(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val activeTint = if (tint != Color.Unspecified) tint else scheme.accent
     var isFocused by remember { mutableStateOf(false) }
 
@@ -341,7 +342,7 @@ private fun LiquidTextFieldImpl(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null
                             ) {
-                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                haptics.perform(LiquidHapticSource.Button, LiquidSensoryFeedback.Selection)
                                 onValueChange("")
                             },
                         contentAlignment = Alignment.Center
@@ -395,7 +396,7 @@ fun LiquidSecureField(
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val scheme = LocalLiquidColorScheme.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     var revealed by remember { mutableStateOf(false) }
 
     LiquidTextFieldImpl(
@@ -424,7 +425,7 @@ fun LiquidSecureField(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
                     ) {
-                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                        haptics.perform(LiquidHapticSource.Button, LiquidSensoryFeedback.Selection)
                         revealed = !revealed
                     }
                 )

@@ -47,18 +47,23 @@ kotlin {
         }
         val desktopMain by getting {
             kotlin.srcDir("src/skikoMain/kotlin")
+            kotlin.srcDir("src/nonMobileMain/kotlin")
         }
         val iosArm64Main by getting {
             kotlin.srcDir("src/skikoMain/kotlin")
+            kotlin.srcDir("src/iosMain/kotlin")
         }
         val iosSimulatorArm64Main by getting {
             kotlin.srcDir("src/skikoMain/kotlin")
+            kotlin.srcDir("src/iosMain/kotlin")
         }
         val jsMain by getting {
             kotlin.srcDir("src/skikoMain/kotlin")
+            kotlin.srcDir("src/nonMobileMain/kotlin")
         }
         val wasmJsMain by getting {
             kotlin.srcDir("src/skikoMain/kotlin")
+            kotlin.srcDir("src/nonMobileMain/kotlin")
         }
     }
 }

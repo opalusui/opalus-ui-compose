@@ -231,42 +231,46 @@ fun <T> LiquidSegmentedControl(
         )
     }
 
-    LiquidTabBar(
-        items = items,
-        selectedTabIndex = { safeSelectedIndex },
-        onTabSelected = onSelectedIndexChange,
-        backdrop = backdrop,
-        modifier = modifier,
-        enabled = enabled,
-        solidSurface = useSolid,
-        colors = tabBarColors,
-        dimensions = tabBarDimensions,
-        optics = tabBarOptics,
-        physics = physics,
-        events = tabBarEvents,
-        barShape = shapes.containerShape,
-        indicatorShape = shapes.indicatorShape,
-        inactiveItem = { index, item ->
-            val color by animateColorAsState(
-                targetValue = effectiveUnselectedContentColor,
-                animationSpec = tween(durationMillis = 180),
-                label = "LiquidSegmentUnselectedColor"
-            )
-            CompositionLocalProvider(LocalContentColor provides color) {
-                itemContent(index, item, false)
+    CompositionLocalProvider(
+        io.github.opalusui.opalus.ui.liquid.LocalLiquidTabBarIsSegmentedControl provides true
+    ) {
+        LiquidTabBar(
+            items = items,
+            selectedTabIndex = { safeSelectedIndex },
+            onTabSelected = onSelectedIndexChange,
+            backdrop = backdrop,
+            modifier = modifier,
+            enabled = enabled,
+            solidSurface = useSolid,
+            colors = tabBarColors,
+            dimensions = tabBarDimensions,
+            optics = tabBarOptics,
+            physics = physics,
+            events = tabBarEvents,
+            barShape = shapes.containerShape,
+            indicatorShape = shapes.indicatorShape,
+            inactiveItem = { index, item ->
+                val color by animateColorAsState(
+                    targetValue = effectiveUnselectedContentColor,
+                    animationSpec = tween(durationMillis = 180),
+                    label = "LiquidSegmentUnselectedColor"
+                )
+                CompositionLocalProvider(LocalContentColor provides color) {
+                    itemContent(index, item, false)
+                }
+            },
+            activeItem = { index, item ->
+                val color by animateColorAsState(
+                    targetValue = colors.selectedContentColor,
+                    animationSpec = tween(durationMillis = 180),
+                    label = "LiquidSegmentSelectedColor"
+                )
+                CompositionLocalProvider(LocalContentColor provides color) {
+                    itemContent(index, item, true)
+                }
             }
-        },
-        activeItem = { index, item ->
-            val color by animateColorAsState(
-                targetValue = colors.selectedContentColor,
-                animationSpec = tween(durationMillis = 180),
-                label = "LiquidSegmentSelectedColor"
-            )
-            CompositionLocalProvider(LocalContentColor provides color) {
-                itemContent(index, item, true)
-            }
-        }
-    )
+        )
+    }
 }
 
 /**

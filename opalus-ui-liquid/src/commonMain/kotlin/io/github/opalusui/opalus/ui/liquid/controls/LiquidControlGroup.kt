@@ -36,7 +36,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 
 @Immutable
 data class LiquidControlGroupDimensions(
@@ -94,7 +95,7 @@ private class LiquidControlGroupScopeImpl(
         content: @Composable RowScope.() -> Unit
     ) {
         val interactionSource = remember { MutableInteractionSource() }
-        val sensoryFeedback = LocalLiquidSensoryFeedback.current
+        val haptics = LocalLiquidHapticsController.current
         Row(
             modifier = modifier
                 .fillMaxHeight()
@@ -106,7 +107,7 @@ private class LiquidControlGroupScopeImpl(
                     interactionSource = interactionSource,
                     indication = null,
                     onClick = {
-                        sensoryFeedback(LiquidSensoryFeedback.Impact)
+                        haptics.perform(LiquidHapticSource.Button, LiquidSensoryFeedback.Impact)
                         onClick()
                     }
                 )

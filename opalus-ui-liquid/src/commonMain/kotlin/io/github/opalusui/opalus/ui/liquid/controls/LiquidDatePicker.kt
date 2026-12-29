@@ -43,7 +43,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 
 /**
  * Pure Kotlin Multiplatform date model for [LiquidDatePicker] (no `java.time` dependency).
@@ -478,13 +479,14 @@ private fun LiquidGraphicalDatePickerContent(
     components: LiquidDatePickerComponents
 ) {
     val scheme = LocalLiquidColorScheme.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val showDate = components == LiquidDatePickerComponents.Date || components == LiquidDatePickerComponents.DateAndTime
     val showTime = components == LiquidDatePickerComponents.HourAndMinute || components == LiquidDatePickerComponents.DateAndTime
     var displayYear by remember(date.year) { mutableStateOf(date.year) }
     var displayMonth by remember(date.month) { mutableStateOf(date.month) }
 
     val shiftMonth = { delta: Int ->
+        haptics.perform(LiquidHapticSource.DatePicker, LiquidSensoryFeedback.Selection)
         val next = LiquidLocalDate(displayYear, displayMonth, 1).plusMonths(delta)
         displayYear = next.year
         displayMonth = next.month
@@ -564,7 +566,7 @@ private fun LiquidGraphicalDatePickerContent(
                                             .clip(CircleShape)
                                             .background(if (isSelected) scheme.accent else Color.Transparent)
                                             .clickable {
-                                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                                haptics.perform(LiquidHapticSource.DatePicker, LiquidSensoryFeedback.Selection)
                                                 onDateChange(LiquidLocalDate(displayYear, displayMonth, dayNum))
                                             },
                                         contentAlignment = Alignment.Center

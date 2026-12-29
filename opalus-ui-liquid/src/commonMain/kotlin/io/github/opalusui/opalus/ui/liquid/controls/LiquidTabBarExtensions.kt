@@ -62,7 +62,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
 import kotlin.math.pow
@@ -160,7 +161,7 @@ fun LiquidTabSearchOrb(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val opticsOverride = LocalLiquidGlassOpticsOverride.current
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
@@ -259,7 +260,7 @@ fun LiquidTabSearchOrb(
             LiquidButton(
                 onClick = {
                     if (!cancelActive) return@LiquidButton
-                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                    haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                     onQueryChange("")
                     focusManager.clearFocus()
                     onExpandedChange(false)
@@ -304,7 +305,7 @@ fun LiquidTabSearchOrb(
                         indication = null
                     ) {
                         if (!expanded) {
-                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                            haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                             onExpandedChange(true)
                         } else {
                             try { focusRequester.requestFocus() } catch (_: Throwable) {}
@@ -368,7 +369,7 @@ fun LiquidTabSearchOrb(
                                     cursorBrush = SolidColor(scheme.accent),
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                     onKeyboardAction = {
-                                        sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                        haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Impact)
                                     },
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -389,7 +390,7 @@ fun LiquidTabSearchOrb(
                                             interactionSource = remember { MutableInteractionSource() },
                                             indication = null
                                         ) {
-                                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                            haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                                             onQueryChange("")
                                         },
                                     contentAlignment = Alignment.Center

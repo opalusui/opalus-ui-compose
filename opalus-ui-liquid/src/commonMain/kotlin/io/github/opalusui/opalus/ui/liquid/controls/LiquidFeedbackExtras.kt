@@ -25,6 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,10 +45,13 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
 import kotlinx.coroutines.delay
 
@@ -196,6 +202,23 @@ fun LiquidToast(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
+    val haptics = LocalLiquidHapticsController.current
+    var wasVisible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(visible, tone) {
+        if (visible && !wasVisible) {
+            val feedback = when (tone) {
+                LiquidToastTone.Success -> LiquidSensoryFeedback.Success
+                LiquidToastTone.Warning -> LiquidSensoryFeedback.Warning
+                LiquidToastTone.Error -> LiquidSensoryFeedback.Error
+                LiquidToastTone.Neutral, LiquidToastTone.Info -> null
+            }
+            if (feedback != null) {
+                haptics.perform(LiquidHapticSource.Toast, feedback)
+            }
+        }
+        wasVisible = visible
+    }
 
     LaunchedEffect(visible, autoDismissMillis) {
         if (visible && autoDismissMillis != null && onDismiss != null) {
@@ -301,6 +324,16 @@ fun LiquidPullToRefreshIndicator(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
+    val haptics = LocalLiquidHapticsController.current
+    var crossedThreshold by remember { mutableStateOf(false) }
+    LaunchedEffect(pullProgress, isRefreshing) {
+        if (!isRefreshing && pullProgress >= 1f && !crossedThreshold) {
+            crossedThreshold = true
+            haptics.perform(LiquidHapticSource.PullToRefreshThreshold, LiquidSensoryFeedback.Impact)
+        } else if (!isRefreshing && pullProgress < 0.85f) {
+            crossedThreshold = false
+        }
+    }
     val p = pullProgress.coerceIn(0f, 1f)
     val stretchY = if (isRefreshing) 1f else lerp(0.85f, 1.18f, p)
     val stretchX = if (isRefreshing) 1f else lerp(1.1f, 0.92f, p)

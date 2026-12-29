@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
@@ -175,6 +176,7 @@ val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefault
 val LocalLiquidAccessibility = staticCompositionLocalOf { LiquidAccessibility() }
 val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 val LocalLiquidControlSize = staticCompositionLocalOf { LiquidControlSize.Regular }
+internal val LocalRawSensoryFeedbackObserver = staticCompositionLocalOf<(LiquidSensoryFeedback) -> Unit> { {} }
 val LocalLiquidSensoryFeedback = staticCompositionLocalOf<(LiquidSensoryFeedback) -> Unit> { {} }
 val LocalLiquidFontFamily = staticCompositionLocalOf<FontFamily> { FontFamily.SansSerif }
 val LocalLiquidGlassOpticsOverride = compositionLocalOf<LiquidGlassOptics?> { null }
@@ -244,13 +246,22 @@ fun LiquidTheme(
     controlSize: LiquidControlSize = LocalLiquidControlSize.current,
     fontFamily: FontFamily? = null,
     glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
-    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalLiquidSensoryFeedback.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
     backdrop: Backdrop? = null,
     renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
     content: @Composable () -> Unit
 ) {
     val resolvedBackdrop = backdrop ?: LocalLiquidBackdrop.current
     val resolvedFont = fontFamily ?: rememberLiquidAppleFontFamily()
+    val platformHapticsEngine = rememberPlatformHapticsEngine()
+    val hapticsController = remember(hapticsPolicy, platformHapticsEngine, onSensoryFeedback) {
+        LiquidHapticsController(hapticsPolicy, platformHapticsEngine, onSensoryFeedback)
+    }
+    val bridgedSensoryFeedback: (LiquidSensoryFeedback) -> Unit = remember(hapticsController) {
+        { feedback -> hapticsController.perform(LiquidHapticSource.Custom, feedback) }
+    }
     CompositionLocalProvider(
         LocalLiquidRenderQuality provides renderQuality,
         LocalLiquidColorScheme provides colorScheme,
@@ -258,15 +269,22 @@ fun LiquidTheme(
         LocalLiquidControlSize provides controlSize,
         LocalLiquidFontFamily provides resolvedFont,
         LocalLiquidGlassOpticsOverride provides glassOpticsOverride,
-        LocalLiquidSensoryFeedback provides onSensoryFeedback,
+        LocalLiquidHapticsPolicy provides hapticsPolicy,
+        LocalLiquidHapticsController provides hapticsController,
+        LocalRawSensoryFeedbackObserver provides onSensoryFeedback,
+        LocalLiquidSensoryFeedback provides bridgedSensoryFeedback,
         LocalLiquidBackdrop provides resolvedBackdrop
     ) {
         ProvideTextStyle(
             value = LocalTextStyle.current.copy(
                 fontFamily = resolvedFont,
                 letterSpacing = (-0.2).sp
-            ),
-            content = content
-        )
+            )
+        ) {
+            content()
+            if (prewarmShaders) {
+                LiquidGlassPrewarm(backdrop = resolvedBackdrop)
+            }
+        }
     }
 }

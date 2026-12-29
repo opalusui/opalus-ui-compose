@@ -110,16 +110,18 @@ fun LiquidThemeStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidTheme",
             kind = "Composable",
-            signature = "fun LiquidTheme(isDark, colorScheme, accessibility, controlSize, fontFamily, glassOpticsOverride, onSensoryFeedback, backdrop, renderQuality, content)",
-            description = "Provides `LocalLiquidColorScheme`, `LocalLiquidAccessibility`, `LocalLiquidControlSize`, `LocalLiquidSensoryFeedback`, and `LocalLiquidBackdrop` to the entire subtree.",
+            signature = "fun LiquidTheme(isDark, colorScheme, accessibility, controlSize, fontFamily, glassOpticsOverride, onSensoryFeedback, backdrop, renderQuality, prewarmShaders, hapticsPolicy, content)",
+            description = "Provides `LocalLiquidColorScheme`, `LocalLiquidAccessibility`, `LocalLiquidControlSize`, `LocalLiquidHapticsPolicy`, `LocalLiquidHapticsController`, `LocalLiquidSensoryFeedback`, and `LocalLiquidBackdrop` to the entire subtree.",
             parameters = listOf(
                 ParamItem("isDark", "Boolean", "isSystemInDarkTheme()", "Switches between light and dark iOS 26 glass optical palettes."),
                 ParamItem("colorScheme", "LiquidColorScheme", "LiquidColorSchemeDefaults.light/dark()", "Accent, destructive, success, surface, border, and foreground tokens."),
                 ParamItem("accessibility", "LiquidAccessibility", "LiquidAccessibility()", "Enables `reduceTransparency` opaque fallbacks and `increaseContrast` borders."),
                 ParamItem("controlSize", "LiquidControlSize", "Regular", "Mini, Small, Regular, Large, or ExtraLarge subtree scale tier."),
-                ParamItem("onSensoryFeedback", "(LiquidSensoryFeedback) -> Unit", "{}", "Global haptic hook triggered by controls (Selection, Impact, Increase, Decrease)."),
+                ParamItem("onSensoryFeedback", "(LiquidSensoryFeedback) -> Unit", "{}", "Global legacy haptic hook triggered by controls alongside the native platform engine."),
                 ParamItem("backdrop", "Backdrop?", "null", "Optional shared Kyant Backdrop; usually provided automatically by `LiquidBackdropBox`."),
-                ParamItem("renderQuality", "LiquidRenderQuality", "Inherited (Liquid)", "Liquid: refraction and fusion. Frosted: half-resolution blur without refraction or fusion, with a translucent fallback. Solid: opaque fills without background sampling. All three keep gesture animations.")
+                ParamItem("renderQuality", "LiquidRenderQuality", "Inherited (Liquid)", "Liquid: refraction and fusion. Frosted: half-resolution blur without refraction or fusion, with a translucent fallback. Solid: opaque fills without background sampling. All three keep gesture animations."),
+                ParamItem("prewarmShaders", "Boolean", "true", "Automatically runs the zero-footprint 3-stage `LiquidGlassPrewarm` once per process."),
+                ParamItem("hapticsPolicy", "LiquidHapticsPolicy", "LiquidHapticsPolicy.AppleNative", "Controls native iOS UIKit Taptic Engine / Android View haptic feedback mapping per component source (`AppleNative`, `Expressive`, `Disabled`, or custom overrides).")
             ),
             codeExample = """
 LiquidTheme(
@@ -127,13 +129,29 @@ LiquidTheme(
     colorScheme = LiquidColorSchemeDefaults.dark(accent = Color(0xFFBF5AF2)),
     controlSize = LiquidControlSize.Regular,
     renderQuality = LiquidRenderQuality.Frosted,
-    onSensoryFeedback = { feedback -> triggerPlatformHaptic(feedback) }
+    hapticsPolicy = LiquidHapticsPolicy.AppleNative.withOverrides(
+        LiquidHapticSource.Button to LiquidHapticEffect.impact(LiquidImpactFlexibility.Soft, 0.55f)
+    ),
+    onSensoryFeedback = { feedback -> logHapticEvent(feedback) }
 ) {
     LiquidBackdropBox(background = { MyWallpaper() }) {
-        // All child Liquid controls auto-sample the live backdrop
+        // All child Liquid controls auto-sample the live backdrop and fire native haptics
     }
 }
             """.trimIndent()
+        )
+
+        M3ClassDocCard(
+            className = "LiquidHapticsPolicy, ProvideLiquidHaptics & Modifier.liquidSensoryFeedback",
+            kind = "Haptics API",
+            signature = "LiquidHapticsPolicy(enabled, preset, overrides, resolver) · ProvideLiquidHaptics(policy) · Modifier.liquidSensoryFeedback(...)",
+            description = "Native iOS UIKit Taptic Engine & Android View haptics with SwiftUI-granularity `Weight` / `Flexibility` / `intensity` control and per-source policy overrides.",
+            parameters = listOf(
+                ParamItem("LiquidHapticsPreset", "Enum", "AppleNative", "`AppleNative` (matches iOS HIG), `Expressive` (adds soft/selection taps to buttons/rows/popovers), `Disabled`."),
+                ParamItem("LiquidHapticEffect", "Sealed Interface", "—", "`Selection`, `Success`, `Warning`, `Error`, `Increase`, `Decrease`, `Start`, `Stop`, `Alignment`, `LevelChange`, `PathComplete`, `impact(weight, intensity)`, `impact(flexibility, intensity)`."),
+                ParamItem("ProvideLiquidHaptics", "Composable", "—", "Overrides `LiquidHapticsPolicy` for a subtree without altering global theme tokens."),
+                ParamItem("Modifier.liquidSensoryFeedback", "Modifier (3 overloads)", "—", "SwiftUI-aligned declarative triggers: `(effect, trigger)`, `(effect, trigger, condition)`, and `(trigger) { old, new -> effect? }`.")
+            )
         )
 
         M3ClassDocCard(
@@ -182,7 +200,7 @@ fun LiquidGlassSurfaceStoryPage(isDarkTheme: Boolean) {
             signature = "fun LiquidGlassSurface(modifier, backdrop, shape, style, contentColor, accessibility, ...)",
             description = "Applies real-time backdrop vibrancy, blur, SDF refraction lens, 45° diagonal specular bevel, top gloss, and automatic WCAG opaque solid fallback when `reduceTransparency = true`.",
             parameters = listOf(
-                ParamItem("style", "LiquidGlassStyle", "LiquidGlassDefaults.regular()", "Presets: regular(), clear(dimmingScrim), prominent(accentColor), identity()."),
+                ParamItem("style", "LiquidGlassStyle", "LiquidGlassDefaults.regular()", "Presets: `regular()`, `clear(dimmingScrim)`, `prominent(accentColor)`, `frosted()`, `solid()`, `identity()`."),
                 ParamItem("shape", "Shape", "Capsule()", "Supports Capsule, CircleShape, RoundedCornerShape, ConcentricRoundedShape."),
                 ParamItem("contentColor", "Color", "LocalLiquidColorScheme.current.onGlass", "Provided via LocalContentColor to child composables."),
                 ParamItem("solidFallbackColor", "Color", "Color.Unspecified", "Opaque surface color used automatically under Reduce Transparency.")
@@ -208,6 +226,19 @@ LiquidGlassSurface(
                 ParamItem("LiquidGlassVariant", "Enum", "Regular", "`Regular` (adaptive translucent), `Clear` (high transparency), `Solid` (100% opaque content surface), `Identity` (pass-through)."),
                 ParamItem("LiquidGlassOptics", "Data Class", "blur=10.dp, refract=12/10.dp", "Controls `blurRadius`, `refractionHeight`, `refractionAmount`, `depthEffect`, `chromaticAberration`, `highlightAlpha`, `shadow*`, and `borderWidth`."),
                 ParamItem("solidFallbackColor", "Color", "Unspecified", "Explicit opaque surface color rendered when `accessibility.reduceTransparency` is enabled.")
+            )
+        )
+
+        M3ClassDocCard(
+            className = "LiquidGlassPrewarm & LiquidRenderQuality",
+            kind = "Composable / Enum",
+            signature = "enum class LiquidRenderQuality { Liquid, Frosted, Solid } · fun LiquidGlassPrewarm(modifier, backdrop, alpha = 0.01f)",
+            description = "`LiquidRenderQuality.Liquid` (renamed from `Ultra`) enables full SDF refraction & metaball fusion; `Frosted` uses half-resolution blur; `Solid` renders opaque surfaces with zero backdrop sampling. `LiquidTheme(prewarmShaders = true)` automatically mounts a zero-footprint (`0×0` outer layout, `64dp×48dp` inner draw bounds) 3-stage `LiquidGlassPrewarm` once per process and unmounts itself after warming the GPU pipeline cache.",
+            parameters = listOf(
+                ParamItem("Liquid", "LiquidRenderQuality", "Default", "Full backdrop refraction, chromatic aberration, and Metaball fusion (previously named `Ultra`)."),
+                ParamItem("Frosted", "LiquidRenderQuality", "—", "Half-resolution blur without refraction/fusion, keeping smooth spring animations."),
+                ParamItem("Solid", "LiquidRenderQuality", "—", "100% opaque surfaces with zero backdrop sampling cost."),
+                ParamItem("LiquidGlassPrewarm", "Composable", "Auto via LiquidTheme", "Runs 3 staggered stages (`Solid` path/clip/shadow/text + `Regular`/`Popover` blur+chromatic + `CurvedCapsule`/`InnerShadow` + `LiquidMetaballShader`) and self-unmounts once per process.")
             )
         )
     }

@@ -88,18 +88,18 @@ class CatalogRenderTest {
             pointer(x, y, true)
             pointer(x, y, false)
         }
-        fun capture(name: String, x: Int = 267, y: Int = 295) = scene.render(frame++ * 16_000_000L).use { image ->
+        fun capture(name: String, x: Int = 267, y: Int = 355) = scene.render(frame++ * 16_000_000L).use { image ->
             image.encodeToData()!!.use { java.io.File("build/$name.png").writeBytes(it.bytes) }
             org.jetbrains.skia.Bitmap.makeFromImage(image).use { it.getColor(x, y) }
         }
         try {
             advance(6)
             val blue = capture("start")
-            val idle = capture("idle", 120, 405)
-            pointer(100f, 405f, true)
+            val idle = capture("idle", 120, 465)
+            pointer(100f, 465f, true)
             advance(6)
-            val pressed = capture("pressed", 120, 405)
-            pointer(100f, 405f, false)
+            val pressed = capture("pressed", 120, 465)
+            pointer(100f, 465f, false)
             assertTrue(pressed != idle, "Expected visible press feedback")
             advance(28)
             click(120f, 120f)
@@ -116,16 +116,16 @@ class CatalogRenderTest {
             capture("language")
             click(36f, 66f)
             advance(45)
-            click(110f, 295f)
+            click(110f, 355f)
             advance(50)
             capture("palette")
-            click(215f, 345f)
+            click(215f, 405f)
             advance(50)
             val purple = capture("selected")
             assertTrue(blue != purple && (purple shr 16 and 255) > (purple shr 8 and 255))
             click(100f, 110f)
             advance(30)
-            click(110f, 295f)
+            click(110f, 355f)
             advance(50)
             capture("palette-dark")
         } finally {

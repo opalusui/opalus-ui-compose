@@ -75,12 +75,15 @@ private fun AnimatedContentTransitionScope<Page>.navigationTransition(): Content
 }
 
 @Composable
-private fun rememberPlaygroundFontFamily(): FontFamily = FontFamily(
-    Font(Res.font.noto_sans_sc_vf, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
-    Font(Res.font.noto_sans_sc_vf, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
-    Font(Res.font.noto_sans_sc_vf, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-    Font(Res.font.noto_sans_sc_vf, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700)))
-)
+private fun rememberPlaygroundFontFamily(): FontFamily {
+    val regular = Font(Res.font.noto_sans_sc_vf, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400)))
+    val medium = Font(Res.font.noto_sans_sc_vf, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500)))
+    val semiBold = Font(Res.font.noto_sans_sc_vf, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600)))
+    val bold = Font(Res.font.noto_sans_sc_vf, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700)))
+    return remember(regular, medium, semiBold, bold) {
+        FontFamily(regular, medium, semiBold, bold)
+    }
+}
 
 private fun playgroundTypography(fontFamily: FontFamily): Typography {
     val base = Typography()
@@ -113,6 +116,7 @@ internal fun Playground(
     var l by rememberSaveable { mutableStateOf(initialLanguage) }
     var dark by rememberSaveable { mutableStateOf(initialDark) }
     var quality by rememberSaveable { mutableStateOf(LiquidRenderQuality.Liquid) }
+    var hapticsPreset by rememberSaveable { mutableStateOf(LiquidHapticsPreset.AppleNative) }
     var section by rememberSaveable { mutableStateOf(initial?.section) }
     var sample by rememberSaveable { mutableStateOf(initial) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -128,12 +132,22 @@ internal fun Playground(
     )
     val fontFamily = rememberPlaygroundFontFamily()
     val typography = remember(fontFamily) { playgroundTypography(fontFamily) }
+    val hapticsPolicy = remember(hapticsPreset) {
+        LiquidHapticsPolicy(
+            enabled = hapticsPreset != LiquidHapticsPreset.Disabled,
+            preset = hapticsPreset
+        )
+    }
     MaterialTheme(colorScheme = colors, typography = typography) {
-        LiquidTheme(isDark = dark, colorScheme = scheme, fontFamily = fontFamily, renderQuality = quality) {
-            Box(Modifier.fillMaxSize()) {
-                LiquidGlassPrewarm(alpha = 1f)
-                SurfaceHost {
-                    BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().imePadding()) {
+        LiquidTheme(
+            isDark = dark,
+            colorScheme = scheme,
+            fontFamily = fontFamily,
+            renderQuality = quality,
+            hapticsPolicy = hapticsPolicy
+        ) {
+            SurfaceHost {
+                BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().imePadding()) {
                     val split = maxWidth >= 760.dp
                     val current = section ?: if (split) Section.Navigation else null
                     val back = {
@@ -176,6 +190,13 @@ internal fun Playground(
                                                 Text(value, color = colors.onSurfaceVariant)
                                             }
                                         })
+                                    val hapticsLabel: (LiquidHapticsPreset) -> String = { p ->
+                                        when (p) {
+                                            LiquidHapticsPreset.AppleNative -> l("iOS 原版", "Apple Native", "Apple標準", "Apple 기본")
+                                            LiquidHapticsPreset.Expressive -> l("增强", "Expressive", "強調", "강조")
+                                            LiquidHapticsPreset.Disabled -> l("关闭", "Off", "オフ", "끔")
+                                        }
+                                    }
                                     LiquidList(rows = listOf(
                                         LiquidListRow(l("深色模式", "Dark Mode", "ダークモード", "다크 모드"), leading = { SettingsIcon(9) },
                                             trailing = { LiquidToggle(dark, { dark = it }) }, onClick = { dark = !dark }),
@@ -183,6 +204,8 @@ internal fun Playground(
                                             Language.entries.map { it.label }) { l = Language.entries[it] },
                                         optionRow(11, l("渲染画质", "Quality", "画質", "화질"), quality.name,
                                             LiquidRenderQuality.entries.map { it.name }) { quality = LiquidRenderQuality.entries[it] },
+                                        optionRow(13, l("触感反馈", "Haptics", "触覚", "햅틱"), hapticsLabel(hapticsPreset),
+                                            LiquidHapticsPreset.entries.map(hapticsLabel)) { hapticsPreset = LiquidHapticsPreset.entries[it] },
                                         optionRow(12, l("主题色", "Accent", "テーマ色", "테마 색상"), preset.title(l),
                                             Accent.entries.map { it.title(l) }, Accent.entries.map { it.color(dark) }) { preset = Accent.entries[it] }
                                     ), dividerHorizontalPadding = 18.dp)
@@ -300,7 +323,6 @@ internal fun Playground(
                     }
                 }
             }
-            }
         }
     }
 }
@@ -330,7 +352,7 @@ internal fun Chevron(reverse: Boolean = false) {
 }
 
 private val iconColors = listOf(0xff007aff, 0xffff9500, 0xff34c759, 0xff5856d6, 0xff8e8e93, 0xffff3b30,
-    0xffaf52de, 0xff32ade6, 0xff007aff, 0xff363647, 0xff007aff, 0xff5856d6, 0xffff2d55)
+    0xffaf52de, 0xff32ade6, 0xff007aff, 0xff363647, 0xff007aff, 0xff5856d6, 0xffff2d55, 0xffff6b35)
 
 @Composable
 private fun SettingsIcon(id: Int) {
@@ -366,6 +388,11 @@ private fun SettingsIcon(id: Int) {
             9 -> { drawCircle(white,9*u); drawCircle(Color(iconColors[id]),8*u,Offset(19*u,11*u)) }
             12 -> { ring(9); drawCircle(white, 4*u); line(15,6,15,11); line(19,15,24,15) }
             10 -> { ring(9); line(6,15,24,15); line(15,6,15,24); line(9,10,21,10); line(9,20,21,20) }
+            13 -> {
+                drawRoundRect(white, Offset(11*u,7*u), androidx.compose.ui.geometry.Size(8*u,16*u),
+                    androidx.compose.ui.geometry.CornerRadius(2*u), style = androidx.compose.ui.graphics.drawscope.Stroke(1.8f*u))
+                line(7,11,7,19); line(23,11,23,19); line(4,13,4,17); line(26,13,26,17)
+            }
         }
     }
 }

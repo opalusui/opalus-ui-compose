@@ -33,10 +33,10 @@ fun InstallationPage() {
                     ko = "설치 및 Gradle 설정"
                 ),
                 subtitle = l10n(
-                    en = "Declare Opalus UI modules in your Compose Multiplatform project to start building with fluid glass components and suspend-driven dialogs.",
-                    zh = "在 Compose Multiplatform 项目中引入 Opalus UI 模块，即可快速构建流体玻璃组件与协程驱动的异步弹窗。",
-                    ja = "Compose Multiplatform プロジェクトに Opalus UI モジュールを追加して、流体ガラス UI とコルーチン駆動ダイアログを使い始めましょう。",
-                    ko = "Compose Multiplatform 프로젝트에 Opalus UI 모듈을 선언하여 리퀴드 글래스 컴포넌트와 코루틴 기반 다이얼로그를 바로 구축하세요."
+                    en = "Declare Opalus UI modules in your Compose Multiplatform project (Kotlin 2.5.0 · Compose Multiplatform 1.13.0) to start building with fluid glass components, native haptics, and suspend-driven dialogs.",
+                    zh = "在 Compose Multiplatform 项目（Kotlin 2.5.0 · Compose Multiplatform 1.13.0）中引入 Opalus UI 模块，即可快速构建流体玻璃组件、原生触觉马达与协程驱动的异步弹窗。",
+                    ja = "Compose Multiplatform プロジェクト（Kotlin 2.5.0 · Compose Multiplatform 1.13.0）に Opalus UI モジュールを追加して、流体ガラス UI・ネイティブ触覚・コルーチン駆動ダイアログを使い始めましょう。",
+                    ko = "Compose Multiplatform 프로젝트(Kotlin 2.5.0 · Compose Multiplatform 1.13.0)에 Opalus UI 모듈을 선언하여 리퀴드 글래스 컴포넌트, 네이티브 햅틱 및 코루틴 기반 다이얼로그를 바로 구축하세요."
                 ),
                 badge = "v0.3.10"
             )
@@ -80,14 +80,14 @@ opalus-ui-liquid = { module = "io.github.opalusui:opalus-ui-liquid", version.ref
                     ParamItem(
                         "Android", "API 24+", supportedLabel,
                         l10n(
-                            en = "Full support on Android phones and tablets using Jetpack Compose.",
-                            zh = "完整支持 Android 手机与平板上的 Jetpack Compose 渲染。",
-                            ja = "Android スマートフォン・タブレットの Jetpack Compose に完全対応。",
-                            ko = "Android 스마트폰 및 태블릿의 Jetpack Compose를 완벽 지원합니다."
+                            en = "Full Jetpack Compose support with zero-permission native `View.performHapticFeedback` (API 24–34+ `TOGGLE_ON/OFF`, `SEGMENT_TICK`, `CONFIRM`/`REJECT`).",
+                            zh = "完整支持 Android Jetpack Compose 渲染，内置免 `VIBRATE` 权限原生 `View.performHapticFeedback` 触感反馈（API 24–34+ 自动分级映射）。",
+                            ja = "Android Jetpack Compose 完全対応。`VIBRATE` 権限不要のネイティブ `View.performHapticFeedback`（API 24–34+ 自動マッピング）を内蔵。",
+                            ko = "Android Jetpack Compose 완벽 지원. `VIBRATE` 권한 없는 네이티브 `View.performHapticFeedback`(API 24–34+ 자동 매핑) 내장."
                         )
                     ),
                     ParamItem(
-                        "Desktop JVM", "Java 17+", supportedLabel,
+                        "Desktop JVM", "Java 21+", supportedLabel,
                         l10n(
                             en = "Hardware-accelerated Skia rendering on macOS, Windows, and Linux.",
                             zh = "在 macOS、Windows 与 Linux 上提供硬件加速 Skia 渲染。",
@@ -98,10 +98,10 @@ opalus-ui-liquid = { module = "io.github.opalusui:opalus-ui-liquid", version.ref
                     ParamItem(
                         "iOS", "iOS 15+", supportedLabel,
                         l10n(
-                            en = "Native Metal-backed rendering via Compose Multiplatform (iosArm64 / Simulator).",
-                            zh = "通过 Compose Multiplatform 提供原生 Metal 渲染（支持真机与模拟器）。",
-                            ja = "Compose Multiplatform 経由のネイティブ Metal 描画（実機・シミュレータ対応）。",
-                            ko = "Compose Multiplatform 기반 네이티브 Metal 렌더링(실기기/시뮬레이터 지원)."
+                            en = "Native Metal-backed rendering plus cached UIKit Taptic Engine generators (`UIImpactFeedbackGenerator`, `UISelectionFeedbackGenerator`, `UINotificationFeedbackGenerator`) with `prepare()` warm-up.",
+                            zh = "原生 Metal 渲染并内置缓存复用 UIKit Taptic Engine 马达驱动（`UIImpact` / `UISelection` / `UINotification`），支持 `intensity` 与 `prepare()` 预热。",
+                            ja = "ネイティブ Metal 描画に加え、キャッシュ済み UIKit Taptic Engine ジェネレーター（`intensity`・`prepare()` 対応）を内蔵。",
+                            ko = "네이티브 Metal 렌더링 및 캐시된 UIKit Taptic Engine 제너레이터(`intensity`·`prepare()` 지원) 내장."
                         )
                     ),
                     ParamItem(

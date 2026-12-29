@@ -37,7 +37,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 
 internal fun formatBadgeCount(count: Int, maxCount: Int = 99): String = when {
     count <= 0 -> ""
@@ -106,7 +107,7 @@ fun LiquidChip(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val resolvedTint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent
     val pressState = rememberLiquidPressState()
     val interactionSource = remember { MutableInteractionSource() }
@@ -155,7 +156,7 @@ fun LiquidChip(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = {
-                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                    haptics.perform(LiquidHapticSource.Chip, LiquidSensoryFeedback.Selection)
                     onClick()
                 }
             )

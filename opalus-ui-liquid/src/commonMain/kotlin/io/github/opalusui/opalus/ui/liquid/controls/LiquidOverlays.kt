@@ -62,7 +62,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.surface.Surface
 import io.github.opalusui.opalus.ui.surface.SurfaceController
 import kotlinx.coroutines.delay
@@ -112,7 +113,7 @@ fun LiquidSheet(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val scope = rememberCoroutineScope()
     val dragOffsetY = remember { Animatable(0f) }
 
@@ -172,7 +173,7 @@ fun LiquidSheet(
                     detectVerticalDragGestures(
                         onDragEnd = {
                             if (dragOffsetY.value > 72.dp.toPx()) {
-                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                haptics.perform(LiquidHapticSource.SheetDismiss, LiquidSensoryFeedback.Selection)
                                 onDismissRequest()
                             } else {
                                 scope.launch {
@@ -279,7 +280,7 @@ fun LiquidAlert(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
 
     val alertStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
         isDark = isDark,
@@ -421,10 +422,6 @@ fun LiquidAlert(
                             }
                             LiquidButton(
                                 onClick = {
-                                    sensoryFeedback(
-                                        if (isDestructive) LiquidSensoryFeedback.Warning
-                                        else LiquidSensoryFeedback.Impact
-                                    )
                                     action.onClick()
                                     onDismissRequest()
                                 },
@@ -483,10 +480,6 @@ fun LiquidAlert(
                             }
                             LiquidButton(
                                 onClick = {
-                                    sensoryFeedback(
-                                        if (isDestructive) LiquidSensoryFeedback.Warning
-                                        else LiquidSensoryFeedback.Impact
-                                    )
                                     action.onClick()
                                     onDismissRequest()
                                 },
@@ -542,7 +535,7 @@ fun LiquidConfirmationDialog(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
 
     val revealState = animateFloatAsState(
@@ -658,7 +651,8 @@ fun LiquidConfirmationDialog(
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = null
                                 ) {
-                                    sensoryFeedback(
+                                    haptics.perform(
+                                        LiquidHapticSource.DialogAction,
                                         if (isDestructive) LiquidSensoryFeedback.Warning
                                         else LiquidSensoryFeedback.Selection
                                     )
@@ -696,7 +690,6 @@ fun LiquidConfirmationDialog(
 
                 LiquidButton(
                     onClick = {
-                        sensoryFeedback(LiquidSensoryFeedback.Selection)
                         onDismissRequest()
                     },
                     style = if (isSolidOverlay) LiquidButtonStyle.Solid else LiquidButtonStyle.Glass,

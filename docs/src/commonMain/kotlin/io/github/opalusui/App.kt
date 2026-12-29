@@ -73,6 +73,7 @@ import io.github.opalusui.stories.LiquidContainersStoryPage
 import io.github.opalusui.stories.LiquidControlGroupStoryPage
 import io.github.opalusui.stories.LiquidGaugeStoryPage
 import io.github.opalusui.stories.LiquidGlassSurfaceStoryPage
+import io.github.opalusui.stories.LiquidHapticsStoryPage
 import io.github.opalusui.stories.LiquidIconButtonStoryPage
 import io.github.opalusui.stories.LiquidLayoutEffectsStoryPage
 import io.github.opalusui.stories.LiquidMenuStoryPage
@@ -106,6 +107,7 @@ enum class NavDestination(val title: String, val badge: String, val section: Nav
     INSTALLATION("Installation", "v0.3.10", NavSection.GETTING_STARTED),
 
     STORY_THEME("LiquidTheme & Backdrop", "Theme", NavSection.FOUNDATION),
+    STORY_HAPTICS("Native Haptics", "Taptic", NavSection.FOUNDATION),
     STORY_GLASS_SURFACE("LiquidGlassSurface", "Material", NavSection.FOUNDATION),
     STORY_LAYOUT_EFFECTS("Concentric & ScrollEdge", "Layout", NavSection.FOUNDATION),
 
@@ -224,10 +226,12 @@ fun App() {
                                     onNavigateToLiquid = { currentNav = NavDestination.LIQUID },
                                     onNavigateToMetaball = { currentNav = NavDestination.METABALL },
                                     onNavigateToDialogs = { currentNav = NavDestination.DIALOGS },
-                                    onNavigateToControls = { currentNav = NavDestination.CONTROLS }
+                                    onNavigateToControls = { currentNav = NavDestination.CONTROLS },
+                                    onNavigateToHaptics = { currentNav = NavDestination.STORY_HAPTICS }
                                 )
                                 NavDestination.CONTROLS -> LiquidControlsDemoPage(isDarkTheme = isDarkTheme)
                                 NavDestination.STORY_THEME -> LiquidThemeStoryPage(isDarkTheme = isDarkTheme)
+                                NavDestination.STORY_HAPTICS -> LiquidHapticsStoryPage(isDarkTheme = isDarkTheme)
                                 NavDestination.STORY_GLASS_SURFACE -> LiquidGlassSurfaceStoryPage(isDarkTheme = isDarkTheme)
                                 NavDestination.STORY_LAYOUT_EFFECTS -> LiquidLayoutEffectsStoryPage(isDarkTheme = isDarkTheme)
                                 NavDestination.STORY_BUTTON -> LiquidButtonStoryPage(isDarkTheme = isDarkTheme)

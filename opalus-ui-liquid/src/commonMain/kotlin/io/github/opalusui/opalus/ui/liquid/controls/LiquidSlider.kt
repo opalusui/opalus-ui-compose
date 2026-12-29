@@ -72,7 +72,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -240,7 +241,7 @@ fun LiquidSlider(
     physics: LiquidSliderPhysics = LiquidSliderDefaults.physics()
 ) {
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current
     val currentValueRange by rememberUpdatedState(valueRange)
@@ -402,14 +403,14 @@ fun LiquidSlider(
                             val stepIdx = (snapped * (currentSteps + 1)).roundToInt()
                             if (stepIdx != lastStepIndex) {
                                 lastStepIndex = stepIdx
-                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                haptics.perform(LiquidHapticSource.SliderStep, LiquidSensoryFeedback.Selection)
                                 currentOnStepCrossed?.invoke(stepIdx)
                             }
                         } else {
                             if (raw <= 0f) {
                                 if (!startBoundaryHit) {
                                     startBoundaryHit = true
-                                    sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                    haptics.perform(LiquidHapticSource.SliderBoundary, LiquidSensoryFeedback.Impact)
                                     currentOnBoundaryReached?.invoke(LiquidBoundaryEdge.Start)
                                 }
                             } else if (raw > 0.04f) {
@@ -418,7 +419,7 @@ fun LiquidSlider(
                             if (raw >= 1f) {
                                 if (!endBoundaryHit) {
                                     endBoundaryHit = true
-                                    sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                    haptics.perform(LiquidHapticSource.SliderBoundary, LiquidSensoryFeedback.Impact)
                                     currentOnBoundaryReached?.invoke(LiquidBoundaryEdge.End)
                                 }
                             } else if (raw < 0.96f) {
@@ -439,6 +440,10 @@ fun LiquidSlider(
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     down.consume()
+                    haptics.prepare(
+                        if (currentSteps > 0) LiquidHapticSource.SliderStep else LiquidHapticSource.SliderBoundary,
+                        LiquidSensoryFeedback.Selection
+                    )
                     dragJobHolder[0]?.cancel()
                     simFraction = visualFractionAnim.value.coerceIn(0f, 1f)
                     simVelocity = 0f

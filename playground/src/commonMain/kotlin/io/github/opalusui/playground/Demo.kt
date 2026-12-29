@@ -25,7 +25,6 @@ internal fun Demo(sample: Sample, l: Language, back: () -> Unit) {
     LiquidBackdropBox(Modifier.fillMaxWidth(), background = {
         Box(Modifier.matchParentSize().background(MaterialTheme.colorScheme.background))
     }) { backdrop ->
-        LiquidGlassPrewarm(backdrop = backdrop)
         ProvideLiquidBackdrop(backdrop) {
             CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp),

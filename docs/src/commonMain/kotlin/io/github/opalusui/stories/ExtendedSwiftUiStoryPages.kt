@@ -46,13 +46,14 @@ fun LiquidTextFieldStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidTextField",
             kind = "Composable",
-            signature = "fun LiquidTextField(value, onValueChange, placeholder, label, errorText, style, enabled, readOnly, singleLine, maxLines, showClearButton, leadingIcon, trailingIcon, visualTransformation, keyboardOptions, onSubmit, onFocusChanged, minHeight, tint, backdrop)",
-            description = "SwiftUI `TextField` rendered on a refractive Liquid Glass surface with animated focus/error border, inline clear button, and IME submit hook.",
+            signature = "fun LiquidTextField(value, onValueChange, placeholder, label, errorText, style, enabled, readOnly, singleLine, maxLines, showClearButton, leadingIcon, trailingIcon, outputTransformation, keyboardOptions, onSubmit, onFocusChanged, minHeight, tint, backdrop)",
+            description = "SwiftUI `TextField` rendered on a refractive Liquid Glass surface with animated focus/error border, inline clear button, and IME submit hook. Migrated to Compose 1.13 state-based `BasicTextField(state = ...)`.",
             parameters = listOf(
                 ParamItem("value / onValueChange", "String / (String) -> Unit", "—", "Controlled text state."),
                 ParamItem("placeholder / label / errorText", "String / String? / String?", "\"\" / null / null", "Hint, uppercase field header, and red validation message."),
                 ParamItem("style", "LiquidTextFieldStyle", "Capsule", "Capsule, RoundedBorder, or Clear glass material."),
                 ParamItem("showClearButton", "Boolean", "true", "Displays trailing `×` clear button when non-empty."),
+                ParamItem("outputTransformation", "OutputTransformation?", "null", "Replaces deprecated `VisualTransformation` for Compose 1.13 state-based text formatting."),
                 ParamItem("leadingIcon / trailingIcon", "(@Composable () -> Unit)?", "null", "Optional leading/trailing accessory slots."),
                 ParamItem("onSubmit / onFocusChanged", "((String) -> Unit)? / ((Boolean) -> Unit)?", "null", "IME submit & focus transition callbacks.")
             ),
@@ -71,7 +72,7 @@ LiquidTextField(
             className = "LiquidSecureField",
             kind = "Composable",
             signature = "fun LiquidSecureField(value, onValueChange, placeholder, label, errorText, style, enabled, allowRevealToggle, onSubmit, onFocusChanged, tint, backdrop)",
-            description = "SwiftUI `SecureField` built on `LiquidTextField` with `PasswordVisualTransformation` and an optional `Show / Hide` reveal toggle.",
+            description = "SwiftUI `SecureField` built on Compose 1.13 state-based `BasicSecureTextField` with an optional `Show / Hide` reveal toggle.",
             parameters = listOf(
                 ParamItem("value / onValueChange", "String / (String) -> Unit", "—", "Controlled password string."),
                 ParamItem("allowRevealToggle", "Boolean", "true", "Shows a trailing `Show / Hide` button to toggle masking."),

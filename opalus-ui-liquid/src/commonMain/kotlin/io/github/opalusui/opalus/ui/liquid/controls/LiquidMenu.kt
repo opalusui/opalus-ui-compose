@@ -51,6 +51,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -88,7 +89,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -229,7 +231,7 @@ fun LiquidMenu(
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val resolvedTriggerSurfaceColor = when (triggerStyle) {
         LiquidButtonStyle.GlassProminent -> (
             when {
@@ -288,11 +290,11 @@ fun LiquidMenu(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             onClick = {
-                                sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                haptics.perform(LiquidHapticSource.MenuTrigger, LiquidSensoryFeedback.Impact)
                                 primaryAction()
                             },
                             onLongClick = {
-                                sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                haptics.perform(LiquidHapticSource.MenuTrigger, LiquidSensoryFeedback.Impact)
                                 onExpandedChange(!expanded)
                             }
                         )
@@ -402,6 +404,7 @@ fun LiquidMenu(
                 ResolvedLiquidGlassSurface(
                     modifier = Modifier.graphicsLayer {
                         clip = false
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
                         val frame = resolveStandaloneFrame(sizeHolder[0], sizeHolder[1])
                         alpha = frame.surfaceAlpha
                         translationX = frame.platter.left
@@ -505,7 +508,7 @@ internal fun LiquidMenuRows(
     }
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.14f)
     val accentActionColor = if (isDark) scheme.onGlass.copy(alpha = 0.92f) else scheme.accent
     val hasSubmenus = remember(orderedItems) { orderedItems.any { it.subItems.isNotEmpty() } }
@@ -534,7 +537,7 @@ internal fun LiquidMenuRows(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) {
-                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                            haptics.perform(LiquidHapticSource.MenuItem, LiquidSensoryFeedback.Selection)
                             if (submenuStack.isNotEmpty()) submenuStack.removeAt(submenuStack.lastIndex)
                         }
                         .padding(horizontal = 12.dp, vertical = 7.dp),
@@ -584,7 +587,7 @@ internal fun LiquidMenuRows(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) {
-                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                            haptics.perform(LiquidHapticSource.MenuItem, LiquidSensoryFeedback.Selection)
                             onDismissRequest()
                         }
                     )
@@ -652,7 +655,8 @@ internal fun LiquidMenuRows(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) {
-                            sensoryFeedback(
+                            haptics.perform(
+                                LiquidHapticSource.MenuItem,
                                 if (item.destructive) LiquidSensoryFeedback.Warning
                                 else LiquidSensoryFeedback.Selection
                             )

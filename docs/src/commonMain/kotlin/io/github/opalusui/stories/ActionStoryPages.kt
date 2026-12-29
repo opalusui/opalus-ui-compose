@@ -47,7 +47,7 @@ fun LiquidButtonStoryPage(isDarkTheme: Boolean) {
             signature = "fun LiquidButton(onClick, style, size, role, tint, borderShape, repeatBehavior, colors, dimensions, optics, physics, content)",
             description = "Full-featured iOS 26 Liquid Glass button with press swell (`1.032x`), hover micro-lift, elastic finger-pull deformation, inertia caustic sheen, and automatic black/white contrast on any RGB tint.",
             parameters = listOf(
-                ParamItem("style", "LiquidButtonStyle", "Glass", "Glass, GlassProminent, Secondary, Clear, Tinted, Plain."),
+                ParamItem("style", "LiquidButtonStyle", "Glass", "Glass, GlassProminent, Secondary, Solid, Clear, Tinted, Plain."),
                 ParamItem("role", "LiquidButtonRole", "Default", "Default, Confirm (prominent), Destructive (red), Cancel (subdued)."),
                 ParamItem("tint", "Color", "Color.Unspecified", "Arbitrary RGB Color adapting wash, border, and foreground contrast."),
                 ParamItem("size", "LiquidButtonSize", "LocalLiquidControlSize", "Mini, Small, Medium, Large, ExtraLarge."),
@@ -71,10 +71,10 @@ LiquidButton(
         M3ClassDocCard(
             className = "LiquidButtonStyle, Role, Size & BorderShape",
             kind = "Enum / Sealed Class",
-            signature = "LiquidButtonStyle { Glass, GlassProminent, Secondary, Clear, Tinted, Plain } · LiquidButtonRole { Default, Destructive, Cancel, Confirm } · LiquidButtonSize { Mini..ExtraLarge } · LiquidButtonBorderShape",
+            signature = "LiquidButtonStyle { Glass, GlassProminent, Secondary, Solid, Clear, Tinted, Plain } · LiquidButtonRole { Default, Destructive, Cancel, Confirm } · LiquidButtonSize { Mini..ExtraLarge } · LiquidButtonBorderShape",
             description = "SwiftUI-aligned appearance and semantic role enums for `LiquidButton` and `LiquidIconButton`.",
             parameters = listOf(
-                ParamItem("LiquidButtonStyle", "Enum", "Glass", "6 material tiers from translucent Glass to solid GlassProminent and borderless Plain."),
+                ParamItem("LiquidButtonStyle", "Enum", "Glass", "7 material tiers from translucent Glass and opaque Solid to GlassProminent and borderless Plain."),
                 ParamItem("LiquidButtonRole", "Enum", "Default", "`Confirm` promotes to prominent; `Destructive` uses system red; `Cancel` subdues weight."),
                 ParamItem("LiquidButtonSize", "Enum", "Medium", "5 tiers (`Mini`, `Small`, `Medium`, `Large`, `ExtraLarge`) synced with `LocalLiquidControlSize`."),
                 ParamItem("LiquidButtonBorderShape", "Sealed Class", "Automatic", "`Automatic`, `Capsule`, `Circle`, or `RoundedRectangle(cornerRadius)`."),

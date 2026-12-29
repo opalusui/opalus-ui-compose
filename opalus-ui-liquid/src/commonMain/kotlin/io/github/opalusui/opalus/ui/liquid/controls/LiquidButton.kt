@@ -85,7 +85,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidControlSize
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
 import kotlinx.coroutines.launch
 
@@ -947,7 +948,7 @@ fun LiquidButton(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val effectiveStyle = when {
         role == LiquidButtonRole.Confirm && style == LiquidButtonStyle.Glass -> LiquidButtonStyle.GlassProminent
         role == LiquidButtonRole.Cancel && style == LiquidButtonStyle.GlassProminent -> LiquidButtonStyle.Glass
@@ -989,7 +990,8 @@ fun LiquidButton(
         }
     }
     val triggerClick = {
-        sensoryFeedback(
+        haptics.perform(
+            if (role == LiquidButtonRole.Destructive) LiquidHapticSource.DestructiveButton else LiquidHapticSource.Button,
             if (role == LiquidButtonRole.Destructive) LiquidSensoryFeedback.Warning
             else LiquidSensoryFeedback.Impact
         )
@@ -1086,7 +1088,7 @@ fun LiquidIconButton(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val effectiveStyle = when {
         role == LiquidButtonRole.Confirm && style == LiquidButtonStyle.Glass -> LiquidButtonStyle.GlassProminent
         role == LiquidButtonRole.Cancel && style == LiquidButtonStyle.GlassProminent -> LiquidButtonStyle.Glass
@@ -1144,7 +1146,8 @@ fun LiquidIconButton(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = {
-                    sensoryFeedback(
+                    haptics.perform(
+                        if (role == LiquidButtonRole.Destructive) LiquidHapticSource.DestructiveButton else LiquidHapticSource.IconButton,
                         if (role == LiquidButtonRole.Destructive) LiquidSensoryFeedback.Warning
                         else LiquidSensoryFeedback.Impact
                     )

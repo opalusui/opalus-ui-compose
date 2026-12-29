@@ -79,7 +79,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidGlassOpticsOverride
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
 import kotlin.math.pow
@@ -186,7 +187,7 @@ fun LiquidSearchBar(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
     val activeTint = if (tint != Color.Unspecified) tint else scheme.accent
@@ -316,7 +317,7 @@ fun LiquidSearchBar(
                 LiquidButton(
                     onClick = {
                         if (!cancelActive) return@LiquidButton
-                        sensoryFeedback(LiquidSensoryFeedback.Selection)
+                        haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                         onQueryChange("")
                         focusManager.clearFocus()
                         onPresentedChange?.invoke(false)
@@ -424,7 +425,7 @@ fun LiquidSearchBar(
                                                 interactionSource = remember { MutableInteractionSource() },
                                                 indication = null
                                             ) {
-                                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                                haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                                                 onTokenRemove?.invoke(token)
                                             }
                                             .padding(horizontal = 8.dp, vertical = 3.dp),
@@ -478,7 +479,7 @@ fun LiquidSearchBar(
                                 cursorBrush = SolidColor(activeTint),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                 onKeyboardAction = {
-                                    sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                    haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Impact)
                                     onSubmit?.invoke(searchFieldState.text.toString())
                                 },
                                 modifier = Modifier
@@ -508,7 +509,7 @@ fun LiquidSearchBar(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = null,
                                         onClick = {
-                                            sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                            haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                                             onQueryChange("")
                                         }
                                     ),
@@ -541,7 +542,7 @@ fun LiquidSearchBar(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = null,
                                         onClick = {
-                                            sensoryFeedback(LiquidSensoryFeedback.Impact)
+                                            haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Impact)
                                             onVoiceClick()
                                         }
                                     ),
@@ -602,7 +603,7 @@ fun LiquidSearchBar(
                 items = scopes,
                 selectedIndex = selectedScopeIndex.coerceIn(0, (scopes.size - 1).coerceAtLeast(0)),
                 onSelectedIndexChange = { idx ->
-                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                    haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                     onScopeSelected?.invoke(idx)
                 },
                 solidSurface = isSolidMode,
@@ -663,7 +664,7 @@ fun LiquidSearchBar(
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = null
                                 ) {
-                                    sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                    haptics.perform(LiquidHapticSource.SearchBar, LiquidSensoryFeedback.Selection)
                                     if (suggestion.token == null) {
                                         onQueryChange(suggestion.completionText)
                                     }

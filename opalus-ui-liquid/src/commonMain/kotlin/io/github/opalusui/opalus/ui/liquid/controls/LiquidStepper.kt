@@ -56,7 +56,8 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
-import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -172,7 +173,7 @@ fun LiquidStepper(
 ) {
     val isDark = LiquidTheme.isDark
     val accessibility = LocalLiquidAccessibility.current
-    val sensoryFeedback = LocalLiquidSensoryFeedback.current
+    val haptics = LocalLiquidHapticsController.current
     val scope = rememberCoroutineScope()
     val currentValue by rememberUpdatedState(value)
     val currentRange by rememberUpdatedState(valueRange)
@@ -194,11 +195,14 @@ fun LiquidStepper(
             wraps = currentWraps
         )
         if (next != currentValue) {
-            sensoryFeedback(if (delta > 0) LiquidSensoryFeedback.Increase else LiquidSensoryFeedback.Decrease)
+            haptics.perform(
+                LiquidHapticSource.StepperStep,
+                if (delta > 0) LiquidSensoryFeedback.Increase else LiquidSensoryFeedback.Decrease
+            )
             currentOnValueChange(next)
             if (delta > 0) currentOnIncrement?.invoke() else currentOnDecrement?.invoke()
         } else {
-            sensoryFeedback(LiquidSensoryFeedback.Warning)
+            haptics.perform(LiquidHapticSource.StepperBoundary, LiquidSensoryFeedback.Warning)
         }
     }
 
