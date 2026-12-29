@@ -64,9 +64,12 @@ header.header {
 
 .sidebar-content a {
   border-radius: 7px;
-  color: var(--sl-color-gray-2);
-  font-size: .89rem;
-  padding: .35rem .65rem;
+  color: var(--sl-color-gray-3);
+  font-size: .95rem;
+  line-height: 1.45;
+  overflow-wrap: normal;
+  word-break: normal;
+  padding: .42rem .72rem;
 }
 
 .sidebar-content a[aria-current='page'] {
@@ -76,8 +79,8 @@ header.header {
 }
 
 .sidebar-content summary {
-  color: var(--sl-color-gray-1);
-  font-size: .78rem;
+  color: var(--sl-color-gray-2);
+  font-size: .84rem;
   font-weight: 700;
   letter-spacing: .02em;
 }
@@ -146,3 +149,12 @@ pre {
   .content-panel { padding: 2.25rem 1.25rem 4rem; }
   .right-sidebar { display: none; }
 }
+
+/* Keep navigation calm in dark mode and readable for translated component names. */
+.sidebar-content { min-width: 0; }
+.sidebar-content a { transition: background-color .15s ease, color .15s ease; }
+:root[data-theme='dark'] .sidebar { background: #101114; }
+:root[data-theme='dark'] .sidebar-content a { color: #a1a1aa; }
+:root[data-theme='dark'] .sidebar-content a:hover { background: #1c1c1e; color: #f4f4f5; }
+:root[data-theme='dark'] .sidebar-content a[aria-current='page'] { background: #15243a; color: #64a8ff; }
+:root[data-theme='dark'] .sidebar-content summary { color: #d4d4d8; }
