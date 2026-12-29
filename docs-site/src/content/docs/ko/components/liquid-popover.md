@@ -20,6 +20,10 @@ title: 팝오버 (LiquidPopover)
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverSurface&amp;lang=ko" title="LiquidPopover Surface API" loading="lazy"></iframe></div>
 
+### Surface API 모프 열기
+
+<div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverSurfaceMorph&amp;lang=ko" title="LiquidPopover Surface API Morph" loading="lazy"></iframe></div>
+
 ### 프라이머리 텍스트 트리거 모프 열기
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverMorph&amp;lang=ko" title="LiquidPopover Morph" loading="lazy"></iframe></div>

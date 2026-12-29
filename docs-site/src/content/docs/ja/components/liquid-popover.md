@@ -20,6 +20,10 @@ title: ポップオーバー (LiquidPopover)
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverSurface&amp;lang=ja" title="LiquidPopover Surface API" loading="lazy"></iframe></div>
 
+### Surface API モーフ展開
+
+<div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverSurfaceMorph&amp;lang=ja" title="LiquidPopover Surface API Morph" loading="lazy"></iframe></div>
+
 ### プライマリテキストからのモーフ展開
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverMorph&amp;lang=ja" title="LiquidPopover Morph" loading="lazy"></iframe></div>

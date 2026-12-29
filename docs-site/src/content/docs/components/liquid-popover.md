@@ -20,6 +20,10 @@ title: LiquidPopover
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../compose/index.html?id=LiquidPopoverSurface" title="LiquidPopover Surface API" loading="lazy"></iframe></div>
 
+### Surface API Morph
+
+<div class="compose-demo" style="height: 480px"><iframe src="../../compose/index.html?id=LiquidPopoverSurfaceMorph" title="LiquidPopover Surface API Morph" loading="lazy"></iframe></div>
+
 ### Morph from primary text trigger
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../compose/index.html?id=LiquidPopoverMorph" title="LiquidPopover Morph" loading="lazy"></iframe></div>

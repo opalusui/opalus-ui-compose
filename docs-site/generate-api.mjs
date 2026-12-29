@@ -134,6 +134,11 @@ const surfaceDemoKeys=new Set([
 const extraDemos={
   LiquidPopover:[
     {
+      id:'LiquidPopoverSurfaceMorph',
+      title:'Surface API Morph|Surface API Morph 展开|Surface API モーフ展開|Surface API 모프 열기',
+      iframeTitle:'LiquidPopover Surface API Morph',
+    },
+    {
       id:'LiquidPopoverMorph',
       title:'Morph from primary text trigger|主色文字触发 Morph 展开|プライマリテキストからのモーフ展開|프라이머리 텍스트 트리거 모프 열기',
       iframeTitle:'LiquidPopover Morph',

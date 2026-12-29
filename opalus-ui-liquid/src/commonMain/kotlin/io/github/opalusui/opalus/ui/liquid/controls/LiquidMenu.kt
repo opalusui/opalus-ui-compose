@@ -644,12 +644,6 @@ internal fun LiquidMenuRows(
                         .fillMaxWidth()
                         .then(flowModifier)
                         .clip(itemShape)
-                        .liquidInteractivePress(
-                            enabled = interactive && item.enabled,
-                            physics = menuPhysics,
-                            shape = itemShape,
-                            showHover = true
-                        )
                         .clickable(
                             enabled = interactive && item.enabled,
                             interactionSource = remember { MutableInteractionSource() },
@@ -671,6 +665,12 @@ internal fun LiquidMenuRows(
                                 }
                             }
                         }
+                        .liquidInteractivePress(
+                            enabled = interactive && item.enabled,
+                            physics = menuPhysics,
+                            shape = itemShape,
+                            showHover = true
+                        )
                         .padding(horizontal = 12.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)

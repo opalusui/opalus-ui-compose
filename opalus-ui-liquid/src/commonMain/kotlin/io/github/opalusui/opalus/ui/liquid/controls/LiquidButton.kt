@@ -872,6 +872,7 @@ private class LiquidInteractivePressNode(
     private fun animatePress(target: Float) {
         if (!isAttached) return
         val anim = pressAnim ?: Animatable(0f, 0.001f).also { pressAnim = it }
+        invalidateDraw()
         pressJob?.cancel()
         pressJob = coroutineScope.launch {
             anim.animateTo(
@@ -888,6 +889,7 @@ private class LiquidInteractivePressNode(
     private fun animateHover(target: Float) {
         if (!isAttached) return
         val anim = hoverAnim ?: Animatable(0f, 0.001f).also { hoverAnim = it }
+        invalidateDraw()
         hoverJob?.cancel()
         hoverJob = coroutineScope.launch {
             anim.animateTo(target, spring(stiffness = 520f))

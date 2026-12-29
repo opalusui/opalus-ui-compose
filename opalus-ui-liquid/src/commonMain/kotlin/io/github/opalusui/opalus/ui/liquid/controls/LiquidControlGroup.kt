@@ -100,7 +100,6 @@ private class LiquidControlGroupScopeImpl(
             modifier = modifier
                 .fillMaxHeight()
                 .alpha(if (enabled) 1f else 0.4f)
-                .liquidInteractivePress(enabled = enabled, physics = physics, shape = RectangleShape)
                 .clickable(
                     enabled = enabled,
                     role = Role.Button,
@@ -111,6 +110,7 @@ private class LiquidControlGroupScopeImpl(
                         onClick()
                     }
                 )
+                .liquidInteractivePress(enabled = enabled, physics = physics, shape = RectangleShape)
                 .padding(horizontal = dimensions.itemHorizontalPadding),
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically

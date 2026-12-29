@@ -173,6 +173,53 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
             }
             Spacer(Modifier.height(140.dp))
         }
+        "LiquidPopoverSurfaceMorph" -> {
+            val host = useSurface()
+            val scope = rememberCoroutineScope()
+            val glassAnchor = rememberLiquidPopoverAnchor()
+            val primaryAnchor = rememberLiquidPopoverAnchor()
+            val scheme = LocalLiquidColorScheme.current
+            val accessibility = LocalLiquidAccessibility.current
+            val backdrop = LocalLiquidBackdrop.current
+            fun launchMorph(targetAnchor: LiquidPopoverAnchorState, surfaceColor: Color) {
+                scope.launch {
+                    host.showLiquidPopover<Unit>(
+                        anchor = targetAnchor,
+                        edge = LiquidPopoverEdge.Bottom,
+                        morphFromTrigger = true,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        minWidth = 224.dp,
+                        maxWidth = 224.dp,
+                        cornerRadius = 24.dp,
+                        contentPadding = PaddingValues(0.dp),
+                        colorScheme = scheme,
+                        accessibility = accessibility,
+                        backdrop = backdrop,
+                        triggerSurfaceColor = surfaceColor
+                    ) { dismiss ->
+                        LiquidMenuContent(
+                            items = options.mapIndexed { i, name ->
+                                LiquidMenuItem(name, selected = i == count % options.size) { count = i }
+                            },
+                            onDismissRequest = { dismiss(Unit) }
+                        )
+                    }
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                LiquidButton(
+                    onClick = { launchMorph(glassAnchor, Color.Unspecified) },
+                    modifier = Modifier.liquidPopoverAnchor(glassAnchor)
+                ) { Text(selected) }
+                LiquidButton(
+                    onClick = { launchMorph(primaryAnchor, scheme.accent) },
+                    modifier = Modifier.liquidPopoverAnchor(primaryAnchor),
+                    style = LiquidButtonStyle.GlassProminent,
+                    tint = scheme.accent
+                ) { Text(selected) }
+            }
+            Spacer(Modifier.height(120.dp))
+        }
         "LiquidContextMenu" -> LiquidContextMenu(options.mapIndexed { i, name -> LiquidContextMenuAction(name, onClick = { choose(i) }) }) { Text(selected, Modifier.padding(28.dp)) }
         "LiquidAlert" -> { trigger(); LiquidAlert(open, close, "LiquidAlert", actions = actions.take(2)) }
         "LiquidConfirmationDialog" -> { trigger(); LiquidConfirmationDialog(open, close, "LiquidConfirmationDialog", actions) }
@@ -249,6 +296,10 @@ private fun SurfaceApiDemo(id: String, lang: DocsLanguage) {
                 "LiquidColorPicker" -> {
                     host.showLiquidColorPicker(
                         initialColor = pickedColor,
+                        anchor = anchor,
+                        edge = LiquidPopoverEdge.Bottom,
+                        morphFromTrigger = false,
+                        horizontalAlignment = Alignment.CenterHorizontally,
                         confirmTitle = doneTitle,
                         onColorChange = { pickedColor = it },
                         colorScheme = scheme,
@@ -262,6 +313,10 @@ private fun SurfaceApiDemo(id: String, lang: DocsLanguage) {
                 "LiquidDatePicker" -> {
                     host.showLiquidDatePicker(
                         initialDate = pickedDate,
+                        anchor = anchor,
+                        edge = LiquidPopoverEdge.Bottom,
+                        morphFromTrigger = false,
+                        horizontalAlignment = Alignment.CenterHorizontally,
                         confirmTitle = doneTitle,
                         onDateChange = { pickedDate = it },
                         colorScheme = scheme,
@@ -276,6 +331,10 @@ private fun SurfaceApiDemo(id: String, lang: DocsLanguage) {
                     host.showLiquidPicker(
                         items = options,
                         selectedIndex = pickedIndex,
+                        anchor = anchor,
+                        edge = LiquidPopoverEdge.Bottom,
+                        morphFromTrigger = false,
+                        horizontalAlignment = Alignment.CenterHorizontally,
                         style = LiquidPickerStyle.Wheel,
                         confirmTitle = doneTitle,
                         colorScheme = scheme,
@@ -289,20 +348,25 @@ private fun SurfaceApiDemo(id: String, lang: DocsLanguage) {
             }
         }
     }
-    val anchoredBelow = id == "LiquidPopover" || id == "LiquidMenu"
+    val anchoredBelow = id in setOf("LiquidPopover", "LiquidMenu", "LiquidPicker", "LiquidDatePicker", "LiquidColorPicker")
     val caption = lang.pick("Presented through SurfaceController", "通过 SurfaceController 呈现", "SurfaceController 経由で表示", "SurfaceController로 표시")
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (anchoredBelow) {
+    if (anchoredBelow) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(top = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
             Text(caption)
-            LiquidButton(onClick = open, modifier = Modifier.liquidPopoverAnchor(anchor)) { Text(status) }
-            Spacer(Modifier.height(120.dp))
-        } else {
-            LiquidButton(onClick = open) {
+            LiquidButton(onClick = open, modifier = Modifier.liquidPopoverAnchor(anchor)) {
                 if (id == "LiquidColorPicker") {
                     Box(Modifier.size(14.dp).clip(CircleShape).background(pickedColor))
                 }
                 Text(status)
             }
+        }
+    } else {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            LiquidButton(onClick = open) { Text(status) }
             Text(caption)
         }
     }

@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidAlertAction
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButton
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonRole
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenuContent
+import io.github.opalusui.opalus.ui.liquid.controls.LiquidMenuItem
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidSheetDetent
 import io.github.opalusui.opalus.ui.liquid.controls.showLiquidAlert
 import io.github.opalusui.opalus.ui.liquid.controls.showLiquidConfirmationDialog
@@ -163,6 +165,48 @@ class SurfaceOverlayClickThroughTest {
                     Text("Close")
                 }
             }
+        }
+    }
+
+    @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+    @Test
+    fun menuItemHighlightsImmediatelyOnPressWithoutDrag() {
+        val scene = ImageComposeScene(260, 180, density = Density(1f)) {
+            LiquidTheme(isDark = false) {
+                Box(Modifier.fillMaxSize().background(Color.White)) {
+                    LiquidMenuContent(
+                        items = listOf(
+                            LiquidMenuItem("Option 1") {},
+                            LiquidMenuItem("Option 2") {},
+                            LiquidMenuItem("Option 3") {}
+                        ),
+                        onDismissRequest = {}
+                    )
+                }
+            }
+        }
+        var frame = 0L
+        fun advance(count: Int) = repeat(count) { scene.render(frame++ * 16_000_000L).close() }
+        fun sampleRow1() = scene.render(frame++ * 16_000_000L).use { image ->
+            org.jetbrains.skia.Bitmap.makeFromImage(image).use { bmp ->
+                (20..240 step 10).map { x -> bmp.getColor(x, 24) }
+            }
+        }
+        try {
+            advance(6)
+            val beforePress = sampleRow1()
+            scene.sendPointerEvent(
+                PointerEventType.Press,
+                listOf(ComposeScenePointer(PointerId(1), Offset(120f, 24f), pressed = true, type = PointerType.Mouse)),
+                buttons = PointerButtons(isPrimaryPressed = true),
+                timeMillis = frame * 16
+            )
+            advance(8)
+            val duringPress = sampleRow1()
+            val changed = beforePress.indices.count { beforePress[it] != duringPress[it] }
+            assertTrue(changed > 5, "Expected immediate press highlight without dragging, changed=$changed")
+        } finally {
+            scene.close()
         }
     }
 }

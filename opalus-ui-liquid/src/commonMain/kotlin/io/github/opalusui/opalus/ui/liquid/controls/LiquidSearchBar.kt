@@ -654,11 +654,6 @@ fun LiquidSearchBar(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .liquidInteractivePress(
-                                    enabled = enabled,
-                                    physics = LiquidButtonDefaults.physics(),
-                                    shape = androidx.compose.ui.graphics.RectangleShape
-                                )
                                 .clickable(
                                     enabled = enabled,
                                     interactionSource = remember { MutableInteractionSource() },
@@ -670,6 +665,11 @@ fun LiquidSearchBar(
                                     }
                                     onSuggestionSelected?.invoke(suggestion)
                                 }
+                                .liquidInteractivePress(
+                                    enabled = enabled,
+                                    physics = LiquidButtonDefaults.physics(),
+                                    shape = androidx.compose.ui.graphics.RectangleShape
+                                )
                                 .padding(horizontal = 16.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween

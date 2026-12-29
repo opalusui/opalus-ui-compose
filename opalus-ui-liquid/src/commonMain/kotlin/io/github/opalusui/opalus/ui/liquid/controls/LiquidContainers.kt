@@ -145,11 +145,6 @@ fun LiquidList(
                             .then(
                                 if (clickable) {
                                     Modifier
-                                        .liquidInteractivePress(
-                                            enabled = true,
-                                            physics = LiquidButtonDefaults.physics(),
-                                            shape = RectangleShape
-                                        )
                                         .clickable(
                                             interactionSource = remember { MutableInteractionSource() },
                                             indication = null
@@ -161,6 +156,11 @@ fun LiquidList(
                                             )
                                             rowClick.invoke()
                                         }
+                                        .liquidInteractivePress(
+                                            enabled = true,
+                                            physics = LiquidButtonDefaults.physics(),
+                                            shape = RectangleShape
+                                        )
                                 } else {
                                     Modifier
                                 }

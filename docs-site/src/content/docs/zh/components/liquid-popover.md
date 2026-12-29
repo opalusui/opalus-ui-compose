@@ -20,6 +20,10 @@ title: 弹出面板 (LiquidPopover)
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverSurface&amp;lang=zh" title="LiquidPopover Surface API" loading="lazy"></iframe></div>
 
+### Surface API Morph 展开
+
+<div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverSurfaceMorph&amp;lang=zh" title="LiquidPopover Surface API Morph" loading="lazy"></iframe></div>
+
 ### 主色文字触发 Morph 展开
 
 <div class="compose-demo" style="height: 480px"><iframe src="../../../compose/index.html?id=LiquidPopoverMorph&amp;lang=zh" title="LiquidPopover Morph" loading="lazy"></iframe></div>

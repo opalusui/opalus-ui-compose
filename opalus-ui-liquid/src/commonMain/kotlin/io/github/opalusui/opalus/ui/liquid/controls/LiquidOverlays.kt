@@ -651,14 +651,6 @@ fun LiquidConfirmationDialog(
                                 .heightIn(min = 48.dp)
                                 .clip(Capsule())
                                 .background(pillFill)
-                                .liquidInteractivePress(
-                                    enabled = true,
-                                    physics = LiquidButtonDefaults.physics(
-                                        highlightSheenAlpha = 0f,
-                                        dragDeformationEnabled = false
-                                    ),
-                                    shape = Capsule()
-                                )
                                 .clickable(
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = null
@@ -671,6 +663,14 @@ fun LiquidConfirmationDialog(
                                     action.onClick()
                                     onDismissRequest()
                                 }
+                                .liquidInteractivePress(
+                                    enabled = true,
+                                    physics = LiquidButtonDefaults.physics(
+                                        highlightSheenAlpha = 0f,
+                                        dragDeformationEnabled = false
+                                    ),
+                                    shape = Capsule()
+                                )
                                 .padding(horizontal = 16.dp, vertical = 12.dp),
                             contentAlignment = Alignment.Center
                         ) {
