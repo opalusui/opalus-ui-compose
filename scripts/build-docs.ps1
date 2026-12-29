@@ -16,6 +16,11 @@ try {
     if ((Resolve-Path -LiteralPath $dest).Path -ne [IO.Path]::GetFullPath($dest)) { throw 'Unexpected demo output path' }
     Get-ChildItem -LiteralPath $dest -Force | Remove-Item -Recurse -Force
     Copy-Item "$wasm/*" -Destination $dest -Recurse -Force
+    $docsJsHash = (Get-FileHash -LiteralPath (Join-Path $dest 'docs.js') -Algorithm SHA256).Hash.Substring(0, 8).ToLowerInvariant()
+    $indexPath = Join-Path $dest 'index.html'
+    $indexHtml = [IO.File]::ReadAllText($indexPath, [Text.UTF8Encoding]::new($false))
+    $indexHtml = $indexHtml.Replace('src="docs.js"', "src=""docs.js?v=$docsJsHash""").Replace('href="styles.css"', "href=""styles.css?v=$docsJsHash""")
+    [IO.File]::WriteAllText($indexPath, $indexHtml, [Text.UTF8Encoding]::new($false))
     Set-Location docs-site
     if (!$Dev -or !(Test-Path node_modules)) {
         & $npm ci --no-audit --no-fund
