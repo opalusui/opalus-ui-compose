@@ -16,7 +16,7 @@ title: テキストエディタ (LiquidTextEditor)
 
 ### LiquidTextEditor
 
-<p>iOS 26/27 Liquid Glass multi-line text editor aligned with SwiftUI `TextEditor`. Renders a concentric [RoundedRectangle] Liquid Glass surface with focus ring glow, placeholder hint, optional character counter, and automatic [LocalLiquidAccessibility] fallback.</p>
+<p>テキストエディタ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidTextEditor.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextEditor.kt#L46)
 
@@ -42,17 +42,17 @@ fun LiquidTextEditor(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必須 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 必須 | 現在の表示値
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 変更後の値を受け取ります
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>""</code> | 空欄時のヒント
 <code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
-<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | Sets the min height.
-<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | Sets the max height.
-<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | Controls how rounded the corners are.
-<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | Maximum input length.
-<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | Typography for the editable text.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 編集を禁止して表示のみ許可
+<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | 最小 高さ
+<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | 最大 高さ
+<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | 角丸の半径
+<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | 入力できる最大文字数
+<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | 入力文字のスタイル
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

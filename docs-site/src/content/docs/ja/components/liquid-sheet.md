@@ -36,9 +36,9 @@ LiquidButton(onClick = {
 
 ### LiquidSheet
 
-<p>Inline Liquid Glass modal sheet aligned with SwiftUI `.sheet` + `.presentationDetents` on iOS 26/27. Renders inside the host backdrop hierarchy (no detached window) with a top grabber handle, interactive drag-down-to-dismiss rubber-band physics, optional title/dismiss button, and elevated refractive Liquid Glass surface.</p>
+<p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:94](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L94)
+[LiquidOverlays.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L95)
 
 ```kotlin
 @Composable
@@ -57,21 +57,21 @@ fun LiquidSheet(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必須 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | Handles a request to close the view.
+<code>visible</code> | <code>Boolean</code> | 必須 | 表示の有無
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
+<code>title</code> | <code>String?</code> | <code>null</code> | タイトル
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | シートの停止位置
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | ドラッグハンドルの表示
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidSheetDetent
 
-<p>Presentation detent heights aligned with SwiftUI `PresentationDetent`.</p>
+<p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L71)
+[LiquidOverlays.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L72)
 
 ```kotlin
 enum class LiquidSheetDetent(val minHeight: Dp)
@@ -79,13 +79,13 @@ enum class LiquidSheetDetent(val minHeight: Dp)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>minHeight</code> | <code>Dp</code> | 必須 | Sets the min height.
+<code>minHeight</code> | <code>Dp</code> | 必須 | 最小 高さ
 
 ### LiquidSheetDetent.Compact
 
-<p>Compact quarter-height quick action sheet.</p>
+<p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L76)
+[LiquidOverlays.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L77)
 
 ```kotlin
 Compact(180.dp),
@@ -93,9 +93,9 @@ Compact(180.dp),
 
 ### LiquidSheetDetent.Medium
 
-<p>Standard `.medium` half-height sheet.</p>
+<p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L79)
+[LiquidOverlays.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L80)
 
 ```kotlin
 Medium(260.dp),
@@ -103,9 +103,9 @@ Medium(260.dp),
 
 ### LiquidSheetDetent.Large
 
-<p>Tall `.large` modal sheet.</p>
+<p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:82](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L82)
+[LiquidOverlays.kt:83](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L83)
 
 ```kotlin
 Large(380.dp)
@@ -113,9 +113,9 @@ Large(380.dp)
 
 ### showLiquidSheet
 
-<p>Presents a [LiquidSheet] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system.</p>
+<p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:871](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L871)
+[LiquidOverlays.kt:864](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L864)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -131,10 +131,10 @@ suspend fun SurfaceController.showLiquidSheet(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>title</code> | <code>String?</code> | <code>null</code> | タイトル
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | シートの停止位置
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | ドラッグハンドルの表示
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | ダークテーマの使用
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | 必須 | 内部に表示する内容

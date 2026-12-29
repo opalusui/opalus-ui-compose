@@ -16,7 +16,7 @@ title: テキストフィールド (LiquidTextField)
 
 ### LiquidTextField
 
-[LiquidTextField.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L120)
+[LiquidTextField.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L121)
 
 ```kotlin
 @Composable
@@ -47,33 +47,33 @@ fun LiquidTextField(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必須 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 必須 | 現在の表示値
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 変更後の値を受け取ります
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>""</code> | 空欄時のヒント
 <code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>errorText</code> | <code>String?</code> | <code>null</code> | 入力エラーの説明
 <code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 表示スタイルを選びます。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
-<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | Restricts input to one line.
-<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | Maximum number of visible lines.
-<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | Offers a shortcut to erase the input.
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
-<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | Formats displayed text without altering the stored value.
-<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | Configures the keyboard and its action key.
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | Sets the min height.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 編集を禁止して表示のみ許可
+<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 一行のみ入力可能
+<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | 最大表示行数
+<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | クリアボタンの表示
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文字の前のアイコン
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文字の後のアイコン
+<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | 元の値を変えず表示だけ整形
+<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | キーボードの種類と操作キー
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 検索送信
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
+<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 最小 高さ
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidTextFieldStyle
 
-<p>Shape &amp; surface style aligned with SwiftUI `TextFieldStyle`.</p>
+<p>テキストフィールド コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidTextField.kt:64](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L64)
+[LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
 
 ```kotlin
 enum class LiquidTextFieldStyle
@@ -81,9 +81,9 @@ enum class LiquidTextFieldStyle
 
 ### LiquidTextFieldStyle.Capsule
 
-<p>Pill-shaped Liquid Glass input capsule (default iOS 26 floating style).</p>
+<p>テキストフィールド コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidTextField.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L69)
+[LiquidTextField.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L70)
 
 ```kotlin
 Capsule,
@@ -91,9 +91,9 @@ Capsule,
 
 ### LiquidTextFieldStyle.RoundedBorder
 
-<p>Rounded-rectangle Liquid Glass input matching `.roundedBorder` / multi-line fields.</p>
+<p>テキストフィールド コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidTextField.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L72)
+[LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
 
 ```kotlin
 RoundedBorder,
@@ -101,9 +101,9 @@ RoundedBorder,
 
 ### LiquidTextFieldStyle.Clear
 
-<p>High-transparency Clear glass field over vivid media.</p>
+<p>テキストフィールド コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidTextField.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L75)
+[LiquidTextField.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L76)
 
 ```kotlin
 Clear,
@@ -111,9 +111,9 @@ Clear,
 
 ### LiquidTextFieldStyle.Solid
 
-<p>100% opaque native iOS solid form field (`Color(.secondarySystemGroupedBackground)`).</p>
+<p>テキストフィールド コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidTextField.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L78)
+[LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
 
 ```kotlin
 Solid

@@ -18,7 +18,7 @@ title: LiquidInspector
 
 <p>Right-side sliding property inspector panel aligned with SwiftUI `.inspector(isPresented:)`. Reuses [LiquidGlassSurface] and [LiquidIconButton].</p>
 
-[LiquidDataAndInspector.kt:210](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L210)
+[LiquidDataAndInspector.kt:229](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L229)
 
 ```kotlin
 @Composable
@@ -38,9 +38,9 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>visible</code> | <code>Boolean</code> | Required | Controls whether the view is shown.
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>title</code> | <code>String</code> | <code>"Inspector"</code> | Main heading or item caption.
-<code>width</code> | <code>Dp</code> | <code>264.dp</code> | Sets the width.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>width</code> | <code>Dp</code> | <code>264.dp</code> | Sets width.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.

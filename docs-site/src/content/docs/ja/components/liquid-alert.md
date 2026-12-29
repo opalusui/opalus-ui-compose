@@ -22,9 +22,9 @@ title: アラート (LiquidAlert)
 
 ### LiquidAlert
 
-<p>Floating Liquid Glass alert dialog aligned with SwiftUI `.alert` on iOS 26/27. Renders inline inside the host backdrop with crisp concentric capsule action buttons.</p>
+<p>アラート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:262](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L262)
+[LiquidOverlays.kt:263](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L263)
 
 ```kotlin
 @Composable
@@ -44,22 +44,22 @@ fun LiquidAlert(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必須 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | Handles a request to close the view.
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>visible</code> | <code>Boolean</code> | 必須 | 表示の有無
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
+<code>title</code> | <code>String</code> | 必須 | タイトル
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | <code>emptyList()</code> | Actions available to the user.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>message</code> | <code>String?</code> | <code>null</code> | メッセージ
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | <code>emptyList()</code> | 利用可能な操作
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidAlertAction
 
-<p>Action descriptor for [LiquidAlert] and [LiquidConfirmationDialog], aligned with SwiftUI `Button(role:)`.</p>
+<p>アラート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:251](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L251)
+[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
 
 ```kotlin
 @Immutable
@@ -73,16 +73,16 @@ data class LiquidAlertAction(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作の役割
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 主な操作を強調するか
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック
 
 ### showLiquidAlert
 
-<p>Presents a [LiquidAlert] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system. Returns the clicked action index (or `null` if dismissed by tapping outside).</p>
+<p>アラート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:733](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L733)
+[LiquidOverlays.kt:726](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L726)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidAlert(
@@ -99,11 +99,11 @@ suspend fun SurfaceController.showLiquidAlert(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必須 | Actions available to the user.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>message</code> | <code>String?</code> | <code>null</code> | メッセージ
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必須 | 利用可能な操作
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | ダークテーマの使用
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。

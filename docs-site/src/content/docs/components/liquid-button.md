@@ -60,16 +60,16 @@ fun LiquidButton(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selects how the control is presented.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selectshowthecontrolispresented.
 <code>size</code> | <code>LiquidButtonSize</code> | <code>LocalLiquidControlSize.current.toButtonSize()</code> | Selects the size of the control.
 <code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 <code>borderShape</code> | <code>LiquidButtonBorderShape</code> | <code>LiquidButtonBorderShape.Automatic</code> | Determines the outline of the button.
 <code>repeatBehavior</code> | <code>LiquidButtonRepeatBehavior</code> | <code>LiquidButtonRepeatBehavior.Automatic</code> | Controls repeated activation while held.
 <code>shape</code> | <code>Shape</code> | <code>borderShape.toComposeShape(Capsule())</code> | Defines the outline of the surface.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | Sets the palette for the different visual states.
 <code>dimensions</code> | <code>LiquidButtonDimensions</code> | <code>LiquidButtonDefaults.dimensions(size)</code> | Sets sizes, spacing and padding.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
@@ -80,7 +80,7 @@ Parameter | Type | Default | Description
 
 <p>Circular (or custom-shaped) icon-only Liquid Glass button. Ideal for floating toolbars, search orbs, and metaball fusion beside [io.github.opalusui.opalus.ui.liquid.LiquidTabBar].</p>
 
-[LiquidButton.kt:1062](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L1062)
+[LiquidButton.kt:1063](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L1063)
 
 ```kotlin
 @Composable
@@ -110,14 +110,14 @@ fun LiquidIconButton(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selects how the control is presented.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selectshowthecontrolispresented.
 <code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 <code>shape</code> | <code>Shape</code> | <code>CircleShape</code> | Defines the outline of the surface.
 <code>size</code> | <code>Dp</code> | <code>44.dp</code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | Sets the palette for the different visual states.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
 <code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | Controls motion and spring behavior.
@@ -127,7 +127,7 @@ Parameter | Type | Default | Description
 
 <p>Button visual hierarchy aligned with SwiftUI `.buttonStyle(.glass / .glassProminent)`.</p>
 
-[LiquidButton.kt:92](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L92)
+[LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
 
 ```kotlin
 enum class LiquidButtonStyle
@@ -135,7 +135,7 @@ enum class LiquidButtonStyle
 
 ### LiquidButtonStyle.Glass
 
-[LiquidButton.kt:97](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L97)
+[LiquidButton.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L98)
 
 ```kotlin
 Glass,
@@ -143,7 +143,7 @@ Glass,
 
 ### LiquidButtonStyle.GlassProminent
 
-[LiquidButton.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L98)
+[LiquidButton.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L99)
 
 ```kotlin
 GlassProminent,
@@ -151,7 +151,7 @@ GlassProminent,
 
 ### LiquidButtonStyle.Secondary
 
-[LiquidButton.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L99)
+[LiquidButton.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L100)
 
 ```kotlin
 Secondary,
@@ -159,7 +159,7 @@ Secondary,
 
 ### LiquidButtonStyle.Solid
 
-[LiquidButton.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L100)
+[LiquidButton.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L101)
 
 ```kotlin
 Solid,
@@ -167,7 +167,7 @@ Solid,
 
 ### LiquidButtonStyle.Clear
 
-[LiquidButton.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L101)
+[LiquidButton.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L102)
 
 ```kotlin
 Clear,
@@ -175,7 +175,7 @@ Clear,
 
 ### LiquidButtonStyle.Tinted
 
-[LiquidButton.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L102)
+[LiquidButton.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L103)
 
 ```kotlin
 Tinted,
@@ -183,7 +183,7 @@ Tinted,
 
 ### LiquidButtonStyle.Plain
 
-[LiquidButton.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L103)
+[LiquidButton.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L104)
 
 ```kotlin
 Plain
@@ -193,7 +193,7 @@ Plain
 
 <p>Semantic button role aligned with SwiftUI `ButtonRole` (including iOS 26 `.confirm`).</p>
 
-[LiquidButton.kt:105](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L105)
+[LiquidButton.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L106)
 
 ```kotlin
 enum class LiquidButtonRole
@@ -203,7 +203,7 @@ enum class LiquidButtonRole
 
 <p>Standard action button using the current theme or explicit tint.</p>
 
-[LiquidButton.kt:110](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L110)
+[LiquidButton.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L111)
 
 ```kotlin
 Default,
@@ -213,7 +213,7 @@ Default,
 
 <p>Destructive action (delete/remove) automatically tinted with system red.</p>
 
-[LiquidButton.kt:113](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L113)
+[LiquidButton.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L114)
 
 ```kotlin
 Destructive,
@@ -223,7 +223,7 @@ Destructive,
 
 <p>Dismissal/cancel action with neutral subdued emphasis.</p>
 
-[LiquidButton.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L116)
+[LiquidButton.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L117)
 
 ```kotlin
 Cancel,
@@ -233,7 +233,7 @@ Cancel,
 
 <p>Confirmation action (SwiftUI iOS 26 `.confirm`) with high-emphasis accent styling.</p>
 
-[LiquidButton.kt:119](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L119)
+[LiquidButton.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L120)
 
 ```kotlin
 Confirm
@@ -243,7 +243,7 @@ Confirm
 
 <p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI `.controlSize(_:)`.</p>
 
-[LiquidButton.kt:122](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L122)
+[LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
 
 ```kotlin
 enum class LiquidButtonSize
@@ -251,7 +251,7 @@ enum class LiquidButtonSize
 
 ### LiquidButtonSize.Mini
 
-[LiquidButton.kt:127](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L127)
+[LiquidButton.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L128)
 
 ```kotlin
 Mini,
@@ -259,7 +259,7 @@ Mini,
 
 ### LiquidButtonSize.Small
 
-[LiquidButton.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L128)
+[LiquidButton.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L129)
 
 ```kotlin
 Small,
@@ -267,7 +267,7 @@ Small,
 
 ### LiquidButtonSize.Medium
 
-[LiquidButton.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L129)
+[LiquidButton.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L130)
 
 ```kotlin
 Medium,
@@ -275,7 +275,7 @@ Medium,
 
 ### LiquidButtonSize.Large
 
-[LiquidButton.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L130)
+[LiquidButton.kt:131](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L131)
 
 ```kotlin
 Large,
@@ -283,7 +283,7 @@ Large,
 
 ### LiquidButtonSize.ExtraLarge
 
-[LiquidButton.kt:131](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L131)
+[LiquidButton.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L132)
 
 ```kotlin
 ExtraLarge
@@ -293,7 +293,7 @@ ExtraLarge
 
 <p>Long-press repeat policy aligned with SwiftUI `.buttonRepeatBehavior(_:)`.</p>
 
-[LiquidButton.kt:144](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L144)
+[LiquidButton.kt:145](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L145)
 
 ```kotlin
 enum class LiquidButtonRepeatBehavior
@@ -301,7 +301,7 @@ enum class LiquidButtonRepeatBehavior
 
 ### LiquidButtonRepeatBehavior.Automatic
 
-[LiquidButton.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L149)
+[LiquidButton.kt:150](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L150)
 
 ```kotlin
 Automatic,
@@ -309,7 +309,7 @@ Automatic,
 
 ### LiquidButtonRepeatBehavior.Enabled
 
-[LiquidButton.kt:150](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L150)
+[LiquidButton.kt:151](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L151)
 
 ```kotlin
 Enabled,
@@ -317,7 +317,7 @@ Enabled,
 
 ### LiquidButtonRepeatBehavior.Disabled
 
-[LiquidButton.kt:151](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L151)
+[LiquidButton.kt:152](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L152)
 
 ```kotlin
 Disabled
@@ -327,7 +327,7 @@ Disabled
 
 <p>Container boundary shape aligned with SwiftUI `.buttonBorderShape(_:)`.</p>
 
-[LiquidButton.kt:133](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L133)
+[LiquidButton.kt:134](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L134)
 
 ```kotlin
 @Immutable
@@ -336,7 +336,7 @@ sealed interface LiquidButtonBorderShape
 
 ### LiquidButtonBorderShape.Automatic
 
-[LiquidButton.kt:139](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L139)
+[LiquidButton.kt:140](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L140)
 
 ```kotlin
 data object Automatic : LiquidButtonBorderShape
@@ -344,7 +344,7 @@ data object Automatic : LiquidButtonBorderShape
 
 ### LiquidButtonBorderShape.Capsule
 
-[LiquidButton.kt:140](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L140)
+[LiquidButton.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L141)
 
 ```kotlin
 data object Capsule : LiquidButtonBorderShape
@@ -352,7 +352,7 @@ data object Capsule : LiquidButtonBorderShape
 
 ### LiquidButtonBorderShape.Circle
 
-[LiquidButton.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L141)
+[LiquidButton.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L142)
 
 ```kotlin
 data object Circle : LiquidButtonBorderShape
@@ -360,7 +360,7 @@ data object Circle : LiquidButtonBorderShape
 
 ### LiquidButtonBorderShape.RoundedRectangle
 
-[LiquidButton.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L142)
+[LiquidButton.kt:143](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L143)
 
 ```kotlin
 data class RoundedRectangle(val cornerRadius: Dp = 14.dp) : LiquidButtonBorderShape
@@ -372,7 +372,7 @@ Parameter | Type | Default | Description
 
 ### LiquidButtonColors
 
-[LiquidButton.kt:168](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L168)
+[LiquidButton.kt:169](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L169)
 
 ```kotlin
 @Immutable
@@ -397,15 +397,15 @@ Parameter | Type | Default | Description
 <code>secondarySurface</code> | <code>Color</code> | Required | Surface style for secondary actions.
 <code>clearSurface</code> | <code>Color</code> | Required | Surface style for clear buttons.
 <code>tintedSurface</code> | <code>Color</code> | Required | Surface style for tinted buttons.
-<code>borderColor</code> | <code>Color</code> | Required | Sets the border color.
-<code>prominentBorderColor</code> | <code>Color</code> | Required | Sets the prominent border color.
-<code>contentColor</code> | <code>Color</code> | Required | Sets the content color.
-<code>prominentContentColor</code> | <code>Color</code> | Required | Sets the prominent content color.
-<code>tintedContentColor</code> | <code>Color</code> | Required | Sets the tinted content color.
+<code>borderColor</code> | <code>Color</code> | Required | Sets borderColor.
+<code>prominentBorderColor</code> | <code>Color</code> | Required | Sets prominentBorderColor.
+<code>contentColor</code> | <code>Color</code> | Required | Sets contentColor.
+<code>prominentContentColor</code> | <code>Color</code> | Required | Sets prominentContentColor.
+<code>tintedContentColor</code> | <code>Color</code> | Required | Sets tintedContentColor.
 
 ### LiquidButtonDimensions
 
-[LiquidButton.kt:182](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L182)
+[LiquidButton.kt:183](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L183)
 
 ```kotlin
 @Immutable
@@ -419,14 +419,14 @@ data class LiquidButtonDimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>minHeight</code> | <code>Dp</code> | Required | Sets the min height.
-<code>minWidth</code> | <code>Dp</code> | Required | Sets the min width.
+<code>minHeight</code> | <code>Dp</code> | Required | Sets minHeight.
+<code>minWidth</code> | <code>Dp</code> | Required | Sets minWidth.
 <code>contentPadding</code> | <code>PaddingValues</code> | Required | Insets between the content and its container.
 <code>spacing</code> | <code>Dp</code> | Required | Gap between adjacent elements.
 
 ### LiquidButtonPhysics
 
-[LiquidButton.kt:190](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L190)
+[LiquidButton.kt:191](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L191)
 
 ```kotlin
 @Immutable
@@ -447,12 +447,12 @@ data class LiquidButtonPhysics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets the pressed scale.
-<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Controls how quickly press oscillations fade.
-<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Controls spring strength during press.
-<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets the highlight sheen opacity.
-<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Controls how quickly release oscillations fade.
-<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Controls spring strength during release.
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets pressedScale.
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Sets pressDampingRatio.
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Sets pressStiffness.
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets highlightSheenAlpha.
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Sets releaseDampingRatio.
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Sets releaseStiffness.
 <code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
 <code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
 <code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
@@ -461,7 +461,7 @@ Parameter | Type | Default | Description
 
 ### LiquidButtonDefaults
 
-[LiquidButton.kt:205](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L205)
+[LiquidButton.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L206)
 
 ```kotlin
 object LiquidButtonDefaults
@@ -469,7 +469,7 @@ object LiquidButtonDefaults
 
 ### LiquidButtonDefaults.colors
 
-[LiquidButton.kt:208](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L208)
+[LiquidButton.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L209)
 
 ```kotlin
 @Composable
@@ -496,21 +496,21 @@ object LiquidButtonDefaults
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>accentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Sets the accent color.
+<code>accentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Sets accentColor.
 <code>glassSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Glass style for the standard button.
 <code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | Surface style for emphasized actions.
 <code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | Surface style for secondary actions.
 <code>clearSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassClearSurface</code> | Surface style for clear buttons.
 <code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | Surface style for tinted buttons.
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets the border color.
-<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | Sets the prominent border color.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
-<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | Sets the prominent content color.
-<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | Sets the tinted content color.
+<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets borderColor.
+<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | Sets prominentBorderColor.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets contentColor.
+<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | Sets prominentContentColor.
+<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | Sets tintedContentColor.
 
 ### LiquidButtonDefaults.dimensions
 
-[LiquidButton.kt:239](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L239)
+[LiquidButton.kt:240](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L240)
 
 ```kotlin
 fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDimensions
@@ -522,7 +522,7 @@ Parameter | Type | Default | Description
 
 ### LiquidButtonDefaults.optics
 
-[LiquidButton.kt:273](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L273)
+[LiquidButton.kt:274](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L274)
 
 ```kotlin
 fun optics(isDark: Boolean = false): LiquidGlassOptics
@@ -534,7 +534,7 @@ Parameter | Type | Default | Description
 
 ### LiquidButtonDefaults.physics
 
-[LiquidButton.kt:286](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L286)
+[LiquidButton.kt:287](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L287)
 
 ```kotlin
 fun physics(
@@ -554,12 +554,12 @@ fun physics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets the pressed scale.
-<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Controls how quickly press oscillations fade.
-<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Controls spring strength during press.
-<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets the highlight sheen opacity.
-<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Controls how quickly release oscillations fade.
-<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Controls spring strength during release.
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets pressedScale.
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Sets pressDampingRatio.
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Sets pressStiffness.
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets highlightSheenAlpha.
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Sets releaseDampingRatio.
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Sets releaseStiffness.
 <code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
 <code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
 <code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.

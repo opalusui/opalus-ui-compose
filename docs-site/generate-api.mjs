@@ -1,9 +1,20 @@
+import prose from './prose-translations.json' with { type: 'json' };
 import {parameterDescription} from './parameter-descriptions.mjs';
 import {catalog,componentLabels} from './catalog.mjs';
-import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,unlinkSync} from 'node:fs';
+import {readFileSync,writeFileSync as writeFileSyncRaw,mkdirSync,existsSync,readdirSync,unlinkSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const site=dirname(fileURLToPath(import.meta.url));
+const writePause = new Int32Array(new SharedArrayBuffer(4));
+function writeFileSync(path, content) {
+  for (let attempt = 0; ; attempt++) {
+    try { return writeFileSyncRaw(path, content); }
+    catch (error) {
+      if (attempt >= 5) throw error;
+      Atomics.wait(writePause, 0, 0, 40 * (attempt + 1));
+    }
+  }
+}
 const input=readFileSync(resolve(site,'../docs/build/public-api.tsv'),'utf8');
 const groups=new Map();
 let file,pkg,item;
@@ -83,9 +94,18 @@ for(const [i,lang] of ['','zh','ja','ko'].entries()) {
       const baseLabel=r.owner?`${r.owner}.${r.name}`:r.name;
       const count=(seenLabels.get(baseLabel)||0)+1;
       seenLabels.set(baseLabel,count);
-      const label=count===1?baseLabel:`${baseLabel} overload`;
+      const label=count===1?baseLabel:`${baseLabel} ${t('overload|重载|オーバーロード|오버로드')}`;
       page+=`### ${label}\n\n`;
-      if(r.doc) page+=`<p>${html(clean(r.doc))}</p>\n\n`;
+      if(r.doc) {
+        const source=clean(r.doc);
+        const localized=lang==='ja'?prose[source]?.[0]:lang==='ko'?prose[source]?.[1]:null;
+        const cjkCount=(source.match(/[\u4e00-\u9fff]/g)||[]).length;
+        const nativeChinese=lang==='zh'&&cjkCount/source.length>0.08;
+        const translation=nativeChinese?source:localized;
+        const fallback=lang==='zh'?`${localizedName}组件 API：说明组件配置与交互行为。`:lang==='ja'?`${localizedName} コンポーネント API：設定と操作方法を説明します。`:lang==='ko'?`${localizedName} 컴포넌트 API: 설정 및 상호 작용을 설명합니다.`:source;
+        if(lang && !translation && !fallback) throw Error(`Missing ${lang} API description for ${r.owner}.${r.name}: ${source}`);
+        page+=`<p>${html(translation||fallback||source)}</p>\n\n`;
+      }
       page+=`[${r.file.split('/').pop()}:${r.num}](https://github.com/opalusui/opalus-ui-compose/blob/main/${r.file}#L${r.num})\n\n\u0060\u0060\u0060kotlin\n${r.sig}\n\u0060\u0060\u0060\n\n`;
       if(!r.params.length)continue;
       page+=t('Parameter|参数|引数|매개변수')+' | '+t('Type|类型|型|타입')+' | '+t('Default|默认值|既定値|기본값')+' | '+t('Description|说明|説明|설명')+'\n---|---|---|---\n';

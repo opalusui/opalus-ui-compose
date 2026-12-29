@@ -35,11 +35,11 @@ fun LiquidMetaballContainer(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | Holds state across recompositions.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | 重组时保留的状态
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 提供玻璃效果采样的背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | Positions content inside the container.
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
+<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | 内容对齐方式
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必填 | 组件内部显示的内容
 
 ### liquidMetaball
 
@@ -65,17 +65,17 @@ fun Modifier.liquidMetaball(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | Holds state across recompositions.
-<code>key</code> | <code>Any?</code> | <code>null</code> | Stable identifier for a shape.
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | Groups shapes that can merge.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>tint</code> | <code>Color?</code> | <code>null</code> | Accent color applied to the control.
-<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | Adjusts the smoothness of the bridge between shapes.
-<code>zIndex</code> | <code>Float</code> | <code>0f</code> | Sets drawing order for overlapping shapes.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | Shifts the element from its layout position.
-<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Resizes the rendered shape.
-<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Sets opacity from transparent to opaque.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | 重组时保留的状态
+<code>key</code> | <code>Any?</code> | <code>null</code> | 唯一标识符
+<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | 允许融合的分组标识
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面形状
+<code>tint</code> | <code>Color?</code> | <code>null</code> | 组件强调色
+<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | 平滑度缩放比例
+<code>zIndex</code> | <code>Float</code> | <code>0f</code> | 图层绘制顺序
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | 相对布局位置的偏移
+<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 形状缩放比例
+<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 不透明度
 
 ### liquidMetaballHost
 
@@ -92,7 +92,7 @@ fun Modifier.liquidMetaballHost(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | Holds state across recompositions.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | 重组时保留的状态
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 提供玻璃效果采样的背景。
 
 ### LiquidMetaballGroupState
@@ -115,12 +115,12 @@ class LiquidMetaballGroupState(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 必填 | Coroutine scope for running animations.
-<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Starting spacing before updates.
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Starting colors before updates.
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Starting optics before updates.
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Starting physics before updates.
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Event handlers registered when state is created.
+<code>animationScope</code> | <code>CoroutineScope</code> | 必填 | 运行动画的协程作用域
+<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | 初始间距
+<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 初始配色
+<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 初始光学设置
+<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 初始动画参数
+<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 初始事件处理函数
 
 ### LiquidMetaballGroupState.spacing
 
@@ -190,8 +190,8 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 必填 | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | 必填 | Identifies the second shape in the pair.
+<code>keyA</code> | <code>Any</code> | 必填 | 第一个形状的标识
+<code>keyB</code> | <code>Any</code> | 必填 | 第二个形状的标识
 
 ### LiquidMetaballGroupState.isMerged
 
@@ -205,8 +205,8 @@ fun isMerged(keyA: Any, keyB: Any): Boolean
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 必填 | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | 必填 | Identifies the second shape in the pair.
+<code>keyA</code> | <code>Any</code> | 必填 | 第一个形状的标识
+<code>keyB</code> | <code>Any</code> | 必填 | 第二个形状的标识
 
 ### LiquidMetaballGroupState.prewarm
 
@@ -237,11 +237,11 @@ fun rememberLiquidMetaballGroupState(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | Gap between adjacent elements.
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Handlers for merge and separation events.
+<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | 间距
+<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 各状态的配色
+<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 玻璃光学效果
+<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 动画和弹簧参数
+<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 事件处理函数集合
 
 ### LiquidMetaballColors
 
@@ -262,11 +262,11 @@ data class LiquidMetaballColors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | 必填 | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | 必填 | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | 必填 | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | 必填 | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | 必填 | Sets the inner shadow color.
+<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
+<code>borderColor</code> | <code>Color</code> | 必填 | 边框颜色
+<code>highlightColor</code> | <code>Color</code> | 必填 | 高光颜色
+<code>shadowColor</code> | <code>Color</code> | 必填 | 阴影颜色
+<code>innerShadowColor</code> | <code>Color</code> | 必填 | 内部阴影颜色
 
 ### LiquidMetaballDefaultUnion
 
@@ -305,12 +305,12 @@ fun colors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the inner shadow color.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | 表面颜色
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 边框颜色
+<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | 高光颜色
+<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 阴影颜色
+<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 内部阴影颜色
 
 ### LiquidMetaballDefaults.optics
 
@@ -341,24 +341,24 @@ fun optics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | Sets the highlight opacity.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | 模糊半径
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 折射高度
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 折射强度
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | 玻璃的纵深效果
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 边缘色散效果
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 强度
+<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | 高光不透明度
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | 高光角度（度）
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | 高光衰减速度
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | 高光宽度
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 边框宽度
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 阴影半径
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 阴影纵向
+<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | 阴影不透明度
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 内部阴影半径
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 内部阴影不透明度
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 根据背景调整亮度
 
 ### LiquidMetaballDefaults.physics
 
@@ -376,11 +376,11 @@ fun physics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | Controls the connection between nearby shapes.
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | Reduces deformation as shapes overlap.
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | Threshold for reporting a merge.
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | Controls stretching in response to speed.
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | Caps stretching caused by motion.
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 融球连接强度
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重叠时的形变阻尼
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 触发融合事件的阈值
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 速度对拉伸的影响
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 运动拉伸上限
 
 ### LiquidMetaballDefaults.events
 
@@ -406,8 +406,8 @@ data class LiquidMetaballEvents(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes merge.
-<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes separate.
+<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 融合
+<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 分离
 
 ### LiquidMetaballOptics
 
@@ -440,23 +440,23 @@ data class LiquidMetaballOptics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | Sets the highlight opacity.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | Sets the inner shadow opacity.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | 模糊半径
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 折射高度
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 折射强度
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | 玻璃的纵深效果
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 边缘色散效果
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 强度
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | 高光不透明度
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | 高光角度（度）
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | 高光衰减速度
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | 高光宽度
+<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | 边框宽度
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 阴影半径
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 阴影纵向
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 阴影不透明度
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | 内部阴影半径
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | 内部阴影不透明度
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 根据背景调整亮度
 
 ### LiquidMetaballPhysics
 
@@ -499,8 +499,8 @@ data class LiquidMetaballPhysics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 液桥饱满度系数：相对于组 `spacing` 的平滑半径缩放倍率。 值越大液桥越宽润饱满，默认 0.72f 在 `gap &lt;= spacing` 时刚好自然吸合。
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重叠抗膨胀阻尼 [0f..1f]： 1.0f 表示通过表面法线夹角门控完全抑制重叠/嵌套时的多余鼓包，只保留凹角与液桥融合； 0.0f 表示纯体积叠加融合。
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 融合/分离事件触发阈值（基于归一化 `mergeProgress` 0f..1f）。
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 运动速度引起的液滴微拉伸系数（0f 关闭，建议 0.08f ~ 0.18f）。
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 速度形变最大拉伸比例上限。
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 融球连接强度
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重叠时的形变阻尼
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 触发融合事件的阈值
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 速度对拉伸的影响
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 运动拉伸上限

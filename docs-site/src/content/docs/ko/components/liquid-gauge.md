@@ -16,7 +16,7 @@ title: 게이지 (LiquidGauge)
 
 ### LiquidGauge
 
-<p>Value-in-range indicator aligned with SwiftUI `Gauge` on iOS 26/27. Supports single RGB `tint` or multi-stop `gradientColors`, spring value animation, `currentValueLabel`, `minimumValueLabel`, `maximumValueLabel`, and optional floating Liquid Glass platter.</p>
+<p>게이지 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidGauge.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L60)
 
@@ -43,25 +43,25 @@ fun LiquidGauge(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>value</code> | <code>Float</code> | 필수 | Current value displayed by the control.
+<code>value</code> | <code>Float</code> | 필수 | 현재 표시 값
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | Defines the lower and upper bounds of the value.
+<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | 허용 값 범위
 <code>style</code> | <code>LiquidGaugeStyle</code> | <code>LiquidGaugeStyle.AccessoryCircular</code> | 표시 스타일을 선택합니다.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | Ordered color stops for the gradient.
-<code>size</code> | <code>Dp</code> | <code>68.dp</code> | Selects the size of the control.
-<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | Sets the stroke width.
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | Wraps the control in a glass container.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | 순서대로 적용할 그라데이션 색상
+<code>size</code> | <code>Dp</code> | <code>68.dp</code> | 컨트롤 크기
+<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | 선 너비
+<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | 유리 컨테이너 사용 여부
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
+<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 현재 값 레이블
+<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 최솟값 레이블
+<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 최댓값 레이블
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidGaugeStyle
 
-<p>Visual gauge styles aligned with SwiftUI `GaugeStyle`.</p>
+<p>게이지 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidGauge.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L46)
 
@@ -71,7 +71,7 @@ enum class LiquidGaugeStyle
 
 ### LiquidGaugeStyle.LinearCapacity
 
-<p>Horizontal capacity bar with optional min/max/current labels (`.linearCapacity`).</p>
+<p>게이지 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidGauge.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L51)
 
@@ -81,7 +81,7 @@ LinearCapacity,
 
 ### LiquidGaugeStyle.AccessoryCircular
 
-<p>Open 270° circular dial with glowing indicator dot (`.accessoryCircular`).</p>
+<p>게이지 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidGauge.kt:54](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L54)
 
@@ -91,7 +91,7 @@ AccessoryCircular,
 
 ### LiquidGaugeStyle.AccessoryCircularCapacity
 
-<p>Closed 360° capacity ring with centered current value label (`.accessoryCircularCapacity`).</p>
+<p>게이지 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidGauge.kt:57](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L57)
 

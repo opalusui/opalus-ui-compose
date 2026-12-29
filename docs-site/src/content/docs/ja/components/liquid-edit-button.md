@@ -16,9 +16,9 @@ title: 編集ボタン (LiquidEditButton)
 
 ### LiquidEditButton
 
-<p>Semantic edit-mode toggle button aligned with SwiftUI `EditButton`. Delegates directly to [LiquidButton], switching between `"Edit"` and prominent `"Done"`.</p>
+<p>編集ボタン コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidSemanticButtons.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L69)
+[LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidEditButton(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isEditing</code> | <code>Boolean</code> | 必須 | Indicates whether edit mode is active.
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | Requests a switch between editing and viewing.
+<code>isEditing</code> | <code>Boolean</code> | 必須 | 編集中かどうか
+<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | 編集モード切替
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | 表示スタイルを選びます。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | コントロールのサイズ
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

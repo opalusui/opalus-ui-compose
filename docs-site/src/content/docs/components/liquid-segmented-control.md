@@ -45,11 +45,11 @@ Parameter | Type | Default | Description
 <code>items</code> | <code>List&lt;T&gt;</code> | Required | Entries displayed in order.
 <code>selectedIndex</code> | <code>Int</code> | Required | Index of the selected entry.
 <code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required | Receives the newly chosen index.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
 <code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
 <code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
 <code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
@@ -61,7 +61,7 @@ Parameter | Type | Default | Description
 
 <p>Convenience string-label overload for [LiquidSegmentedControl].</p>
 
-[LiquidSegmentedControl.kt:272](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L272)
+[LiquidSegmentedControl.kt:276](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L276)
 
 ```kotlin
 @Composable
@@ -87,11 +87,11 @@ Parameter | Type | Default | Description
 <code>items</code> | <code>List&lt;String&gt;</code> | Required | Entries displayed in order.
 <code>selectedIndex</code> | <code>Int</code> | Required | Index of the selected entry.
 <code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | Required | Receives the newly chosen index.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
 <code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
 <code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
 <code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.

@@ -16,9 +16,9 @@ title: 表格 (LiquidTable)
 
 ### LiquidTable
 
-<p>Sortable multi-column data table aligned with SwiftUI `Table`. Uses full-bleed zero-padding row selection highlights inside a clipped rounded [LiquidGlassSurface].</p>
+<p>表格组件 API：说明组件配置与交互行为。</p>
 
-[LiquidDataAndInspector.kt:302](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L302)
+[LiquidDataAndInspector.kt:321](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L321)
 
 ```kotlin
 @Composable
@@ -35,19 +35,19 @@ fun <T> LiquidTable(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 必填 | Data displayed as rows.
-<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 必填 | Definitions for the table columns.
+<code>rows</code> | <code>List&lt;T&gt;</code> | 必填 | 各行数据
+<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 必填 | 表格列定义
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | Index of the selected entry.
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Handles activation of a row.
+<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | 选中项索引
+<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 点击行
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidTableColumn
 
-<p>Column specification for [LiquidTable], aligned with SwiftUI `TableColumn`.</p>
+<p>表格组件 API：说明组件配置与交互行为。</p>
 
-[LiquidDataAndInspector.kt:290](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L290)
+[LiquidDataAndInspector.kt:309](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L309)
 
 ```kotlin
 @Immutable
@@ -62,8 +62,8 @@ data class LiquidTableColumn<T>(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>weight</code> | <code>Float</code> | <code>1f</code> | Relative share of available column width.
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | Positions the popup relative to the anchor.
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | Extracts the value used to sort rows.
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必填 | Renders the column value for each row.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>weight</code> | <code>Float</code> | <code>1f</code> | 列宽分配权重
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | 相对锚点的对齐方式
+<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | 提取用于排序的值
+<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必填 | 渲染每行的单元格

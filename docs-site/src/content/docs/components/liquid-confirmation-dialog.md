@@ -24,7 +24,7 @@ title: LiquidConfirmationDialog
 
 <p>Bottom action sheet aligned with SwiftUI `.confirmationDialog` on iOS 26/27. Separates destructive &amp; standard actions from the detached Cancel capsule below.</p>
 
-[LiquidOverlays.kt:526](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L526)
+[LiquidOverlays.kt:519](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L519)
 
 ```kotlin
 @Composable
@@ -47,17 +47,17 @@ Parameter | Type | Default | Description
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
 <code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | Required | Actions available to the user.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
 <code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | Text of the cancel action.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidAlertAction
 
 <p>Action descriptor for [LiquidAlert] and [LiquidConfirmationDialog], aligned with SwiftUI `Button(role:)`.</p>
 
-[LiquidOverlays.kt:251](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L251)
+[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
 
 ```kotlin
 @Immutable
@@ -80,7 +80,7 @@ Parameter | Type | Default | Description
 
 <p>Presents a [LiquidConfirmationDialog] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system. Returns the clicked action index (or `null` if cancelled/dismissed).</p>
 
-[LiquidOverlays.kt:803](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L803)
+[LiquidOverlays.kt:796](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L796)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidConfirmationDialog(
@@ -101,5 +101,5 @@ Parameter | Type | Default | Description
 <code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
 <code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | Text of the cancel action.
 <code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.

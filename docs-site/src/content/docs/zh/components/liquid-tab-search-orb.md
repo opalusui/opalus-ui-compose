@@ -16,9 +16,9 @@ title: 标签搜索球 (LiquidTabSearchOrb)
 
 ### LiquidTabSearchOrb
 
-<p>Detached circular iOS 26 search orb aligned with SwiftUI `Tab(role: .search)`. Continuously morphs between a circular glass orb and an expanded [Capsule] search bar with a two-way Liquid Metaball `Cancel` droplet bud-off and merge-back.</p>
+<p>标签搜索球组件 API：说明组件配置与交互行为。</p>
 
-[LiquidTabBarExtensions.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L141)
+[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
 
 ```kotlin
 @Composable
@@ -39,14 +39,14 @@ fun LiquidTabSearchOrb(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | Receives the requested open or closed state.
-<code>query</code> | <code>String</code> | 必填 | Current search text.
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | Receives edited search text.
+<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 展开状态变化
+<code>query</code> | <code>String</code> | 必填 | 当前搜索词
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 搜索词变化
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 输入为空时显示的提示
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 高度
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 展开后的宽度
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 取消按钮文字
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。

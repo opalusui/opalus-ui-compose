@@ -16,7 +16,7 @@ title: 進捗ビュー (LiquidProgressView)
 
 ### LiquidProgressView
 
-<p>SwiftUI-aligned `ProgressView` supporting both Linear and Circular styles, determinate (`progress != null`) and indeterminate (`progress == null`) states, full RGB `tint`, and an optional floating Liquid Glass platter (`inGlassPlatter`).</p>
+<p>進捗ビュー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidProgressView.kt:74](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidProgressView.kt#L74)
 
@@ -43,18 +43,18 @@ fun LiquidProgressView(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>progress</code> | <code>Float?</code> | <code>null</code> | Fraction of the task completed.
+<code>progress</code> | <code>Float?</code> | <code>null</code> | 完了した割合
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>style</code> | <code>LiquidProgressStyle</code> | <code>LiquidProgressStyle.Linear</code> | 表示スタイルを選びます。
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>colors</code> | <code>LiquidProgressColors</code> | <code>LiquidProgressDefaults.colors( tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | Sets the palette for the different visual states.
-<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | Sets the track height.
-<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | Sets the circular size.
-<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | Sets the stroke width.
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code> | Wraps the control in a glass container.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>colors</code> | <code>LiquidProgressColors</code> | <code>LiquidProgressDefaults.colors( tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | 状態別の配色
+<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | トラック 高さ
+<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | リング サイズ
+<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | 線 幅
+<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code> | ガラス容器で囲むか
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
+<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 現在値のラベル
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidProgressStyle
@@ -67,7 +67,7 @@ enum class LiquidProgressStyle
 
 ### LiquidProgressStyle.Linear
 
-<p>Horizontal capsule progress bar matching SwiftUI `.progressViewStyle(.linear)`.</p>
+<p>進捗ビュー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidProgressView.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidProgressView.kt#L48)
 
@@ -77,7 +77,7 @@ Linear,
 
 ### LiquidProgressStyle.Circular
 
-<p>Circular ring indicator matching SwiftUI `.progressViewStyle(.circular)`.</p>
+<p>進捗ビュー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidProgressView.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidProgressView.kt#L51)
 
@@ -99,8 +99,8 @@ data class LiquidProgressColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>indicatorColor</code> | <code>Color</code> | 必須 | Sets the indicator color.
-<code>trackColor</code> | <code>Color</code> | 必須 | Sets the track color.
+<code>indicatorColor</code> | <code>Color</code> | 必須 | インジケータ 色
+<code>trackColor</code> | <code>Color</code> | 必須 | トラック 色
 
 ### LiquidProgressDefaults
 
@@ -125,6 +125,6 @@ object LiquidProgressDefaults
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Accent color applied to the control.
-<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | Sets the track color.
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | ダークテーマの使用
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | アクセント色
+<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | トラック 色

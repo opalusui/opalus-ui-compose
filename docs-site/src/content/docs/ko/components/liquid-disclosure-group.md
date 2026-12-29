@@ -16,9 +16,9 @@ title: 접기 그룹 (LiquidDisclosureGroup)
 
 ### LiquidDisclosureGroup
 
-<p>Expandable Liquid Glass accordion container aligned with SwiftUI `DisclosureGroup` on iOS 26/27. Rotates its disclosure chevron smoothly and reveals nested content inside the same glass surface.</p>
+<p>접기 그룹 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidContainers.kt:258](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L258)
+[LiquidContainers.kt:260](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L260)
 
 ```kotlin
 @Composable
@@ -37,12 +37,12 @@ fun LiquidDisclosureGroup(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>expanded</code> | <code>Boolean</code> | 필수 | Controls whether the content is open.
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Receives the requested open or closed state.
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>expanded</code> | <code>Boolean</code> | 필수 | 펼침 여부
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | 펼침 상태 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
 <code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠

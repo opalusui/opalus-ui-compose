@@ -16,9 +16,9 @@ title: 徽章 (LiquidBadge)
 
 ### LiquidBadge
 
-<p>Compact SwiftUI `.badge(...)` capsule pill or dot indicator with automatic contrast text for any arbitrary RGB `tint`.</p>
+<p>徽章组件 API：说明组件配置与交互行为。</p>
 
-[LiquidBadge.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L48)
+[LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
 ```kotlin
 @Composable
@@ -33,8 +33,8 @@ fun LiquidBadge(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
-<code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
+<code>count</code> | <code>Int?</code> | <code>null</code> | 徽章显示的数量
+<code>text</code> | <code>String?</code> | <code>null</code> | 显示的文字
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.
+<code>maxCount</code> | <code>Int</code> | <code>99</code> | 徽章显示数字的上限
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | 组件强调色

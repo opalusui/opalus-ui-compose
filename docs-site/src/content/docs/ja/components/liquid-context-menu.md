@@ -18,9 +18,9 @@ title: コンテキストメニュー (LiquidContextMenu)
 
 ### LiquidContextMenu
 
-<p>iOS 26/27 Liquid Glass context menu aligned with SwiftUI `.contextMenu(menuItems:)`. Triggers on **long-press** (touch/mobile) or **secondary-click / right-click** (desktop), softly lifting the target [content] and presenting a floating Liquid Glass action menu.</p>
+<p>コンテキストメニュー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPopover.kt:643](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L643)
+[LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
 
 ```kotlin
 @Composable
@@ -38,20 +38,20 @@ fun LiquidContextMenu(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必須 | Actions available to the user.
+<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必須 | 利用可能な操作
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>header</code> | <code>String?</code> | <code>null</code> | ヘッダーの内容
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | メニュー 幅
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 基準点からのポップアップのずれ
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidContextMenuAction
 
-<p>Action descriptor for [LiquidContextMenu], aligned with SwiftUI `.contextMenu { ... }`.</p>
+<p>コンテキストメニュー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPopover.kt:629](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L629)
+[LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
 
 ```kotlin
 @Immutable
@@ -68,10 +68,10 @@ data class LiquidContextMenuAction(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作の役割
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文字の前のアイコン
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文字の後のアイコン
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック

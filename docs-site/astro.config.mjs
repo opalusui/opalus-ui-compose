@@ -19,7 +19,7 @@ export default defineConfig({
     customCss: ['./src/styles/custom.css'],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/opalusui/opalus-ui-compose' }],
     sidebar: [
-      { label: 'Getting started', translations: { zh: '开始使用', ja: 'はじめに', ko: '시작하기' }, items: ['index', 'architecture', 'build'] },
+      { label: 'Getting started', translations: { 'zh-CN': '开始使用', ja: 'はじめに', ko: '시작하기' }, items: ['index', 'architecture', 'build'] },
       ...sidebar,
       { label: 'API', autogenerate: { directory: 'api' }, collapsed: true },
     ],

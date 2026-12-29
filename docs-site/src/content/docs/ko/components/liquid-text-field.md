@@ -16,7 +16,7 @@ title: 텍스트 필드 (LiquidTextField)
 
 ### LiquidTextField
 
-[LiquidTextField.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L120)
+[LiquidTextField.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L121)
 
 ```kotlin
 @Composable
@@ -47,33 +47,33 @@ fun LiquidTextField(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>value</code> | <code>String</code> | 필수 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 필수 | 현재 표시 값
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 변경된 값을 받습니다
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>""</code> | 입력값이 없을 때 표시할 힌트
 <code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>errorText</code> | <code>String?</code> | <code>null</code> | 입력 오류 메시지
 <code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 표시 스타일을 선택합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
-<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | Restricts input to one line.
-<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | Maximum number of visible lines.
-<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | Offers a shortcut to erase the input.
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
-<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | Formats displayed text without altering the stored value.
-<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | Configures the keyboard and its action key.
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | Sets the min height.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 편집 없이 읽기만 허용
+<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 한 줄 입력만 허용
+<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | 최대 표시 줄 수
+<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | 지우기 버튼 표시 여부
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 텍스트 앞 아이콘
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 텍스트 뒤 아이콘
+<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | 원래 값은 유지하고 표시만 변환
+<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | 키보드 종류 및 동작 키 설정
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 검색 제출
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
+<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 최소 높이
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidTextFieldStyle
 
-<p>Shape &amp; surface style aligned with SwiftUI `TextFieldStyle`.</p>
+<p>텍스트 필드 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTextField.kt:64](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L64)
+[LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
 
 ```kotlin
 enum class LiquidTextFieldStyle
@@ -81,9 +81,9 @@ enum class LiquidTextFieldStyle
 
 ### LiquidTextFieldStyle.Capsule
 
-<p>Pill-shaped Liquid Glass input capsule (default iOS 26 floating style).</p>
+<p>텍스트 필드 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTextField.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L69)
+[LiquidTextField.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L70)
 
 ```kotlin
 Capsule,
@@ -91,9 +91,9 @@ Capsule,
 
 ### LiquidTextFieldStyle.RoundedBorder
 
-<p>Rounded-rectangle Liquid Glass input matching `.roundedBorder` / multi-line fields.</p>
+<p>텍스트 필드 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTextField.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L72)
+[LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
 
 ```kotlin
 RoundedBorder,
@@ -101,9 +101,9 @@ RoundedBorder,
 
 ### LiquidTextFieldStyle.Clear
 
-<p>High-transparency Clear glass field over vivid media.</p>
+<p>텍스트 필드 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTextField.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L75)
+[LiquidTextField.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L76)
 
 ```kotlin
 Clear,
@@ -111,9 +111,9 @@ Clear,
 
 ### LiquidTextFieldStyle.Solid
 
-<p>100% opaque native iOS solid form field (`Color(.secondarySystemGroupedBackground)`).</p>
+<p>텍스트 필드 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTextField.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L78)
+[LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
 
 ```kotlin
 Solid

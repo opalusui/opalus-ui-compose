@@ -22,9 +22,9 @@ title: ピッカー (LiquidPicker)
 
 ### LiquidPicker
 
-<p>iOS 26/27 Liquid Glass picker aligned with SwiftUI `Picker` + `.pickerStyle(.menu / .wheel / .segmented)`.</p>
+<p>ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPicker.kt:74](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L74)
+[LiquidPicker.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L75)
 
 ```kotlin
 @Composable
@@ -46,24 +46,24 @@ fun <T> LiquidPicker(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 必須 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | Receives the newly chosen index.
-<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | Converts each entry to a display label.
+<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
+<code>selectedIndex</code> | <code>Int</code> | 必須 | 選択中の項目のインデックス
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | 選択位置の変更
+<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | 項目を表示ラベルに変換
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>style</code> | <code>LiquidPickerStyle</code> | <code>LiquidPickerStyle.Menu</code> | 表示スタイルを選びます。
 <code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code> | Number of rows visible in the wheel.
-<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code> | Sets the wheel item height.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code> | ホイールの表示行数
+<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code> | ホイール 項目 高さ
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidPickerStyle
 
-<p>Visual presentation style for [LiquidPicker], aligned with SwiftUI `PickerStyle`.</p>
+<p>ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPicker.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L60)
+[LiquidPicker.kt:61](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L61)
 
 ```kotlin
 enum class LiquidPickerStyle
@@ -71,9 +71,9 @@ enum class LiquidPickerStyle
 
 ### LiquidPickerStyle.Menu
 
-<p>Compact glass pill or form row that opens a Liquid Glass dropdown menu with checkmarks.</p>
+<p>ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPicker.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L65)
+[LiquidPicker.kt:66](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L66)
 
 ```kotlin
 Menu,
@@ -81,9 +81,9 @@ Menu,
 
 ### LiquidPickerStyle.Wheel
 
-<p>Classic iOS cylindrical 3D wheel picker with a central Liquid Glass selection lens.</p>
+<p>ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPicker.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L68)
+[LiquidPicker.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L69)
 
 ```kotlin
 Wheel,
@@ -91,9 +91,9 @@ Wheel,
 
 ### LiquidPickerStyle.Segmented
 
-<p>Horizontal segmented pill bar powered directly by [LiquidSegmentedControl].</p>
+<p>ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPicker.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L71)
+[LiquidPicker.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L72)
 
 ```kotlin
 Segmented
@@ -101,7 +101,7 @@ Segmented
 
 ### LiquidSegmentedControl
 
-<p>iOS 26/27 Liquid Glass segmented control built directly on top of [LiquidTabBar], sharing identical droplet physics, optical lens refraction, shadow handling, metaball integration, and smooth 1.0x raster text scaling.</p>
+<p>ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidSegmentedControl.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L132)
 
@@ -127,26 +127,26 @@ fun <T> LiquidSegmentedControl(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 必須 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
+<code>selectedIndex</code> | <code>Int</code> | 必須 | 選択中の項目のインデックス
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | 選択位置の変更
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 単色背景を使うか
+<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 区切りの通過
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
-<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 必須 | Renders an individual item.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 状態別の配色
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | サイズと間隔の設定
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 動きとばねの設定
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | コンテナとインジケータの形状
+<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 必須 | 各項目の表示内容
 
-### LiquidSegmentedControl overload
+### LiquidSegmentedControl オーバーロード
 
-<p>Convenience string-label overload for [LiquidSegmentedControl].</p>
+<p>ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidSegmentedControl.kt:272](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L272)
+[LiquidSegmentedControl.kt:276](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L276)
 
 ```kotlin
 @Composable
@@ -169,19 +169,19 @@ fun LiquidSegmentedControl(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;String&gt;</code> | 必須 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 必須 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 必須 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;String&gt;</code> | 必須 | 表示順の項目一覧
+<code>selectedIndex</code> | <code>Int</code> | 必須 | 選択中の項目のインデックス
+<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 必須 | 選択位置の変更
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 単色背景を使うか
+<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 区切りの通過
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 状態別の配色
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | サイズと間隔の設定
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 動きとばねの設定
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | コンテナとインジケータの形状
 
 ### LiquidSegmentedControlColors
 
@@ -202,13 +202,13 @@ data class LiquidSegmentedControlColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>containerColor</code> | <code>Color</code> | 必須 | Sets the container color.
-<code>containerBorderColor</code> | <code>Color</code> | 必須 | Sets the container border color.
-<code>selectedPillColor</code> | <code>Color</code> | 必須 | Sets the selected pill color.
-<code>selectedActiveTint</code> | <code>Color</code> | 必須 | Sets the selected active tint.
-<code>selectedBorderColor</code> | <code>Color</code> | 必須 | Sets the selected border color.
-<code>selectedContentColor</code> | <code>Color</code> | 必須 | Sets the selected content color.
-<code>unselectedContentColor</code> | <code>Color</code> | 必須 | Sets the unselected content color.
+<code>containerColor</code> | <code>Color</code> | 必須 | コンテナ 色
+<code>containerBorderColor</code> | <code>Color</code> | 必須 | コンテナ 枠線 色
+<code>selectedPillColor</code> | <code>Color</code> | 必須 | 選択項目 カプセル 色
+<code>selectedActiveTint</code> | <code>Color</code> | 必須 | 選択項目 操作中の 色合い
+<code>selectedBorderColor</code> | <code>Color</code> | 必須 | 選択項目 枠線 色
+<code>selectedContentColor</code> | <code>Color</code> | 必須 | 選択項目 コンテンツ 色
+<code>unselectedContentColor</code> | <code>Color</code> | 必須 | 非選択項目 コンテンツ 色
 
 ### LiquidSegmentedControlDimensions
 
@@ -230,14 +230,14 @@ data class LiquidSegmentedControlDimensions(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>46.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>36.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>30.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>3.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>46.dp</code> | コンテナ 高さ
+<code>platterHeight</code> | <code>Dp</code> | <code>36.dp</code> | ガラスプレート 高さ
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>30.dp</code> | インジケータ 静止時の 高さ
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | インジケータ 操作中の 高さ 拡大率
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | インジケータ 操作中の 幅 拡大率
+<code>horizontalPadding</code> | <code>Dp</code> | <code>3.dp</code> | 水平 内側の余白
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 枠線 幅
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | インジケータ 枠線 幅
 
 ### LiquidSegmentedControlOptics
 
@@ -266,21 +266,21 @@ data class LiquidSegmentedControlOptics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>platterBlur</code> | <code>Dp</code> | <code>4.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>6.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.42f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>14.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>12.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.56f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.16f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the indicator inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>platterBlur</code> | <code>Dp</code> | <code>4.dp</code> | ガラス容器の背景ぼかし
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>10.dp</code> | ガラスプレート 屈折 高さ
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>6.dp</code> | ガラスプレート 屈折 強度
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.42f</code> | ガラスプレート ハイライト 不透明度
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | インジケータ 屈折 高さ 最小
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>14.dp</code> | インジケータ 屈折 高さ 最大
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>12.dp</code> | インジケータ 屈折 強度
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.56f</code> | インジケータ ハイライト 不透明度
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | インジケータ 影 半径
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.dp</code> | インジケータ 影 縦方向
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.16f</code> | インジケータ 影 不透明度
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | インジケータ 内側の 影 半径
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | インジケータ 内側の 影 不透明度
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 輪郭の色収差
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 背景に合わせて明るさを調整
 
 ### LiquidSegmentedControlShapes
 
@@ -296,8 +296,8 @@ data class LiquidSegmentedControlShapes(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the outer container.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | コンテナの輪郭
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | インジケータの形状
 
 ### LiquidSegmentedControlDefaults
 
@@ -327,14 +327,14 @@ object LiquidSegmentedControlDefaults
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>containerColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f)</code> | Sets the container color.
-<code>containerBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent</code> | Sets the container border color.
-<code>selectedPillColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f)</code> | Sets the selected pill color.
-<code>selectedActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.06f)</code> | Sets the selected active tint.
-<code>selectedBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f)</code> | Sets the selected border color.
-<code>selectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black else Color.White</code> | Sets the selected content color.
-<code>unselectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)</code> | Sets the unselected content color.
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | ダークテーマの使用
+<code>containerColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f)</code> | コンテナ 色
+<code>containerBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent</code> | コンテナ 枠線 色
+<code>selectedPillColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f)</code> | 選択項目 カプセル 色
+<code>selectedActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.06f)</code> | 選択項目 操作中の 色合い
+<code>selectedBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f)</code> | 選択項目 枠線 色
+<code>selectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black else Color.White</code> | 選択項目 コンテンツ 色
+<code>unselectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)</code> | 非選択項目 コンテンツ 色
 
 ### LiquidSegmentedControlDefaults.dimensions
 
@@ -354,7 +354,7 @@ fun optics(isDark: Boolean = false): LiquidSegmentedControlOptics
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
 
 ### LiquidSegmentedControlDefaults.physics
 
@@ -377,5 +377,5 @@ fun shapes(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the outer container.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | コンテナの輪郭
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | インジケータの形状

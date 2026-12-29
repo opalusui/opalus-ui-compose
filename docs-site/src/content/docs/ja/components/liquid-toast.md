@@ -16,9 +16,9 @@ title: トースト通知 (LiquidToast)
 
 ### LiquidToast
 
-<p>Dynamic-Island-inspired floating glass capsule notification. Reuses [LiquidGlassSurface] and [liquidSmoothScale].</p>
+<p>トースト通知 コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidFeedbackExtras.kt:179](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L179)
+[LiquidFeedbackExtras.kt:185](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L185)
 
 ```kotlin
 @Composable
@@ -38,13 +38,13 @@ fun LiquidToast(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必須 | Controls whether the view is shown.
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>visible</code> | <code>Boolean</code> | 必須 | 表示の有無
+<code>title</code> | <code>String</code> | 必須 | タイトル
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | Selects the visual emphasis of the notification.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
-<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | Delay in milliseconds before automatic dismissal.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
+<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | 通知の表示スタイル
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 終了
+<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | 自動で閉じるまでの時間（ミリ秒）
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

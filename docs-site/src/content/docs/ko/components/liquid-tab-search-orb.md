@@ -16,9 +16,9 @@ title: 탭 검색 오브 (LiquidTabSearchOrb)
 
 ### LiquidTabSearchOrb
 
-<p>Detached circular iOS 26 search orb aligned with SwiftUI `Tab(role: .search)`. Continuously morphs between a circular glass orb and an expanded [Capsule] search bar with a two-way Liquid Metaball `Cancel` droplet bud-off and merge-back.</p>
+<p>탭 검색 오브 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTabBarExtensions.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L141)
+[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
 
 ```kotlin
 @Composable
@@ -39,14 +39,14 @@ fun LiquidTabSearchOrb(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수 | Controls whether the content is open.
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Receives the requested open or closed state.
-<code>query</code> | <code>String</code> | 필수 | Current search text.
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives edited search text.
+<code>expanded</code> | <code>Boolean</code> | 필수 | 펼침 여부
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | 펼침 상태 변경
+<code>query</code> | <code>String</code> | 필수 | 현재 검색어
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 검색어 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 입력값이 없을 때 표시할 힌트
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 높이
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 확장시 너비
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 취소 버튼 문구
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.

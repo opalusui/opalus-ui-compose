@@ -34,10 +34,10 @@ fun LiquidFloatingToolbar(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | Required | Entries displayed in order.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidNavigationBar
 
@@ -62,13 +62,13 @@ fun LiquidNavigationBar(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
 <code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
 <code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidNavigationTitleMode
 
@@ -122,7 +122,7 @@ data class LiquidToolbarItem(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>id</code> | <code>String</code> | Required | Identifies the item across updates.
-<code>label</code> | <code>String</code> | Required | Label displayed alongside the control.
+<code>label</code> | <code>String</code> | Required | Labeldisplayedalongsidethecontrol.
 <code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
 <code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.

@@ -18,7 +18,7 @@ title: 标签栏 (LiquidTabBar)
 
 <p>iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)</p>
 
-[LiquidTabBar.kt:54](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L54)
+[LiquidTabBar.kt:57](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L57)
 
 ```kotlin
 @Composable
@@ -50,32 +50,32 @@ fun <T> LiquidTabBar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必填 | Entries displayed in order.
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | Index of the active tab.
-<code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必填 | Receives the chosen tab index.
+<code>items</code> | <code>List&lt;T&gt;</code> | 必填 | 按顺序显示的条目
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | 当前标签页索引
+<code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必填 | 选择标签页
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
-<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | Defines the outlines of the container and indicator.
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
-<code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 必填 | Renders a tab in its resting state.
-<code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | Renders an active tab.
-<code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape</code> | Indicator outline during interaction.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 是否使用纯色背景
+<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 各状态的配色
+<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 尺寸和间距配置
+<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 动画和弹簧参数
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 事件处理函数集合
+<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | 容器和指示器的形状
+<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 重组时保留的状态
+<code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 必填 | 静止时显示的内容
+<code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | 激活时显示的内容
+<code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | 标签栏轮廓
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 指示器形状
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape</code> | 静止时的指示器形状
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape</code> | 激活时的指示器形状
 
-### LiquidTabBar overload
+### LiquidTabBar 重载
 
 <p>针对预定义数据模型 `LiquidTabBarItem` 的便捷重载</p>
 
-[LiquidTabBar.kt:323](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L323)
+[LiquidTabBar.kt:337](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L337)
 
 ```kotlin
 @Composable
@@ -102,21 +102,21 @@ fun LiquidTabBar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 必填 | Entries displayed in order.
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | Index of the active tab.
-<code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 必填 | Receives the chosen tab index.
+<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 必填 | 按顺序显示的条目
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | 当前标签页索引
+<code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 必填 | 选择标签页
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
+<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 各状态的配色
+<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 尺寸和间距配置
+<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 动画和弹簧参数
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 事件处理函数集合
+<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 重组时保留的状态
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 标签栏轮廓
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 指示器形状
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 静止时的指示器形状
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 激活时的指示器形状
 
 ### LiquidTabItem
 
@@ -136,10 +136,10 @@ fun LiquidTabItem(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Icon displayed with the content.
+<code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | 显示的图标
 <code>label</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | 控件旁显示的标签。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>spacing</code> | <code>Dp</code> | <code>2.dp</code> | Gap between adjacent elements.
+<code>spacing</code> | <code>Dp</code> | <code>2.dp</code> | 间距
 
 ### LiquidTabBarItem
 
@@ -157,14 +157,14 @@ data class LiquidTabBarItem(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>inactive</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Content or appearance at rest.
-<code>active</code> | <code>@Composable () -&gt; Unit</code> | <code>inactive</code> | Content or appearance during interaction.
+<code>inactive</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 静止时显示的内容
+<code>active</code> | <code>@Composable () -&gt; Unit</code> | <code>inactive</code> | 激活时显示的内容
 
 ### LiquidTabBarBottomAccessory
 
-<p>Floating capsule accessory bar aligned with SwiftUI iOS 26 `.tabViewBottomAccessory` (e.g. Apple Music mini-player floating directly above [io.github.opalusui.opalus.ui.liquid.LiquidTabBar]). Reuses [LiquidGlassSurface].</p>
+<p>标签栏组件 API：说明组件配置与交互行为。</p>
 
-[LiquidTabBarExtensions.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L70)
+[LiquidTabBarExtensions.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L71)
 
 ```kotlin
 @Composable
@@ -182,20 +182,20 @@ fun LiquidTabBarBottomAccessory(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 必填 | 主标题
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
-<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 起始侧内容
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 末尾内容
+<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 点击
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidTabSearchOrb
 
-<p>Detached circular iOS 26 search orb aligned with SwiftUI `Tab(role: .search)`. Continuously morphs between a circular glass orb and an expanded [Capsule] search bar with a two-way Liquid Metaball `Cancel` droplet bud-off and merge-back.</p>
+<p>标签栏组件 API：说明组件配置与交互行为。</p>
 
-[LiquidTabBarExtensions.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L141)
+[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
 
 ```kotlin
 @Composable
@@ -216,23 +216,23 @@ fun LiquidTabSearchOrb(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | Receives the requested open or closed state.
-<code>query</code> | <code>String</code> | 必填 | Current search text.
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | Receives edited search text.
+<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 展开状态变化
+<code>query</code> | <code>String</code> | 必填 | 当前搜索词
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 搜索词变化
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 输入为空时显示的提示
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 高度
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 展开后的宽度
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 取消按钮文字
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidPageControl
 
-<p>Floating capsule page indicator aligned with SwiftUI `.tabViewStyle(.page)` / `UIPageControl`. Reuses [LiquidGlassSurface].</p>
+<p>标签栏组件 API：说明组件配置与交互行为。</p>
 
-[LiquidStructureContainers.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L216)
+[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
 
 ```kotlin
 @Composable
@@ -248,9 +248,9 @@ fun LiquidPageControl(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>pageCount</code> | <code>Int</code> | 必填 | Total number of pages represented.
-<code>currentPage</code> | <code>Int</code> | 必填 | Index of the currently visible page.
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必填 | Receives the requested page index.
+<code>pageCount</code> | <code>Int</code> | 必填 | 总页数
+<code>currentPage</code> | <code>Int</code> | 必填 | 当前页索引
+<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必填 | 选择页面
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
@@ -274,11 +274,11 @@ class LiquidTabBarState(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 必填 | Coroutine scope for running animations.
-<code>initialIndex</code> | <code>Int</code> | 必填 | Tab selected on initialization.
-<code>tabsCount</code> | <code>Int</code> | 必填 | Number of tabs available.
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Starting physics before updates.
-<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Event handlers registered when state is created.
+<code>animationScope</code> | <code>CoroutineScope</code> | 必填 | 运行动画的协程作用域
+<code>initialIndex</code> | <code>Int</code> | 必填 | 初始选中索引
+<code>tabsCount</code> | <code>Int</code> | 必填 | 标签页数量
+<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 初始动画参数
+<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 初始事件处理函数
 
 ### LiquidTabBarState.currentIndex
 
@@ -340,7 +340,7 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 必填 | Replaces the motion settings.
+<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 必填 | 替换原有动画参数
 
 ### LiquidTabBarState.updateEvents
 
@@ -352,7 +352,7 @@ fun updateEvents(newEvents: LiquidTabBarEvents)
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 必填 | Replaces the event handlers.
+<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 必填 | 替换原有事件处理函数
 
 ### LiquidTabBarState.prewarm
 
@@ -374,9 +374,9 @@ fun updateOverhangBounds(tabWidth: Float, maxOverhangPx: Float, overhangCushionP
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>tabWidth</code> | <code>Float</code> | 必填 | Sets the tab width.
-<code>maxOverhangPx</code> | <code>Float</code> | 必填 | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code>tabWidth</code> | <code>Float</code> | 必填 | 标签页宽度
+<code>maxOverhangPx</code> | <code>Float</code> | 必填 | 最大越界距离（像素）
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | 边界缓冲距离（像素）
 
 ### LiquidTabBarState.animatedValue
 
@@ -460,11 +460,11 @@ fun computeRawTarget(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 必填 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 必填 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 必填 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 必填 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 必填 | Uses left-to-right tab order.
+<code>x</code> | <code>Float</code> | 必填 | 指针横坐标
+<code>totalWidth</code> | <code>Float</code> | 必填 | 总宽度
+<code>tabWidth</code> | <code>Float</code> | 必填 | 标签页宽度
+<code>padHorizontalPx</code> | <code>Float</code> | 必填 | 水平内边距（像素）
+<code>isLtr</code> | <code>Boolean</code> | 必填 | 标签是否从左到右排列
 
 ### LiquidTabBarState.computeTargetFromPointer
 
@@ -485,12 +485,12 @@ fun computeTargetFromPointer(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 必填 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 必填 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 必填 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 必填 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 必填 | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
+<code>x</code> | <code>Float</code> | 必填 | 指针横坐标
+<code>totalWidth</code> | <code>Float</code> | 必填 | 总宽度
+<code>tabWidth</code> | <code>Float</code> | 必填 | 标签页宽度
+<code>padHorizontalPx</code> | <code>Float</code> | 必填 | 水平内边距（像素）
+<code>isLtr</code> | <code>Boolean</code> | 必填 | 标签是否从左到右排列
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | 最大越界距离（像素）
 
 ### LiquidTabBarState.computeSlotFromPointer
 
@@ -510,11 +510,11 @@ fun computeSlotFromPointer(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 必填 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 必填 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 必填 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 必填 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 必填 | Uses left-to-right tab order.
+<code>x</code> | <code>Float</code> | 必填 | 指针横坐标
+<code>totalWidth</code> | <code>Float</code> | 必填 | 总宽度
+<code>tabWidth</code> | <code>Float</code> | 必填 | 标签页宽度
+<code>padHorizontalPx</code> | <code>Float</code> | 必填 | 水平内边距（像素）
+<code>isLtr</code> | <code>Boolean</code> | 必填 | 标签是否从左到右排列
 
 ### LiquidTabBarState.onPointerDown
 
@@ -536,13 +536,13 @@ fun onPointerDown(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 必填 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 必填 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 必填 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 必填 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 必填 | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code>x</code> | <code>Float</code> | 必填 | 指针横坐标
+<code>totalWidth</code> | <code>Float</code> | 必填 | 总宽度
+<code>tabWidth</code> | <code>Float</code> | 必填 | 标签页宽度
+<code>padHorizontalPx</code> | <code>Float</code> | 必填 | 水平内边距（像素）
+<code>isLtr</code> | <code>Boolean</code> | 必填 | 标签是否从左到右排列
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | 最大越界距离（像素）
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | 边界缓冲距离（像素）
 
 ### LiquidTabBarState.onPointerMove
 
@@ -564,13 +564,13 @@ fun onPointerMove(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 必填 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 必填 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 必填 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 必填 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 必填 | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code>x</code> | <code>Float</code> | 必填 | 指针横坐标
+<code>totalWidth</code> | <code>Float</code> | 必填 | 总宽度
+<code>tabWidth</code> | <code>Float</code> | 必填 | 标签页宽度
+<code>padHorizontalPx</code> | <code>Float</code> | 必填 | 水平内边距（像素）
+<code>isLtr</code> | <code>Boolean</code> | 必填 | 标签是否从左到右排列
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | 最大越界距离（像素）
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | 边界缓冲距离（像素）
 
 ### LiquidTabBarState.onPointerUp
 
@@ -591,12 +591,12 @@ fun onPointerUp(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>lastX</code> | <code>Float</code> | 必填 | Previous horizontal pointer position.
-<code>totalWidth</code> | <code>Float</code> | 必填 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 必填 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 必填 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 必填 | Uses left-to-right tab order.
-<code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | 必填 | Receives the chosen tab index.
+<code>lastX</code> | <code>Float</code> | 必填 | 上一次指针横坐标
+<code>totalWidth</code> | <code>Float</code> | 必填 | 总宽度
+<code>tabWidth</code> | <code>Float</code> | 必填 | 标签页宽度
+<code>padHorizontalPx</code> | <code>Float</code> | 必填 | 水平内边距（像素）
+<code>isLtr</code> | <code>Boolean</code> | 必填 | 标签是否从左到右排列
+<code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | 必填 | 选择标签页
 
 ### LiquidTabBarState.animateToTab
 
@@ -610,7 +610,7 @@ fun animateToTab(index: Int)
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>index</code> | <code>Int</code> | 必填 | Position of the target tab.
+<code>index</code> | <code>Int</code> | 必填 | 目标条目索引
 
 ### rememberLiquidTabBarState
 
@@ -630,10 +630,10 @@ fun rememberLiquidTabBarState(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | Index of the active tab.
-<code>tabsCount</code> | <code>Int</code> | 必填 | Number of tabs available.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | 当前标签页索引
+<code>tabsCount</code> | <code>Int</code> | 必填 | 标签页数量
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 动画和弹簧参数
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 事件处理函数集合
 
 ### LiquidTabBarEvents
 
@@ -708,15 +708,15 @@ data class LiquidTabBarEvents(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>onDropletActivated</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标按下瞬间，水滴从静态膨胀并进入激活态时触发 @param index 按下时所在的初始 Tab 槽位索引
-<code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标抬起松开时触发，水滴退出拖拽状态并开始收拢 @param finalIndex 最终决策选中的目标 Tab 槽位索引
-<code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴几何中心在拖拽穿行过程中，跨过相邻两个槽位的中线分界时触发 适合在此处触发系统的轻微触感振动 (Tick / Haptic) 或音效 @param fromIndex 离开的槽位索引 @param toIndex 进入的槽位索引
-<code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 拖拽中途水滴当前悬停对齐的潜在落点槽位发生改变时触发 @param slotIndex 当前光标若松开将会落入的槽位索引
-<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End)
-<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘
-<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f)
-<code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 松手后水滴确定目标并启动平滑飞行吸附弹簧动画时触发 @param targetIndex 目标槽位索引
-<code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴完成定值冲量偏转、欠阻尼果冻回弹并完全恢复静止（物理速度衰减归零）时触发 标志着一次完整交互生命周期的结束 @param settledIndex 最终归正停靠的槽位索引
+<code>onDropletActivated</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 液滴激活
+<code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 液滴停用
+<code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 跨过标签页
+<code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 悬停在槽位
+<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 到达边界
+<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 达到越界上限
+<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 拉动边界
+<code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 开始停靠
+<code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 停靠完成
 
 ### LiquidBoundaryEdge
 
@@ -765,9 +765,9 @@ data class LiquidTabBarShapes(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline during interaction.
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 标签栏轮廓
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 静止时的指示器形状
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 激活时的指示器形状
 
 ### LiquidTabBarColors
 
@@ -790,13 +790,13 @@ data class LiquidTabBarColors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>platterColor</code> | <code>Color</code> | 必填 | Sets the glass container color.
-<code>platterBorderColor</code> | <code>Color</code> | 必填 | Sets the glass container border color.
-<code>indicatorIdleColor</code> | <code>Color</code> | 必填 | Sets the indicator idle color.
-<code>indicatorActiveTint</code> | <code>Color</code> | 必填 | Sets the indicator active tint.
-<code>indicatorBorderColor</code> | <code>Color</code> | 必填 | Sets the indicator border color.
-<code>activeItemColor</code> | <code>Color</code> | 必填 | Sets the active item color.
-<code>inactiveItemColor</code> | <code>Color</code> | 必填 | Sets the inactive item color.
+<code>platterColor</code> | <code>Color</code> | 必填 | 玻璃底板颜色
+<code>platterBorderColor</code> | <code>Color</code> | 必填 | 玻璃底板边框颜色
+<code>indicatorIdleColor</code> | <code>Color</code> | 必填 | 指示器静止时的颜色
+<code>indicatorActiveTint</code> | <code>Color</code> | 必填 | 指示器激活时的着色
+<code>indicatorBorderColor</code> | <code>Color</code> | 必填 | 指示器边框颜色
+<code>activeItemColor</code> | <code>Color</code> | 必填 | 激活时的条目颜色
+<code>inactiveItemColor</code> | <code>Color</code> | 必填 | 未激活时的条目颜色
 
 ### LiquidTabBarDimensions
 
@@ -820,14 +820,14 @@ data class LiquidTabBarDimensions(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | 容器高度
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | 玻璃底板高度
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | 指示器静止时的高度
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | 指示器激活时的高度缩放比例
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | 指示器激活时的宽度缩放比例
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | 水平内边距
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | 边框宽度
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | 指示器边框宽度
 
 ### LiquidTabBarDimensions.indicatorActiveHeight
 
@@ -869,21 +869,21 @@ data class LiquidTabBarOptics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | 玻璃容器背景模糊程度
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 玻璃底板折射高度
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 玻璃底板折射强度
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | 玻璃底板高光不透明度
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | 指示器折射高度最小
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | 指示器折射高度最大
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | 指示器折射强度
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | 指示器高光不透明度
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | 指示器阴影半径
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | 指示器阴影纵向
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | 指示器阴影不透明度
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | 指示器内部阴影半径
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 指示器内部阴影不透明度
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 边缘色散效果
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 根据背景调整亮度
 
 ### LiquidTabBarPhysics
 
@@ -940,33 +940,33 @@ data class LiquidTabBarPhysics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | 超出轨道的最大距离
+<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | 越界拖动阻力
+<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | 越界回弹幅度
+<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | 越界缓冲距离
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | 越界复位弹簧刚度
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | 越界复位
+<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | 玻璃底板激活时的缩放比例横向
+<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | 玻璃底板激活时的缩放比例纵向
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 条目激活时的缩放比例
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | 激活时的条目缩放比例
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 指示器激活时的缩放比例
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | 速度对水平形变的影响
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | 速度对垂直形变的影响
+<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | 动画速度上限
+<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | 拖动动画结束阈值
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | 拖动
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | 拖动弹簧刚度
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | 停靠
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | 停靠弹簧刚度
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | 停靠惯性系数
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | 放大
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | 放大弹簧刚度
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | 收缩
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | 收缩弹簧刚度
+<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | 液滴弹性
+<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | 停靠时开始收缩的阈值
+<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | 容器激活动画时长（毫秒）
 
 ### LiquidTabBarPhysics.platterActiveScale
 
@@ -1007,14 +1007,14 @@ fun colors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | Sets the glass container color.
-<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | Sets the glass container border color.
-<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator idle color.
-<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the indicator active tint.
-<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator border color.
-<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | Sets the active item color.
-<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | Sets the inactive item color.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | 玻璃底板颜色
+<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | 玻璃底板边框颜色
+<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | 指示器静止时的颜色
+<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | 指示器激活时的着色
+<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | 指示器边框颜色
+<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | 激活时的条目颜色
+<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | 未激活时的条目颜色
 
 ### LiquidTabBarDefaults.dimensions
 
@@ -1037,14 +1037,14 @@ fun dimensions(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | 容器高度
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | 玻璃底板高度
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | 指示器静止时的高度
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | 指示器激活时的高度缩放比例
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | 指示器激活时的宽度缩放比例
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | 水平内边距
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | 边框宽度
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | 指示器边框宽度
 
 ### LiquidTabBarDefaults.optics
 
@@ -1075,22 +1075,22 @@ fun optics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | 玻璃容器背景模糊程度
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 玻璃底板折射高度
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 玻璃底板折射强度
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | 玻璃底板高光不透明度
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | 指示器折射高度最小
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | 指示器折射高度最大
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | 指示器折射强度
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | 指示器高光不透明度
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | 指示器阴影半径
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | 指示器阴影纵向
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | 指示器阴影不透明度
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | 指示器内部阴影半径
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 指示器内部阴影不透明度
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 边缘色散效果
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 根据背景调整亮度
 
 ### LiquidTabBarDefaults.physics
 
@@ -1132,33 +1132,33 @@ fun physics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | 超出轨道的最大距离
+<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | 越界拖动阻力
+<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | 越界回弹幅度
+<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | 越界缓冲距离
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | 越界复位弹簧刚度
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | 越界复位
+<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | 玻璃底板激活时的缩放比例横向
+<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | 玻璃底板激活时的缩放比例纵向
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 条目激活时的缩放比例
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | 激活时的条目缩放比例
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 指示器激活时的缩放比例
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | 速度对水平形变的影响
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | 速度对垂直形变的影响
+<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | 动画速度上限
+<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | 拖动动画结束阈值
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | 拖动
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | 拖动弹簧刚度
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | 停靠
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | 停靠弹簧刚度
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | 停靠惯性系数
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | 放大
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | 放大弹簧刚度
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | 收缩
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | 收缩弹簧刚度
+<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | 液滴弹性
+<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | 停靠时开始收缩的阈值
+<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | 容器激活动画时长（毫秒）
 
 ### LiquidTabBarDefaults.shapes
 
@@ -1177,10 +1177,10 @@ fun shapes(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 标签栏轮廓
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 指示器形状
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 静止时的指示器形状
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 激活时的指示器形状
 
 ### LiquidTabBarDefaults.events
 

@@ -18,7 +18,7 @@ title: LiquidSearchBar
 
 <p>Floating Liquid Glass search bar aligned with SwiftUI `.searchable` on iOS 26/27. Supports: - Programmatic presentation (`isPresented` / `onPresentedChange`, matching `.searchable(isPresented:)`) - Two-way water-droplet liquid bridge (拉丝) on both **split** and **merge** for the Cancel pill on either [LiquidSearchCancelPosition.End] or [LiquidSearchCancelPosition.Start] - Inline removable [LiquidSearchToken] pills (matching `.searchable(text:tokens:)`) - Integrated scope picker via [LiquidSegmentedControl] (matching `.searchScopes(_:activation:)`) - Floating Liquid Glass suggestion popover (matching `.searchSuggestions` + `.searchCompletion`) - Optional dictation / voice trigger ([onVoiceClick]) that swaps with the clear button when typing</p>
 
-[LiquidSearchBar.kt:145](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L145)
+[LiquidSearchBar.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L146)
 
 ```kotlin
 @Composable
@@ -56,7 +56,7 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>query</code> | <code>String</code> | Required | Current search text.
 <code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives edited search text.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>isPresented</code> | <code>Boolean?</code> | <code>null</code> | Controls whether search is presented.
@@ -76,16 +76,16 @@ Parameter | Type | Default | Description
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
 <code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles cancellation of search.
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets height.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidSearchToken
 
 <p>Mirrors SwiftUI `.searchable(text:tokens:)` discrete removable filter token inside the search bar.</p>
 
-[LiquidSearchBar.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L124)
+[LiquidSearchBar.kt:125](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L125)
 
 ```kotlin
 @Immutable
@@ -99,14 +99,14 @@ data class LiquidSearchToken(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>id</code> | <code>String</code> | Required | Identifies the item across updates.
-<code>label</code> | <code>String</code> | Required | Label displayed alongside the control.
+<code>label</code> | <code>String</code> | Required | Labeldisplayedalongsidethecontrol.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 
 ### LiquidSearchSuggestion
 
 <p>Mirrors SwiftUI `.searchSuggestions` + `.searchCompletion(_:)`.</p>
 
-[LiquidSearchBar.kt:134](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L134)
+[LiquidSearchBar.kt:135](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L135)
 
 ```kotlin
 @Immutable
@@ -129,7 +129,7 @@ Parameter | Type | Default | Description
 
 <p>Mirrors SwiftUI `SearchScopeActivation` controlling when [LiquidSearchBar] reveals scope pills.</p>
 
-[LiquidSearchBar.kt:110](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L110)
+[LiquidSearchBar.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L111)
 
 ```kotlin
 enum class LiquidSearchScopeActivation
@@ -139,7 +139,7 @@ enum class LiquidSearchScopeActivation
 
 <p>Reveal scopes whenever search is presented/focused or has text/tokens.</p>
 
-[LiquidSearchBar.kt:115](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L115)
+[LiquidSearchBar.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L116)
 
 ```kotlin
 OnSearchPresentation,
@@ -149,7 +149,7 @@ OnSearchPresentation,
 
 <p>Reveal scopes only once text or tokens are present.</p>
 
-[LiquidSearchBar.kt:118](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L118)
+[LiquidSearchBar.kt:119](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L119)
 
 ```kotlin
 OnTextEntry,
@@ -159,7 +159,7 @@ OnTextEntry,
 
 <p>Always keep scopes visible beneath the search bar.</p>
 
-[LiquidSearchBar.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L121)
+[LiquidSearchBar.kt:122](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L122)
 
 ```kotlin
 Always
@@ -169,7 +169,7 @@ Always
 
 <p>Placement side for the Cancel pill that buds off [LiquidSearchBar].</p>
 
-[LiquidSearchBar.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L99)
+[LiquidSearchBar.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L100)
 
 ```kotlin
 enum class LiquidSearchCancelPosition
@@ -179,7 +179,7 @@ enum class LiquidSearchCancelPosition
 
 <p>Standard iOS trailing side (right in LTR).</p>
 
-[LiquidSearchBar.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L104)
+[LiquidSearchBar.kt:105](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L105)
 
 ```kotlin
 End,
@@ -189,7 +189,7 @@ End,
 
 <p>Leading side (left in LTR).</p>
 
-[LiquidSearchBar.kt:107](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L107)
+[LiquidSearchBar.kt:108](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L108)
 
 ```kotlin
 Start

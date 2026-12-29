@@ -23,7 +23,7 @@ LiquidStepper(value, { value = it }, valueRange = 0..10)
 
 <p>iOS 26/27 Liquid Glass stepper capsule with Canvas-drawn minus/plus glyphs, independent touch sheen, boundary dimming, and long-press auto-repeat.</p>
 
-[LiquidStepper.kt:148](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L148)
+[LiquidStepper.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L149)
 
 ```kotlin
 @Composable
@@ -53,7 +53,7 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>value</code> | <code>Int</code> | Required | Current value displayed by the control.
 <code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | Required | Receives the proposed new value.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code> | Defines the lower and upper bounds of the value.
 <code>step</code> | <code>Int</code> | <code>1</code> | Amount added or subtracted per action.
 <code>wraps</code> | <code>Boolean</code> | <code>false</code> | Cycles to the opposite limit at a boundary.
@@ -62,8 +62,8 @@ Parameter | Type | Default | Description
 <code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests an increase.
 <code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests a decrease.
 <code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
 <code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code> | Sets the palette for the different visual states.
 <code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code> | Sets sizes, spacing and padding.
@@ -72,7 +72,7 @@ Parameter | Type | Default | Description
 
 ### LiquidStepperColors
 
-[LiquidStepper.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L65)
+[LiquidStepper.kt:66](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L66)
 
 ```kotlin
 @Immutable
@@ -86,14 +86,14 @@ data class LiquidStepperColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | Required | Sets the border color.
-<code>contentColor</code> | <code>Color</code> | Required | Sets the content color.
-<code>dividerColor</code> | <code>Color</code> | Required | Sets the divider color.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | Required | Sets borderColor.
+<code>contentColor</code> | <code>Color</code> | Required | Sets contentColor.
+<code>dividerColor</code> | <code>Color</code> | Required | Sets dividerColor.
 
 ### LiquidStepperDimensions
 
-[LiquidStepper.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L73)
+[LiquidStepper.kt:74](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L74)
 
 ```kotlin
 @Immutable
@@ -109,16 +109,16 @@ data class LiquidStepperDimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>94.dp</code> | Sets the width.
-<code>height</code> | <code>Dp</code> | <code>32.dp</code> | Sets the height.
-<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code> | Sets the divider height.
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the divider thickness.
-<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code> | Sets the icon size.
-<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code> | Sets the icon stroke width.
+<code>width</code> | <code>Dp</code> | <code>94.dp</code> | Sets width.
+<code>height</code> | <code>Dp</code> | <code>32.dp</code> | Sets height.
+<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code> | Sets dividerHeight.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets dividerThickness.
+<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code> | Sets iconSize.
+<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code> | Sets iconStrokeWidth.
 
 ### LiquidStepperPhysics
 
-[LiquidStepper.kt:83](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L83)
+[LiquidStepper.kt:84](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L84)
 
 ```kotlin
 @Immutable
@@ -148,7 +148,7 @@ Parameter | Type | Default | Description
 
 ### LiquidStepperDefaults
 
-[LiquidStepper.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L99)
+[LiquidStepper.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L100)
 
 ```kotlin
 object LiquidStepperDefaults
@@ -156,7 +156,7 @@ object LiquidStepperDefaults
 
 ### LiquidStepperDefaults.colors
 
-[LiquidStepper.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L102)
+[LiquidStepper.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L103)
 
 ```kotlin
 @Composable
@@ -172,14 +172,14 @@ object LiquidStepperDefaults
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets the border color.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
-<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | Sets the divider color.
+<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets borderColor.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets contentColor.
+<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | Sets dividerColor.
 
 ### LiquidStepperDefaults.dimensions
 
-[LiquidStepper.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L116)
+[LiquidStepper.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L117)
 
 ```kotlin
 fun dimensions(): LiquidStepperDimensions
@@ -187,7 +187,7 @@ fun dimensions(): LiquidStepperDimensions
 
 ### LiquidStepperDefaults.optics
 
-[LiquidStepper.kt:118](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L118)
+[LiquidStepper.kt:119](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L119)
 
 ```kotlin
 fun optics(isDark: Boolean = false): LiquidGlassOptics
@@ -199,7 +199,7 @@ Parameter | Type | Default | Description
 
 ### LiquidStepperDefaults.physics
 
-[LiquidStepper.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L120)
+[LiquidStepper.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L121)
 
 ```kotlin
 fun physics(): LiquidStepperPhysics

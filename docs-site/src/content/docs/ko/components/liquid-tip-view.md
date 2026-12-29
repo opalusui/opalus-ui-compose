@@ -16,9 +16,9 @@ title: 팁 보기 (LiquidTipView)
 
 ### LiquidTipView
 
-<p>Contextual guidance card aligned with SwiftUI TipKit `TipView`. Reuses [LiquidGlassSurface], [LiquidIconButton], and [LiquidButton].</p>
+<p>팁 보기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidFeedbackExtras.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L52)
+[LiquidFeedbackExtras.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L58)
 
 ```kotlin
 @Composable
@@ -38,13 +38,13 @@ fun LiquidTipView(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>message</code> | <code>String</code> | 필수 | Message presented to the user.
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>message</code> | <code>String</code> | 필수 | 안내 메시지
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>visible</code> | <code>Boolean</code> | <code>true</code> | Controls whether the view is shown.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
-<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
+<code>visible</code> | <code>Boolean</code> | <code>true</code> | 표시 여부
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 표시할 아이콘
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 닫기
+<code>actionTitle</code> | <code>String?</code> | <code>null</code> | 작업 버튼 문구
+<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 작업 실행
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.

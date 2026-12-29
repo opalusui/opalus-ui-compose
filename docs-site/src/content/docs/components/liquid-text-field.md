@@ -16,7 +16,7 @@ title: LiquidTextField
 
 ### LiquidTextField
 
-[LiquidTextField.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L120)
+[LiquidTextField.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L121)
 
 ```kotlin
 @Composable
@@ -49,11 +49,11 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>value</code> | <code>String</code> | Required | Current value displayed by the control.
 <code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives the proposed new value.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
-<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>label</code> | <code>String?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
 <code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | Selects how the control is presented.
+<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | Selectshowthecontrolispresented.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
 <code>singleLine</code> | <code>Boolean</code> | <code>true</code> | Restricts input to one line.
@@ -65,15 +65,15 @@ Parameter | Type | Default | Description
 <code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | Configures the keyboard and its action key.
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | Sets the min height.
+<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | Sets minHeight.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidTextFieldStyle
 
 <p>Shape &amp; surface style aligned with SwiftUI `TextFieldStyle`.</p>
 
-[LiquidTextField.kt:64](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L64)
+[LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
 
 ```kotlin
 enum class LiquidTextFieldStyle
@@ -83,7 +83,7 @@ enum class LiquidTextFieldStyle
 
 <p>Pill-shaped Liquid Glass input capsule (default iOS 26 floating style).</p>
 
-[LiquidTextField.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L69)
+[LiquidTextField.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L70)
 
 ```kotlin
 Capsule,
@@ -93,7 +93,7 @@ Capsule,
 
 <p>Rounded-rectangle Liquid Glass input matching `.roundedBorder` / multi-line fields.</p>
 
-[LiquidTextField.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L72)
+[LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
 
 ```kotlin
 RoundedBorder,
@@ -103,7 +103,7 @@ RoundedBorder,
 
 <p>High-transparency Clear glass field over vivid media.</p>
 
-[LiquidTextField.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L75)
+[LiquidTextField.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L76)
 
 ```kotlin
 Clear,
@@ -113,7 +113,7 @@ Clear,
 
 <p>100% opaque native iOS solid form field (`Color(.secondarySystemGroupedBackground)`).</p>
 
-[LiquidTextField.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L78)
+[LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
 
 ```kotlin
 Solid

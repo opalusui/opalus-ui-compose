@@ -16,9 +16,9 @@ title: 带标签内容 (LiquidLabeledContent)
 
 ### LiquidLabeledContent
 
-<p>Standard key-value form/settings row aligned with SwiftUI `LabeledContent`.</p>
+<p>带标签内容组件 API：说明组件配置与交互行为。</p>
 
-[LiquidStructureContainers.kt:173](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L173)
+[LiquidStructureContainers.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L174)
 
 ```kotlin
 @Composable
@@ -35,6 +35,6 @@ fun LiquidLabeledContent(
 ---|---|---|---
 <code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>value</code> | <code>String?</code> | <code>null</code> | Current value displayed by the control.
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
+<code>value</code> | <code>String?</code> | <code>null</code> | 当前显示的值
+<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 末尾内容

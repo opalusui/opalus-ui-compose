@@ -16,9 +16,9 @@ title: 分割ナビゲーション (LiquidNavigationSplitView)
 
 ### LiquidNavigationSplitView
 
-<p>Two-pane iOS 26 / macOS 26 split view aligned with SwiftUI `NavigationSplitView`. Reuses [LiquidSidebar] and [LiquidIconButton] for the collapsible sidebar toggle.</p>
+<p>分割ナビゲーション コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidSidebar.kt:194](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L194)
+[LiquidSidebar.kt:195](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L195)
 
 ```kotlin
 @Composable
@@ -39,23 +39,23 @@ fun LiquidNavigationSplitView(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必須 | Entries in the navigation sidebar.
-<code>selectedId</code> | <code>String</code> | 必須 | Identifies the current selection.
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必須 | Receives the chosen item identifier.
+<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必須 | サイドバーの項目
+<code>selectedId</code> | <code>String</code> | 必須 | 選択項目の識別子
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必須 | 項目選択
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the navigation entries.
-<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the navigation entries.
-<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | Sets the sidebar width.
-<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | Sets sidebar visibility on first display.
+<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | サイドバー上部の内容
+<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | サイドバー下部の内容
+<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | サイドバー 幅
+<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | サイドバーの初期表示状態
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 必須 | Content for the selected entry.
+<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 必須 | 選択項目の詳細
 
 ### LiquidSidebar
 
-<p>Floating iOS 26 / macOS 26 Liquid Glass sidebar aligned with SwiftUI `NavigationSplitView` sidebar. Reuses [LiquidGlassSurface] and [LiquidBadge].</p>
+<p>分割ナビゲーション コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidSidebar.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L70)
+[LiquidSidebar.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L71)
 
 ```kotlin
 @Composable
@@ -74,21 +74,21 @@ fun LiquidSidebar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必須 | Entries displayed in order.
-<code>selectedId</code> | <code>String</code> | 必須 | Identifies the current selection.
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必須 | Receives the chosen item identifier.
+<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必須 | 表示順の項目一覧
+<code>selectedId</code> | <code>String</code> | 必須 | 選択項目の識別子
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必須 | 項目選択
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the items.
-<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the items.
-<code>width</code> | <code>Dp</code> | <code>228.dp</code> | Sets the width.
+<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | ヘッダーの内容
+<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | フッターの内容
+<code>width</code> | <code>Dp</code> | <code>228.dp</code> | 幅
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidSidebarItem
 
-<p>Navigation item descriptor for [LiquidSidebar] / [LiquidNavigationSplitView].</p>
+<p>分割ナビゲーション コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidSidebar.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L58)
+[LiquidSidebar.kt:59](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L59)
 
 ```kotlin
 @Immutable
@@ -103,8 +103,8 @@ data class LiquidSidebarItem(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | Identifies the item across updates.
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>section</code> | <code>String?</code> | <code>null</code> | Groups entries under a heading.
-<code>badge</code> | <code>String?</code> | <code>null</code> | Supplementary marker beside the item.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>id</code> | <code>String</code> | 必須 | 一意の識別子
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>section</code> | <code>String?</code> | <code>null</code> | 項目の所属セクション
+<code>badge</code> | <code>String?</code> | <code>null</code> | 項目横のバッジ
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン

@@ -16,9 +16,9 @@ title: 链接 (LiquidLink)
 
 ### LiquidLink
 
-<p>Semantic hyperlink button aligned with SwiftUI `Link`. Delegates directly to [LiquidButton].</p>
+<p>链接组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSemanticButtons.kt:21](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L21)
+[LiquidSemanticButtons.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L23)
 
 ```kotlin
 @Composable
@@ -35,8 +35,8 @@ fun LiquidLink(
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
 <code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
-<code>onOpen</code> | <code>() -&gt; Unit</code> | 必填 | Handles opening the link.
+<code>onOpen</code> | <code>() -&gt; Unit</code> | 必填 | 打开链接
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code> | 选择控件的展示样式。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | 控件尺寸
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。

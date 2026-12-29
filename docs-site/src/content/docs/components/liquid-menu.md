@@ -24,7 +24,7 @@ title: LiquidMenu
 
 <p>Morphing iOS 26/27 Liquid Glass `Menu` aligned with SwiftUI `Menu("Title") { ... } primaryAction: { ... }`. Instead of spawning a detached popup out of thin air, the trigger pill **melts and morphs directly** into the elevated Liquid Glass menu surface as one continuous glass body (interpolating exact width, height, corner radius, and floating ambient drop shadow), and melts seamlessly back into the trigger capsule on dismiss. Supports: - Seamless trigger-to-menu liquid morphing with unclipped elevated drop shadow - Interactive rubber-band drag deformation when expanded - SwiftUI `primaryAction` (tap runs [primaryAction], long-press melts open the menu) - SwiftUI `Section` headers, checkmarks, destructive role dividers, leading icons, trailing shortcut labels - Inline drill-in nested submenus (`LiquidMenuItem.subItems`) with `‹ Back` navigation - [LiquidMenuOrder] &amp; [LiquidMenuActionDismissBehavior]</p>
 
-[LiquidMenu.kt:190](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L190)
+[LiquidMenu.kt:192](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L192)
 
 ```kotlin
 @OptIn(ExperimentalFoundationApi::class)
@@ -58,9 +58,9 @@ Parameter | Type | Default | Description
 <code>expanded</code> | <code>Boolean</code> | Required | Controls whether the content is open.
 <code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested open or closed state.
 <code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | Required | Entries displayed in order.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>menuWidth</code> | <code>Dp</code> | <code>240.dp</code> | Sets the menu width.
+<code>menuWidth</code> | <code>Dp</code> | <code>240.dp</code> | Sets menuWidth.
 <code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
 <code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
 <code>primaryAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Action for direct activation of the trigger.
@@ -68,19 +68,19 @@ Parameter | Type | Default | Description
 <code>triggerSize</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code> | Size of the menu button.
 <code>triggerRole</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role of the menu button.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | Animates opening from the trigger shape.
 <code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | Reference point for popup positioning.
 <code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | Allows the popup to switch sides when space is limited.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>trigger</code> | <code>@Composable () -&gt; Unit</code> | Required | Content that opens the popup.
 
 ### LiquidMenu overload
 
 <p>Backward-compatible standalone Liquid Glass menu popover overload. Uses unclipped elevated ambient drop shadow and supports all SwiftUI [LiquidMenuItem] features.</p>
 
-[LiquidMenu.kt:331](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L331)
+[LiquidMenu.kt:333](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L333)
 
 ```kotlin
 @Composable
@@ -104,20 +104,20 @@ Parameter | Type | Default | Description
 <code>expanded</code> | <code>Boolean</code> | Required | Controls whether the content is open.
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
 <code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | Required | Entries displayed in order.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>width</code> | <code>Dp</code> | <code>240.dp</code> | Sets the width.
+<code>width</code> | <code>Dp</code> | <code>240.dp</code> | Sets width.
 <code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
 <code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | Reference point for popup positioning.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidMenuContent
 
 <p>The rows and submenu navigation of [LiquidMenu] for a custom popover or surface host. The host supplies the glass background; use zero content padding for the standard menu inset.</p>
 
-[LiquidMenu.kt:469](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L469)
+[LiquidMenu.kt:472](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L472)
 
 ```kotlin
 @Composable
@@ -146,7 +146,7 @@ Parameter | Type | Default | Description
 
 <p>Data model for an item inside [LiquidMenu], aligned with SwiftUI `Menu` actions, `Section` headers, checkmarks, destructive roles, keyboard shortcuts, and nested submenus.</p>
 
-[LiquidMenu.kt:122](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L122)
+[LiquidMenu.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L124)
 
 ```kotlin
 @Immutable
@@ -183,7 +183,7 @@ Parameter | Type | Default | Description
 
 <p>Mirrors SwiftUI `.menuOrder(_:)`.</p>
 
-[LiquidMenu.kt:97](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L97)
+[LiquidMenu.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L99)
 
 ```kotlin
 enum class LiquidMenuOrder
@@ -193,7 +193,7 @@ enum class LiquidMenuOrder
 
 <p>Default platform order.</p>
 
-[LiquidMenu.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L102)
+[LiquidMenu.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L104)
 
 ```kotlin
 Automatic,
@@ -203,7 +203,7 @@ Automatic,
 
 <p>Always preserve declared top-to-bottom order.</p>
 
-[LiquidMenu.kt:105](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L105)
+[LiquidMenu.kt:107](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L107)
 
 ```kotlin
 Fixed,
@@ -213,7 +213,7 @@ Fixed,
 
 <p>Keep highest-priority items closest to the trigger edge.</p>
 
-[LiquidMenu.kt:108](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L108)
+[LiquidMenu.kt:110](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L110)
 
 ```kotlin
 Priority
@@ -223,7 +223,7 @@ Priority
 
 <p>8-direction anchor specifying where a [LiquidMenu] originates and expands relative to its trigger.</p>
 
-[LiquidMenu.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L141)
+[LiquidMenu.kt:143](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L143)
 
 ```kotlin
 enum class LiquidMenuAnchor(
@@ -239,7 +239,7 @@ Parameter | Type | Default | Description
 
 ### LiquidMenuAnchor.TopStart
 
-[LiquidMenu.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L149)
+[LiquidMenu.kt:151](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L151)
 
 ```kotlin
 TopStart(0.16f, 0f),
@@ -247,7 +247,7 @@ TopStart(0.16f, 0f),
 
 ### LiquidMenuAnchor.TopCenter
 
-[LiquidMenu.kt:150](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L150)
+[LiquidMenu.kt:152](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L152)
 
 ```kotlin
 TopCenter(0.50f, 0f),
@@ -255,7 +255,7 @@ TopCenter(0.50f, 0f),
 
 ### LiquidMenuAnchor.TopEnd
 
-[LiquidMenu.kt:151](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L151)
+[LiquidMenu.kt:153](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L153)
 
 ```kotlin
 TopEnd(0.84f, 0f),
@@ -263,7 +263,7 @@ TopEnd(0.84f, 0f),
 
 ### LiquidMenuAnchor.CenterStart
 
-[LiquidMenu.kt:152](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L152)
+[LiquidMenu.kt:154](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L154)
 
 ```kotlin
 CenterStart(0f, 0.50f),
@@ -271,7 +271,7 @@ CenterStart(0f, 0.50f),
 
 ### LiquidMenuAnchor.CenterEnd
 
-[LiquidMenu.kt:153](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L153)
+[LiquidMenu.kt:155](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L155)
 
 ```kotlin
 CenterEnd(1f, 0.50f),
@@ -279,7 +279,7 @@ CenterEnd(1f, 0.50f),
 
 ### LiquidMenuAnchor.BottomStart
 
-[LiquidMenu.kt:154](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L154)
+[LiquidMenu.kt:156](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L156)
 
 ```kotlin
 BottomStart(0.16f, 1f),
@@ -287,7 +287,7 @@ BottomStart(0.16f, 1f),
 
 ### LiquidMenuAnchor.BottomCenter
 
-[LiquidMenu.kt:155](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L155)
+[LiquidMenu.kt:157](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L157)
 
 ```kotlin
 BottomCenter(0.50f, 1f),
@@ -295,7 +295,7 @@ BottomCenter(0.50f, 1f),
 
 ### LiquidMenuAnchor.BottomEnd
 
-[LiquidMenu.kt:156](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L156)
+[LiquidMenu.kt:158](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L158)
 
 ```kotlin
 BottomEnd(0.84f, 1f);
@@ -305,7 +305,7 @@ BottomEnd(0.84f, 1f);
 
 <p>Mirrors SwiftUI `.menuActionDismissBehavior(_:)`.</p>
 
-[LiquidMenu.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L111)
+[LiquidMenu.kt:113](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L113)
 
 ```kotlin
 enum class LiquidMenuActionDismissBehavior
@@ -315,7 +315,7 @@ enum class LiquidMenuActionDismissBehavior
 
 <p>Dismiss the menu automatically after an action is triggered.</p>
 
-[LiquidMenu.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L116)
+[LiquidMenu.kt:118](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L118)
 
 ```kotlin
 Automatic,
@@ -325,7 +325,7 @@ Automatic,
 
 <p>Keep the menu open after an action is triggered (useful for multi-toggle menus).</p>
 
-[LiquidMenu.kt:119](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L119)
+[LiquidMenu.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L121)
 
 ```kotlin
 Disabled

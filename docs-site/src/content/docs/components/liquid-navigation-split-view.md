@@ -18,7 +18,7 @@ title: LiquidNavigationSplitView
 
 <p>Two-pane iOS 26 / macOS 26 split view aligned with SwiftUI `NavigationSplitView`. Reuses [LiquidSidebar] and [LiquidIconButton] for the collapsible sidebar toggle.</p>
 
-[LiquidSidebar.kt:194](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L194)
+[LiquidSidebar.kt:195](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L195)
 
 ```kotlin
 @Composable
@@ -42,20 +42,20 @@ Parameter | Type | Default | Description
 <code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | Required | Entries in the navigation sidebar.
 <code>selectedId</code> | <code>String</code> | Required | Identifies the current selection.
 <code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | Required | Receives the chosen item identifier.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the navigation entries.
 <code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the navigation entries.
-<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | Sets the sidebar width.
+<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | Sets sidebarWidth.
 <code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | Sets sidebar visibility on first display.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | Required | Content for the selected entry.
 
 ### LiquidSidebar
 
 <p>Floating iOS 26 / macOS 26 Liquid Glass sidebar aligned with SwiftUI `NavigationSplitView` sidebar. Reuses [LiquidGlassSurface] and [LiquidBadge].</p>
 
-[LiquidSidebar.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L70)
+[LiquidSidebar.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L71)
 
 ```kotlin
 @Composable
@@ -77,18 +77,18 @@ Parameter | Type | Default | Description
 <code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | Required | Entries displayed in order.
 <code>selectedId</code> | <code>String</code> | Required | Identifies the current selection.
 <code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | Required | Receives the chosen item identifier.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the items.
 <code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the items.
-<code>width</code> | <code>Dp</code> | <code>228.dp</code> | Sets the width.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>width</code> | <code>Dp</code> | <code>228.dp</code> | Sets width.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidSidebarItem
 
 <p>Navigation item descriptor for [LiquidSidebar] / [LiquidNavigationSplitView].</p>
 
-[LiquidSidebar.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L58)
+[LiquidSidebar.kt:59](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L59)
 
 ```kotlin
 @Immutable

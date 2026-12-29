@@ -36,9 +36,9 @@ LiquidButton(onClick = {
 
 ### LiquidSheet
 
-<p>Inline Liquid Glass modal sheet aligned with SwiftUI `.sheet` + `.presentationDetents` on iOS 26/27. Renders inside the host backdrop hierarchy (no detached window) with a top grabber handle, interactive drag-down-to-dismiss rubber-band physics, optional title/dismiss button, and elevated refractive Liquid Glass surface.</p>
+<p>시트 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:94](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L94)
+[LiquidOverlays.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L95)
 
 ```kotlin
 @Composable
@@ -57,21 +57,21 @@ fun LiquidSheet(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 필수 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | Handles a request to close the view.
+<code>visible</code> | <code>Boolean</code> | 필수 | 표시 여부
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | 닫기 요청
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
+<code>title</code> | <code>String?</code> | <code>null</code> | 제목
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | 시트 정지 높이
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | 드래그 핸들 표시 여부
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### LiquidSheetDetent
 
-<p>Presentation detent heights aligned with SwiftUI `PresentationDetent`.</p>
+<p>시트 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L71)
+[LiquidOverlays.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L72)
 
 ```kotlin
 enum class LiquidSheetDetent(val minHeight: Dp)
@@ -79,13 +79,13 @@ enum class LiquidSheetDetent(val minHeight: Dp)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>minHeight</code> | <code>Dp</code> | 필수 | Sets the min height.
+<code>minHeight</code> | <code>Dp</code> | 필수 | 최소 높이
 
 ### LiquidSheetDetent.Compact
 
-<p>Compact quarter-height quick action sheet.</p>
+<p>시트 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L76)
+[LiquidOverlays.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L77)
 
 ```kotlin
 Compact(180.dp),
@@ -93,9 +93,9 @@ Compact(180.dp),
 
 ### LiquidSheetDetent.Medium
 
-<p>Standard `.medium` half-height sheet.</p>
+<p>시트 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L79)
+[LiquidOverlays.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L80)
 
 ```kotlin
 Medium(260.dp),
@@ -103,9 +103,9 @@ Medium(260.dp),
 
 ### LiquidSheetDetent.Large
 
-<p>Tall `.large` modal sheet.</p>
+<p>시트 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:82](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L82)
+[LiquidOverlays.kt:83](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L83)
 
 ```kotlin
 Large(380.dp)
@@ -113,9 +113,9 @@ Large(380.dp)
 
 ### showLiquidSheet
 
-<p>Presents a [LiquidSheet] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system.</p>
+<p>시트 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:871](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L871)
+[LiquidOverlays.kt:864](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L864)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -131,10 +131,10 @@ suspend fun SurfaceController.showLiquidSheet(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>title</code> | <code>String?</code> | <code>null</code> | 제목
+<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | 시트 정지 높이
+<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | 드래그 핸들 표시 여부
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 다크 테마 사용 여부
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠

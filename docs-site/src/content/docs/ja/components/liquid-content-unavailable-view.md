@@ -16,9 +16,9 @@ title: コンテンツなしビュー (LiquidContentUnavailableView)
 
 ### LiquidContentUnavailableView
 
-<p>Empty / error / no-results placeholder aligned with SwiftUI `ContentUnavailableView`. Reuses [LiquidGlassSurface] and [LiquidButton].</p>
+<p>コンテンツなしビュー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidStructureContainers.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L47)
+[LiquidStructureContainers.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L48)
 
 ```kotlin
 @Composable
@@ -36,11 +36,11 @@ fun LiquidContentUnavailableView(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 必須 | タイトル
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>description</code> | <code>String?</code> | <code>null</code> | Supporting explanation below the title.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
+<code>description</code> | <code>String?</code> | <code>null</code> | タイトル下の説明
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code>actionTitle</code> | <code>String?</code> | <code>null</code> | 操作ボタンの文言
+<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 操作実行
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

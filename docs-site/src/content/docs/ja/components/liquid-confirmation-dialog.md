@@ -22,9 +22,9 @@ title: 確認ダイアログ (LiquidConfirmationDialog)
 
 ### LiquidConfirmationDialog
 
-<p>Bottom action sheet aligned with SwiftUI `.confirmationDialog` on iOS 26/27. Separates destructive &amp; standard actions from the detached Cancel capsule below.</p>
+<p>確認ダイアログ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:526](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L526)
+[LiquidOverlays.kt:519](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L519)
 
 ```kotlin
 @Composable
@@ -43,21 +43,21 @@ fun LiquidConfirmationDialog(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必須 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | Handles a request to close the view.
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必須 | Actions available to the user.
+<code>visible</code> | <code>Boolean</code> | 必須 | 表示の有無
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必須 | 利用可能な操作
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | Text of the cancel action.
+<code>message</code> | <code>String?</code> | <code>null</code> | メッセージ
+<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | キャンセルボタンの文言
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidAlertAction
 
-<p>Action descriptor for [LiquidAlert] and [LiquidConfirmationDialog], aligned with SwiftUI `Button(role:)`.</p>
+<p>確認ダイアログ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:251](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L251)
+[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
 
 ```kotlin
 @Immutable
@@ -71,16 +71,16 @@ data class LiquidAlertAction(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作の役割
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 主な操作を強調するか
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック
 
 ### showLiquidConfirmationDialog
 
-<p>Presents a [LiquidConfirmationDialog] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system. Returns the clicked action index (or `null` if cancelled/dismissed).</p>
+<p>確認ダイアログ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:803](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L803)
+[LiquidOverlays.kt:796](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L796)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidConfirmationDialog(
@@ -96,10 +96,10 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必須 | Actions available to the user.
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | Text of the cancel action.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必須 | 利用可能な操作
+<code>message</code> | <code>String?</code> | <code>null</code> | メッセージ
+<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | キャンセルボタンの文言
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | ダークテーマの使用
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。

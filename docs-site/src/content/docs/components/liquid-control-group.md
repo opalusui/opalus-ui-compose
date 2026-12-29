@@ -18,7 +18,7 @@ title: LiquidControlGroup
 
 <p>Compact capsule cluster of related Liquid Glass actions separated by hairline dividers, aligned with SwiftUI `ControlGroup`. Supports `Modifier.liquidMetaball(...)` fusion.</p>
 
-[LiquidControlGroup.kt:134](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L134)
+[LiquidControlGroup.kt:135](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L135)
 
 ```kotlin
 @Composable
@@ -37,19 +37,19 @@ fun LiquidControlGroup(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code> | Selects how the control is presented.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
-<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | Sets the divider color.
+<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code> | Selectshowthecontrolispresented.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets contentColor.
+<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | Sets dividerColor.
 <code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code> | Sets sizes, spacing and padding.
 <code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code> | Controls motion and spring behavior.
 <code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidControlGroupScope
 
-[LiquidControlGroup.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L69)
+[LiquidControlGroup.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L70)
 
 ```kotlin
 interface LiquidControlGroupScope
@@ -57,7 +57,7 @@ interface LiquidControlGroupScope
 
 ### LiquidControlGroupScope.Item
 
-[LiquidControlGroup.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L71)
+[LiquidControlGroup.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L72)
 
 ```kotlin
 @Composable
@@ -73,12 +73,12 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidControlGroupScope.Divider
 
-[LiquidControlGroup.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L79)
+[LiquidControlGroup.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L80)
 
 ```kotlin
 @Composable
@@ -87,7 +87,7 @@ Parameter | Type | Default | Description
 
 ### LiquidControlGroupDimensions
 
-[LiquidControlGroup.kt:41](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L41)
+[LiquidControlGroup.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L42)
 
 ```kotlin
 @Immutable
@@ -103,16 +103,16 @@ data class LiquidControlGroupDimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets height.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets horizontalPadding.
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets itemHorizontalPadding.
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets itemSpacing.
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets dividerHeight.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets dividerThickness.
 
 ### LiquidControlGroupDefaults
 
-[LiquidControlGroup.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L51)
+[LiquidControlGroup.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L52)
 
 ```kotlin
 object LiquidControlGroupDefaults
@@ -120,7 +120,7 @@ object LiquidControlGroupDefaults
 
 ### LiquidControlGroupDefaults.dimensions
 
-[LiquidControlGroup.kt:53](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L53)
+[LiquidControlGroup.kt:54](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L54)
 
 ```kotlin
 fun dimensions(
@@ -135,9 +135,9 @@ fun dimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets height.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets horizontalPadding.
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets itemHorizontalPadding.
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets itemSpacing.
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets dividerHeight.
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets dividerThickness.

@@ -16,9 +16,9 @@ title: 보안 필드 (LiquidSecureField)
 
 ### LiquidSecureField
 
-<p>Password / secret input aligned with SwiftUI `SecureField`. Masks characters with `PasswordVisualTransformation` and provides a built-in reveal toggle.</p>
+<p>보안 필드 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTextField.kt:377](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L377)
+[LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
 ```kotlin
 @Composable
@@ -41,16 +41,16 @@ fun LiquidSecureField(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>value</code> | <code>String</code> | 필수 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 필수 | 현재 표시 값
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 변경된 값을 받습니다
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | 입력값이 없을 때 표시할 힌트
 <code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>errorText</code> | <code>String?</code> | <code>null</code> | 입력 오류 메시지
 <code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 표시 스타일을 선택합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | Allows switching between masked and visible text.
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | 입력 내용 표시 전환 허용 여부
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 검색 제출
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

@@ -18,7 +18,7 @@ title: LiquidBadge
 
 <p>Compact SwiftUI `.badge(...)` capsule pill or dot indicator with automatic contrast text for any arbitrary RGB `tint`.</p>
 
-[LiquidBadge.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L48)
+[LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
 ```kotlin
 @Composable
@@ -35,6 +35,6 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
 <code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
 <code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.

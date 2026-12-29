@@ -16,9 +16,9 @@ title: 칩 (LiquidChip)
 
 ### LiquidChip
 
-<p>Interactive Liquid Glass filter/tag chip aligned with iOS 26 floating pills. Supports selection state, arbitrary RGB `tint`, leading/trailing slots, and fluid press swell.</p>
+<p>칩 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidBadge.kt:88](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L88)
+[LiquidBadge.kt:89](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L89)
 
 ```kotlin
 @Composable
@@ -40,15 +40,15 @@ fun LiquidChip(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>selected</code> | <code>Boolean</code> | 필수 | Marks the item as selected.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.
+<code>selected</code> | <code>Boolean</code> | 필수 | 선택 여부
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
-<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
-<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | 움직임과 스프링 설정
+<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
+<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 끝부분 콘텐츠
 <code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.

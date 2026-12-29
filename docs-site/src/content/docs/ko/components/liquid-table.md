@@ -16,9 +16,9 @@ title: 테이블 (LiquidTable)
 
 ### LiquidTable
 
-<p>Sortable multi-column data table aligned with SwiftUI `Table`. Uses full-bleed zero-padding row selection highlights inside a clipped rounded [LiquidGlassSurface].</p>
+<p>테이블 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidDataAndInspector.kt:302](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L302)
+[LiquidDataAndInspector.kt:321](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L321)
 
 ```kotlin
 @Composable
@@ -35,19 +35,19 @@ fun <T> LiquidTable(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 필수 | Data displayed as rows.
-<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 필수 | Definitions for the table columns.
+<code>rows</code> | <code>List&lt;T&gt;</code> | 필수 | 행 데이터
+<code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | 필수 | 표 열 정의
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | Index of the selected entry.
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Handles activation of a row.
+<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | 선택 항목 인덱스
+<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 행 클릭
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidTableColumn
 
-<p>Column specification for [LiquidTable], aligned with SwiftUI `TableColumn`.</p>
+<p>테이블 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidDataAndInspector.kt:290](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L290)
+[LiquidDataAndInspector.kt:309](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L309)
 
 ```kotlin
 @Immutable
@@ -62,8 +62,8 @@ data class LiquidTableColumn<T>(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>weight</code> | <code>Float</code> | <code>1f</code> | Relative share of available column width.
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | Positions the popup relative to the anchor.
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | Extracts the value used to sort rows.
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 필수 | Renders the column value for each row.
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>weight</code> | <code>Float</code> | <code>1f</code> | 열 너비 배분 비율
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | 기준점에 대한 정렬 방식
+<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | 정렬할 값 추출
+<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 필수 | 각 행의 셀 표시

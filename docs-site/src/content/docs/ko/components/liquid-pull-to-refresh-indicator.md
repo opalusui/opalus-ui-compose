@@ -16,9 +16,9 @@ title: 당겨서 새로고침 표시기 (LiquidPullToRefreshIndicator)
 
 ### LiquidPullToRefreshIndicator
 
-<p>Stretchy Liquid Glass pull-to-refresh capsule aligned with SwiftUI `.refreshable`. Reuses [LiquidGlassSurface] and [LiquidProgressView].</p>
+<p>당겨서 새로고침 표시기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidFeedbackExtras.kt:290](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L290)
+[LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
 ```kotlin
 @Composable
@@ -32,7 +32,7 @@ fun LiquidPullToRefreshIndicator(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>pullProgress</code> | <code>Float</code> | 필수 | How far the user has pulled toward refresh.
-<code>isRefreshing</code> | <code>Boolean</code> | 필수 | Shows the refresh animation while work is in progress.
+<code>pullProgress</code> | <code>Float</code> | 필수 | 당겨서 새로고침 진행률
+<code>isRefreshing</code> | <code>Boolean</code> | 필수 | 새로고침 진행 여부
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

@@ -16,7 +16,7 @@ title: 分段控件 (LiquidSegmentedControl)
 
 ### LiquidSegmentedControl
 
-<p>iOS 26/27 Liquid Glass segmented control built directly on top of [LiquidTabBar], sharing identical droplet physics, optical lens refraction, shadow handling, metaball integration, and smooth 1.0x raster text scaling.</p>
+<p>分段控件组件 API：说明组件配置与交互行为。</p>
 
 [LiquidSegmentedControl.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L132)
 
@@ -42,26 +42,26 @@ fun <T> LiquidSegmentedControl(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必填 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 必填 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必填 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;T&gt;</code> | 必填 | 按顺序显示的条目
+<code>selectedIndex</code> | <code>Int</code> | 必填 | 选中项索引
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必填 | 选中索引变化
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 是否使用纯色背景
+<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 跨过分段
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
-<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 必填 | Renders an individual item.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 各状态的配色
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 尺寸和间距配置
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 动画和弹簧参数
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 容器和指示器的形状
+<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 必填 | 单个条目的显示内容
 
-### LiquidSegmentedControl overload
+### LiquidSegmentedControl 重载
 
-<p>Convenience string-label overload for [LiquidSegmentedControl].</p>
+<p>分段控件组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSegmentedControl.kt:272](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L272)
+[LiquidSegmentedControl.kt:276](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L276)
 
 ```kotlin
 @Composable
@@ -84,16 +84,16 @@ fun LiquidSegmentedControl(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;String&gt;</code> | 必填 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 必填 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 必填 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;String&gt;</code> | 必填 | 按顺序显示的条目
+<code>selectedIndex</code> | <code>Int</code> | 必填 | 选中项索引
+<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 必填 | 选中索引变化
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 是否使用纯色背景
+<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 跨过分段
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 各状态的配色
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 尺寸和间距配置
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 动画和弹簧参数
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 容器和指示器的形状

@@ -18,9 +18,9 @@ title: 上下文菜单 (LiquidContextMenu)
 
 ### LiquidContextMenu
 
-<p>iOS 26/27 Liquid Glass context menu aligned with SwiftUI `.contextMenu(menuItems:)`. Triggers on **long-press** (touch/mobile) or **secondary-click / right-click** (desktop), softly lifting the target [content] and presenting a floating Liquid Glass action menu.</p>
+<p>上下文菜单组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:643](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L643)
+[LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
 
 ```kotlin
 @Composable
@@ -38,20 +38,20 @@ fun LiquidContextMenu(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必填 | Actions available to the user.
+<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 必填 | 可用操作
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>header</code> | <code>String?</code> | <code>null</code> | 顶部内容
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | 菜单宽度
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 弹窗相对锚点的偏移
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容
 
 ### LiquidContextMenuAction
 
-<p>Action descriptor for [LiquidContextMenu], aligned with SwiftUI `.contextMenu { ... }`.</p>
+<p>上下文菜单组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:629](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L629)
+[LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
 
 ```kotlin
 @Immutable
@@ -68,10 +68,10 @@ data class LiquidContextMenuAction(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作的语义角色
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文本前的图标
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文本后的图标
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | 点击

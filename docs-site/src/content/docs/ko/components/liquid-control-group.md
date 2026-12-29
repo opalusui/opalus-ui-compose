@@ -16,9 +16,9 @@ title: 컨트롤 그룹 (LiquidControlGroup)
 
 ### LiquidControlGroup
 
-<p>Compact capsule cluster of related Liquid Glass actions separated by hairline dividers, aligned with SwiftUI `ControlGroup`. Supports `Modifier.liquidMetaball(...)` fusion.</p>
+<p>컨트롤 그룹 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidControlGroup.kt:134](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L134)
+[LiquidControlGroup.kt:135](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L135)
 
 ```kotlin
 @Composable
@@ -39,17 +39,17 @@ fun LiquidControlGroup(
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
 <code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code> | 표시 스타일을 선택합니다.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
-<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | Sets the divider color.
-<code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code> | Controls motion and spring behavior.
-<code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | 콘텐츠 색상
+<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | 구분선 색상
+<code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code> | 움직임과 스프링 설정
+<code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### LiquidControlGroupScope
 
-[LiquidControlGroup.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L69)
+[LiquidControlGroup.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L70)
 
 ```kotlin
 interface LiquidControlGroupScope
@@ -57,7 +57,7 @@ interface LiquidControlGroupScope
 
 ### LiquidControlGroupScope.Item
 
-[LiquidControlGroup.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L71)
+[LiquidControlGroup.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L72)
 
 ```kotlin
 @Composable
@@ -71,14 +71,14 @@ interface LiquidControlGroupScope
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### LiquidControlGroupScope.Divider
 
-[LiquidControlGroup.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L79)
+[LiquidControlGroup.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L80)
 
 ```kotlin
 @Composable
@@ -87,7 +87,7 @@ interface LiquidControlGroupScope
 
 ### LiquidControlGroupDimensions
 
-[LiquidControlGroup.kt:41](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L41)
+[LiquidControlGroup.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L42)
 
 ```kotlin
 @Immutable
@@ -103,16 +103,16 @@ data class LiquidControlGroupDimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | 높이
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | 가로 안쪽여백
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | 항목 가로 안쪽여백
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | 항목 간격
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | 구분선 높이
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | 구분선 두께
 
 ### LiquidControlGroupDefaults
 
-[LiquidControlGroup.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L51)
+[LiquidControlGroup.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L52)
 
 ```kotlin
 object LiquidControlGroupDefaults
@@ -120,7 +120,7 @@ object LiquidControlGroupDefaults
 
 ### LiquidControlGroupDefaults.dimensions
 
-[LiquidControlGroup.kt:53](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L53)
+[LiquidControlGroup.kt:54](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidControlGroup.kt#L54)
 
 ```kotlin
 fun dimensions(
@@ -135,9 +135,9 @@ fun dimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | Sets the horizontal padding.
-<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | Sets the item horizontal padding.
-<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | Sets the item spacing.
-<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | Sets the divider height.
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the divider thickness.
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | 높이
+<code>horizontalPadding</code> | <code>Dp</code> | <code>0.dp</code> | 가로 안쪽여백
+<code>itemHorizontalPadding</code> | <code>Dp</code> | <code>14.dp</code> | 항목 가로 안쪽여백
+<code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | 항목 간격
+<code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | 구분선 높이
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | 구분선 두께

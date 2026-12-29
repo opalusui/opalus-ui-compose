@@ -16,9 +16,9 @@ title: 탭 바 (LiquidTabBar)
 
 ### LiquidTabBar
 
-<p>iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTabBar.kt:54](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L54)
+[LiquidTabBar.kt:57](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L57)
 
 ```kotlin
 @Composable
@@ -50,32 +50,32 @@ fun <T> LiquidTabBar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | Index of the active tab.
-<code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | Receives the chosen tab index.
+<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | 선택한 탭 인덱스
+<code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | 탭 선택
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
-<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | Defines the outlines of the container and indicator.
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
-<code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 필수 | Renders a tab in its resting state.
-<code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | Renders an active tab.
-<code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape</code> | Indicator outline during interaction.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
+<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 상태별 색상
+<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 움직임과 스프링 설정
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 이벤트 처리기 모음
+<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | 컨테이너와 표시기 모양
+<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 재구성 시 유지할 상태
+<code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 필수 | 대기 상태의 콘텐츠
+<code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | 활성 상태의 콘텐츠
+<code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | 탭 바 윤곽
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape</code> | 대기 상태 표시기 모양
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape</code> | 활성 상태 표시기 모양
 
-### LiquidTabBar overload
+### LiquidTabBar 오버로드
 
-<p>针对预定义数据模型 `LiquidTabBarItem` 的便捷重载</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTabBar.kt:323](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L323)
+[LiquidTabBar.kt:337](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L337)
 
 ```kotlin
 @Composable
@@ -102,25 +102,25 @@ fun LiquidTabBar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | Index of the active tab.
-<code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 필수 | Receives the chosen tab index.
+<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | 선택한 탭 인덱스
+<code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 필수 | 탭 선택
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
+<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 상태별 색상
+<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 움직임과 스프링 설정
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 이벤트 처리기 모음
+<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 재구성 시 유지할 상태
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 탭 바 윤곽
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 대기 상태 표시기 모양
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 활성 상태 표시기 모양
 
 ### LiquidTabItem
 
-<p>iOS HIG 规范：标准 Tab 项垂直布局组件 (LiquidTabItem)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarItem.kt:29](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarItem.kt#L29)
 
@@ -136,14 +136,14 @@ fun LiquidTabItem(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Icon displayed with the content.
+<code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | 표시할 아이콘
 <code>label</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | 컨트롤 옆에 표시할 레이블입니다.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>spacing</code> | <code>Dp</code> | <code>2.dp</code> | Gap between adjacent elements.
+<code>spacing</code> | <code>Dp</code> | <code>2.dp</code> | 간격
 
 ### LiquidTabBarItem
 
-<p>iOS HIG 规范：流体导航栏单独项声明数据模型 (LiquidTabBarItem)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarItem.kt:20](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarItem.kt#L20)
 
@@ -157,14 +157,14 @@ data class LiquidTabBarItem(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>inactive</code> | <code>@Composable () -&gt; Unit</code> | 필수 | Content or appearance at rest.
-<code>active</code> | <code>@Composable () -&gt; Unit</code> | <code>inactive</code> | Content or appearance during interaction.
+<code>inactive</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 대기 상태의 콘텐츠
+<code>active</code> | <code>@Composable () -&gt; Unit</code> | <code>inactive</code> | 활성 상태의 콘텐츠
 
 ### LiquidTabBarBottomAccessory
 
-<p>Floating capsule accessory bar aligned with SwiftUI iOS 26 `.tabViewBottomAccessory` (e.g. Apple Music mini-player floating directly above [io.github.opalusui.opalus.ui.liquid.LiquidTabBar]). Reuses [LiquidGlassSurface].</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTabBarExtensions.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L70)
+[LiquidTabBarExtensions.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L71)
 
 ```kotlin
 @Composable
@@ -182,20 +182,20 @@ fun LiquidTabBarBottomAccessory(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 필수 | 제목
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
-<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 끝부분 콘텐츠
+<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 클릭
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidTabSearchOrb
 
-<p>Detached circular iOS 26 search orb aligned with SwiftUI `Tab(role: .search)`. Continuously morphs between a circular glass orb and an expanded [Capsule] search bar with a two-way Liquid Metaball `Cancel` droplet bud-off and merge-back.</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTabBarExtensions.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L141)
+[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
 
 ```kotlin
 @Composable
@@ -216,23 +216,23 @@ fun LiquidTabSearchOrb(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수 | Controls whether the content is open.
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Receives the requested open or closed state.
-<code>query</code> | <code>String</code> | 필수 | Current search text.
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives edited search text.
+<code>expanded</code> | <code>Boolean</code> | 필수 | 펼침 여부
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | 펼침 상태 변경
+<code>query</code> | <code>String</code> | 필수 | 현재 검색어
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 검색어 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 입력값이 없을 때 표시할 힌트
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 높이
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 확장시 너비
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 취소 버튼 문구
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidPageControl
 
-<p>Floating capsule page indicator aligned with SwiftUI `.tabViewStyle(.page)` / `UIPageControl`. Reuses [LiquidGlassSurface].</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidStructureContainers.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L216)
+[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
 
 ```kotlin
 @Composable
@@ -248,16 +248,16 @@ fun LiquidPageControl(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>pageCount</code> | <code>Int</code> | 필수 | Total number of pages represented.
-<code>currentPage</code> | <code>Int</code> | 필수 | Index of the currently visible page.
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 필수 | Receives the requested page index.
+<code>pageCount</code> | <code>Int</code> | 필수 | 전체 페이지 수
+<code>currentPage</code> | <code>Int</code> | 필수 | 현재 페이지 인덱스
+<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 필수 | 페이지 선택
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidTabBarState
 
-<p>iOS HIG 规范：流体导航栏交互与动力学状态管理机 (LiquidTabBarState)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:9](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L9)
 
@@ -274,11 +274,11 @@ class LiquidTabBarState(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 필수 | Coroutine scope for running animations.
-<code>initialIndex</code> | <code>Int</code> | 필수 | Tab selected on initialization.
-<code>tabsCount</code> | <code>Int</code> | 필수 | Number of tabs available.
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Starting physics before updates.
-<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Event handlers registered when state is created.
+<code>animationScope</code> | <code>CoroutineScope</code> | 필수 | 애니메이션 코루틴 범위
+<code>initialIndex</code> | <code>Int</code> | 필수 | 초기 선택 인덱스
+<code>tabsCount</code> | <code>Int</code> | 필수 | 탭 수
+<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 초기 물리설정
+<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 초기 이벤트처리기
 
 ### LiquidTabBarState.currentIndex
 
@@ -340,7 +340,7 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 필수 | Replaces the motion settings.
+<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 필수 | 새 애니메이션 설정
 
 ### LiquidTabBarState.updateEvents
 
@@ -352,7 +352,7 @@ fun updateEvents(newEvents: LiquidTabBarEvents)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 필수 | Replaces the event handlers.
+<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 필수 | 새 이벤트 처리기
 
 ### LiquidTabBarState.prewarm
 
@@ -364,7 +364,7 @@ suspend fun prewarm()
 
 ### LiquidTabBarState.updateOverhangBounds
 
-<p>根据当前容器宽度与 maxOverhang/overhangCushion 物理参数，动态约束水滴 X 轴允许移动的绝对物理区间</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L69)
 
@@ -374,9 +374,9 @@ fun updateOverhangBounds(tabWidth: Float, maxOverhangPx: Float, overhangCushionP
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>tabWidth</code> | <code>Float</code> | 필수 | Sets the tab width.
-<code>maxOverhangPx</code> | <code>Float</code> | 필수 | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code>tabWidth</code> | <code>Float</code> | 필수 | 탭 너비
+<code>maxOverhangPx</code> | <code>Float</code> | 필수 | 최대 초과 거리(픽셀)
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | 경계 완충 거리(픽셀)
 
 ### LiquidTabBarState.animatedValue
 
@@ -444,7 +444,7 @@ val targetValue: Float
 
 ### LiquidTabBarState.computeRawTarget
 
-<p>计算光标在 Tab 坐标系下的原始非约束相对位置</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:112](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L112)
 
@@ -460,15 +460,15 @@ fun computeRawTarget(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 필수 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 필수 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 필수 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 필수 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 필수 | Uses left-to-right tab order.
+<code>x</code> | <code>Float</code> | 필수 | 포인터 가로 좌표
+<code>totalWidth</code> | <code>Float</code> | 필수 | 전체 너비
+<code>tabWidth</code> | <code>Float</code> | 필수 | 탭 너비
+<code>padHorizontalPx</code> | <code>Float</code> | 필수 | 가로 안쪽 여백(픽셀)
+<code>isLtr</code> | <code>Boolean</code> | 필수 | 탭을 왼쪽부터 배치할지 여부
 
 ### LiquidTabBarState.computeTargetFromPointer
 
-<p>将光标屏幕横坐标转换为带物理阻尼的水滴目标插值位置</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L129)
 
@@ -485,16 +485,16 @@ fun computeTargetFromPointer(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 필수 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 필수 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 필수 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 필수 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 필수 | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
+<code>x</code> | <code>Float</code> | 필수 | 포인터 가로 좌표
+<code>totalWidth</code> | <code>Float</code> | 필수 | 전체 너비
+<code>tabWidth</code> | <code>Float</code> | 필수 | 탭 너비
+<code>padHorizontalPx</code> | <code>Float</code> | 필수 | 가로 안쪽 여백(픽셀)
+<code>isLtr</code> | <code>Boolean</code> | 필수 | 탭을 왼쪽부터 배치할지 여부
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | 최대 초과 거리(픽셀)
 
 ### LiquidTabBarState.computeSlotFromPointer
 
-<p>根据光标最终停靠的绝对物理坐标计算所属 Tab 槽位</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:157](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L157)
 
@@ -510,15 +510,15 @@ fun computeSlotFromPointer(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 필수 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 필수 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 필수 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 필수 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 필수 | Uses left-to-right tab order.
+<code>x</code> | <code>Float</code> | 필수 | 포인터 가로 좌표
+<code>totalWidth</code> | <code>Float</code> | 필수 | 전체 너비
+<code>tabWidth</code> | <code>Float</code> | 필수 | 탭 너비
+<code>padHorizontalPx</code> | <code>Float</code> | 필수 | 가로 안쪽 여백(픽셀)
+<code>isLtr</code> | <code>Boolean</code> | 필수 | 탭을 왼쪽부터 배치할지 여부
 
 ### LiquidTabBarState.onPointerDown
 
-<p>响应手指/光标按下</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:171](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L171)
 
@@ -536,17 +536,17 @@ fun onPointerDown(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 필수 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 필수 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 필수 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 필수 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 필수 | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code>x</code> | <code>Float</code> | 필수 | 포인터 가로 좌표
+<code>totalWidth</code> | <code>Float</code> | 필수 | 전체 너비
+<code>tabWidth</code> | <code>Float</code> | 필수 | 탭 너비
+<code>padHorizontalPx</code> | <code>Float</code> | 필수 | 가로 안쪽 여백(픽셀)
+<code>isLtr</code> | <code>Boolean</code> | 필수 | 탭을 왼쪽부터 배치할지 여부
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | 최대 초과 거리(픽셀)
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | 경계 완충 거리(픽셀)
 
 ### LiquidTabBarState.onPointerMove
 
-<p>响应手指/光标移动</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:198](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L198)
 
@@ -564,17 +564,17 @@ fun onPointerMove(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>x</code> | <code>Float</code> | 필수 | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | 필수 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 필수 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 필수 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 필수 | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code>x</code> | <code>Float</code> | 필수 | 포인터 가로 좌표
+<code>totalWidth</code> | <code>Float</code> | 필수 | 전체 너비
+<code>tabWidth</code> | <code>Float</code> | 필수 | 탭 너비
+<code>padHorizontalPx</code> | <code>Float</code> | 필수 | 가로 안쪽 여백(픽셀)
+<code>isLtr</code> | <code>Boolean</code> | 필수 | 탭을 왼쪽부터 배치할지 여부
+<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | 최대 초과 거리(픽셀)
+<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | 경계 완충 거리(픽셀)
 
 ### LiquidTabBarState.onPointerUp
 
-<p>响应手指/光标松开，决定最终选中的槽位并平滑回弹</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:263](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L263)
 
@@ -591,16 +591,16 @@ fun onPointerUp(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>lastX</code> | <code>Float</code> | 필수 | Previous horizontal pointer position.
-<code>totalWidth</code> | <code>Float</code> | 필수 | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | 필수 | Sets the tab width.
-<code>padHorizontalPx</code> | <code>Float</code> | 필수 | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | 필수 | Uses left-to-right tab order.
-<code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | 필수 | Receives the chosen tab index.
+<code>lastX</code> | <code>Float</code> | 필수 | 이전 포인터 가로 좌표
+<code>totalWidth</code> | <code>Float</code> | 필수 | 전체 너비
+<code>tabWidth</code> | <code>Float</code> | 필수 | 탭 너비
+<code>padHorizontalPx</code> | <code>Float</code> | 필수 | 가로 안쪽 여백(픽셀)
+<code>isLtr</code> | <code>Boolean</code> | 필수 | 탭을 왼쪽부터 배치할지 여부
+<code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | 필수 | 탭 선택
 
 ### LiquidTabBarState.animateToTab
 
-<p>编程式跳转到指定 Tab</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:288](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L288)
 
@@ -610,11 +610,11 @@ fun animateToTab(index: Int)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>index</code> | <code>Int</code> | 필수 | Position of the target tab.
+<code>index</code> | <code>Int</code> | 필수 | 대상 항목 인덱스
 
 ### rememberLiquidTabBarState
 
-<p>记住 LiquidTabBarState</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarState.kt:298](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarState.kt#L298)
 
@@ -630,14 +630,14 @@ fun rememberLiquidTabBarState(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | Index of the active tab.
-<code>tabsCount</code> | <code>Int</code> | 필수 | Number of tabs available.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
+<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | 선택한 탭 인덱스
+<code>tabsCount</code> | <code>Int</code> | 필수 | 탭 수
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 움직임과 스프링 설정
+<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 이벤트 처리기 모음
 
 ### LiquidTabBarEvents
 
-<p>iOS HIG 规范：流体导航栏交互与动力学生命周期事件监听器 (LiquidTabBarEvents) 涵盖水滴从按下激活、跨槽滑行、边角触碰、超界拉满到最终平稳停靠的全部关键物理事件。 所有回调默认为 null，按需配置即可。</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarEvents.kt:20](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarEvents.kt#L20)
 
@@ -708,19 +708,19 @@ data class LiquidTabBarEvents(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>onDropletActivated</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标按下瞬间，水滴从静态膨胀并进入激活态时触发 @param index 按下时所在的初始 Tab 槽位索引
-<code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标抬起松开时触发，水滴退出拖拽状态并开始收拢 @param finalIndex 最终决策选中的目标 Tab 槽位索引
-<code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴几何中心在拖拽穿行过程中，跨过相邻两个槽位的中线分界时触发 适合在此处触发系统的轻微触感振动 (Tick / Haptic) 或音效 @param fromIndex 离开的槽位索引 @param toIndex 进入的槽位索引
-<code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 拖拽中途水滴当前悬停对齐的潜在落点槽位发生改变时触发 @param slotIndex 当前光标若松开将会落入的槽位索引
-<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End)
-<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘
-<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f)
-<code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 松手后水滴确定目标并启动平滑飞行吸附弹簧动画时触发 @param targetIndex 目标槽位索引
-<code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴完成定值冲量偏转、欠阻尼果冻回弹并完全恢复静止（物理速度衰减归零）时触发 标志着一次完整交互生命周期的结束 @param settledIndex 最终归正停靠的槽位索引
+<code>onDropletActivated</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 물방울 활성화
+<code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 물방울 비활성화
+<code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 탭 통과
+<code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 슬롯 위로 이동
+<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 경계 도달
+<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 초과 한도 도달
+<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 경계 당김
+<code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 정착 시작
+<code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 정착 완료
 
 ### LiquidBoundaryEdge
 
-<p>水滴触碰容器边界的方位枚举</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarEvents.kt:5](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarEvents.kt#L5)
 
@@ -730,7 +730,7 @@ enum class LiquidBoundaryEdge
 
 ### LiquidBoundaryEdge.Start
 
-<p>容器起点边角 (在 LTR 从左到右布局下为左边缘，在 RTL 从右到左布局下为右边缘)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarEvents.kt:10](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarEvents.kt#L10)
 
@@ -740,7 +740,7 @@ Start,
 
 ### LiquidBoundaryEdge.End
 
-<p>容器终点边角 (在 LTR 从左到右布局下为右边缘，在 RTL 从右到左布局下为左边缘)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarEvents.kt:15](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarEvents.kt#L15)
 
@@ -750,7 +750,7 @@ End
 
 ### LiquidTabBarShapes
 
-<p>iOS HIG 规范：流体导航栏形状配置设计令牌 (LiquidTabBarShapes)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:10](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L10)
 
@@ -765,13 +765,13 @@ data class LiquidTabBarShapes(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline during interaction.
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 탭 바 윤곽
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 대기 상태 표시기 모양
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 활성 상태 표시기 모양
 
 ### LiquidTabBarColors
 
-<p>iOS HIG 规范：流体导航栏颜色与材质设计令牌 (LiquidTabBarColors)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:20](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L20)
 
@@ -790,17 +790,17 @@ data class LiquidTabBarColors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>platterColor</code> | <code>Color</code> | 필수 | Sets the glass container color.
-<code>platterBorderColor</code> | <code>Color</code> | 필수 | Sets the glass container border color.
-<code>indicatorIdleColor</code> | <code>Color</code> | 필수 | Sets the indicator idle color.
-<code>indicatorActiveTint</code> | <code>Color</code> | 필수 | Sets the indicator active tint.
-<code>indicatorBorderColor</code> | <code>Color</code> | 필수 | Sets the indicator border color.
-<code>activeItemColor</code> | <code>Color</code> | 필수 | Sets the active item color.
-<code>inactiveItemColor</code> | <code>Color</code> | 필수 | Sets the inactive item color.
+<code>platterColor</code> | <code>Color</code> | 필수 | 유리판 색상
+<code>platterBorderColor</code> | <code>Color</code> | 필수 | 유리판 테두리 색상
+<code>indicatorIdleColor</code> | <code>Color</code> | 필수 | 표시기 대기 색상
+<code>indicatorActiveTint</code> | <code>Color</code> | 필수 | 표시기 활성 색조
+<code>indicatorBorderColor</code> | <code>Color</code> | 필수 | 표시기 테두리 색상
+<code>activeItemColor</code> | <code>Color</code> | 필수 | 활성 항목 색상
+<code>inactiveItemColor</code> | <code>Color</code> | 필수 | 비활성 항목 색상
 
 ### LiquidTabBarDimensions
 
-<p>iOS HIG 规范：流体导航栏几何尺寸设计令牌 (LiquidTabBarDimensions)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:34](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L34)
 
@@ -820,14 +820,14 @@ data class LiquidTabBarDimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | 컨테이너 높이
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | 유리판 높이
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | 표시기 대기 높이
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | 표시기 활성 높이 배율
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | 표시기 활성 너비 배율
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | 가로 안쪽여백
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | 테두리 너비
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | 표시기 테두리 너비
 
 ### LiquidTabBarDimensions.indicatorActiveHeight
 
@@ -839,7 +839,7 @@ val indicatorActiveHeight: Dp
 
 ### LiquidTabBarOptics
 
-<p>iOS HIG 规范：流体导航栏光学折射与透镜效果设计令牌 (LiquidTabBarOptics)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L52)
 
@@ -869,25 +869,25 @@ data class LiquidTabBarOptics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | 유리 컨테이너 배경 흐림
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 유리판 굴절 높이
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 유리판 굴절 강도
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | 유리판 하이라이트 불투명도
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | 표시기 굴절 높이 최소
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | 표시기 굴절 높이 최대
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | 표시기 굴절 강도
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | 표시기 하이라이트 불투명도
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | 표시기 그림자 반경
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | 표시기 그림자 세로
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | 표시기 그림자 불투명도
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | 표시기 내부 그림자 반경
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 표시기 내부 그림자 불투명도
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 가장자리 색수차
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidTabBarPhysics
 
-<p>iOS HIG 规范：流体导航栏物理阻尼与手势动力学设计令牌 (LiquidTabBarPhysics)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L77)
 
@@ -940,33 +940,33 @@ data class LiquidTabBarPhysics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | 트랙 끝을 넘는 최대 거리
+<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | 경계를 넘을 때 저항
+<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | 경계 반동 크기
+<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | 경계 완충 거리
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | 초과 정착 스프링강성
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | 초과 정착
+<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | 유리판 활성 배율 가로
+<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | 유리판 활성 배율 세로
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 항목 활성 배율
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | 활성 항목 배율
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 표시기 활성 배율
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | 속도에 따른 가로 변형 계수
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | 속도에 따른 세로 변형 계수
+<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | 애니메이션 최대 속도
+<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | 드래그 종료 임계값
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | 드래그
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | 드래그 스프링강성
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | 정착
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | 정착 스프링강성
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | 정착 관성 계수
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | 확대
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | 확대 스프링강성
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | 축소
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | 축소 스프링강성
+<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | 물방울 탄성
+<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | 정착 시 수축 시작 임계값
+<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | 컨테이너 활성화 시간(밀리초)
 
 ### LiquidTabBarPhysics.platterActiveScale
 
@@ -978,7 +978,7 @@ val platterActiveScale: Float
 
 ### LiquidTabBarDefaults
 
-<p>iOS HIG 规范：流体导航栏默认配置工厂 (LiquidTabBarDefaults)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L128)
 
@@ -988,7 +988,7 @@ object LiquidTabBarDefaults
 
 ### LiquidTabBarDefaults.colors
 
-<p>颜色与材质工厂 (原生自适应明暗模式)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:134](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L134)
 
@@ -1007,18 +1007,18 @@ fun colors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | Sets the glass container color.
-<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | Sets the glass container border color.
-<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator idle color.
-<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the indicator active tint.
-<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator border color.
-<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | Sets the active item color.
-<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | Sets the inactive item color.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | 유리판 색상
+<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | 유리판 테두리 색상
+<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | 표시기 대기 색상
+<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | 표시기 활성 색조
+<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | 표시기 테두리 색상
+<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | 활성 항목 색상
+<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | 비활성 항목 색상
 
 ### LiquidTabBarDefaults.dimensions
 
-<p>几何尺寸默认工厂</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:156](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L156)
 
@@ -1037,18 +1037,18 @@ fun dimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | 컨테이너 높이
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | 유리판 높이
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | 표시기 대기 높이
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | 표시기 활성 높이 배율
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | 표시기 활성 너비 배율
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | 가로 안쪽여백
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | 테두리 너비
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | 표시기 테두리 너비
 
 ### LiquidTabBarDefaults.optics
 
-<p>光学透镜与微磨砂默认工厂</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:179](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L179)
 
@@ -1075,26 +1075,26 @@ fun optics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | 유리 컨테이너 배경 흐림
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 유리판 굴절 높이
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 유리판 굴절 강도
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | 유리판 하이라이트 불투명도
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | 표시기 굴절 높이 최소
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | 표시기 굴절 높이 최대
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | 표시기 굴절 강도
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | 표시기 하이라이트 불투명도
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | 표시기 그림자 반경
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | 표시기 그림자 세로
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | 표시기 그림자 불투명도
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | 표시기 내부 그림자 반경
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 표시기 내부 그림자 불투명도
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 가장자리 색수차
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidTabBarDefaults.physics
 
-<p>动力学物理与手势默认工厂</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L217)
 
@@ -1132,37 +1132,37 @@ fun physics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | 트랙 끝을 넘는 최대 거리
+<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | 경계를 넘을 때 저항
+<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | 경계 반동 크기
+<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | 경계 완충 거리
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | 초과 정착 스프링강성
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | 초과 정착
+<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | 유리판 활성 배율 가로
+<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | 유리판 활성 배율 세로
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 항목 활성 배율
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | 활성 항목 배율
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 표시기 활성 배율
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | 속도에 따른 가로 변형 계수
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | 속도에 따른 세로 변형 계수
+<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | 애니메이션 최대 속도
+<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | 드래그 종료 임계값
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | 드래그
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | 드래그 스프링강성
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | 정착
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | 정착 스프링강성
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | 정착 관성 계수
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | 확대
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | 확대 스프링강성
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | 축소
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | 축소 스프링강성
+<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | 물방울 탄성
+<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | 정착 시 수축 시작 임계값
+<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | 컨테이너 활성화 시간(밀리초)
 
 ### LiquidTabBarDefaults.shapes
 
-<p>导航栏与水滴形状配置工厂 默认激活态与非激活态水滴均为标准胶囊 [Capsule]，配合真实视觉高度的等比几何布局， 呈现与 iOS 液态玻璃一致的饱满圆润半圆端面与均匀透镜折射边缘（亦可选用 [CurvedCapsule]）。</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:278](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L278)
 
@@ -1177,14 +1177,14 @@ fun shapes(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
+<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 탭 바 윤곽
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양
+<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 대기 상태 표시기 모양
+<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 활성 상태 표시기 모양
 
 ### LiquidTabBarDefaults.events
 
-<p>流体导航栏默认事件监听器配置 (默认为全空纯净钩子)</p>
+<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTabBarDefaults.kt:295](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L295)
 

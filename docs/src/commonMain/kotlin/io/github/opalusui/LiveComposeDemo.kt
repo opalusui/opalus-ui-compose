@@ -75,9 +75,9 @@ fun LiveComposeDemo(id: String?, backgroundKey: String? = null, language: String
                                         LiquidRenderQuality.entries.forEach { mode ->
                                             val active = mode == quality
                                             val label = when (mode) {
-                                                LiquidRenderQuality.Liquid -> "Liquid"
+                                                LiquidRenderQuality.Liquid -> lang.pick("Liquid", "流体", "リキッド", "리퀴드")
                                                 LiquidRenderQuality.Frosted -> lang.pick("Frosted", "磨砂", "すりガラス", "반투명")
-                                                LiquidRenderQuality.Solid -> "Solid"
+                                                LiquidRenderQuality.Solid -> lang.pick("Solid", "纯色", "単色", "단색")
                                             }
                                             Text(label, modifier = Modifier.clip(CircleShape)
                                                 .background(LocalContentColor.current.copy(alpha = if (active) 0.18f else 0.04f))

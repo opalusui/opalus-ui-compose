@@ -16,9 +16,9 @@ title: 折叠组 (LiquidDisclosureGroup)
 
 ### LiquidDisclosureGroup
 
-<p>Expandable Liquid Glass accordion container aligned with SwiftUI `DisclosureGroup` on iOS 26/27. Rotates its disclosure chevron smoothly and reveals nested content inside the same glass surface.</p>
+<p>折叠组组件 API：说明组件配置与交互行为。</p>
 
-[LiquidContainers.kt:258](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L258)
+[LiquidContainers.kt:260](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L260)
 
 ```kotlin
 @Composable
@@ -37,12 +37,12 @@ fun LiquidDisclosureGroup(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | Receives the requested open or closed state.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
+<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 展开状态变化
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 起始侧内容
 <code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | 覆盖玻璃表面的默认外观。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | 组件内部显示的内容

@@ -16,9 +16,9 @@ title: 토스트 알림 (LiquidToast)
 
 ### LiquidToast
 
-<p>Dynamic-Island-inspired floating glass capsule notification. Reuses [LiquidGlassSurface] and [liquidSmoothScale].</p>
+<p>토스트 알림 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidFeedbackExtras.kt:179](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L179)
+[LiquidFeedbackExtras.kt:185](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L185)
 
 ```kotlin
 @Composable
@@ -38,13 +38,13 @@ fun LiquidToast(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 필수 | Controls whether the view is shown.
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>visible</code> | <code>Boolean</code> | 필수 | 표시 여부
+<code>title</code> | <code>String</code> | 필수 | 제목
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | Selects the visual emphasis of the notification.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
-<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | Delay in milliseconds before automatic dismissal.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
+<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | 알림 표시 스타일
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 표시할 아이콘
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 닫기
+<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | 자동 닫기 전 대기 시간(밀리초)
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.

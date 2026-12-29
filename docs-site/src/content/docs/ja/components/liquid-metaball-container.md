@@ -18,7 +18,7 @@ title: メタボールコンテナ (LiquidMetaballContainer)
 
 ### LiquidMetaballContainer
 
-<p>便捷融球宿主容器，等价于 `Box(modifier.liquidMetaballHost(state, backdrop), content = content)`。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballModifiers.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L93)
 
@@ -35,15 +35,15 @@ fun LiquidMetaballContainer(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | Holds state across recompositions.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | 再コンポーズ時に保持する状態
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | Positions content inside the container.
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | 内容の配置
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容
 
 ### liquidMetaball
 
-<p>将任意 Compose 组件注册到指定的流体融球组 [state] 中。 同属于同一 [state] 且具有相同 [unionId] 的组件，在距离接近时会自动产生水滴融合与液桥折射效果； 不同 [unionId] 的组件在同一宿主下各自独立绘制，互不粘连。 同样支持直接挂载在 [LiquidTabBar] 的 `modifier` 上：内部会自动将几何注册权移交给 [LiquidTabBarPlatter] 的真实底盘边界，并保持顶部滑块的三重光学折射。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballModifiers.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L114)
 
@@ -65,21 +65,21 @@ fun Modifier.liquidMetaball(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | Holds state across recompositions.
-<code>key</code> | <code>Any?</code> | <code>null</code> | Stable identifier for a shape.
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | Groups shapes that can merge.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>tint</code> | <code>Color?</code> | <code>null</code> | Accent color applied to the control.
-<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | Adjusts the smoothness of the bridge between shapes.
-<code>zIndex</code> | <code>Float</code> | <code>0f</code> | Sets drawing order for overlapping shapes.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | Shifts the element from its layout position.
-<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Resizes the rendered shape.
-<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Sets opacity from transparent to opaque.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | 再コンポーズ時に保持する状態
+<code>key</code> | <code>Any?</code> | <code>null</code> | 一意の識別子
+<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | 結合するグループの識別子
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面の形状
+<code>tint</code> | <code>Color?</code> | <code>null</code> | アクセント色
+<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | 滑らかさの 拡大率
+<code>zIndex</code> | <code>Float</code> | <code>0f</code> | 重なり順
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | 配置位置からのずれ
+<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 形状の拡大率
+<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 不透明度
 
 ### liquidMetaballHost
 
-<p>在公共父容器上挂载流体融球宿主管线 [Modifier.liquidMetaballHost]。 所有通过 [Modifier.liquidMetaball] 挂载到同一 [state]（且拥有相同 `unionId`）的子组件， 当彼此边缘距离接近或小于 `state.spacing` 时，将在此宿主层的同一光学玻璃渲染管线中 自动拉出液桥并平滑融合为一体。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballModifiers.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L75)
 
@@ -92,12 +92,12 @@ fun Modifier.liquidMetaballHost(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | Holds state across recompositions.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | 再コンポーズ時に保持する状態
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
 
 ### LiquidMetaballGroupState
 
-<p>iOS 27 HIG 规范：流体融球组状态管理机 (LiquidMetaballGroupState) 管理挂载在同一组内的所有 [Modifier.liquidMetaball] 成员几何状态、 空间簇划分、距离融合进度 [mergeProgress] 与生命周期事件。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballGroupState.kt:139](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L139)
 
@@ -115,12 +115,12 @@ class LiquidMetaballGroupState(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 必須 | Coroutine scope for running animations.
-<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Starting spacing before updates.
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Starting colors before updates.
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Starting optics before updates.
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Starting physics before updates.
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Event handlers registered when state is created.
+<code>animationScope</code> | <code>CoroutineScope</code> | 必須 | アニメーション用コルーチンスコープ
+<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | 初期の 間隔
+<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 初期の 配色
+<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 初期の 光学設定
+<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 初期の 動きの設定
+<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 初期の イベント処理
 
 ### LiquidMetaballGroupState.spacing
 
@@ -180,7 +180,7 @@ val clusterCount: Int
 
 ### LiquidMetaballGroupState.mergeProgress
 
-<p>查询组内任意两个已注册组件当前的融合进度 [0f..1f]。 - `0f` 表示边缘间距大于等于融球触发半径 (`spacing`)，完全分离； - `1f` 表示两者边缘已经接触或重叠，处于完整融合态。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballGroupState.kt:238](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L238)
 
@@ -190,12 +190,12 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 必須 | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | 必須 | Identifies the second shape in the pair.
+<code>keyA</code> | <code>Any</code> | 必須 | 最初の形状の識別子
+<code>keyB</code> | <code>Any</code> | 必須 | 次の形状の識別子
 
 ### LiquidMetaballGroupState.isMerged
 
-<p>判断两个组件当前是否处于液桥连通融合状态。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballGroupState.kt:256](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L256)
 
@@ -205,12 +205,12 @@ fun isMerged(keyA: Any, keyB: Any): Boolean
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 必須 | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | 必須 | Identifies the second shape in the pair.
+<code>keyA</code> | <code>Any</code> | 必須 | 最初の形状の識別子
+<code>keyB</code> | <code>Any</code> | 必須 | 次の形状の識別子
 
 ### LiquidMetaballGroupState.prewarm
 
-<p>预热着色器与渲染图层，避免首次融球触发时编译卡顿。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballGroupState.kt:426](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L426)
 
@@ -220,7 +220,7 @@ suspend fun prewarm()
 
 ### rememberLiquidMetaballGroupState
 
-<p>记住并创建一个流体融球组状态机 [LiquidMetaballGroupState]。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballGroupState.kt:529](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L529)
 
@@ -237,15 +237,15 @@ fun rememberLiquidMetaballGroupState(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | Gap between adjacent elements.
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Handlers for merge and separation events.
+<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | 間隔
+<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 状態別の配色
+<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | ガラスの光学効果
+<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 動きとばねの設定
+<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | イベント処理の一覧
 
 ### LiquidMetaballColors
 
-<p>iOS 27 HIG 规范：流体融球组颜色与表面材质令牌 (LiquidMetaballColors)</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballDefaults.kt:8](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L8)
 
@@ -262,15 +262,15 @@ data class LiquidMetaballColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | 必須 | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | 必須 | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | 必須 | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | 必須 | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | 必須 | Sets the inner shadow color.
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>borderColor</code> | <code>Color</code> | 必須 | 枠線 色
+<code>highlightColor</code> | <code>Color</code> | 必須 | ハイライト 色
+<code>shadowColor</code> | <code>Color</code> | 必須 | 影 色
+<code>innerShadowColor</code> | <code>Color</code> | 必須 | 内側の 影 色
 
 ### LiquidMetaballDefaultUnion
 
-<p>默认融球子组标识：同属于一个 [LiquidMetaballGroupState] 且 [unionId] 相同的组件在距离接近时会融在一起。</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballGroupState.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L36)
 
@@ -280,7 +280,7 @@ object LiquidMetaballDefaultUnion
 
 ### LiquidMetaballDefaults
 
-<p>iOS 27 HIG 规范：流体融球组默认设计令牌工厂 (LiquidMetaballDefaults)</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballDefaults.kt:87](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L87)
 
@@ -305,12 +305,12 @@ fun colors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the inner shadow color.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | 表面 色
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 枠線 色
+<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | ハイライト 色
+<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 影 色
+<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 内側の 影 色
 
 ### LiquidMetaballDefaults.optics
 
@@ -341,24 +341,24 @@ fun optics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | Sets the highlight opacity.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
+<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | ぼかし 半径
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 屈折 高さ
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 屈折 強度
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | ガラスの奥行き効果
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 輪郭の色収差
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 強度
+<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | ハイライト 不透明度
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | ハイライトの角度（度）
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | ハイライトの減衰率
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | ハイライト 幅
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 枠線 幅
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 影 半径
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 影 縦方向
+<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | 影 不透明度
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 内側の 影 半径
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 内側の 影 不透明度
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 背景に合わせて明るさを調整
 
 ### LiquidMetaballDefaults.physics
 
@@ -376,11 +376,11 @@ fun physics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | Controls the connection between nearby shapes.
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | Reduces deformation as shapes overlap.
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | Threshold for reporting a merge.
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | Controls stretching in response to speed.
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | Caps stretching caused by motion.
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | メタボールの結合強度
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重なり時の変形減衰
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 結合通知のしきい値
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 速度による伸びの係数
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 移動時の伸びの上限
 
 ### LiquidMetaballDefaults.events
 
@@ -392,7 +392,7 @@ fun events(): LiquidMetaballEvents
 
 ### LiquidMetaballEvents
 
-<p>流体融球组生命周期事件监听器 (LiquidMetaballEvents)</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballDefaults.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L78)
 
@@ -406,12 +406,12 @@ data class LiquidMetaballEvents(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes merge.
-<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes separate.
+<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 結合
+<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 分離
 
 ### LiquidMetaballOptics
 
-<p>iOS 27 HIG 规范：流体融球组光学折射与高光阴影令牌 (LiquidMetaballOptics)</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballDefaults.kt:20](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L20)
 
@@ -440,27 +440,27 @@ data class LiquidMetaballOptics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | Sets the highlight opacity.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | Sets the inner shadow opacity.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | ぼかし 半径
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 屈折 高さ
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 屈折 強度
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | ガラスの奥行き効果
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 輪郭の色収差
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 強度
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | ハイライト 不透明度
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | ハイライトの角度（度）
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | ハイライトの減衰率
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | ハイライト 幅
+<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | 枠線 幅
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 影 半径
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 影 縦方向
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 影 不透明度
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | 内側の 影 半径
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | 内側の 影 不透明度
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 背景に合わせて明るさを調整
 
 ### LiquidMetaballPhysics
 
-<p>iOS 27 HIG 规范：流体融球组形变物理与吸合策略令牌 (LiquidMetaballPhysics)</p>
+<p>メタボールコンテナ コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidMetaballDefaults.kt:44](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L44)
 
@@ -499,8 +499,8 @@ data class LiquidMetaballPhysics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 液桥饱满度系数：相对于组 `spacing` 的平滑半径缩放倍率。 值越大液桥越宽润饱满，默认 0.72f 在 `gap &lt;= spacing` 时刚好自然吸合。
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重叠抗膨胀阻尼 [0f..1f]： 1.0f 表示通过表面法线夹角门控完全抑制重叠/嵌套时的多余鼓包，只保留凹角与液桥融合； 0.0f 表示纯体积叠加融合。
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 融合/分离事件触发阈值（基于归一化 `mergeProgress` 0f..1f）。
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 运动速度引起的液滴微拉伸系数（0f 关闭，建议 0.08f ~ 0.18f）。
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 速度形变最大拉伸比例上限。
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | メタボールの結合強度
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重なり時の変形減衰
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 結合通知のしきい値
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 速度による伸びの係数
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 移動時の伸びの上限

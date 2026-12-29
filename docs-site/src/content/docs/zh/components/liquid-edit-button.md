@@ -16,9 +16,9 @@ title: 编辑按钮 (LiquidEditButton)
 
 ### LiquidEditButton
 
-<p>Semantic edit-mode toggle button aligned with SwiftUI `EditButton`. Delegates directly to [LiquidButton], switching between `"Edit"` and prominent `"Done"`.</p>
+<p>编辑按钮组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSemanticButtons.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L69)
+[LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidEditButton(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isEditing</code> | <code>Boolean</code> | 必填 | Indicates whether edit mode is active.
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | Requests a switch between editing and viewing.
+<code>isEditing</code> | <code>Boolean</code> | 必填 | 是否处于编辑模式
+<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 切换编辑模式
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | 选择控件的展示样式。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | 控件尺寸
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。

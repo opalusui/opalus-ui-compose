@@ -18,7 +18,7 @@ title: LiquidGlassSurface
 
 <p>A reusable Liquid Glass container equivalent to applying `.glassEffect(_:in:)` to a view. Automatically participates in `Modifier.liquidMetaball` handoff when wrapped by one.</p>
 
-[LiquidGlassSurface.kt:715](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L715)
+[LiquidGlassSurface.kt:961](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L961)
 
 ```kotlin
 @Composable
@@ -41,11 +41,11 @@ fun LiquidGlassSurface(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)</code> | Selects how the control is presented.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
+<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)</code> | Selectshowthecontrolispresented.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets contentColor.
 <code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LocalLiquidAccessibility.current</code> | Accessibility settings used when rendering the surface.
 <code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | Positions content inside the container.
 <code>scaleObserver</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Observes changes to the rendered scale.
@@ -59,7 +59,7 @@ Parameter | Type | Default | Description
 
 <p>Applies a Liquid Glass backdrop material, refraction lens, directional 45° specular rim, subtle top inner gloss for Clear/Prominent surfaces, explicit-color soft shadows, and border.</p>
 
-[LiquidGlassSurface.kt:293](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L293)
+[LiquidGlassSurface.kt:309](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L309)
 
 ```kotlin
 fun Modifier.liquidGlass(
@@ -74,9 +74,9 @@ fun Modifier.liquidGlass(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>backdrop</code> | <code>Backdrop</code> | Required | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | Required | Providesthebackgroundsampledforglasseffects.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>style</code> | <code>LiquidGlassStyle</code> | Required | Selects how the control is presented.
+<code>style</code> | <code>LiquidGlassStyle</code> | Required | Selectshowthecontrolispresented.
 <code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | Accessibility settings used when rendering the surface.
 <code>isMetaballManaged</code> | <code>Boolean</code> | <code>false</code> | Indicates whether the metaball container manages this surface.
 <code>drawShadow</code> | <code>Boolean</code> | <code>true</code> | Enables the outer shadow.
@@ -85,7 +85,7 @@ Parameter | Type | Default | Description
 
 <p>Complete material specification equivalent to SwiftUI `Glass` + `.glassEffect(_:in:)`.</p>
 
-[LiquidGlassSurface.kt:86](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L86)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -104,9 +104,9 @@ data class LiquidGlassStyle(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>variant</code> | <code>LiquidGlassVariant</code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets the surface color.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets the border color.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics()</code> | Configures glass rendering and lighting.
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
 <code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
@@ -116,7 +116,7 @@ Parameter | Type | Default | Description
 
 <p>Liquid Glass material variant aligned with Apple HIG / SwiftUI `Glass`.</p>
 
-[LiquidTheme.kt:25](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L25)
+[LiquidTheme.kt:26](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L26)
 
 ```kotlin
 enum class LiquidGlassVariant
@@ -126,7 +126,7 @@ enum class LiquidGlassVariant
 
 <p>Standard adaptive translucent material for controls, bars, and overlays.</p>
 
-[LiquidTheme.kt:30](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L30)
+[LiquidTheme.kt:31](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L31)
 
 ```kotlin
 Regular,
@@ -136,7 +136,7 @@ Regular,
 
 <p>High-transparency variant for compact controls resting over rich media.</p>
 
-[LiquidTheme.kt:33](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L33)
+[LiquidTheme.kt:34](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L34)
 
 ```kotlin
 Clear,
@@ -146,7 +146,7 @@ Clear,
 
 <p>100% opaque native iOS solid surface (e.g. content-layer grouped lists, forms, or solid sheets).</p>
 
-[LiquidTheme.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L36)
+[LiquidTheme.kt:37](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L37)
 
 ```kotlin
 Solid,
@@ -156,7 +156,7 @@ Solid,
 
 <p>Visually transparent pass-through variant for conditional disabling.</p>
 
-[LiquidTheme.kt:39](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L39)
+[LiquidTheme.kt:40](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L40)
 
 ```kotlin
 Identity
@@ -166,7 +166,7 @@ Identity
 
 <p>Optical parameters for a [LiquidGlassStyle]. [shadowAlpha] and [innerShadowAlpha] are passed as explicit `Color.Black.copy(alpha = ...)` into Kyant's [Shadow] / [InnerShadow] so elevation stays deterministic across themes.</p>
 
-[LiquidGlassSurface.kt:61](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L61)
+[LiquidGlassSurface.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L77)
 
 ```kotlin
 @Immutable
@@ -197,20 +197,20 @@ Parameter | Type | Default | Description
 <code>depthEffect</code> | <code>Boolean</code> | <code>true</code> | Controls the appearance of depth.
 <code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
 <code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | Sets the highlight opacity.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | Sets highlightAlpha.
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets shadowRadius.
 <code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | Sets shadowAlpha.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets innerShadowRadius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets innerShadowAlpha.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets borderWidth.
 <code>surfaceAlpha</code> | <code>Float</code> | <code>Float.NaN</code> | Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha.
 
 ### LiquidGlassDefaults
 
 <p>Presets for [LiquidGlassStyle] tuned against official Apple iOS 26/27 HIG screenshots.</p>
 
-[LiquidGlassSurface.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L101)
+[LiquidGlassSurface.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L117)
 
 ```kotlin
 object LiquidGlassDefaults
@@ -218,7 +218,7 @@ object LiquidGlassDefaults
 
 ### LiquidGlassDefaults.regular
 
-[LiquidGlassSurface.kt:107](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L107)
+[LiquidGlassSurface.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L123)
 
 ```kotlin
 fun regular(
@@ -249,13 +249,13 @@ Parameter | Type | Default | Description
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets borderColor.
 <code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.clear
 
-[LiquidGlassSurface.kt:137](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L137)
+[LiquidGlassSurface.kt:153](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L153)
 
 ```kotlin
 fun clear(
@@ -292,13 +292,13 @@ Parameter | Type | Default | Description
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
 <code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | Sets borderColor.
 <code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.prominent
 
-[LiquidGlassSurface.kt:172](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L172)
+[LiquidGlassSurface.kt:188](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L188)
 
 ```kotlin
 fun prominent(
@@ -326,16 +326,16 @@ fun prominent(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | Sets the accent color.
+<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | Sets accentColor.
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | Sets the border color.
+<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | Sets borderColor.
 <code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.frosted
 
-[LiquidGlassSurface.kt:202](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L202)
+[LiquidGlassSurface.kt:218](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L218)
 
 ```kotlin
 fun frosted(
@@ -368,15 +368,15 @@ Parameter | Type | Default | Description
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | Sets the border color.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | Sets borderColor.
 <code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidGlassDefaults.solid
 
 <p>100% opaque solid surface aligned with Apple iOS 26 HIG content-layer surfaces (`List` / `Form` / `DisclosureGroup` / `.presentationBackground(Color(.systemBackground))`). Skips backdrop blur/refraction shaders completely for crisp legibility and zero GPU sampling cost.</p>
 
-[LiquidGlassSurface.kt:234](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L234)
+[LiquidGlassSurface.kt:250](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L250)
 
 ```kotlin
 fun solid(
@@ -404,13 +404,13 @@ fun solid(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | Sets the border color.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | Sets borderColor.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
 
 ### LiquidGlassDefaults.identity
 
-[LiquidGlassSurface.kt:269](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L269)
+[LiquidGlassSurface.kt:285](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L285)
 
 ```kotlin
 fun identity(): LiquidGlassStyle

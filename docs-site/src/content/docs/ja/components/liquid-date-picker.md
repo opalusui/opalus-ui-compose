@@ -22,9 +22,9 @@ title: 日付ピッカー (LiquidDatePicker)
 
 ### LiquidDatePicker
 
-<p>iOS 26/27 Liquid Glass date &amp; time picker aligned with SwiftUI `DatePicker`. Reuses [LiquidPopover], [LiquidButton], [LiquidIconButton], and [LiquidStepper] directly.</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L124)
+[LiquidDatePicker.kt:125](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L125)
 
 ```kotlin
 @Composable
@@ -63,9 +63,9 @@ fun LiquidDatePicker(
 
 ### LiquidLocalDate
 
-<p>Pure Kotlin Multiplatform date model for [LiquidDatePicker] (no `java.time` dependency).</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L48)
+[LiquidDatePicker.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L49)
 
 ```kotlin
 @Immutable
@@ -78,15 +78,15 @@ data class LiquidLocalDate(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
-<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
-<code>day</code> | <code>Int</code> | 必須 | Day of the month, starting at 1.
+<code>year</code> | <code>Int</code> | 必須 | 年
+<code>month</code> | <code>Int</code> | 必須 | 月（1–12）
+<code>day</code> | <code>Int</code> | 必須 | 月内の日付
 
 ### LiquidLocalDate.plusMonths
 
-<p>Returns a copy shifted by [delta] months, clamping day to the target month's length.</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L58)
+[LiquidDatePicker.kt:59](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L59)
 
 ```kotlin
 fun plusMonths(delta: Int): LiquidLocalDate
@@ -94,13 +94,13 @@ fun plusMonths(delta: Int): LiquidLocalDate
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>delta</code> | <code>Int</code> | 必須 | Number of months to move forward or backward.
+<code>delta</code> | <code>Int</code> | 必須 | 加減する月数
 
 ### LiquidLocalDate.formatShort
 
-<p>Formats as `YYYY-MM-DD`.</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:67](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L67)
+[LiquidDatePicker.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L68)
 
 ```kotlin
 fun formatShort(): String
@@ -108,7 +108,7 @@ fun formatShort(): String
 
 ### LiquidLocalDate.Companion
 
-[LiquidDatePicker.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L70)
+[LiquidDatePicker.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L71)
 
 ```kotlin
 companion object
@@ -116,7 +116,7 @@ companion object
 
 ### LiquidLocalDate.Companion.monthName
 
-[LiquidDatePicker.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L77)
+[LiquidDatePicker.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L78)
 
 ```kotlin
 fun monthName(month: Int): String
@@ -124,11 +124,11 @@ fun monthName(month: Int): String
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
+<code>month</code> | <code>Int</code> | 必須 | 月（1–12）
 
 ### LiquidLocalDate.Companion.isLeapYear
 
-[LiquidDatePicker.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L79)
+[LiquidDatePicker.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L80)
 
 ```kotlin
 fun isLeapYear(year: Int): Boolean
@@ -136,11 +136,11 @@ fun isLeapYear(year: Int): Boolean
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
+<code>year</code> | <code>Int</code> | 必須 | 年
 
 ### LiquidLocalDate.Companion.daysInMonth
 
-[LiquidDatePicker.kt:81](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L81)
+[LiquidDatePicker.kt:82](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L82)
 
 ```kotlin
 fun daysInMonth(year: Int, month: Int): Int
@@ -148,14 +148,14 @@ fun daysInMonth(year: Int, month: Int): Int
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
-<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
+<code>year</code> | <code>Int</code> | 必須 | 年
+<code>month</code> | <code>Int</code> | 必須 | 月（1–12）
 
 ### LiquidLocalDate.Companion.dayOfWeek
 
-<p>Sakamoto's algorithm: returns `0 = Sunday .. 6 = Saturday`.</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:88](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L88)
+[LiquidDatePicker.kt:89](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L89)
 
 ```kotlin
 fun dayOfWeek(year: Int, month: Int, day: Int): Int
@@ -163,15 +163,15 @@ fun dayOfWeek(year: Int, month: Int, day: Int): Int
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必須 | Calendar year used for date calculations.
-<code>month</code> | <code>Int</code> | 必須 | Month number, from 1 to 12.
-<code>day</code> | <code>Int</code> | 必須 | Day of the month, starting at 1.
+<code>year</code> | <code>Int</code> | 必須 | 年
+<code>month</code> | <code>Int</code> | 必須 | 月（1–12）
+<code>day</code> | <code>Int</code> | 必須 | 月内の日付
 
 ### LiquidLocalTime
 
-<p>Pure Kotlin Multiplatform time-of-day model for [LiquidDatePicker].</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:97](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L97)
+[LiquidDatePicker.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L98)
 
 ```kotlin
 @Immutable
@@ -183,14 +183,14 @@ data class LiquidLocalTime(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>hour</code> | <code>Int</code> | 必須 | Hour on a 24-hour clock.
-<code>minute</code> | <code>Int</code> | 必須 | Minutes past the hour.
+<code>hour</code> | <code>Int</code> | 必須 | 時（24時間制）
+<code>minute</code> | <code>Int</code> | 必須 | 分
 
 ### LiquidLocalTime.format24h
 
-<p>Formats as `HH:MM` (24-hour).</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L106)
+[LiquidDatePicker.kt:107](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L107)
 
 ```kotlin
 fun format24h(): String
@@ -198,9 +198,9 @@ fun format24h(): String
 
 ### LiquidDatePickerStyle
 
-<p>Presentation style aligned with SwiftUI `DatePickerStyle`.</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:110](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L110)
+[LiquidDatePicker.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L111)
 
 ```kotlin
 enum class LiquidDatePickerStyle
@@ -208,7 +208,7 @@ enum class LiquidDatePickerStyle
 
 ### LiquidDatePickerStyle.Compact
 
-[LiquidDatePicker.kt:113](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L113)
+[LiquidDatePicker.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L114)
 
 ```kotlin
 Compact,
@@ -216,7 +216,7 @@ Compact,
 
 ### LiquidDatePickerStyle.Graphical
 
-[LiquidDatePicker.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L114)
+[LiquidDatePicker.kt:115](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L115)
 
 ```kotlin
 Graphical,
@@ -224,7 +224,7 @@ Graphical,
 
 ### LiquidDatePickerStyle.Wheel
 
-[LiquidDatePicker.kt:115](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L115)
+[LiquidDatePicker.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L116)
 
 ```kotlin
 Wheel
@@ -232,9 +232,9 @@ Wheel
 
 ### LiquidDatePickerComponents
 
-<p>Displayed components aligned with SwiftUI `DatePicker.Components`.</p>
+<p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L117)
+[LiquidDatePicker.kt:118](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L118)
 
 ```kotlin
 enum class LiquidDatePickerComponents
@@ -242,7 +242,7 @@ enum class LiquidDatePickerComponents
 
 ### LiquidDatePickerComponents.Date
 
-[LiquidDatePicker.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L120)
+[LiquidDatePicker.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L121)
 
 ```kotlin
 Date,
@@ -250,7 +250,7 @@ Date,
 
 ### LiquidDatePickerComponents.HourAndMinute
 
-[LiquidDatePicker.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L121)
+[LiquidDatePicker.kt:122](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L122)
 
 ```kotlin
 HourAndMinute,
@@ -258,7 +258,7 @@ HourAndMinute,
 
 ### LiquidDatePickerComponents.DateAndTime
 
-[LiquidDatePicker.kt:122](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L122)
+[LiquidDatePicker.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L123)
 
 ```kotlin
 DateAndTime

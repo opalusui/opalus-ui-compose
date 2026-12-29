@@ -18,7 +18,7 @@ title: LiquidToast
 
 <p>Dynamic-Island-inspired floating glass capsule notification. Reuses [LiquidGlassSurface] and [liquidSmoothScale].</p>
 
-[LiquidFeedbackExtras.kt:179](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L179)
+[LiquidFeedbackExtras.kt:185](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L185)
 
 ```kotlin
 @Composable
@@ -40,11 +40,11 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>visible</code> | <code>Boolean</code> | Required | Controls whether the view is shown.
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
 <code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | Selects the visual emphasis of the notification.
 <code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
 <code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
 <code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | Delay in milliseconds before automatic dismissal.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.

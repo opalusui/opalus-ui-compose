@@ -24,7 +24,7 @@ title: LiquidColorPicker
 
 <p>iOS 26/27 Liquid Glass color picker aligned with SwiftUI `ColorPicker`. Reuses [LiquidPopover], [LiquidSegmentedControl], [LiquidSlider], and [LiquidBadge] directly.</p>
 
-[LiquidColorPicker.kt:108](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L108)
+[LiquidColorPicker.kt:109](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L109)
 
 ```kotlin
 @Composable
@@ -47,19 +47,19 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>selectedColor</code> | <code>Color</code> | Required | Color currently shown as selected.
 <code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | Required | Receives the newly selected color.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>label</code> | <code>String?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
 <code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code> | Enables opacity adjustment.
 <code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code> | Colors offered for quick selection.
-<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferred side of the trigger for the popover.
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popover from its anchored position.
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | Allows the popup to switch sides when space is limited.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferredsideofthetriggerforthepopover.
+<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shiftsthepopoverfromitsanchoredposition.
+<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidColorPresets
 
-[LiquidColorPicker.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L102)
+[LiquidColorPicker.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L103)
 
 ```kotlin
 val LiquidColorPresets: List<Color>

@@ -22,9 +22,9 @@ title: 피커 (LiquidPicker)
 
 ### LiquidPicker
 
-<p>iOS 26/27 Liquid Glass picker aligned with SwiftUI `Picker` + `.pickerStyle(.menu / .wheel / .segmented)`.</p>
+<p>피커 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPicker.kt:74](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L74)
+[LiquidPicker.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L75)
 
 ```kotlin
 @Composable
@@ -46,24 +46,24 @@ fun <T> LiquidPicker(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 필수 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | Receives the newly chosen index.
-<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | Converts each entry to a display label.
+<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedIndex</code> | <code>Int</code> | 필수 | 선택 항목 인덱스
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | 선택 인덱스 변경
+<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | 항목을 표시 레이블로 변환
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>style</code> | <code>LiquidPickerStyle</code> | <code>LiquidPickerStyle.Menu</code> | 표시 스타일을 선택합니다.
 <code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code> | Number of rows visible in the wheel.
-<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code> | Sets the wheel item height.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code> | 휠에 표시할 행 수
+<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code> | 휠 항목 높이
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidPickerStyle
 
-<p>Visual presentation style for [LiquidPicker], aligned with SwiftUI `PickerStyle`.</p>
+<p>피커 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPicker.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L60)
+[LiquidPicker.kt:61](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L61)
 
 ```kotlin
 enum class LiquidPickerStyle
@@ -71,9 +71,9 @@ enum class LiquidPickerStyle
 
 ### LiquidPickerStyle.Menu
 
-<p>Compact glass pill or form row that opens a Liquid Glass dropdown menu with checkmarks.</p>
+<p>피커 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPicker.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L65)
+[LiquidPicker.kt:66](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L66)
 
 ```kotlin
 Menu,
@@ -81,9 +81,9 @@ Menu,
 
 ### LiquidPickerStyle.Wheel
 
-<p>Classic iOS cylindrical 3D wheel picker with a central Liquid Glass selection lens.</p>
+<p>피커 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPicker.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L68)
+[LiquidPicker.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L69)
 
 ```kotlin
 Wheel,
@@ -91,9 +91,9 @@ Wheel,
 
 ### LiquidPickerStyle.Segmented
 
-<p>Horizontal segmented pill bar powered directly by [LiquidSegmentedControl].</p>
+<p>피커 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPicker.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L71)
+[LiquidPicker.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L72)
 
 ```kotlin
 Segmented
@@ -101,7 +101,7 @@ Segmented
 
 ### LiquidSegmentedControl
 
-<p>iOS 26/27 Liquid Glass segmented control built directly on top of [LiquidTabBar], sharing identical droplet physics, optical lens refraction, shadow handling, metaball integration, and smooth 1.0x raster text scaling.</p>
+<p>피커 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidSegmentedControl.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L132)
 
@@ -127,26 +127,26 @@ fun <T> LiquidSegmentedControl(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 필수 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedIndex</code> | <code>Int</code> | 필수 | 선택 항목 인덱스
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | 선택 인덱스 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
+<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 구간 통과
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
-<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 필수 | Renders an individual item.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 상태별 색상
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 움직임과 스프링 설정
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 컨테이너와 표시기 모양
+<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 필수 | 개별 항목 내용
 
-### LiquidSegmentedControl overload
+### LiquidSegmentedControl 오버로드
 
-<p>Convenience string-label overload for [LiquidSegmentedControl].</p>
+<p>피커 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSegmentedControl.kt:272](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L272)
+[LiquidSegmentedControl.kt:276](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L276)
 
 ```kotlin
 @Composable
@@ -169,19 +169,19 @@ fun LiquidSegmentedControl(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;String&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 필수 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 필수 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;String&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedIndex</code> | <code>Int</code> | 필수 | 선택 항목 인덱스
+<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 필수 | 선택 인덱스 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
+<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 구간 통과
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 상태별 색상
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 움직임과 스프링 설정
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 컨테이너와 표시기 모양
 
 ### LiquidSegmentedControlColors
 
@@ -202,13 +202,13 @@ data class LiquidSegmentedControlColors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>containerColor</code> | <code>Color</code> | 필수 | Sets the container color.
-<code>containerBorderColor</code> | <code>Color</code> | 필수 | Sets the container border color.
-<code>selectedPillColor</code> | <code>Color</code> | 필수 | Sets the selected pill color.
-<code>selectedActiveTint</code> | <code>Color</code> | 필수 | Sets the selected active tint.
-<code>selectedBorderColor</code> | <code>Color</code> | 필수 | Sets the selected border color.
-<code>selectedContentColor</code> | <code>Color</code> | 필수 | Sets the selected content color.
-<code>unselectedContentColor</code> | <code>Color</code> | 필수 | Sets the unselected content color.
+<code>containerColor</code> | <code>Color</code> | 필수 | 컨테이너 색상
+<code>containerBorderColor</code> | <code>Color</code> | 필수 | 컨테이너 테두리 색상
+<code>selectedPillColor</code> | <code>Color</code> | 필수 | 선택항목 캡슐 색상
+<code>selectedActiveTint</code> | <code>Color</code> | 필수 | 선택항목 활성 색조
+<code>selectedBorderColor</code> | <code>Color</code> | 필수 | 선택항목 테두리 색상
+<code>selectedContentColor</code> | <code>Color</code> | 필수 | 선택항목 콘텐츠 색상
+<code>unselectedContentColor</code> | <code>Color</code> | 필수 | 미선택항목 콘텐츠 색상
 
 ### LiquidSegmentedControlDimensions
 
@@ -230,14 +230,14 @@ data class LiquidSegmentedControlDimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>46.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>36.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>30.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>3.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>46.dp</code> | 컨테이너 높이
+<code>platterHeight</code> | <code>Dp</code> | <code>36.dp</code> | 유리판 높이
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>30.dp</code> | 표시기 대기 높이
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | 표시기 활성 높이 배율
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | 표시기 활성 너비 배율
+<code>horizontalPadding</code> | <code>Dp</code> | <code>3.dp</code> | 가로 안쪽여백
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 테두리 너비
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 표시기 테두리 너비
 
 ### LiquidSegmentedControlOptics
 
@@ -266,21 +266,21 @@ data class LiquidSegmentedControlOptics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>platterBlur</code> | <code>Dp</code> | <code>4.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>6.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.42f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>14.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>12.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.56f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.16f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the indicator inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>platterBlur</code> | <code>Dp</code> | <code>4.dp</code> | 유리 컨테이너 배경 흐림
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>10.dp</code> | 유리판 굴절 높이
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>6.dp</code> | 유리판 굴절 강도
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.42f</code> | 유리판 하이라이트 불투명도
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | 표시기 굴절 높이 최소
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>14.dp</code> | 표시기 굴절 높이 최대
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>12.dp</code> | 표시기 굴절 강도
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.56f</code> | 표시기 하이라이트 불투명도
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | 표시기 그림자 반경
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.dp</code> | 표시기 그림자 세로
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.16f</code> | 표시기 그림자 불투명도
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 표시기 내부 그림자 반경
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 표시기 내부 그림자 불투명도
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 가장자리 색수차
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidSegmentedControlShapes
 
@@ -296,8 +296,8 @@ data class LiquidSegmentedControlShapes(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the outer container.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | 컨테이너 윤곽
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양
 
 ### LiquidSegmentedControlDefaults
 
@@ -327,14 +327,14 @@ object LiquidSegmentedControlDefaults
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>containerColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f)</code> | Sets the container color.
-<code>containerBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent</code> | Sets the container border color.
-<code>selectedPillColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f)</code> | Sets the selected pill color.
-<code>selectedActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.06f)</code> | Sets the selected active tint.
-<code>selectedBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f)</code> | Sets the selected border color.
-<code>selectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black else Color.White</code> | Sets the selected content color.
-<code>unselectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)</code> | Sets the unselected content color.
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | 다크 테마 사용 여부
+<code>containerColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f)</code> | 컨테이너 색상
+<code>containerBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent</code> | 컨테이너 테두리 색상
+<code>selectedPillColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f)</code> | 선택항목 캡슐 색상
+<code>selectedActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.06f)</code> | 선택항목 활성 색조
+<code>selectedBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f)</code> | 선택항목 테두리 색상
+<code>selectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black else Color.White</code> | 선택항목 콘텐츠 색상
+<code>unselectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)</code> | 미선택항목 콘텐츠 색상
 
 ### LiquidSegmentedControlDefaults.dimensions
 
@@ -354,7 +354,7 @@ fun optics(isDark: Boolean = false): LiquidSegmentedControlOptics
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
 
 ### LiquidSegmentedControlDefaults.physics
 
@@ -377,5 +377,5 @@ fun shapes(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the outer container.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | 컨테이너 윤곽
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양

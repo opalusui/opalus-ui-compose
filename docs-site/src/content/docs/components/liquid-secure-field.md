@@ -18,7 +18,7 @@ title: LiquidSecureField
 
 <p>Password / secret input aligned with SwiftUI `SecureField`. Masks characters with `PasswordVisualTransformation` and provides a built-in reveal toggle.</p>
 
-[LiquidTextField.kt:377](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L377)
+[LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
 ```kotlin
 @Composable
@@ -43,14 +43,14 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>value</code> | <code>String</code> | Required | Current value displayed by the control.
 <code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives the proposed new value.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>placeholder</code> | <code>String</code> | <code>"Password"</code> | Hint displayed when the input is empty.
-<code>label</code> | <code>String?</code> | <code>null</code> | Label displayed alongside the control.
+<code>label</code> | <code>String?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
 <code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | Selects how the control is presented.
+<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | Selectshowthecontrolispresented.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | Allows switching between masked and visible text.
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.

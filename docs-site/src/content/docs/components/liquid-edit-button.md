@@ -18,7 +18,7 @@ title: LiquidEditButton
 
 <p>Semantic edit-mode toggle button aligned with SwiftUI `EditButton`. Delegates directly to [LiquidButton], switching between `"Edit"` and prominent `"Done"`.</p>
 
-[LiquidSemanticButtons.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L69)
+[LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
 ```kotlin
 @Composable
@@ -36,7 +36,7 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>isEditing</code> | <code>Boolean</code> | Required | Indicates whether edit mode is active.
 <code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | Required | Requests a switch between editing and viewing.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | Selects how the control is presented.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | Selectshowthecontrolispresented.
 <code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.

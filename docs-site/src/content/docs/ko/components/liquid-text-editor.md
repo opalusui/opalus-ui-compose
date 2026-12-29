@@ -16,7 +16,7 @@ title: 텍스트 편집기 (LiquidTextEditor)
 
 ### LiquidTextEditor
 
-<p>iOS 26/27 Liquid Glass multi-line text editor aligned with SwiftUI `TextEditor`. Renders a concentric [RoundedRectangle] Liquid Glass surface with focus ring glow, placeholder hint, optional character counter, and automatic [LocalLiquidAccessibility] fallback.</p>
+<p>텍스트 편집기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidTextEditor.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextEditor.kt#L46)
 
@@ -42,17 +42,17 @@ fun LiquidTextEditor(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>value</code> | <code>String</code> | 필수 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 필수 | 현재 표시 값
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 변경된 값을 받습니다
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>""</code> | 입력값이 없을 때 표시할 힌트
 <code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
-<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | Sets the min height.
-<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | Sets the max height.
-<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | Controls how rounded the corners are.
-<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | Maximum input length.
-<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | Typography for the editable text.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 편집 없이 읽기만 허용
+<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | 최소 높이
+<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | 최대 높이
+<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | 모서리 반경
+<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | 최대 입력 글자 수
+<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | 입력 텍스트 스타일
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.

@@ -16,9 +16,9 @@ title: 分栏导航 (LiquidNavigationSplitView)
 
 ### LiquidNavigationSplitView
 
-<p>Two-pane iOS 26 / macOS 26 split view aligned with SwiftUI `NavigationSplitView`. Reuses [LiquidSidebar] and [LiquidIconButton] for the collapsible sidebar toggle.</p>
+<p>分栏导航组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSidebar.kt:194](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L194)
+[LiquidSidebar.kt:195](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L195)
 
 ```kotlin
 @Composable
@@ -39,23 +39,23 @@ fun LiquidNavigationSplitView(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必填 | Entries in the navigation sidebar.
-<code>selectedId</code> | <code>String</code> | 必填 | Identifies the current selection.
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必填 | Receives the chosen item identifier.
+<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必填 | 侧栏导航项
+<code>selectedId</code> | <code>String</code> | 必填 | 当前选中项标识
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必填 | 选择条目
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the navigation entries.
-<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the navigation entries.
-<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | Sets the sidebar width.
-<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | Sets sidebar visibility on first display.
+<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 侧栏顶部内容
+<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 侧栏底部内容
+<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | 侧栏宽度
+<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | 初始是否显示侧栏
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 必填 | Content for the selected entry.
+<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 必填 | 选中项的详情内容
 
 ### LiquidSidebar
 
-<p>Floating iOS 26 / macOS 26 Liquid Glass sidebar aligned with SwiftUI `NavigationSplitView` sidebar. Reuses [LiquidGlassSurface] and [LiquidBadge].</p>
+<p>分栏导航组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSidebar.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L70)
+[LiquidSidebar.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L71)
 
 ```kotlin
 @Composable
@@ -74,21 +74,21 @@ fun LiquidSidebar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必填 | Entries displayed in order.
-<code>selectedId</code> | <code>String</code> | 必填 | Identifies the current selection.
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必填 | Receives the chosen item identifier.
+<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必填 | 按顺序显示的条目
+<code>selectedId</code> | <code>String</code> | 必填 | 当前选中项标识
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必填 | 选择条目
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the items.
-<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the items.
-<code>width</code> | <code>Dp</code> | <code>228.dp</code> | Sets the width.
+<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 顶部内容
+<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 底部内容
+<code>width</code> | <code>Dp</code> | <code>228.dp</code> | 宽度
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidSidebarItem
 
-<p>Navigation item descriptor for [LiquidSidebar] / [LiquidNavigationSplitView].</p>
+<p>分栏导航组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSidebar.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L58)
+[LiquidSidebar.kt:59](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L59)
 
 ```kotlin
 @Immutable
@@ -103,8 +103,8 @@ data class LiquidSidebarItem(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必填 | Identifies the item across updates.
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>section</code> | <code>String?</code> | <code>null</code> | Groups entries under a heading.
-<code>badge</code> | <code>String?</code> | <code>null</code> | Supplementary marker beside the item.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>id</code> | <code>String</code> | 必填 | 唯一标识符
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>section</code> | <code>String?</code> | <code>null</code> | 条目所属分区
+<code>badge</code> | <code>String?</code> | <code>null</code> | 条目旁的徽章
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标

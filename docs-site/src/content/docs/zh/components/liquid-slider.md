@@ -23,9 +23,9 @@ LiquidSlider(value, { value = it }, Modifier.width(280.dp))
 
 ### LiquidSlider
 
-<p>iOS 26/27 Liquid Glass slider with horizontal lozenge thumb, subtle below-track tick marks, active refractive glass droplet morphing, and smooth boundary overhang resistance.</p>
+<p>滑块组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSlider.kt:215](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L215)
+[LiquidSlider.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L216)
 
 ```kotlin
 @Composable
@@ -55,28 +55,28 @@ fun LiquidSlider(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>value</code> | <code>Float</code> | 必填 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(Float) -&gt; Unit</code> | 必填 | Receives the proposed new value.
+<code>value</code> | <code>Float</code> | 必填 | 当前显示的值
+<code>onValueChange</code> | <code>(Float) -&gt; Unit</code> | 必填 | 接收修改后的值
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | Defines the lower and upper bounds of the value.
-<code>steps</code> | <code>Int</code> | <code>0</code> | Number of intermediate stops; zero allows continuous input.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
-<code>onValueChangeFinished</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs after the user finishes changing the value.
-<code>onStepCrossed</code> | <code>((stepIndex: Int) -&gt; Unit)?</code> | <code>null</code> | Reports crossing a discrete step.
-<code>onBoundaryReached</code> | <code>((LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | Reports reaching a range limit.
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | 允许的取值范围
+<code>steps</code> | <code>Int</code> | <code>0</code> | 中间停靠点数，零表示连续调节
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 编辑状态变化
+<code>onValueChangeFinished</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 完成数值调整
+<code>onStepCrossed</code> | <code>((stepIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 跨过刻度
+<code>onBoundaryReached</code> | <code>((LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 到达边界
+<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 最小值标签
+<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 最大值标签
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>colors</code> | <code>LiquidSliderColors</code> | <code>LiquidSliderDefaults.colors( activeTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSliderDimensions</code> | <code>LiquidSliderDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSliderOptics</code> | <code>LiquidSliderDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidSliderPhysics</code> | <code>LiquidSliderDefaults.physics()</code> | Controls motion and spring behavior.
+<code>colors</code> | <code>LiquidSliderColors</code> | <code>LiquidSliderDefaults.colors( activeTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | 各状态的配色
+<code>dimensions</code> | <code>LiquidSliderDimensions</code> | <code>LiquidSliderDefaults.dimensions()</code> | 尺寸和间距配置
+<code>optics</code> | <code>LiquidSliderOptics</code> | <code>LiquidSliderDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
+<code>physics</code> | <code>LiquidSliderPhysics</code> | <code>LiquidSliderDefaults.physics()</code> | 动画和弹簧参数
 
 ### LiquidSliderColors
 
-[LiquidSlider.kt:84](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L84)
+[LiquidSlider.kt:85](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L85)
 
 ```kotlin
 @Immutable
@@ -92,18 +92,18 @@ data class LiquidSliderColors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>activeTrackColor</code> | <code>Color</code> | 必填 | Sets the active track color.
-<code>inactiveTrackColor</code> | <code>Color</code> | 必填 | Sets the inactive track color.
-<code>tickColor</code> | <code>Color</code> | 必填 | Sets the tick color.
-<code>thumbColor</code> | <code>Color</code> | 必填 | Sets the handle color.
-<code>thumbActiveTint</code> | <code>Color</code> | 必填 | Sets the handle active tint.
-<code>thumbBorderColor</code> | <code>Color</code> | 必填 | Sets the handle border color.
+<code>activeTrackColor</code> | <code>Color</code> | 必填 | 激活时的轨道颜色
+<code>inactiveTrackColor</code> | <code>Color</code> | 必填 | 未激活时的轨道颜色
+<code>tickColor</code> | <code>Color</code> | 必填 | 刻度颜色
+<code>thumbColor</code> | <code>Color</code> | 必填 | 滑块颜色
+<code>thumbActiveTint</code> | <code>Color</code> | 必填 | 滑块激活时的着色
+<code>thumbBorderColor</code> | <code>Color</code> | 必填 | 滑块边框颜色
 
 ### LiquidSliderDimensions
 
-<p>Dimensions matching Apple iOS 26/27 HIG slider proportions: slim `5.dp` capsule track, horizontal lozenge thumb `38×24.dp` (`~1.58:1`), and optional tick marks positioned cleanly BELOW the track.</p>
+<p>滑块组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSlider.kt:94](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L94)
+[LiquidSlider.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L95)
 
 ```kotlin
 @Immutable
@@ -121,18 +121,18 @@ data class LiquidSliderDimensions(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>height</code> | <code>Dp</code> | <code>40.dp</code> | Sets the height.
-<code>trackHeight</code> | <code>Dp</code> | <code>5.dp</code> | Sets the track height.
-<code>activeTrackScaleY</code> | <code>Float</code> | <code>1.20f</code> | Scales the active track vertically.
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets the handle idle width.
-<code>thumbIdleHeight</code> | <code>Dp</code> | <code>24.dp</code> | Sets the handle idle height.
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets the handle active width scale.
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.28f</code> | Sets the handle active height scale.
-<code>tickTopGap</code> | <code>Dp</code> | <code>3.dp</code> | Space above the tick marks.
+<code>height</code> | <code>Dp</code> | <code>40.dp</code> | 高度
+<code>trackHeight</code> | <code>Dp</code> | <code>5.dp</code> | 轨道高度
+<code>activeTrackScaleY</code> | <code>Float</code> | <code>1.20f</code> | 激活时的轨道缩放比例纵向
+<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | 滑块静止时的宽度
+<code>thumbIdleHeight</code> | <code>Dp</code> | <code>24.dp</code> | 滑块静止时的高度
+<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | 滑块激活时的宽度缩放比例
+<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.28f</code> | 滑块激活时的高度缩放比例
+<code>tickTopGap</code> | <code>Dp</code> | <code>3.dp</code> | 刻度上方间距
 
 ### LiquidSliderOptics
 
-[LiquidSlider.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L111)
+[LiquidSlider.kt:112](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L112)
 
 ```kotlin
 @Immutable
@@ -153,21 +153,21 @@ data class LiquidSliderOptics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | Sets the refraction height minimum.
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>12.5.dp</code> | Sets the refraction height maximum.
-<code>refractionAmount</code> | <code>Dp</code> | <code>9.5.dp</code> | Controls how far the glass distorts the sampled background.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | Sets the highlight opacity.
-<code>shadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.10f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.03f</code> | Sets the inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>refractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | 折射高度最小
+<code>refractionHeightMax</code> | <code>Dp</code> | <code>12.5.dp</code> | 折射高度最大
+<code>refractionAmount</code> | <code>Dp</code> | <code>9.5.dp</code> | 折射强度
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | 高光不透明度
+<code>shadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | 阴影半径
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | 阴影纵向
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.10f</code> | 阴影不透明度
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.dp</code> | 内部阴影半径
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.03f</code> | 内部阴影不透明度
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 边缘色散效果
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 根据背景调整亮度
 
 ### LiquidSliderPhysics
 
-[LiquidSlider.kt:126](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L126)
+[LiquidSlider.kt:127](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L127)
 
 ```kotlin
 @Immutable
@@ -189,22 +189,22 @@ data class LiquidSliderPhysics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1280f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>115f</code> | Controls spring strength during shrink.
-<code>overhangReturnDampingRatio</code> | <code>Float</code> | <code>0.96f</code> | Controls how quickly overhang return oscillations fade.
-<code>overhangReturnStiffness</code> | <code>Float</code> | <code>320f</code> | Controls spring strength during overhang return.
-<code>dragStiffness</code> | <code>Float</code> | <code>95f</code> | Controls spring strength during drag.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.52f</code> | Controls how quickly drag oscillations fade.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.16f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.08f</code> | Caps stretching caused by motion.
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | 超出轨道的最大距离
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 放大
+<code>growStiffness</code> | <code>Float</code> | <code>1280f</code> | 放大弹簧刚度
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 收缩
+<code>shrinkStiffness</code> | <code>Float</code> | <code>115f</code> | 收缩弹簧刚度
+<code>overhangReturnDampingRatio</code> | <code>Float</code> | <code>0.96f</code> | 越界回弹
+<code>overhangReturnStiffness</code> | <code>Float</code> | <code>320f</code> | 越界回弹弹簧刚度
+<code>dragStiffness</code> | <code>Float</code> | <code>95f</code> | 拖动弹簧刚度
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.52f</code> | 拖动
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.16f</code> | 速度对水平形变的影响
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | 速度对垂直形变的影响
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.08f</code> | 运动拉伸上限
 
 ### LiquidSliderDefaults
 
-[LiquidSlider.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L142)
+[LiquidSlider.kt:143](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L143)
 
 ```kotlin
 object LiquidSliderDefaults
@@ -212,7 +212,7 @@ object LiquidSliderDefaults
 
 ### LiquidSliderDefaults.colors
 
-[LiquidSlider.kt:145](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L145)
+[LiquidSlider.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L146)
 
 ```kotlin
 @Composable
@@ -229,17 +229,17 @@ object LiquidSliderDefaults
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>activeTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Sets the active track color.
-<code>inactiveTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.24f) else Color.White.copy(alpha = 0.28f)</code> | Sets the inactive track color.
-<code>tickColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.35f)</code> | Sets the tick color.
-<code>thumbColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFFF2F4F7)</code> | Sets the handle color.
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the handle active tint.
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.85f else 0.50f)</code> | Sets the handle border color.
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | 是否使用深色主题
+<code>activeTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | 激活时的轨道颜色
+<code>inactiveTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.24f) else Color.White.copy(alpha = 0.28f)</code> | 未激活时的轨道颜色
+<code>tickColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.35f)</code> | 刻度颜色
+<code>thumbColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFFF2F4F7)</code> | 滑块颜色
+<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | 滑块激活时的着色
+<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.85f else 0.50f)</code> | 滑块边框颜色
 
 ### LiquidSliderDefaults.dimensions
 
-[LiquidSlider.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L163)
+[LiquidSlider.kt:164](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L164)
 
 ```kotlin
 fun dimensions(): LiquidSliderDimensions
@@ -247,7 +247,7 @@ fun dimensions(): LiquidSliderDimensions
 
 ### LiquidSliderDefaults.optics
 
-[LiquidSlider.kt:165](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L165)
+[LiquidSlider.kt:166](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L166)
 
 ```kotlin
 fun optics(isDark: Boolean = false): LiquidSliderOptics
@@ -255,11 +255,11 @@ fun optics(isDark: Boolean = false): LiquidSliderOptics
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
 
 ### LiquidSliderDefaults.physics
 
-[LiquidSlider.kt:171](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L171)
+[LiquidSlider.kt:172](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSlider.kt#L172)
 
 ```kotlin
 fun physics(): LiquidSliderPhysics

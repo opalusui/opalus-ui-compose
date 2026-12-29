@@ -23,9 +23,9 @@ LiquidStepper(value, { value = it }, valueRange = 0..10)
 
 ### LiquidStepper
 
-<p>iOS 26/27 Liquid Glass stepper capsule with Canvas-drawn minus/plus glyphs, independent touch sheen, boundary dimming, and long-press auto-repeat.</p>
+<p>ステッパー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidStepper.kt:148](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L148)
+[LiquidStepper.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L149)
 
 ```kotlin
 @Composable
@@ -53,28 +53,28 @@ fun LiquidStepper(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>Int</code> | 必須 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | 必須 | Receives the proposed new value.
+<code>value</code> | <code>Int</code> | 必須 | 現在の表示値
+<code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | 必須 | 変更後の値を受け取ります
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code> | Defines the lower and upper bounds of the value.
-<code>step</code> | <code>Int</code> | <code>1</code> | Amount added or subtracted per action.
-<code>wraps</code> | <code>Boolean</code> | <code>false</code> | Cycles to the opposite limit at a boundary.
-<code>autoRepeat</code> | <code>Boolean</code> | <code>true</code> | Repeats the action while held.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests an increase.
-<code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests a decrease.
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
+<code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code> | 値の許容範囲
+<code>step</code> | <code>Int</code> | <code>1</code> | 一回の増減量
+<code>wraps</code> | <code>Boolean</code> | <code>false</code> | 端で反対側に戻るか
+<code>autoRepeat</code> | <code>Boolean</code> | <code>true</code> | 長押しで繰り返す
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 加算
+<code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 減算
+<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 編集状態の変更
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidStepperDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidStepperPhysics</code> | <code>LiquidStepperDefaults.physics()</code> | Controls motion and spring behavior.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面の形状
+<code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code> | 状態別の配色
+<code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code> | サイズと間隔の設定
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidStepperDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
+<code>physics</code> | <code>LiquidStepperPhysics</code> | <code>LiquidStepperDefaults.physics()</code> | 動きとばねの設定
 
 ### LiquidStepperColors
 
-[LiquidStepper.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L65)
+[LiquidStepper.kt:66](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L66)
 
 ```kotlin
 @Immutable
@@ -88,14 +88,14 @@ data class LiquidStepperColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | 必須 | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | 必須 | Sets the border color.
-<code>contentColor</code> | <code>Color</code> | 必須 | Sets the content color.
-<code>dividerColor</code> | <code>Color</code> | 必須 | Sets the divider color.
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>borderColor</code> | <code>Color</code> | 必須 | 枠線 色
+<code>contentColor</code> | <code>Color</code> | 必須 | コンテンツ 色
+<code>dividerColor</code> | <code>Color</code> | 必須 | 区切り線 色
 
 ### LiquidStepperDimensions
 
-[LiquidStepper.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L73)
+[LiquidStepper.kt:74](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L74)
 
 ```kotlin
 @Immutable
@@ -111,16 +111,16 @@ data class LiquidStepperDimensions(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>94.dp</code> | Sets the width.
-<code>height</code> | <code>Dp</code> | <code>32.dp</code> | Sets the height.
-<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code> | Sets the divider height.
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the divider thickness.
-<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code> | Sets the icon size.
-<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code> | Sets the icon stroke width.
+<code>width</code> | <code>Dp</code> | <code>94.dp</code> | 幅
+<code>height</code> | <code>Dp</code> | <code>32.dp</code> | 高さ
+<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code> | 区切り線 高さ
+<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code> | 区切り線 太さ
+<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code> | アイコン サイズ
+<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code> | アイコン 線 幅
 
 ### LiquidStepperPhysics
 
-[LiquidStepper.kt:83](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L83)
+[LiquidStepper.kt:84](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L84)
 
 ```kotlin
 @Immutable
@@ -142,15 +142,15 @@ data class LiquidStepperPhysics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>initialRepeatDelayMs</code> | <code>Long</code> | <code>450L</code> | Wait in milliseconds before repeating.
-<code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code> | Milliseconds between repeated actions.
-<code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code> | Milliseconds between accelerated actions.
-<code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code> | Point at which repetition accelerates.
-<code>buttonPhysics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonPhysics( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code> | Motion settings for the stepper buttons.
+<code>initialRepeatDelayMs</code> | <code>Long</code> | <code>450L</code> | 反復開始までの待ち時間（ミリ秒）
+<code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code> | 反復間隔（ミリ秒）
+<code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code> | 加速後の反復間隔（ミリ秒）
+<code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code> | 反復を加速するしきい値
+<code>buttonPhysics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonPhysics( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code> | ボタンの動きの設定
 
 ### LiquidStepperDefaults
 
-[LiquidStepper.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L99)
+[LiquidStepper.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L100)
 
 ```kotlin
 object LiquidStepperDefaults
@@ -158,7 +158,7 @@ object LiquidStepperDefaults
 
 ### LiquidStepperDefaults.colors
 
-[LiquidStepper.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L102)
+[LiquidStepper.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L103)
 
 ```kotlin
 @Composable
@@ -173,15 +173,15 @@ object LiquidStepperDefaults
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets the border color.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
-<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | Sets the divider color.
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | ダークテーマの使用
+<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | 表面 色
+<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | 枠線 色
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | コンテンツ 色
+<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | 区切り線 色
 
 ### LiquidStepperDefaults.dimensions
 
-[LiquidStepper.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L116)
+[LiquidStepper.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L117)
 
 ```kotlin
 fun dimensions(): LiquidStepperDimensions
@@ -189,7 +189,7 @@ fun dimensions(): LiquidStepperDimensions
 
 ### LiquidStepperDefaults.optics
 
-[LiquidStepper.kt:118](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L118)
+[LiquidStepper.kt:119](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L119)
 
 ```kotlin
 fun optics(isDark: Boolean = false): LiquidGlassOptics
@@ -197,11 +197,11 @@ fun optics(isDark: Boolean = false): LiquidGlassOptics
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
 
 ### LiquidStepperDefaults.physics
 
-[LiquidStepper.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L120)
+[LiquidStepper.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L121)
 
 ```kotlin
 fun physics(): LiquidStepperPhysics

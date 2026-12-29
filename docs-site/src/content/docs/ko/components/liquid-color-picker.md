@@ -22,9 +22,9 @@ title: 색상 선택기 (LiquidColorPicker)
 
 ### LiquidColorPicker
 
-<p>iOS 26/27 Liquid Glass color picker aligned with SwiftUI `ColorPicker`. Reuses [LiquidPopover], [LiquidSegmentedControl], [LiquidSlider], and [LiquidBadge] directly.</p>
+<p>색상 선택기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidColorPicker.kt:108](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L108)
+[LiquidColorPicker.kt:109](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L109)
 
 ```kotlin
 @Composable
@@ -45,12 +45,12 @@ fun LiquidColorPicker(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>selectedColor</code> | <code>Color</code> | 필수 | Color currently shown as selected.
-<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 필수 | Receives the newly selected color.
+<code>selectedColor</code> | <code>Color</code> | 필수 | 현재 선택한 색상
+<code>onColorChange</code> | <code>(Color) -&gt; Unit</code> | 필수 | 색상 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code> | Enables opacity adjustment.
-<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code> | Colors offered for quick selection.
+<code>supportsAlpha</code> | <code>Boolean</code> | <code>true</code> | 투명도 조절 허용 여부
+<code>presets</code> | <code>List&lt;Color&gt;</code> | <code>LiquidColorPresets</code> | 빠르게 선택할 기본 색상
 <code>popoverEdge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | 팝오버를 열 기본 방향입니다.
 <code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 기준점에서 팝오버의 위치를 조정합니다.
 <code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 공간이 부족하면 반대편에 표시합니다.
@@ -59,7 +59,7 @@ fun LiquidColorPicker(
 
 ### LiquidColorPresets
 
-[LiquidColorPicker.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L102)
+[LiquidColorPicker.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L103)
 
 ```kotlin
 val LiquidColorPresets: List<Color>

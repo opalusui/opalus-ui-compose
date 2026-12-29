@@ -16,9 +16,9 @@ title: グループボックス (LiquidGroupBox)
 
 ### LiquidGroupBox
 
-<p>Grouped content card aligned with SwiftUI `GroupBox`. Reuses [LiquidGlassSurface] with backdrop isolation.</p>
+<p>グループボックス コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidStructureContainers.kt:115](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L115)
+[LiquidStructureContainers.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L116)
 
 ```kotlin
 @Composable
@@ -36,9 +36,9 @@ fun LiquidGroupBox(
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>cornerRadius</code> | <code>Dp</code> | <code>22.dp</code> | Controls how rounded the corners are.
+<code>title</code> | <code>String?</code> | <code>null</code> | タイトル
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code>cornerRadius</code> | <code>Dp</code> | <code>22.dp</code> | 角丸の半径
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容

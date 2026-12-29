@@ -16,9 +16,9 @@ title: アイコンボタン (LiquidIconButton)
 
 ### LiquidIconButton
 
-<p>Circular (or custom-shaped) icon-only Liquid Glass button. Ideal for floating toolbars, search orbs, and metaball fusion beside [io.github.opalusui.opalus.ui.liquid.LiquidTabBar].</p>
+<p>アイコンボタン コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidButton.kt:1062](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L1062)
+[LiquidButton.kt:1063](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L1063)
 
 ```kotlin
 @Composable
@@ -47,16 +47,16 @@ fun LiquidIconButton(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
 <code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 表示スタイルを選びます。
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>shape</code> | <code>Shape</code> | <code>CircleShape</code> | Defines the outline of the surface.
-<code>size</code> | <code>Dp</code> | <code>44.dp</code> | Selects the size of the control.
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作の役割
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>shape</code> | <code>Shape</code> | <code>CircleShape</code> | 表面の形状
+<code>size</code> | <code>Dp</code> | <code>44.dp</code> | コントロールのサイズ
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | Sets the palette for the different visual states.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | Controls motion and spring behavior.
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | 状態別の配色
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | 動きとばねの設定
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容

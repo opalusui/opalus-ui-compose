@@ -18,7 +18,7 @@ title: LiquidIconButton
 
 <p>Circular (or custom-shaped) icon-only Liquid Glass button. Ideal for floating toolbars, search orbs, and metaball fusion beside [io.github.opalusui.opalus.ui.liquid.LiquidTabBar].</p>
 
-[LiquidButton.kt:1062](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L1062)
+[LiquidButton.kt:1063](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L1063)
 
 ```kotlin
 @Composable
@@ -48,14 +48,14 @@ fun LiquidIconButton(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selects how the control is presented.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selectshowthecontrolispresented.
 <code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 <code>shape</code> | <code>Shape</code> | <code>CircleShape</code> | Defines the outline of the surface.
 <code>size</code> | <code>Dp</code> | <code>44.dp</code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | Sets the palette for the different visual states.
 <code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
 <code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | Controls motion and spring behavior.

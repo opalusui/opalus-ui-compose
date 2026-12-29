@@ -16,7 +16,7 @@ title: 탐색 모음 (LiquidNavigationBar)
 
 ### LiquidNavigationBar
 
-<p>Floating iOS 26/27 Liquid Glass navigation bar aligned with SwiftUI `NavigationStack` + `.toolbar`. Features leading navigation action (e.g. Back orb), inline or large title + optional subtitle, and trailing Liquid Glass action cluster.</p>
+<p>탐색 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidBars.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L42)
 
@@ -36,11 +36,11 @@ fun LiquidNavigationBar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 필수 | 제목
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | 제목 표시 방식
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 끝부분 콘텐츠
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

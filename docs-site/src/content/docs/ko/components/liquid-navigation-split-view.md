@@ -16,9 +16,9 @@ title: 분할 탐색 (LiquidNavigationSplitView)
 
 ### LiquidNavigationSplitView
 
-<p>Two-pane iOS 26 / macOS 26 split view aligned with SwiftUI `NavigationSplitView`. Reuses [LiquidSidebar] and [LiquidIconButton] for the collapsible sidebar toggle.</p>
+<p>분할 탐색 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSidebar.kt:194](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L194)
+[LiquidSidebar.kt:195](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L195)
 
 ```kotlin
 @Composable
@@ -39,23 +39,23 @@ fun LiquidNavigationSplitView(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수 | Entries in the navigation sidebar.
-<code>selectedId</code> | <code>String</code> | 필수 | Identifies the current selection.
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수 | Receives the chosen item identifier.
+<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수 | 사이드바 항목
+<code>selectedId</code> | <code>String</code> | 필수 | 선택 항목 식별자
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수 | 항목 선택
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the navigation entries.
-<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the navigation entries.
-<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | Sets the sidebar width.
-<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | Sets sidebar visibility on first display.
+<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 사이드바 상단 내용
+<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 사이드바 하단 내용
+<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | 사이드바 너비
+<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | 사이드바 초기 표시 여부
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 필수 | Content for the selected entry.
+<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 필수 | 선택 항목 상세 내용
 
 ### LiquidSidebar
 
-<p>Floating iOS 26 / macOS 26 Liquid Glass sidebar aligned with SwiftUI `NavigationSplitView` sidebar. Reuses [LiquidGlassSurface] and [LiquidBadge].</p>
+<p>분할 탐색 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSidebar.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L70)
+[LiquidSidebar.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L71)
 
 ```kotlin
 @Composable
@@ -74,21 +74,21 @@ fun LiquidSidebar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedId</code> | <code>String</code> | 필수 | Identifies the current selection.
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수 | Receives the chosen item identifier.
+<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedId</code> | <code>String</code> | 필수 | 선택 항목 식별자
+<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 필수 | 항목 선택
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content above the items.
-<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | Content below the items.
-<code>width</code> | <code>Dp</code> | <code>228.dp</code> | Sets the width.
+<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 머리글 내용
+<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | 바닥글 내용
+<code>width</code> | <code>Dp</code> | <code>228.dp</code> | 너비
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidSidebarItem
 
-<p>Navigation item descriptor for [LiquidSidebar] / [LiquidNavigationSplitView].</p>
+<p>분할 탐색 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSidebar.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L58)
+[LiquidSidebar.kt:59](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L59)
 
 ```kotlin
 @Immutable
@@ -103,8 +103,8 @@ data class LiquidSidebarItem(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | Identifies the item across updates.
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>section</code> | <code>String?</code> | <code>null</code> | Groups entries under a heading.
-<code>badge</code> | <code>String?</code> | <code>null</code> | Supplementary marker beside the item.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
+<code>id</code> | <code>String</code> | 필수 | 고유 식별자
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>section</code> | <code>String?</code> | <code>null</code> | 항목이 속한 구역
+<code>badge</code> | <code>String?</code> | <code>null</code> | 항목 옆 배지
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 표시할 아이콘

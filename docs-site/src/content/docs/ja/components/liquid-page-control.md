@@ -16,9 +16,9 @@ title: ページコントロール (LiquidPageControl)
 
 ### LiquidPageControl
 
-<p>Floating capsule page indicator aligned with SwiftUI `.tabViewStyle(.page)` / `UIPageControl`. Reuses [LiquidGlassSurface].</p>
+<p>ページコントロール コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidStructureContainers.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L216)
+[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidPageControl(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>pageCount</code> | <code>Int</code> | 必須 | Total number of pages represented.
-<code>currentPage</code> | <code>Int</code> | 必須 | Index of the currently visible page.
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必須 | Receives the requested page index.
+<code>pageCount</code> | <code>Int</code> | 必須 | 総ページ数
+<code>currentPage</code> | <code>Int</code> | 必須 | 現在のページ番号
+<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必須 | ページ選択
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。

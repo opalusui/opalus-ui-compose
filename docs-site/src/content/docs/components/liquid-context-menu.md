@@ -20,7 +20,7 @@ Long press the label.
 
 <p>iOS 26/27 Liquid Glass context menu aligned with SwiftUI `.contextMenu(menuItems:)`. Triggers on **long-press** (touch/mobile) or **secondary-click / right-click** (desktop), softly lifting the target [content] and presenting a floating Liquid Glass action menu.</p>
 
-[LiquidPopover.kt:643](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L643)
+[LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
 
 ```kotlin
 @Composable
@@ -39,19 +39,19 @@ fun LiquidContextMenu(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | Required | Actions available to the user.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets menuWidth.
 <code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidContextMenuAction
 
 <p>Action descriptor for [LiquidContextMenu], aligned with SwiftUI `.contextMenu { ... }`.</p>
 
-[LiquidPopover.kt:629](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L629)
+[LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
 
 ```kotlin
 @Immutable

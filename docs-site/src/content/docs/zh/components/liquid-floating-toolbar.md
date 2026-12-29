@@ -16,7 +16,7 @@ title: 浮动工具栏 (LiquidFloatingToolbar)
 
 ### LiquidFloatingToolbar
 
-<p>Floating iOS 26/27 bottom Liquid Glass toolbar pill aligned with SwiftUI `.toolbar` (`bottomBar`). Renders grouped toolbar actions inside a shared concentric Liquid Glass capsule, with optional prominent primary CTA and badge counters.</p>
+<p>浮动工具栏组件 API：说明组件配置与交互行为。</p>
 
 [LiquidBars.kt:156](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L156)
 
@@ -33,15 +33,15 @@ fun LiquidFloatingToolbar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 必填 | Entries displayed in order.
+<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 必填 | 按顺序显示的条目
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidNavigationBar
 
-<p>Floating iOS 26/27 Liquid Glass navigation bar aligned with SwiftUI `NavigationStack` + `.toolbar`. Features leading navigation action (e.g. Back orb), inline or large title + optional subtitle, and trailing Liquid Glass action cluster.</p>
+<p>浮动工具栏组件 API：说明组件配置与交互行为。</p>
 
 [LiquidBars.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L42)
 
@@ -61,18 +61,18 @@ fun LiquidNavigationBar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 必填 | 主标题
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | 标题显示方式
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 起始侧内容
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 末尾内容
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidNavigationTitleMode
 
-<p>Display mode aligned with SwiftUI `NavigationBarItem.TitleDisplayMode`.</p>
+<p>浮动工具栏组件 API：说明组件配置与交互行为。</p>
 
 [LiquidBars.kt:31](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L31)
 
@@ -82,7 +82,7 @@ enum class LiquidNavigationTitleMode
 
 ### LiquidNavigationTitleMode.Inline
 
-<p>Compact centered inline title inside the floating glass bar.</p>
+<p>浮动工具栏组件 API：说明组件配置与交互行为。</p>
 
 [LiquidBars.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L36)
 
@@ -92,7 +92,7 @@ Inline,
 
 ### LiquidNavigationTitleMode.Large
 
-<p>Large bold iOS header beneath the top action row.</p>
+<p>浮动工具栏组件 API：说明组件配置与交互行为。</p>
 
 [LiquidBars.kt:39](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L39)
 
@@ -102,7 +102,7 @@ Large
 
 ### LiquidToolbarItem
 
-<p>Action descriptor for [LiquidFloatingToolbar], aligned with SwiftUI `ToolbarItem`.</p>
+<p>浮动工具栏组件 API：说明组件配置与交互行为。</p>
 
 [LiquidBars.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L142)
 
@@ -121,10 +121,10 @@ data class LiquidToolbarItem(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必填 | Identifies the item across updates.
+<code>id</code> | <code>String</code> | 必填 | 唯一标识符
 <code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>badgeCount</code> | <code>Int</code> | <code>0</code> | Number shown in the item badge.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 是否突出主要操作
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | 是否为破坏性操作
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>badgeCount</code> | <code>Int</code> | <code>0</code> | 徽章上的数字
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | 点击

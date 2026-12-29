@@ -16,7 +16,7 @@ title: ナビゲーションバー (LiquidNavigationBar)
 
 ### LiquidNavigationBar
 
-<p>Floating iOS 26/27 Liquid Glass navigation bar aligned with SwiftUI `NavigationStack` + `.toolbar`. Features leading navigation action (e.g. Back orb), inline or large title + optional subtitle, and trailing Liquid Glass action cluster.</p>
+<p>ナビゲーションバー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidBars.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L42)
 
@@ -36,11 +36,11 @@ fun LiquidNavigationBar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 必須 | タイトル
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | タイトルの表示方法
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 先頭のコンテンツ
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 末尾のコンテンツ
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

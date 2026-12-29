@@ -16,9 +16,9 @@ title: リスト (LiquidList)
 
 ### LiquidList
 
-<p>Inset-grouped Liquid Glass list / form section aligned with SwiftUI `List { Section(...) }` on iOS 26/27. Renders optional uppercase header, concentric `22dp → 16dp` interactive rows separated by hairlines, and optional footer caption.</p>
+<p>リスト コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidContainers.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L68)
+[LiquidContainers.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L69)
 
 ```kotlin
 @Composable
@@ -39,22 +39,22 @@ fun LiquidList(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>rows</code> | <code>List&lt;LiquidListRow&gt;</code> | 必須 | Data displayed as rows.
+<code>rows</code> | <code>List&lt;LiquidListRow&gt;</code> | 必須 | 行データ
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>footer</code> | <code>String?</code> | <code>null</code> | Content below the items.
+<code>header</code> | <code>String?</code> | <code>null</code> | ヘッダーの内容
+<code>footer</code> | <code>String?</code> | <code>null</code> | フッターの内容
 <code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>if (LocalLiquidInSheet.current) LiquidGlassDefaults.identity() else LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>shape</code> | <code>Shape</code> | <code>RoundedRectangle(22.dp)</code> | Defines the outline of the surface.
-<code>dividerHorizontalPadding</code> | <code>Dp</code> | <code>18.dp</code> | Sets the divider horizontal padding.
-<code>centerRows</code> | <code>Boolean</code> | <code>false</code> | Centers row content.
-<code>innerHeader</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Header inside the list surface.
+<code>shape</code> | <code>Shape</code> | <code>RoundedRectangle(22.dp)</code> | 表面の形状
+<code>dividerHorizontalPadding</code> | <code>Dp</code> | <code>18.dp</code> | 区切り線 水平 内側の余白
+<code>centerRows</code> | <code>Boolean</code> | <code>false</code> | 行の内容を中央揃え
+<code>innerHeader</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | リスト内の見出し
 
 ### LiquidListRow
 
-<p>Row item model for [LiquidList], aligned with SwiftUI `List` / `Form` inset-grouped rows.</p>
+<p>リスト コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidContainers.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L51)
+[LiquidContainers.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L52)
 
 ```kotlin
 @Immutable
@@ -74,22 +74,22 @@ data class LiquidListRow(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>valueText</code> | <code>String?</code> | <code>null</code> | Secondary value shown beside the label.
-<code>showChevron</code> | <code>Boolean</code> | <code>false</code> | Shows a navigation arrow.
-<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
-<code>selected</code> | <code>Boolean</code> | <code>false</code> | Marks the item as selected.
-<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
+<code>valueText</code> | <code>String?</code> | <code>null</code> | ラベル横の値
+<code>showChevron</code> | <code>Boolean</code> | <code>false</code> | 移動用の矢印を表示
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | 破壊的な操作かどうか
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 先頭のコンテンツ
+<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 末尾のコンテンツ
+<code>selected</code> | <code>Boolean</code> | <code>false</code> | 選択状態
+<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | クリック
 
 ### LiquidSwipeActionsRow
 
-<p>Horizontally swipeable row aligned with SwiftUI `.swipeActions(edge:allowsFullSwipe:content:)`. Snaps smoothly with spring physics to reveal floating capsule action buttons on leading/trailing edges.</p>
+<p>リスト コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDataAndInspector.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L77)
+[LiquidDataAndInspector.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L79)
 
 ```kotlin
 @Composable
@@ -105,16 +105,16 @@ fun LiquidSwipeActionsRow(
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行頭のスワイプ操作
+<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行末のスワイプ操作
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | 操作ボタン 幅
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidSwipeAction
 
-<p>Action pill descriptor for [LiquidSwipeActionsRow], aligned with SwiftUI `.swipeActions`.</p>
+<p>リスト コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDataAndInspector.kt:66](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L66)
+[LiquidDataAndInspector.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L68)
 
 ```kotlin
 @Immutable
@@ -128,16 +128,16 @@ data class LiquidSwipeAction(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
-<code>tint</code> | <code>Color</code> | 必須 | Accent color applied to the control.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>tint</code> | <code>Color</code> | 必須 | アクセント色
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック
 
 ### LiquidBadge
 
-<p>Compact SwiftUI `.badge(...)` capsule pill or dot indicator with automatic contrast text for any arbitrary RGB `tint`.</p>
+<p>リスト コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidBadge.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L48)
+[LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
 ```kotlin
 @Composable
@@ -152,8 +152,8 @@ fun LiquidBadge(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
-<code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
+<code>count</code> | <code>Int?</code> | <code>null</code> | バッジの件数
+<code>text</code> | <code>String?</code> | <code>null</code> | 表示テキスト
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.
+<code>maxCount</code> | <code>Int</code> | <code>99</code> | バッジの表示上限
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | アクセント色

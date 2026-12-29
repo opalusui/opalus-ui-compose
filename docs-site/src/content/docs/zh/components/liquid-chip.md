@@ -16,9 +16,9 @@ title: 标签胶囊 (LiquidChip)
 
 ### LiquidChip
 
-<p>Interactive Liquid Glass filter/tag chip aligned with iOS 26 floating pills. Supports selection state, arbitrary RGB `tint`, leading/trailing slots, and fluid press swell.</p>
+<p>标签胶囊组件 API：说明组件配置与交互行为。</p>
 
-[LiquidBadge.kt:88](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L88)
+[LiquidBadge.kt:89](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L89)
 
 ```kotlin
 @Composable
@@ -40,15 +40,15 @@ fun LiquidChip(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>selected</code> | <code>Boolean</code> | 必填 | Marks the item as selected.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
+<code>selected</code> | <code>Boolean</code> | 必填 | 是否选中此项
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | 点击
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面形状
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
-<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
-<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
+<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | 动画和弹簧参数
+<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 起始侧内容
+<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 末尾内容
 <code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必填 | 控件旁显示的标签。

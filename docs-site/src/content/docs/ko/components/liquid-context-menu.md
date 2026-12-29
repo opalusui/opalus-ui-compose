@@ -18,9 +18,9 @@ title: 컨텍스트 메뉴 (LiquidContextMenu)
 
 ### LiquidContextMenu
 
-<p>iOS 26/27 Liquid Glass context menu aligned with SwiftUI `.contextMenu(menuItems:)`. Triggers on **long-press** (touch/mobile) or **secondary-click / right-click** (desktop), softly lifting the target [content] and presenting a floating Liquid Glass action menu.</p>
+<p>컨텍스트 메뉴 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPopover.kt:643](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L643)
+[LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
 
 ```kotlin
 @Composable
@@ -38,20 +38,20 @@ fun LiquidContextMenu(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 필수 | Actions available to the user.
+<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | 필수 | 사용 가능한 작업
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets the menu width.
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
+<code>header</code> | <code>String?</code> | <code>null</code> | 머리글 내용
+<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | 메뉴 너비
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 기준점에서 팝업까지의 오프셋
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### LiquidContextMenuAction
 
-<p>Action descriptor for [LiquidContextMenu], aligned with SwiftUI `.contextMenu { ... }`.</p>
+<p>컨텍스트 메뉴 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPopover.kt:629](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L629)
+[LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
 
 ```kotlin
 @Immutable
@@ -68,10 +68,10 @@ data class LiquidContextMenuAction(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 동작의 역할
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 텍스트 앞 아이콘
+<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 텍스트 뒤 아이콘
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭

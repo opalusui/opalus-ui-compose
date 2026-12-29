@@ -16,9 +16,9 @@ title: 링크 (LiquidLink)
 
 ### LiquidLink
 
-<p>Semantic hyperlink button aligned with SwiftUI `Link`. Delegates directly to [LiquidButton].</p>
+<p>링크 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSemanticButtons.kt:21](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L21)
+[LiquidSemanticButtons.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L23)
 
 ```kotlin
 @Composable
@@ -35,8 +35,8 @@ fun LiquidLink(
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
 <code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
-<code>onOpen</code> | <code>() -&gt; Unit</code> | 필수 | Handles opening the link.
+<code>onOpen</code> | <code>() -&gt; Unit</code> | 필수 | 링크 열기
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code> | 표시 스타일을 선택합니다.
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | 컨트롤 크기
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

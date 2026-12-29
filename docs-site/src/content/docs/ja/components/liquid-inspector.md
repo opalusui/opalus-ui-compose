@@ -16,9 +16,9 @@ title: インスペクタ (LiquidInspector)
 
 ### LiquidInspector
 
-<p>Right-side sliding property inspector panel aligned with SwiftUI `.inspector(isPresented:)`. Reuses [LiquidGlassSurface] and [LiquidIconButton].</p>
+<p>インスペクタ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDataAndInspector.kt:210](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L210)
+[LiquidDataAndInspector.kt:229](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L229)
 
 ```kotlin
 @Composable
@@ -36,11 +36,11 @@ fun LiquidInspector(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必須 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | Handles a request to close the view.
+<code>visible</code> | <code>Boolean</code> | 必須 | 表示の有無
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>title</code> | <code>String</code> | <code>"Inspector"</code> | Main heading or item caption.
-<code>width</code> | <code>Dp</code> | <code>264.dp</code> | Sets the width.
+<code>title</code> | <code>String</code> | <code>"Inspector"</code> | タイトル
+<code>width</code> | <code>Dp</code> | <code>264.dp</code> | 幅
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容

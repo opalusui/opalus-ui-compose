@@ -16,9 +16,9 @@ title: 粘贴按钮 (LiquidPasteButton)
 
 ### LiquidPasteButton
 
-<p>Semantic clipboard paste button aligned with SwiftUI `PasteButton`. Delegates directly to [LiquidButton].</p>
+<p>粘贴按钮组件 API：说明组件配置与交互行为。</p>
 
-[LiquidSemanticButtons.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L117)
+[LiquidSemanticButtons.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L146)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidPasteButton(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>onPaste</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates Paste.
+<code>onPaste</code> | <code>() -&gt; Unit</code> | 必填 | 点击粘贴
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>label</code> | <code>String</code> | <code>"Paste"</code> | 控件旁显示的标签。
 <code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code> | 选择控件的展示样式。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | 控件尺寸
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。

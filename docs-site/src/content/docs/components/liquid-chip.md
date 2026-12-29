@@ -18,7 +18,7 @@ title: LiquidChip
 
 <p>Interactive Liquid Glass filter/tag chip aligned with iOS 26 floating pills. Supports selection state, arbitrary RGB `tint`, leading/trailing slots, and fluid press swell.</p>
 
-[LiquidBadge.kt:88](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L88)
+[LiquidBadge.kt:89](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L89)
 
 ```kotlin
 @Composable
@@ -42,13 +42,13 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>selected</code> | <code>Boolean</code> | Required | Marks the item as selected.
 <code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
 <code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
 <code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
-<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required | Label displayed alongside the control.
+<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required | Labeldisplayedalongsidethecontrol.

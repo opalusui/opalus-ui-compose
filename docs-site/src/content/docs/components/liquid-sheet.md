@@ -38,7 +38,7 @@ LiquidButton(onClick = {
 
 <p>Inline Liquid Glass modal sheet aligned with SwiftUI `.sheet` + `.presentationDetents` on iOS 26/27. Renders inside the host backdrop hierarchy (no detached window) with a top grabber handle, interactive drag-down-to-dismiss rubber-band physics, optional title/dismiss button, and elevated refractive Liquid Glass surface.</p>
 
-[LiquidOverlays.kt:94](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L94)
+[LiquidOverlays.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L95)
 
 ```kotlin
 @Composable
@@ -59,19 +59,19 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>visible</code> | <code>Boolean</code> | Required | Controls whether the view is shown.
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
 <code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
 <code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSheetDetent
 
 <p>Presentation detent heights aligned with SwiftUI `PresentationDetent`.</p>
 
-[LiquidOverlays.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L71)
+[LiquidOverlays.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L72)
 
 ```kotlin
 enum class LiquidSheetDetent(val minHeight: Dp)
@@ -79,13 +79,13 @@ enum class LiquidSheetDetent(val minHeight: Dp)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>minHeight</code> | <code>Dp</code> | Required | Sets the min height.
+<code>minHeight</code> | <code>Dp</code> | Required | Sets minHeight.
 
 ### LiquidSheetDetent.Compact
 
 <p>Compact quarter-height quick action sheet.</p>
 
-[LiquidOverlays.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L76)
+[LiquidOverlays.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L77)
 
 ```kotlin
 Compact(180.dp),
@@ -95,7 +95,7 @@ Compact(180.dp),
 
 <p>Standard `.medium` half-height sheet.</p>
 
-[LiquidOverlays.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L79)
+[LiquidOverlays.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L80)
 
 ```kotlin
 Medium(260.dp),
@@ -105,7 +105,7 @@ Medium(260.dp),
 
 <p>Tall `.large` modal sheet.</p>
 
-[LiquidOverlays.kt:82](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L82)
+[LiquidOverlays.kt:83](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L83)
 
 ```kotlin
 Large(380.dp)
@@ -115,7 +115,7 @@ Large(380.dp)
 
 <p>Presents a [LiquidSheet] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system.</p>
 
-[LiquidOverlays.kt:871](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L871)
+[LiquidOverlays.kt:864](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L864)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -135,6 +135,6 @@ Parameter | Type | Default | Description
 <code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
 <code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
 <code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
 <code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | Required | Composable content rendered inside the component.

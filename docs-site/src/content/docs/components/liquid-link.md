@@ -18,7 +18,7 @@ title: LiquidLink
 
 <p>Semantic hyperlink button aligned with SwiftUI `Link`. Delegates directly to [LiquidButton].</p>
 
-[LiquidSemanticButtons.kt:21](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L21)
+[LiquidSemanticButtons.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L23)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidLink(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>label</code> | <code>String</code> | Required | Label displayed alongside the control.
+<code>label</code> | <code>String</code> | Required | Labeldisplayedalongsidethecontrol.
 <code>onOpen</code> | <code>() -&gt; Unit</code> | Required | Handles opening the link.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code> | Selects how the control is presented.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Plain</code> | Selectshowthecontrolispresented.
 <code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.

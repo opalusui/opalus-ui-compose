@@ -16,9 +16,9 @@ title: プル更新インジケータ (LiquidPullToRefreshIndicator)
 
 ### LiquidPullToRefreshIndicator
 
-<p>Stretchy Liquid Glass pull-to-refresh capsule aligned with SwiftUI `.refreshable`. Reuses [LiquidGlassSurface] and [LiquidProgressView].</p>
+<p>プル更新インジケータ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidFeedbackExtras.kt:290](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L290)
+[LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
 ```kotlin
 @Composable
@@ -32,7 +32,7 @@ fun LiquidPullToRefreshIndicator(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>pullProgress</code> | <code>Float</code> | 必須 | How far the user has pulled toward refresh.
-<code>isRefreshing</code> | <code>Boolean</code> | 必須 | Shows the refresh animation while work is in progress.
+<code>pullProgress</code> | <code>Float</code> | 必須 | 引き下げの進捗
+<code>isRefreshing</code> | <code>Boolean</code> | 必須 | 更新中かどうか
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

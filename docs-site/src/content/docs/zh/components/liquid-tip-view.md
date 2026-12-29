@@ -16,9 +16,9 @@ title: 提示卡片 (LiquidTipView)
 
 ### LiquidTipView
 
-<p>Contextual guidance card aligned with SwiftUI TipKit `TipView`. Reuses [LiquidGlassSurface], [LiquidIconButton], and [LiquidButton].</p>
+<p>提示卡片组件 API：说明组件配置与交互行为。</p>
 
-[LiquidFeedbackExtras.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L52)
+[LiquidFeedbackExtras.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L58)
 
 ```kotlin
 @Composable
@@ -38,13 +38,13 @@ fun LiquidTipView(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>message</code> | <code>String</code> | 必填 | Message presented to the user.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>message</code> | <code>String</code> | 必填 | 提示消息
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>visible</code> | <code>Boolean</code> | <code>true</code> | Controls whether the view is shown.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
-<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
+<code>visible</code> | <code>Boolean</code> | <code>true</code> | 是否显示组件
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 关闭
+<code>actionTitle</code> | <code>String?</code> | <code>null</code> | 操作按钮文字
+<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 操作触发
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。

@@ -18,7 +18,7 @@ title: LiquidPasteButton
 
 <p>Semantic clipboard paste button aligned with SwiftUI `PasteButton`. Delegates directly to [LiquidButton].</p>
 
-[LiquidSemanticButtons.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L117)
+[LiquidSemanticButtons.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L146)
 
 ```kotlin
 @Composable
@@ -35,8 +35,8 @@ fun LiquidPasteButton(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>onPaste</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates Paste.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>label</code> | <code>String</code> | <code>"Paste"</code> | Label displayed alongside the control.
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code> | Selects how the control is presented.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>label</code> | <code>String</code> | <code>"Paste"</code> | Labeldisplayedalongsidethecontrol.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code> | Selectshowthecontrolispresented.
 <code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.

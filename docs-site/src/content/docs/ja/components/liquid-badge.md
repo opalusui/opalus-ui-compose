@@ -16,9 +16,9 @@ title: バッジ (LiquidBadge)
 
 ### LiquidBadge
 
-<p>Compact SwiftUI `.badge(...)` capsule pill or dot indicator with automatic contrast text for any arbitrary RGB `tint`.</p>
+<p>バッジ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidBadge.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L48)
+[LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
 ```kotlin
 @Composable
@@ -33,8 +33,8 @@ fun LiquidBadge(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
-<code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
+<code>count</code> | <code>Int?</code> | <code>null</code> | バッジの件数
+<code>text</code> | <code>String?</code> | <code>null</code> | 表示テキスト
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.
+<code>maxCount</code> | <code>Int</code> | <code>99</code> | バッジの表示上限
+<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | アクセント色

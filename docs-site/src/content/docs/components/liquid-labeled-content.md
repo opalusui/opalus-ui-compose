@@ -18,7 +18,7 @@ title: LiquidLabeledContent
 
 <p>Standard key-value form/settings row aligned with SwiftUI `LabeledContent`.</p>
 
-[LiquidStructureContainers.kt:173](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L173)
+[LiquidStructureContainers.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L174)
 
 ```kotlin
 @Composable
@@ -33,8 +33,8 @@ fun LiquidLabeledContent(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>label</code> | <code>String</code> | Required | Label displayed alongside the control.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>label</code> | <code>String</code> | Required | Labeldisplayedalongsidethecontrol.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
 <code>value</code> | <code>String?</code> | <code>null</code> | Current value displayed by the control.
 <code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.

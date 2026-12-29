@@ -22,9 +22,9 @@ title: 확인 대화상자 (LiquidConfirmationDialog)
 
 ### LiquidConfirmationDialog
 
-<p>Bottom action sheet aligned with SwiftUI `.confirmationDialog` on iOS 26/27. Separates destructive &amp; standard actions from the detached Cancel capsule below.</p>
+<p>확인 대화상자 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:526](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L526)
+[LiquidOverlays.kt:519](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L519)
 
 ```kotlin
 @Composable
@@ -43,21 +43,21 @@ fun LiquidConfirmationDialog(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 필수 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | Handles a request to close the view.
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 필수 | Actions available to the user.
+<code>visible</code> | <code>Boolean</code> | 필수 | 표시 여부
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | 닫기 요청
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 필수 | 사용 가능한 작업
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | Text of the cancel action.
+<code>message</code> | <code>String?</code> | <code>null</code> | 안내 메시지
+<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | 취소 버튼 문구
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidAlertAction
 
-<p>Action descriptor for [LiquidAlert] and [LiquidConfirmationDialog], aligned with SwiftUI `Button(role:)`.</p>
+<p>확인 대화상자 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:251](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L251)
+[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
 
 ```kotlin
 @Immutable
@@ -71,16 +71,16 @@ data class LiquidAlertAction(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 동작의 역할
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 기본 동작 강조 여부
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭
 
 ### showLiquidConfirmationDialog
 
-<p>Presents a [LiquidConfirmationDialog] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system. Returns the clicked action index (or `null` if cancelled/dismissed).</p>
+<p>확인 대화상자 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:803](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L803)
+[LiquidOverlays.kt:796](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L796)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidConfirmationDialog(
@@ -96,10 +96,10 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 필수 | Actions available to the user.
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | Text of the cancel action.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 필수 | 사용 가능한 작업
+<code>message</code> | <code>String?</code> | <code>null</code> | 안내 메시지
+<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | 취소 버튼 문구
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 다크 테마 사용 여부
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.

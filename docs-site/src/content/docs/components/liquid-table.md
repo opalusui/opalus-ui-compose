@@ -18,7 +18,7 @@ title: LiquidTable
 
 <p>Sortable multi-column data table aligned with SwiftUI `Table`. Uses full-bleed zero-padding row selection highlights inside a clipped rounded [LiquidGlassSurface].</p>
 
-[LiquidDataAndInspector.kt:302](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L302)
+[LiquidDataAndInspector.kt:321](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L321)
 
 ```kotlin
 @Composable
@@ -37,17 +37,17 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>rows</code> | <code>List&lt;T&gt;</code> | Required | Data displayed as rows.
 <code>columns</code> | <code>List&lt;LiquidTableColumn&lt;T&gt;&gt;</code> | Required | Definitions for the table columns.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | Index of the selected entry.
 <code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Handles activation of a row.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidTableColumn
 
 <p>Column specification for [LiquidTable], aligned with SwiftUI `TableColumn`.</p>
 
-[LiquidDataAndInspector.kt:290](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L290)
+[LiquidDataAndInspector.kt:309](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L309)
 
 ```kotlin
 @Immutable

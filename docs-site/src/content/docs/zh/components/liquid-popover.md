@@ -22,9 +22,9 @@ title: 弹出面板 (LiquidPopover)
 
 ### LiquidPopover
 
-<p>Menu content owns its row insets; plain popovers keep their normal content padding.</p>
+<p>弹出面板组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:166](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L166)
+[LiquidPopover.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L174)
 
 ```kotlin
 @Composable
@@ -39,17 +39,17 @@ fun LiquidPopover(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必填 | Entries displayed in order.
+<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
+<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必填 | 按顺序显示的条目
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Content that opens the popup.
+<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 打开弹层的控件
 
-### LiquidPopover overload
+### LiquidPopover 重载
 
-<p>iOS 26/27 Liquid Glass popover aligned with SwiftUI `.popover(isPresented:attachmentAnchor:arrowEdge:content:)` and `feice11/mochi-compose` multi-spring liquid morph choreography. Keeps a constant G2 continuous [RoundedRectangle] shape on [LiquidGlassSurface] so backdrop highlight rims stay perfectly aligned on every animation frame (zero double-corner artifacts), and uses a fixed-size padded popup stage so shadows and liquid overshoot never clip.</p>
+<p>弹出面板组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:185](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L185)
+[LiquidPopover.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L193)
 
 ```kotlin
 @Composable
@@ -76,29 +76,29 @@ fun LiquidPopover(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填 | Controls whether the content is open.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
+<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferred side for the popup.
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | Animates opening from the trigger shape.
+<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | 弹层优先展开方向
+<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 从触发控件变形展开
 <code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | Positions the popup horizontally relative to the trigger.
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | Sets the min width.
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | Sets the max width.
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | Controls how rounded the corners are.
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | Insets between the content and its container.
+<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 水平对齐方式
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 弹窗相对锚点的偏移
+<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | 最小宽度
+<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | 最大宽度
+<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | 圆角半径
+<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | 内容内边距
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Sets the trigger surface color.
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | Content that opens the popup.
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
+<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 触发按钮表面颜色
+<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 打开弹层的控件
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | 组件内部显示的内容
 
 ### LiquidPopoverEdge
 
-<p>Preferred presentation edge for [LiquidPopover], aligned with SwiftUI `Edge` / `PopoverAttachmentAnchor` and 8-direction menu anchoring.</p>
+<p>弹出面板组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:126](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L126)
+[LiquidPopover.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L129)
 
 ```kotlin
 enum class LiquidPopoverEdge
@@ -106,7 +106,7 @@ enum class LiquidPopoverEdge
 
 ### LiquidPopoverEdge.Top
 
-[LiquidPopover.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L132)
+[LiquidPopover.kt:135](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L135)
 
 ```kotlin
 Top,
@@ -114,7 +114,7 @@ Top,
 
 ### LiquidPopoverEdge.Bottom
 
-[LiquidPopover.kt:133](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L133)
+[LiquidPopover.kt:136](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L136)
 
 ```kotlin
 Bottom,
@@ -122,7 +122,7 @@ Bottom,
 
 ### LiquidPopoverEdge.Start
 
-[LiquidPopover.kt:134](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L134)
+[LiquidPopover.kt:137](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L137)
 
 ```kotlin
 Start,
@@ -130,7 +130,7 @@ Start,
 
 ### LiquidPopoverEdge.End
 
-[LiquidPopover.kt:135](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L135)
+[LiquidPopover.kt:138](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L138)
 
 ```kotlin
 End,
@@ -138,7 +138,7 @@ End,
 
 ### LiquidPopoverEdge.TopStart
 
-[LiquidPopover.kt:136](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L136)
+[LiquidPopover.kt:139](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L139)
 
 ```kotlin
 TopStart,
@@ -146,7 +146,7 @@ TopStart,
 
 ### LiquidPopoverEdge.TopEnd
 
-[LiquidPopover.kt:137](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L137)
+[LiquidPopover.kt:140](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L140)
 
 ```kotlin
 TopEnd,
@@ -154,7 +154,7 @@ TopEnd,
 
 ### LiquidPopoverEdge.BottomStart
 
-[LiquidPopover.kt:138](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L138)
+[LiquidPopover.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L141)
 
 ```kotlin
 BottomStart,
@@ -162,7 +162,7 @@ BottomStart,
 
 ### LiquidPopoverEdge.BottomEnd
 
-[LiquidPopover.kt:139](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L139)
+[LiquidPopover.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L142)
 
 ```kotlin
 BottomEnd
@@ -170,9 +170,9 @@ BottomEnd
 
 ### LiquidPopoverAnchorState
 
-<p>Tracks a trigger's live window coordinates and synchronized morph handoff progress for imperative [SurfaceController.showLiquidPopover] calls.</p>
+<p>弹出面板组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:740](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L740)
+[LiquidPopover.kt:749](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L749)
 
 ```kotlin
 @Stable
@@ -181,9 +181,9 @@ class LiquidPopoverAnchorState
 
 ### liquidPopoverAnchor
 
-<p>Binds a trigger composable to [state] so [SurfaceController.showLiquidPopover] anchors accurately to its live bounds, performs the exact same complementary fade/scale handoff when `morphFromTrigger = true`, and smoothly animates closed when the anchor is disposed.</p>
+<p>弹出面板组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:783](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L783)
+[LiquidPopover.kt:792](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L792)
 
 ```kotlin
 fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
@@ -191,13 +191,13 @@ fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code>LiquidPopoverAnchorState</code> | 必填 | Holds state across recompositions.
+<code>state</code> | <code>LiquidPopoverAnchorState</code> | 必填 | 重组时保留的状态
 
 ### rememberLiquidPopoverAnchor
 
-<p>Remembers a [LiquidPopoverAnchorState] to attach via [Modifier.liquidPopoverAnchor] and pass into [SurfaceController.showLiquidPopover].</p>
+<p>弹出面板组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:776](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L776)
+[LiquidPopover.kt:785](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L785)
 
 ```kotlin
 @Composable
@@ -206,9 +206,9 @@ fun rememberLiquidPopoverAnchor(): LiquidPopoverAnchorState
 
 ### showLiquidPopover
 
-<p>Presents a [LiquidPopover] through Opalus Core's in-window `SurfaceHost` / [SurfaceController] overlay stack, suspending until `dismiss(result)` is called or the user taps outside. Attach [Modifier.liquidPopoverAnchor] to the trigger to enable exact anchor positioning and seamless `morphFromTrigger = true` handoff animations identical to the declarative [LiquidPopover].</p>
+<p>弹出面板组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:942](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L942)
+[LiquidPopover.kt:951](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L951)
 
 ```kotlin
 suspend fun <T> SurfaceController.showLiquidPopover(
@@ -235,21 +235,21 @@ suspend fun <T> SurfaceController.showLiquidPopover(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>anchor</code> | <code>LiquidPopoverAnchorState?</code> | <code>null</code> | Reference point for popup positioning.
-<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | Preferred side for the popup.
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | Animates opening from the trigger shape.
+<code>anchor</code> | <code>LiquidPopoverAnchorState?</code> | <code>null</code> | 弹层定位锚点
+<code>edge</code> | <code>LiquidPopoverEdge</code> | <code>LiquidPopoverEdge.Bottom</code> | 弹层优先展开方向
+<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 从触发控件变形展开
 <code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | Positions the popup horizontally relative to the trigger.
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | Positions the popup relative to the anchor.
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | Sets the min width.
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | Sets the max width.
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | Controls how rounded the corners are.
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | Insets between the content and its container.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
-<code>colorScheme</code> | <code>LiquidColorScheme?</code> | <code>null</code> | Palette used to resolve theme colors.
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | Accessibility settings used when rendering the surface.
+<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 水平对齐方式
+<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | 相对锚点的对齐方式
+<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 弹窗相对锚点的偏移
+<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | 最小宽度
+<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | 最大宽度
+<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | 圆角半径
+<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | 内容内边距
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 是否使用深色主题
+<code>colorScheme</code> | <code>LiquidColorScheme?</code> | <code>null</code> | 主题配色方案
+<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | 辅助功能设置
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Sets the trigger surface color.
+<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 触发按钮表面颜色
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: (T?) -&gt; Unit) -&gt; Unit</code> | 必填 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.(dismiss: (T?) -&gt; Unit) -&gt; Unit</code> | 必填 | 组件内部显示的内容

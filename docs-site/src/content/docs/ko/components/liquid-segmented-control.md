@@ -16,7 +16,7 @@ title: 세그먼트 컨트롤 (LiquidSegmentedControl)
 
 ### LiquidSegmentedControl
 
-<p>iOS 26/27 Liquid Glass segmented control built directly on top of [LiquidTabBar], sharing identical droplet physics, optical lens refraction, shadow handling, metaball integration, and smooth 1.0x raster text scaling.</p>
+<p>세그먼트 컨트롤 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidSegmentedControl.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L132)
 
@@ -42,26 +42,26 @@ fun <T> LiquidSegmentedControl(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 필수 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;T&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedIndex</code> | <code>Int</code> | 필수 | 선택 항목 인덱스
+<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | 선택 인덱스 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
+<code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 구간 통과
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
-<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 필수 | Renders an individual item.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 상태별 색상
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 움직임과 스프링 설정
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 컨테이너와 표시기 모양
+<code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 필수 | 개별 항목 내용
 
-### LiquidSegmentedControl overload
+### LiquidSegmentedControl 오버로드
 
-<p>Convenience string-label overload for [LiquidSegmentedControl].</p>
+<p>세그먼트 컨트롤 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSegmentedControl.kt:272](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L272)
+[LiquidSegmentedControl.kt:276](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L276)
 
 ```kotlin
 @Composable
@@ -84,16 +84,16 @@ fun LiquidSegmentedControl(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;String&gt;</code> | 필수 | Entries displayed in order.
-<code>selectedIndex</code> | <code>Int</code> | 필수 | Index of the selected entry.
-<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 필수 | Receives the newly chosen index.
+<code>items</code> | <code>List&lt;String&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>selectedIndex</code> | <code>Int</code> | 필수 | 선택 항목 인덱스
+<code>onSelectedIndexChange</code> | <code>(index: Int) -&gt; Unit</code> | 필수 | 선택 인덱스 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | Reports when a drag crosses into another segment.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
+<code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 구간 통과
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | Controls motion and spring behavior.
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | Defines the outlines of the container and indicator.
+<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 상태별 색상
+<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 움직임과 스프링 설정
+<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 컨테이너와 표시기 모양

@@ -18,7 +18,7 @@ title: 메타볼 컨테이너 (LiquidMetaballContainer)
 
 ### LiquidMetaballContainer
 
-<p>便捷融球宿主容器，等价于 `Box(modifier.liquidMetaballHost(state, backdrop), content = content)`。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballModifiers.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L93)
 
@@ -35,15 +35,15 @@ fun LiquidMetaballContainer(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | Holds state across recompositions.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | 재구성 시 유지할 상태
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 유리 효과에 사용할 배경입니다.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | Positions content inside the container.
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | 콘텐츠 정렬 방식
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### liquidMetaball
 
-<p>将任意 Compose 组件注册到指定的流体融球组 [state] 中。 同属于同一 [state] 且具有相同 [unionId] 的组件，在距离接近时会自动产生水滴融合与液桥折射效果； 不同 [unionId] 的组件在同一宿主下各自独立绘制，互不粘连。 同样支持直接挂载在 [LiquidTabBar] 的 `modifier` 上：内部会自动将几何注册权移交给 [LiquidTabBarPlatter] 的真实底盘边界，并保持顶部滑块的三重光学折射。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballModifiers.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L114)
 
@@ -65,21 +65,21 @@ fun Modifier.liquidMetaball(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | Holds state across recompositions.
-<code>key</code> | <code>Any?</code> | <code>null</code> | Stable identifier for a shape.
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | Groups shapes that can merge.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>tint</code> | <code>Color?</code> | <code>null</code> | Accent color applied to the control.
-<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | Adjusts the smoothness of the bridge between shapes.
-<code>zIndex</code> | <code>Float</code> | <code>0f</code> | Sets drawing order for overlapping shapes.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | Shifts the element from its layout position.
-<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Resizes the rendered shape.
-<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Sets opacity from transparent to opaque.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | 재구성 시 유지할 상태
+<code>key</code> | <code>Any?</code> | <code>null</code> | 고유 식별자
+<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | 병합 그룹 식별자
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
+<code>tint</code> | <code>Color?</code> | <code>null</code> | 강조 색상
+<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | 부드러움 배율
+<code>zIndex</code> | <code>Float</code> | <code>0f</code> | 그리기 순서
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | 배치 위치 기준 오프셋
+<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 도형 배율
+<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 불투명도
 
 ### liquidMetaballHost
 
-<p>在公共父容器上挂载流体融球宿主管线 [Modifier.liquidMetaballHost]。 所有通过 [Modifier.liquidMetaball] 挂载到同一 [state]（且拥有相同 `unionId`）的子组件， 当彼此边缘距离接近或小于 `state.spacing` 时，将在此宿主层的同一光学玻璃渲染管线中 自动拉出液桥并平滑融合为一体。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballModifiers.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L75)
 
@@ -92,12 +92,12 @@ fun Modifier.liquidMetaballHost(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | Holds state across recompositions.
+<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | 재구성 시 유지할 상태
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidMetaballGroupState
 
-<p>iOS 27 HIG 规范：流体融球组状态管理机 (LiquidMetaballGroupState) 管理挂载在同一组内的所有 [Modifier.liquidMetaball] 成员几何状态、 空间簇划分、距离融合进度 [mergeProgress] 与生命周期事件。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballGroupState.kt:139](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L139)
 
@@ -115,12 +115,12 @@ class LiquidMetaballGroupState(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 필수 | Coroutine scope for running animations.
-<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Starting spacing before updates.
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Starting colors before updates.
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Starting optics before updates.
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Starting physics before updates.
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Event handlers registered when state is created.
+<code>animationScope</code> | <code>CoroutineScope</code> | 필수 | 애니메이션 코루틴 범위
+<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | 초기 간격
+<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 초기 색상
+<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 초기 광학설정
+<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 초기 물리설정
+<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 초기 이벤트처리기
 
 ### LiquidMetaballGroupState.spacing
 
@@ -180,7 +180,7 @@ val clusterCount: Int
 
 ### LiquidMetaballGroupState.mergeProgress
 
-<p>查询组内任意两个已注册组件当前的融合进度 [0f..1f]。 - `0f` 表示边缘间距大于等于融球触发半径 (`spacing`)，完全分离； - `1f` 表示两者边缘已经接触或重叠，处于完整融合态。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballGroupState.kt:238](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L238)
 
@@ -190,12 +190,12 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 필수 | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | 필수 | Identifies the second shape in the pair.
+<code>keyA</code> | <code>Any</code> | 필수 | 첫 번째 도형 식별자
+<code>keyB</code> | <code>Any</code> | 필수 | 두 번째 도형 식별자
 
 ### LiquidMetaballGroupState.isMerged
 
-<p>判断两个组件当前是否处于液桥连通融合状态。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballGroupState.kt:256](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L256)
 
@@ -205,12 +205,12 @@ fun isMerged(keyA: Any, keyB: Any): Boolean
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 필수 | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | 필수 | Identifies the second shape in the pair.
+<code>keyA</code> | <code>Any</code> | 필수 | 첫 번째 도형 식별자
+<code>keyB</code> | <code>Any</code> | 필수 | 두 번째 도형 식별자
 
 ### LiquidMetaballGroupState.prewarm
 
-<p>预热着色器与渲染图层，避免首次融球触发时编译卡顿。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballGroupState.kt:426](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L426)
 
@@ -220,7 +220,7 @@ suspend fun prewarm()
 
 ### rememberLiquidMetaballGroupState
 
-<p>记住并创建一个流体融球组状态机 [LiquidMetaballGroupState]。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballGroupState.kt:529](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L529)
 
@@ -237,15 +237,15 @@ fun rememberLiquidMetaballGroupState(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | Gap between adjacent elements.
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Handlers for merge and separation events.
+<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | 간격
+<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 상태별 색상
+<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 움직임과 스프링 설정
+<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 이벤트 처리기 모음
 
 ### LiquidMetaballColors
 
-<p>iOS 27 HIG 规范：流体融球组颜色与表面材质令牌 (LiquidMetaballColors)</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballDefaults.kt:8](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L8)
 
@@ -262,15 +262,15 @@ data class LiquidMetaballColors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | 필수 | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | 필수 | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | 필수 | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | 필수 | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | 필수 | Sets the inner shadow color.
+<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
+<code>borderColor</code> | <code>Color</code> | 필수 | 테두리 색상
+<code>highlightColor</code> | <code>Color</code> | 필수 | 하이라이트 색상
+<code>shadowColor</code> | <code>Color</code> | 필수 | 그림자 색상
+<code>innerShadowColor</code> | <code>Color</code> | 필수 | 내부 그림자 색상
 
 ### LiquidMetaballDefaultUnion
 
-<p>默认融球子组标识：同属于一个 [LiquidMetaballGroupState] 且 [unionId] 相同的组件在距离接近时会融在一起。</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballGroupState.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L36)
 
@@ -280,7 +280,7 @@ object LiquidMetaballDefaultUnion
 
 ### LiquidMetaballDefaults
 
-<p>iOS 27 HIG 规范：流体融球组默认设计令牌工厂 (LiquidMetaballDefaults)</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballDefaults.kt:87](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L87)
 
@@ -305,12 +305,12 @@ fun colors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the inner shadow color.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | 표면 색상
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 테두리 색상
+<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | 하이라이트 색상
+<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 그림자 색상
+<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 내부 그림자 색상
 
 ### LiquidMetaballDefaults.optics
 
@@ -341,24 +341,24 @@ fun optics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | Sets the highlight opacity.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | 흐림 반경
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 굴절 높이
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 굴절 강도
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | 유리 깊이 효과
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 가장자리 색수차
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 강도
+<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | 하이라이트 불투명도
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | 하이라이트 각도(도)
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | 하이라이트 감쇠율
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | 하이라이트 너비
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 테두리 너비
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 그림자 반경
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 그림자 세로
+<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | 그림자 불투명도
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 내부 그림자 반경
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 내부 그림자 불투명도
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidMetaballDefaults.physics
 
@@ -376,11 +376,11 @@ fun physics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | Controls the connection between nearby shapes.
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | Reduces deformation as shapes overlap.
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | Threshold for reporting a merge.
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | Controls stretching in response to speed.
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | Caps stretching caused by motion.
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 메타볼 연결 강도
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 겹칠 때 변형 감쇠
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 병합 이벤트 임계값
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 속도에 따른 늘어남 계수
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 이동 중 늘어남 상한
 
 ### LiquidMetaballDefaults.events
 
@@ -392,7 +392,7 @@ fun events(): LiquidMetaballEvents
 
 ### LiquidMetaballEvents
 
-<p>流体融球组生命周期事件监听器 (LiquidMetaballEvents)</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballDefaults.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L78)
 
@@ -406,12 +406,12 @@ data class LiquidMetaballEvents(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes merge.
-<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes separate.
+<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 병합
+<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 분리
 
 ### LiquidMetaballOptics
 
-<p>iOS 27 HIG 规范：流体融球组光学折射与高光阴影令牌 (LiquidMetaballOptics)</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballDefaults.kt:20](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L20)
 
@@ -440,27 +440,27 @@ data class LiquidMetaballOptics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | Sets the highlight opacity.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | Sets the inner shadow opacity.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | 흐림 반경
+<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 굴절 높이
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 굴절 강도
+<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | 유리 깊이 효과
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 가장자리 색수차
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 강도
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | 하이라이트 불투명도
+<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | 하이라이트 각도(도)
+<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | 하이라이트 감쇠율
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | 하이라이트 너비
+<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | 테두리 너비
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 그림자 반경
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 그림자 세로
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 그림자 불투명도
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | 내부 그림자 반경
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | 내부 그림자 불투명도
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidMetaballPhysics
 
-<p>iOS 27 HIG 规范：流体融球组形变物理与吸合策略令牌 (LiquidMetaballPhysics)</p>
+<p>메타볼 컨테이너 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidMetaballDefaults.kt:44](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballDefaults.kt#L44)
 
@@ -499,8 +499,8 @@ data class LiquidMetaballPhysics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 液桥饱满度系数：相对于组 `spacing` 的平滑半径缩放倍率。 值越大液桥越宽润饱满，默认 0.72f 在 `gap &lt;= spacing` 时刚好自然吸合。
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重叠抗膨胀阻尼 [0f..1f]： 1.0f 表示通过表面法线夹角门控完全抑制重叠/嵌套时的多余鼓包，只保留凹角与液桥融合； 0.0f 表示纯体积叠加融合。
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 融合/分离事件触发阈值（基于归一化 `mergeProgress` 0f..1f）。
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 运动速度引起的液滴微拉伸系数（0f 关闭，建议 0.08f ~ 0.18f）。
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 速度形变最大拉伸比例上限。
+<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 메타볼 연결 강도
+<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 겹칠 때 변형 감쇠
+<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 병합 이벤트 임계값
+<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 속도에 따른 늘어남 계수
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 이동 중 늘어남 상한

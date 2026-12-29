@@ -18,7 +18,7 @@ title: LiquidPullToRefreshIndicator
 
 <p>Stretchy Liquid Glass pull-to-refresh capsule aligned with SwiftUI `.refreshable`. Reuses [LiquidGlassSurface] and [LiquidProgressView].</p>
 
-[LiquidFeedbackExtras.kt:290](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L290)
+[LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
 ```kotlin
 @Composable
@@ -34,5 +34,5 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>pullProgress</code> | <code>Float</code> | Required | How far the user has pulled toward refresh.
 <code>isRefreshing</code> | <code>Boolean</code> | Required | Shows the refresh animation while work is in progress.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.

@@ -16,9 +16,9 @@ title: 共有リンク (LiquidShareLink)
 
 ### LiquidShareLink
 
-<p>Semantic share action button aligned with SwiftUI `ShareLink`. Delegates directly to [LiquidButton].</p>
+<p>共有リンク コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidSemanticButtons.kt:45](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L45)
+[LiquidSemanticButtons.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L47)
 
 ```kotlin
 @Composable
@@ -35,8 +35,8 @@ fun LiquidShareLink(
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
 <code>label</code> | <code>String</code> | <code>"Share"</code> | コントロールに添えるラベル。
-<code>onShare</code> | <code>() -&gt; Unit</code> | 必須 | Handles the request to share content.
+<code>onShare</code> | <code>() -&gt; Unit</code> | 必須 | 共有
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 表示スタイルを選びます。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | コントロールのサイズ
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

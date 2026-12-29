@@ -16,9 +16,9 @@ title: 편집 버튼 (LiquidEditButton)
 
 ### LiquidEditButton
 
-<p>Semantic edit-mode toggle button aligned with SwiftUI `EditButton`. Delegates directly to [LiquidButton], switching between `"Edit"` and prominent `"Done"`.</p>
+<p>편집 버튼 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSemanticButtons.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L69)
+[LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidEditButton(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isEditing</code> | <code>Boolean</code> | 필수 | Indicates whether edit mode is active.
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Requests a switch between editing and viewing.
+<code>isEditing</code> | <code>Boolean</code> | 필수 | 편집 모드 여부
+<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | 편집 모드 전환
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | 표시 스타일을 선택합니다.
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | 컨트롤 크기
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.

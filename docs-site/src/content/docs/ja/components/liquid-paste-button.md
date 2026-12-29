@@ -16,9 +16,9 @@ title: ペーストボタン (LiquidPasteButton)
 
 ### LiquidPasteButton
 
-<p>Semantic clipboard paste button aligned with SwiftUI `PasteButton`. Delegates directly to [LiquidButton].</p>
+<p>ペーストボタン コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidSemanticButtons.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L117)
+[LiquidSemanticButtons.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L146)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidPasteButton(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>onPaste</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates Paste.
+<code>onPaste</code> | <code>() -&gt; Unit</code> | 必須 | ペースト操作
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>label</code> | <code>String</code> | <code>"Paste"</code> | コントロールに添えるラベル。
 <code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code> | 表示スタイルを選びます。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
+<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | コントロールのサイズ
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

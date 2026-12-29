@@ -16,7 +16,7 @@ title: フローティングツールバー (LiquidFloatingToolbar)
 
 ### LiquidFloatingToolbar
 
-<p>Floating iOS 26/27 bottom Liquid Glass toolbar pill aligned with SwiftUI `.toolbar` (`bottomBar`). Renders grouped toolbar actions inside a shared concentric Liquid Glass capsule, with optional prominent primary CTA and badge counters.</p>
+<p>フローティングツールバー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidBars.kt:156](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L156)
 
@@ -33,15 +33,15 @@ fun LiquidFloatingToolbar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 必須 | Entries displayed in order.
+<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 必須 | 表示順の項目一覧
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidNavigationBar
 
-<p>Floating iOS 26/27 Liquid Glass navigation bar aligned with SwiftUI `NavigationStack` + `.toolbar`. Features leading navigation action (e.g. Back orb), inline or large title + optional subtitle, and trailing Liquid Glass action cluster.</p>
+<p>フローティングツールバー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidBars.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L42)
 
@@ -61,18 +61,18 @@ fun LiquidNavigationBar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 必須 | タイトル
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | タイトルの表示方法
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 先頭のコンテンツ
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 末尾のコンテンツ
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
 
 ### LiquidNavigationTitleMode
 
-<p>Display mode aligned with SwiftUI `NavigationBarItem.TitleDisplayMode`.</p>
+<p>フローティングツールバー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidBars.kt:31](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L31)
 
@@ -82,7 +82,7 @@ enum class LiquidNavigationTitleMode
 
 ### LiquidNavigationTitleMode.Inline
 
-<p>Compact centered inline title inside the floating glass bar.</p>
+<p>フローティングツールバー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidBars.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L36)
 
@@ -92,7 +92,7 @@ Inline,
 
 ### LiquidNavigationTitleMode.Large
 
-<p>Large bold iOS header beneath the top action row.</p>
+<p>フローティングツールバー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidBars.kt:39](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L39)
 
@@ -102,7 +102,7 @@ Large
 
 ### LiquidToolbarItem
 
-<p>Action descriptor for [LiquidFloatingToolbar], aligned with SwiftUI `ToolbarItem`.</p>
+<p>フローティングツールバー コンポーネント API：設定と操作方法を説明します。</p>
 
 [LiquidBars.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L142)
 
@@ -121,10 +121,10 @@ data class LiquidToolbarItem(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | Identifies the item across updates.
+<code>id</code> | <code>String</code> | 必須 | 一意の識別子
 <code>label</code> | <code>String</code> | 必須 | コントロールに添えるラベル。
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>badgeCount</code> | <code>Int</code> | <code>0</code> | Number shown in the item badge.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | Runs when the user activates the item.
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 主な操作を強調するか
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | 破壊的な操作かどうか
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>badgeCount</code> | <code>Int</code> | <code>0</code> | バッジの数値
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック

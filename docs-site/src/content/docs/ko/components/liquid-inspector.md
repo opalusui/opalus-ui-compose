@@ -16,9 +16,9 @@ title: 인스펙터 (LiquidInspector)
 
 ### LiquidInspector
 
-<p>Right-side sliding property inspector panel aligned with SwiftUI `.inspector(isPresented:)`. Reuses [LiquidGlassSurface] and [LiquidIconButton].</p>
+<p>인스펙터 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidDataAndInspector.kt:210](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L210)
+[LiquidDataAndInspector.kt:229](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L229)
 
 ```kotlin
 @Composable
@@ -36,11 +36,11 @@ fun LiquidInspector(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 필수 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | Handles a request to close the view.
+<code>visible</code> | <code>Boolean</code> | 필수 | 표시 여부
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | 닫기 요청
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>title</code> | <code>String</code> | <code>"Inspector"</code> | Main heading or item caption.
-<code>width</code> | <code>Dp</code> | <code>264.dp</code> | Sets the width.
+<code>title</code> | <code>String</code> | <code>"Inspector"</code> | 제목
+<code>width</code> | <code>Dp</code> | <code>264.dp</code> | 너비
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠

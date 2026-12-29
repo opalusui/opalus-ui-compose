@@ -23,9 +23,9 @@ LiquidToggle(checked, { checked = it })
 
 ### LiquidToggle
 
-<p>iOS 26/27 Liquid Glass switch control. Resting state displays a crisp white elongated pill thumb; pressing or dragging morphs it into an expanded translucent refractive Liquid Glass droplet sampling both background and track.</p>
+<p>토글 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidToggle.kt:192](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L192)
+[LiquidToggle.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L193)
 
 ```kotlin
 @Composable
@@ -49,22 +49,22 @@ fun LiquidToggle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>checked</code> | <code>Boolean</code> | 필수 | Current on or off state.
-<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | Receives the requested toggle state.
+<code>checked</code> | <code>Boolean</code> | 필수 | 현재 스위치 상태
+<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | 스위치 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
-<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports crossing the switching threshold.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 편집 상태 변경
+<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 전환 임계값 통과
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code>LiquidToggleColors</code> | <code>LiquidToggleDefaults.colors( checkedTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.success )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidToggleDimensions</code> | <code>LiquidToggleDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidToggleOptics</code> | <code>LiquidToggleDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTogglePhysics</code> | <code>LiquidToggleDefaults.physics()</code> | Controls motion and spring behavior.
+<code>colors</code> | <code>LiquidToggleColors</code> | <code>LiquidToggleDefaults.colors( checkedTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.success )</code> | 상태별 색상
+<code>dimensions</code> | <code>LiquidToggleDimensions</code> | <code>LiquidToggleDefaults.dimensions()</code> | 크기 및 간격 설정
+<code>optics</code> | <code>LiquidToggleOptics</code> | <code>LiquidToggleDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
+<code>physics</code> | <code>LiquidTogglePhysics</code> | <code>LiquidToggleDefaults.physics()</code> | 움직임과 스프링 설정
 
 ### LiquidToggleColors
 
-[LiquidToggle.kt:84](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L84)
+[LiquidToggle.kt:85](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L85)
 
 ```kotlin
 @Immutable
@@ -80,18 +80,18 @@ data class LiquidToggleColors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>checkedTrackColor</code> | <code>Color</code> | 필수 | Sets the checked track color.
-<code>uncheckedTrackColor</code> | <code>Color</code> | 필수 | Sets the unchecked track color.
-<code>trackBorderColor</code> | <code>Color</code> | 필수 | Sets the track border color.
-<code>thumbColor</code> | <code>Color</code> | 필수 | Sets the handle color.
-<code>thumbActiveTint</code> | <code>Color</code> | 필수 | Sets the handle active tint.
-<code>thumbBorderColor</code> | <code>Color</code> | 필수 | Sets the handle border color.
+<code>checkedTrackColor</code> | <code>Color</code> | 필수 | 켜짐 트랙 색상
+<code>uncheckedTrackColor</code> | <code>Color</code> | 필수 | 꺼짐 트랙 색상
+<code>trackBorderColor</code> | <code>Color</code> | 필수 | 트랙 테두리 색상
+<code>thumbColor</code> | <code>Color</code> | 필수 | 손잡이 색상
+<code>thumbActiveTint</code> | <code>Color</code> | 필수 | 손잡이 활성 색조
+<code>thumbBorderColor</code> | <code>Color</code> | 필수 | 손잡이 테두리 색상
 
 ### LiquidToggleDimensions
 
-<p>Dimensions matching Apple iOS 26/27 HIG switch proportions: sleek `64×28.dp` capsule track (`~2.29:1`) with elongated horizontal pill thumb `38×24.dp` (`~1.58:1`).</p>
+<p>토글 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidToggle.kt:94](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L94)
+[LiquidToggle.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L95)
 
 ```kotlin
 @Immutable
@@ -107,16 +107,16 @@ data class LiquidToggleDimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | Sets the width.
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | Sets the height.
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | Sets the handle padding.
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets the handle idle width.
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets the handle active width scale.
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | Sets the handle active height scale.
+<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 너비
+<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 높이
+<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | 손잡이 안쪽여백
+<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | 손잡이 대기 너비
+<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | 손잡이 활성 너비 배율
+<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | 손잡이 활성 높이 배율
 
 ### LiquidToggleOptics
 
-[LiquidToggle.kt:108](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L108)
+[LiquidToggle.kt:109](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L109)
 
 ```kotlin
 @Immutable
@@ -137,21 +137,21 @@ data class LiquidToggleOptics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code> | Sets the refraction height minimum.
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code> | Sets the refraction height maximum.
-<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code> | Controls how far the glass distorts the sampled background.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | Sets the highlight opacity.
-<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code> | Sets the inner shadow opacity.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code> | 굴절 높이 최소
+<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code> | 굴절 높이 최대
+<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code> | 굴절 강도
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | 하이라이트 불투명도
+<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code> | 그림자 반경
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | 그림자 세로
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code> | 그림자 불투명도
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code> | 내부 그림자 반경
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code> | 내부 그림자 불투명도
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 가장자리 색수차
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidTogglePhysics
 
-[LiquidToggle.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L123)
+[LiquidToggle.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L124)
 
 ```kotlin
 @Immutable
@@ -175,24 +175,24 @@ data class LiquidTogglePhysics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code> | Drag distance in pixels required to trigger a change.
-<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly slide oscillations fade.
-<code>slideStiffness</code> | <code>Float</code> | <code>200f</code> | Controls spring strength during slide.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1350f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code> | Controls spring strength during shrink.
-<code>dragStiffness</code> | <code>Float</code> | <code>88f</code> | Controls spring strength during drag.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code> | Controls how quickly drag oscillations fade.
-<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code> | Limits movement beyond the track.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code> | Controls how momentum affects settling.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code> | Caps stretching caused by motion.
+<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code> | 전환에 필요한 거리(픽셀)
+<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 슬라이드
+<code>slideStiffness</code> | <code>Float</code> | <code>200f</code> | 슬라이드 스프링강성
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 확대
+<code>growStiffness</code> | <code>Float</code> | <code>1350f</code> | 확대 스프링강성
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 축소
+<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code> | 축소 스프링강성
+<code>dragStiffness</code> | <code>Float</code> | <code>88f</code> | 드래그 스프링강성
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code> | 드래그
+<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code> | 트랙 끝을 넘는 최대 거리
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code> | 정착 관성 계수
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code> | 속도에 따른 가로 변형 계수
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | 속도에 따른 세로 변형 계수
+<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code> | 이동 중 늘어남 상한
 
 ### LiquidToggleDefaults
 
-[LiquidToggle.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L141)
+[LiquidToggle.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L142)
 
 ```kotlin
 object LiquidToggleDefaults
@@ -200,7 +200,7 @@ object LiquidToggleDefaults
 
 ### LiquidToggleDefaults.colors
 
-[LiquidToggle.kt:144](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L144)
+[LiquidToggle.kt:145](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L145)
 
 ```kotlin
 @Composable
@@ -217,17 +217,17 @@ object LiquidToggleDefaults
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>checkedTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.success</code> | Sets the checked track color.
-<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | Sets the unchecked track color.
-<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | Sets the track border color.
-<code>thumbColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.controlThumb</code> | Sets the handle color.
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the handle active tint.
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | Sets the handle border color.
+<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | 다크 테마 사용 여부
+<code>checkedTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.success</code> | 켜짐 트랙 색상
+<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | 꺼짐 트랙 색상
+<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | 트랙 테두리 색상
+<code>thumbColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.controlThumb</code> | 손잡이 색상
+<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | 손잡이 활성 색조
+<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | 손잡이 테두리 색상
 
 ### LiquidToggleDefaults.dimensions
 
-[LiquidToggle.kt:162](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L162)
+[LiquidToggle.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L163)
 
 ```kotlin
 fun dimensions(
@@ -242,16 +242,16 @@ fun dimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | Sets the width.
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | Sets the height.
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | Sets the handle padding.
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets the handle idle width.
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets the handle active width scale.
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | Sets the handle active height scale.
+<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 너비
+<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 높이
+<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | 손잡이 안쪽여백
+<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | 손잡이 대기 너비
+<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | 손잡이 활성 너비 배율
+<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | 손잡이 활성 높이 배율
 
 ### LiquidToggleDefaults.optics
 
-[LiquidToggle.kt:178](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L178)
+[LiquidToggle.kt:179](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L179)
 
 ```kotlin
 fun optics(isDark: Boolean = false): LiquidToggleOptics
@@ -259,11 +259,11 @@ fun optics(isDark: Boolean = false): LiquidToggleOptics
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
 
 ### LiquidToggleDefaults.physics
 
-[LiquidToggle.kt:185](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L185)
+[LiquidToggle.kt:186](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L186)
 
 ```kotlin
 fun physics(): LiquidTogglePhysics

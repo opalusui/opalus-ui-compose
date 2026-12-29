@@ -18,7 +18,7 @@ title: LiquidShareLink
 
 <p>Semantic share action button aligned with SwiftUI `ShareLink`. Delegates directly to [LiquidButton].</p>
 
-[LiquidSemanticButtons.kt:45](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L45)
+[LiquidSemanticButtons.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L47)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidShareLink(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>label</code> | <code>String</code> | <code>"Share"</code> | Label displayed alongside the control.
+<code>label</code> | <code>String</code> | <code>"Share"</code> | Labeldisplayedalongsidethecontrol.
 <code>onShare</code> | <code>() -&gt; Unit</code> | Required | Handles the request to share content.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selects how the control is presented.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Selectshowthecontrolispresented.
 <code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.

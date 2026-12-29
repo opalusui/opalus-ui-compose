@@ -108,12 +108,14 @@ export const sidebar = sections.map(([labels,entries]) => {
   const [label,zh,ja,ko] = labels.split('|');
   return {
     label,
-    translations:{zh,ja,ko},
+    translations:{'zh-CN':zh,ja,ko},
     items:entries.map(([,name])=>{
       const key='Liquid'+name;
-      const aliases=componentLabels[key];
+      const [cn, jp, kr] = componentLabels[key];
+      if (!cn || !jp || !kr) throw Error(`Missing sidebar translation: ${key}`);
       return {
-        label: aliases ? `${key}（${aliases[0]}）` : key,
+        label: key,
+        translations: { 'zh-CN': `${key}（${cn}）`, ja: `${key}（${jp}）`, ko: `${key} (${kr})` },
         link: 'components/'+slug(key),
       };
     }),

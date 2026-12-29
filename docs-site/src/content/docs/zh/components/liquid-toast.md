@@ -16,9 +16,9 @@ title: 浮动提示 (LiquidToast)
 
 ### LiquidToast
 
-<p>Dynamic-Island-inspired floating glass capsule notification. Reuses [LiquidGlassSurface] and [liquidSmoothScale].</p>
+<p>浮动提示组件 API：说明组件配置与交互行为。</p>
 
-[LiquidFeedbackExtras.kt:179](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L179)
+[LiquidFeedbackExtras.kt:185](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L185)
 
 ```kotlin
 @Composable
@@ -38,13 +38,13 @@ fun LiquidToast(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必填 | Controls whether the view is shown.
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>visible</code> | <code>Boolean</code> | 必填 | 是否显示组件
+<code>title</code> | <code>String</code> | 必填 | 主标题
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | Selects the visual emphasis of the notification.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
-<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | Delay in milliseconds before automatic dismissal.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
+<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | 提示消息的视觉风格
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标
+<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 关闭
+<code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | 自动关闭前的等待时间（毫秒）
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。

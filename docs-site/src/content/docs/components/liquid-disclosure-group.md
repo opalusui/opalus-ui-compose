@@ -18,7 +18,7 @@ title: LiquidDisclosureGroup
 
 <p>Expandable Liquid Glass accordion container aligned with SwiftUI `DisclosureGroup` on iOS 26/27. Rotates its disclosure chevron smoothly and reveals nested content inside the same glass surface.</p>
 
-[LiquidContainers.kt:258](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L258)
+[LiquidContainers.kt:260](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L260)
 
 ```kotlin
 @Composable
@@ -40,9 +40,9 @@ Parameter | Type | Default | Description
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
 <code>expanded</code> | <code>Boolean</code> | Required | Controls whether the content is open.
 <code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested open or closed state.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.

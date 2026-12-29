@@ -16,9 +16,9 @@ title: 分页指示器 (LiquidPageControl)
 
 ### LiquidPageControl
 
-<p>Floating capsule page indicator aligned with SwiftUI `.tabViewStyle(.page)` / `UIPageControl`. Reuses [LiquidGlassSurface].</p>
+<p>分页指示器组件 API：说明组件配置与交互行为。</p>
 
-[LiquidStructureContainers.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L216)
+[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
 
 ```kotlin
 @Composable
@@ -34,9 +34,9 @@ fun LiquidPageControl(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>pageCount</code> | <code>Int</code> | 必填 | Total number of pages represented.
-<code>currentPage</code> | <code>Int</code> | 必填 | Index of the currently visible page.
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必填 | Receives the requested page index.
+<code>pageCount</code> | <code>Int</code> | 必填 | 总页数
+<code>currentPage</code> | <code>Int</code> | 必填 | 当前页索引
+<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必填 | 选择页面
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。

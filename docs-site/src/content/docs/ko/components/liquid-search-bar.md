@@ -16,9 +16,9 @@ title: 검색 창 (LiquidSearchBar)
 
 ### LiquidSearchBar
 
-<p>Floating Liquid Glass search bar aligned with SwiftUI `.searchable` on iOS 26/27. Supports: - Programmatic presentation (`isPresented` / `onPresentedChange`, matching `.searchable(isPresented:)`) - Two-way water-droplet liquid bridge (拉丝) on both **split** and **merge** for the Cancel pill on either [LiquidSearchCancelPosition.End] or [LiquidSearchCancelPosition.Start] - Inline removable [LiquidSearchToken] pills (matching `.searchable(text:tokens:)`) - Integrated scope picker via [LiquidSegmentedControl] (matching `.searchScopes(_:activation:)`) - Floating Liquid Glass suggestion popover (matching `.searchSuggestions` + `.searchCompletion`) - Optional dictation / voice trigger ([onVoiceClick]) that swaps with the clear button when typing</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:145](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L145)
+[LiquidSearchBar.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L146)
 
 ```kotlin
 @Composable
@@ -54,38 +54,38 @@ fun LiquidSearchBar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>query</code> | <code>String</code> | 필수 | Current search text.
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | Receives edited search text.
+<code>query</code> | <code>String</code> | 필수 | 현재 검색어
+<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 검색어 변경
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>isPresented</code> | <code>Boolean?</code> | <code>null</code> | Controls whether search is presented.
-<code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Receives the requested search presentation state.
-<code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | Displays a button to end search.
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
-<code>cancelPosition</code> | <code>LiquidSearchCancelPosition</code> | <code>LiquidSearchCancelPosition.End</code> | Placement of the cancel button.
-<code>tokens</code> | <code>List&lt;LiquidSearchToken&gt;</code> | <code>emptyList()</code> | Search terms displayed as individual tokens.
-<code>onTokenRemove</code> | <code>((LiquidSearchToken) -&gt; Unit)?</code> | <code>null</code> | Handles removal of a search token.
-<code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | Available search categories.
-<code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | Index of the current search category.
-<code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | Receives the chosen search category.
-<code>scopeActivation</code> | <code>LiquidSearchScopeActivation</code> | <code>LiquidSearchScopeActivation.OnSearchPresentation</code> | Controls when search categories appear.
-<code>suggestions</code> | <code>List&lt;LiquidSearchSuggestion&gt;</code> | <code>emptyList()</code> | Completions offered for the query.
-<code>onSuggestionSelected</code> | <code>((LiquidSearchSuggestion) -&gt; Unit)?</code> | <code>null</code> | Handles selection of a search suggestion.
-<code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Starts the app’s voice input action.
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles cancellation of search.
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets the height.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 입력값이 없을 때 표시할 힌트
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>isPresented</code> | <code>Boolean?</code> | <code>null</code> | 검색 화면 표시 여부
+<code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 표시 상태 변경
+<code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | 취소 버튼 표시 여부
+<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 취소 버튼 문구
+<code>cancelPosition</code> | <code>LiquidSearchCancelPosition</code> | <code>LiquidSearchCancelPosition.End</code> | 취소 버튼 위치
+<code>tokens</code> | <code>List&lt;LiquidSearchToken&gt;</code> | <code>emptyList()</code> | 추가한 검색 토큰
+<code>onTokenRemove</code> | <code>((LiquidSearchToken) -&gt; Unit)?</code> | <code>null</code> | 토큰 삭제
+<code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | 선택 가능한 검색 범위
+<code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | 선택한 검색 범위 인덱스
+<code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | 검색 범위 선택
+<code>scopeActivation</code> | <code>LiquidSearchScopeActivation</code> | <code>LiquidSearchScopeActivation.OnSearchPresentation</code> | 검색 범위 표시 조건
+<code>suggestions</code> | <code>List&lt;LiquidSearchSuggestion&gt;</code> | <code>emptyList()</code> | 검색 추천 목록
+<code>onSuggestionSelected</code> | <code>((LiquidSearchSuggestion) -&gt; Unit)?</code> | <code>null</code> | 검색 추천 선택
+<code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 음성 버튼 클릭
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 검색 제출
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
+<code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 검색 취소
+<code>height</code> | <code>Dp</code> | <code>44.dp</code> | 높이
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidSearchToken
 
-<p>Mirrors SwiftUI `.searchable(text:tokens:)` discrete removable filter token inside the search bar.</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L124)
+[LiquidSearchBar.kt:125](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L125)
 
 ```kotlin
 @Immutable
@@ -98,15 +98,15 @@ data class LiquidSearchToken(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | Identifies the item across updates.
+<code>id</code> | <code>String</code> | 필수 | 고유 식별자
 <code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 
 ### LiquidSearchSuggestion
 
-<p>Mirrors SwiftUI `.searchSuggestions` + `.searchCompletion(_:)`.</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:134](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L134)
+[LiquidSearchBar.kt:135](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L135)
 
 ```kotlin
 @Immutable
@@ -120,16 +120,16 @@ data class LiquidSearchSuggestion(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>completionText</code> | <code>String</code> | <code>title</code> | Text used to complete the query.
-<code>token</code> | <code>LiquidSearchToken?</code> | <code>null</code> | Token associated with the search entry.
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
+<code>completionText</code> | <code>String</code> | <code>title</code> | 검색 자동 완성 텍스트
+<code>token</code> | <code>LiquidSearchToken?</code> | <code>null</code> | 관련 검색 토큰
 
 ### LiquidSearchScopeActivation
 
-<p>Mirrors SwiftUI `SearchScopeActivation` controlling when [LiquidSearchBar] reveals scope pills.</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:110](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L110)
+[LiquidSearchBar.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L111)
 
 ```kotlin
 enum class LiquidSearchScopeActivation
@@ -137,9 +137,9 @@ enum class LiquidSearchScopeActivation
 
 ### LiquidSearchScopeActivation.OnSearchPresentation
 
-<p>Reveal scopes whenever search is presented/focused or has text/tokens.</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:115](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L115)
+[LiquidSearchBar.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L116)
 
 ```kotlin
 OnSearchPresentation,
@@ -147,9 +147,9 @@ OnSearchPresentation,
 
 ### LiquidSearchScopeActivation.OnTextEntry
 
-<p>Reveal scopes only once text or tokens are present.</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:118](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L118)
+[LiquidSearchBar.kt:119](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L119)
 
 ```kotlin
 OnTextEntry,
@@ -157,9 +157,9 @@ OnTextEntry,
 
 ### LiquidSearchScopeActivation.Always
 
-<p>Always keep scopes visible beneath the search bar.</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:121](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L121)
+[LiquidSearchBar.kt:122](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L122)
 
 ```kotlin
 Always
@@ -167,9 +167,9 @@ Always
 
 ### LiquidSearchCancelPosition
 
-<p>Placement side for the Cancel pill that buds off [LiquidSearchBar].</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L99)
+[LiquidSearchBar.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L100)
 
 ```kotlin
 enum class LiquidSearchCancelPosition
@@ -177,9 +177,9 @@ enum class LiquidSearchCancelPosition
 
 ### LiquidSearchCancelPosition.End
 
-<p>Standard iOS trailing side (right in LTR).</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L104)
+[LiquidSearchBar.kt:105](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L105)
 
 ```kotlin
 End,
@@ -187,9 +187,9 @@ End,
 
 ### LiquidSearchCancelPosition.Start
 
-<p>Leading side (left in LTR).</p>
+<p>검색 창 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidSearchBar.kt:107](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L107)
+[LiquidSearchBar.kt:108](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L108)
 
 ```kotlin
 Start

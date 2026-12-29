@@ -18,9 +18,9 @@ title: スワイプアクション行 (LiquidSwipeActionsRow)
 
 ### LiquidSwipeActionsRow
 
-<p>Horizontally swipeable row aligned with SwiftUI `.swipeActions(edge:allowsFullSwipe:content:)`. Snaps smoothly with spring physics to reveal floating capsule action buttons on leading/trailing edges.</p>
+<p>スワイプアクション行 コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDataAndInspector.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L77)
+[LiquidDataAndInspector.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L79)
 
 ```kotlin
 @Composable
@@ -36,7 +36,7 @@ fun LiquidSwipeActionsRow(
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | Composable content rendered inside the component.
+<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行頭のスワイプ操作
+<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行末のスワイプ操作
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | 操作ボタン 幅
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容

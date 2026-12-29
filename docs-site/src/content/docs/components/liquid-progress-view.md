@@ -44,18 +44,18 @@ fun LiquidProgressView(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>progress</code> | <code>Float?</code> | <code>null</code> | Fraction of the task completed.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>style</code> | <code>LiquidProgressStyle</code> | <code>LiquidProgressStyle.Linear</code> | Selects how the control is presented.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>style</code> | <code>LiquidProgressStyle</code> | <code>LiquidProgressStyle.Linear</code> | Selectshowthecontrolispresented.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 <code>colors</code> | <code>LiquidProgressColors</code> | <code>LiquidProgressDefaults.colors( tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | Sets the palette for the different visual states.
-<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | Sets the track height.
-<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | Sets the circular size.
-<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | Sets the stroke width.
+<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | Sets trackHeight.
+<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | Sets circularSize.
+<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | Sets strokeWidth.
 <code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code> | Wraps the control in a glass container.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Label displayed alongside the control.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
 <code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidProgressStyle
 
@@ -99,8 +99,8 @@ data class LiquidProgressColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>indicatorColor</code> | <code>Color</code> | Required | Sets the indicator color.
-<code>trackColor</code> | <code>Color</code> | Required | Sets the track color.
+<code>indicatorColor</code> | <code>Color</code> | Required | Sets indicatorColor.
+<code>trackColor</code> | <code>Color</code> | Required | Sets trackColor.
 
 ### LiquidProgressDefaults
 
@@ -127,4 +127,4 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
 <code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Accent color applied to the control.
-<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | Sets the track color.
+<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | Sets trackColor.

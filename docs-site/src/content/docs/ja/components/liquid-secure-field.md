@@ -16,9 +16,9 @@ title: セキュアフィールド (LiquidSecureField)
 
 ### LiquidSecureField
 
-<p>Password / secret input aligned with SwiftUI `SecureField`. Masks characters with `PasswordVisualTransformation` and provides a built-in reveal toggle.</p>
+<p>セキュアフィールド コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidTextField.kt:377](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L377)
+[LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
 ```kotlin
 @Composable
@@ -41,16 +41,16 @@ fun LiquidSecureField(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必須 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 必須 | 現在の表示値
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 変更後の値を受け取ります
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | 空欄時のヒント
 <code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>errorText</code> | <code>String?</code> | <code>null</code> | 入力エラーの説明
 <code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 表示スタイルを選びます。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | Allows switching between masked and visible text.
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
+<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | 文字の表示と非表示の切替を許可
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 検索送信
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。

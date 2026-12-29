@@ -16,9 +16,9 @@ title: 리퀴드 글래스 표면 (LiquidGlassSurface)
 
 ### LiquidGlassSurface
 
-<p>A reusable Liquid Glass container equivalent to applying `.glassEffect(_:in:)` to a view. Automatically participates in `Modifier.liquidMetaball` handoff when wrapped by one.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidGlassSurface.kt:715](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L715)
+[LiquidGlassSurface.kt:961](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L961)
 
 ```kotlin
 @Composable
@@ -43,23 +43,23 @@ fun LiquidGlassSurface(
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
 <code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)</code> | 표시 스타일을 선택합니다.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets the content color.
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LocalLiquidAccessibility.current</code> | Accessibility settings used when rendering the surface.
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | Positions content inside the container.
-<code>scaleObserver</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Observes changes to the rendered scale.
-<code>overlayModifier</code> | <code>Modifier</code> | <code>Modifier</code> | Applies layout or drawing changes to the overlay.
-<code>surfaceModifier</code> | <code>Modifier</code> | <code>Modifier</code> | Applies modifiers to the surface layer.
-<code>isolateBackdrop</code> | <code>Boolean</code> | <code>false</code> | Separates background sampling from surrounding surfaces.
-<code>onMetaballManagedChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports changes in metaball management.
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | 콘텐츠 색상
+<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LocalLiquidAccessibility.current</code> | 접근성 설정
+<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | 콘텐츠 정렬 방식
+<code>scaleObserver</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 배율 변경 감지
+<code>overlayModifier</code> | <code>Modifier</code> | <code>Modifier</code> | 오버레이 수정자
+<code>surfaceModifier</code> | <code>Modifier</code> | <code>Modifier</code> | 표면 수정자
+<code>isolateBackdrop</code> | <code>Boolean</code> | <code>false</code> | 배경 별도 샘플링 여부
+<code>onMetaballManagedChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 메타볼 관리 상태 변경
+<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### liquidGlass
 
-<p>Applies a Liquid Glass backdrop material, refraction lens, directional 45° specular rim, subtle top inner gloss for Clear/Prominent surfaces, explicit-color soft shadows, and border.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidGlassSurface.kt:293](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L293)
+[LiquidGlassSurface.kt:309](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L309)
 
 ```kotlin
 fun Modifier.liquidGlass(
@@ -75,17 +75,17 @@ fun Modifier.liquidGlass(
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
 <code>backdrop</code> | <code>Backdrop</code> | 필수 | 유리 효과에 사용할 배경입니다.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
+<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
 <code>style</code> | <code>LiquidGlassStyle</code> | 필수 | 표시 스타일을 선택합니다.
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | Accessibility settings used when rendering the surface.
-<code>isMetaballManaged</code> | <code>Boolean</code> | <code>false</code> | Indicates whether the metaball container manages this surface.
-<code>drawShadow</code> | <code>Boolean</code> | <code>true</code> | Enables the outer shadow.
+<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | 접근성 설정
+<code>isMetaballManaged</code> | <code>Boolean</code> | <code>false</code> | 메타볼 관리 여부
+<code>drawShadow</code> | <code>Boolean</code> | <code>true</code> | 외부 그림자 표시 여부
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI `Glass` + `.glassEffect(_:in:)`.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidGlassSurface.kt:86](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L86)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -103,20 +103,20 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code>LiquidGlassVariant</code> | 필수 | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | 필수 | Sets the surface color.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets the border color.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code>variant</code> | <code>LiquidGlassVariant</code> | 필수 | 유리 렌더링 방식
+<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics()</code> | 유리 광학 효과
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
 
 ### LiquidGlassVariant
 
-<p>Liquid Glass material variant aligned with Apple HIG / SwiftUI `Glass`.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTheme.kt:25](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L25)
+[LiquidTheme.kt:26](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L26)
 
 ```kotlin
 enum class LiquidGlassVariant
@@ -124,9 +124,9 @@ enum class LiquidGlassVariant
 
 ### LiquidGlassVariant.Regular
 
-<p>Standard adaptive translucent material for controls, bars, and overlays.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTheme.kt:30](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L30)
+[LiquidTheme.kt:31](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L31)
 
 ```kotlin
 Regular,
@@ -134,9 +134,9 @@ Regular,
 
 ### LiquidGlassVariant.Clear
 
-<p>High-transparency variant for compact controls resting over rich media.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTheme.kt:33](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L33)
+[LiquidTheme.kt:34](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L34)
 
 ```kotlin
 Clear,
@@ -144,9 +144,9 @@ Clear,
 
 ### LiquidGlassVariant.Solid
 
-<p>100% opaque native iOS solid surface (e.g. content-layer grouped lists, forms, or solid sheets).</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTheme.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L36)
+[LiquidTheme.kt:37](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L37)
 
 ```kotlin
 Solid,
@@ -154,9 +154,9 @@ Solid,
 
 ### LiquidGlassVariant.Identity
 
-<p>Visually transparent pass-through variant for conditional disabling.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidTheme.kt:39](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L39)
+[LiquidTheme.kt:40](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L40)
 
 ```kotlin
 Identity
@@ -164,9 +164,9 @@ Identity
 
 ### LiquidGlassOptics
 
-<p>Optical parameters for a [LiquidGlassStyle]. [shadowAlpha] and [innerShadowAlpha] are passed as explicit `Color.Black.copy(alpha = ...)` into Kyant's [Shadow] / [InnerShadow] so elevation stays deterministic across themes.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidGlassSurface.kt:61](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L61)
+[LiquidGlassSurface.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L77)
 
 ```kotlin
 @Immutable
@@ -191,26 +191,26 @@ data class LiquidGlassOptics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>10.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>12.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Boolean</code> | <code>true</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | Sets the highlight opacity.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
-<code>surfaceAlpha</code> | <code>Float</code> | <code>Float.NaN</code> | Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha.
+<code>blurRadius</code> | <code>Dp</code> | <code>10.dp</code> | 흐림 반경
+<code>refractionHeight</code> | <code>Dp</code> | <code>12.dp</code> | 굴절 높이
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 굴절 강도
+<code>depthEffect</code> | <code>Boolean</code> | <code>true</code> | 유리 깊이 효과
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 가장자리 색수차
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | 하이라이트 불투명도
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 그림자 반경
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | 그림자 세로
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | 그림자 불투명도
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 내부 그림자 반경
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 내부 그림자 불투명도
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 테두리 너비
+<code>surfaceAlpha</code> | <code>Float</code> | <code>Float.NaN</code> | 표면 불투명도
 
 ### LiquidGlassDefaults
 
-<p>Presets for [LiquidGlassStyle] tuned against official Apple iOS 26/27 HIG screenshots.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidGlassSurface.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L101)
+[LiquidGlassSurface.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L117)
 
 ```kotlin
 object LiquidGlassDefaults
@@ -218,7 +218,7 @@ object LiquidGlassDefaults
 
 ### LiquidGlassDefaults.regular
 
-[LiquidGlassSurface.kt:107](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L107)
+[LiquidGlassSurface.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L123)
 
 ```kotlin
 fun regular(
@@ -245,17 +245,17 @@ fun regular(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code> | Fill used when glass rendering is unavailable.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | 표면 색상
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 테두리 색상
+<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code> | 유리 효과 대신 사용할 색상
 
 ### LiquidGlassDefaults.clear
 
-[LiquidGlassSurface.kt:137](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L137)
+[LiquidGlassSurface.kt:153](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L153)
 
 ```kotlin
 fun clear(
@@ -287,18 +287,18 @@ fun clear(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code> | Fill used when glass rendering is unavailable.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | 표면 색상
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | 테두리 색상
+<code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code> | 유리 효과 대신 사용할 색상
 
 ### LiquidGlassDefaults.prominent
 
-[LiquidGlassSurface.kt:172](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L172)
+[LiquidGlassSurface.kt:188](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L188)
 
 ```kotlin
 fun prominent(
@@ -325,17 +325,17 @@ fun prominent(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | Sets the accent color.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | Sets the border color.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code> | Fill used when glass rendering is unavailable.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | 강조 색상
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | 표면 색상
+<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | 테두리 색상
+<code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code> | 유리 효과 대신 사용할 색상
 
 ### LiquidGlassDefaults.frosted
 
-[LiquidGlassSurface.kt:202](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L202)
+[LiquidGlassSurface.kt:218](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L218)
 
 ```kotlin
 fun frosted(
@@ -364,19 +364,19 @@ fun frosted(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | Sets the border color.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | Fill used when glass rendering is unavailable.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | 표면 색상
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | 테두리 색상
+<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | 유리 효과 대신 사용할 색상
 
 ### LiquidGlassDefaults.solid
 
-<p>100% opaque solid surface aligned with Apple iOS 26 HIG content-layer surfaces (`List` / `Form` / `DisclosureGroup` / `.presentationBackground(Color(.systemBackground))`). Skips backdrop blur/refraction shaders completely for crisp legibility and zero GPU sampling cost.</p>
+<p>리퀴드 글래스 표면 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidGlassSurface.kt:234](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L234)
+[LiquidGlassSurface.kt:250](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L250)
 
 ```kotlin
 fun solid(
@@ -403,14 +403,14 @@ fun solid(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | Sets the border color.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | Configures glass rendering and lighting.
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | 표면 색상
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | 테두리 색상
+<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
 
 ### LiquidGlassDefaults.identity
 
-[LiquidGlassSurface.kt:269](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L269)
+[LiquidGlassSurface.kt:285](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L285)
 
 ```kotlin
 fun identity(): LiquidGlassStyle

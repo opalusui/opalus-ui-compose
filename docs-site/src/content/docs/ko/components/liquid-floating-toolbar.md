@@ -16,7 +16,7 @@ title: 플로팅 도구 모음 (LiquidFloatingToolbar)
 
 ### LiquidFloatingToolbar
 
-<p>Floating iOS 26/27 bottom Liquid Glass toolbar pill aligned with SwiftUI `.toolbar` (`bottomBar`). Renders grouped toolbar actions inside a shared concentric Liquid Glass capsule, with optional prominent primary CTA and badge counters.</p>
+<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidBars.kt:156](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L156)
 
@@ -33,15 +33,15 @@ fun LiquidFloatingToolbar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 필수 | Entries displayed in order.
+<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidNavigationBar
 
-<p>Floating iOS 26/27 Liquid Glass navigation bar aligned with SwiftUI `NavigationStack` + `.toolbar`. Features leading navigation action (e.g. Back orb), inline or large title + optional subtitle, and trailing Liquid Glass action cluster.</p>
+<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidBars.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L42)
 
@@ -61,18 +61,18 @@ fun LiquidNavigationBar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | Main heading or item caption.
+<code>title</code> | <code>String</code> | 필수 | 제목
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | Controls how the title is displayed.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
+<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
+<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | 제목 표시 방식
+<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
+<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 끝부분 콘텐츠
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidNavigationTitleMode
 
-<p>Display mode aligned with SwiftUI `NavigationBarItem.TitleDisplayMode`.</p>
+<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidBars.kt:31](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L31)
 
@@ -82,7 +82,7 @@ enum class LiquidNavigationTitleMode
 
 ### LiquidNavigationTitleMode.Inline
 
-<p>Compact centered inline title inside the floating glass bar.</p>
+<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidBars.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L36)
 
@@ -92,7 +92,7 @@ Inline,
 
 ### LiquidNavigationTitleMode.Large
 
-<p>Large bold iOS header beneath the top action row.</p>
+<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidBars.kt:39](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L39)
 
@@ -102,7 +102,7 @@ Large
 
 ### LiquidToolbarItem
 
-<p>Action descriptor for [LiquidFloatingToolbar], aligned with SwiftUI `ToolbarItem`.</p>
+<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
 [LiquidBars.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L142)
 
@@ -121,10 +121,10 @@ data class LiquidToolbarItem(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | Identifies the item across updates.
+<code>id</code> | <code>String</code> | 필수 | 고유 식별자
 <code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>badgeCount</code> | <code>Int</code> | <code>0</code> | Number shown in the item badge.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | Runs when the user activates the item.
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 기본 동작 강조 여부
+<code>destructive</code> | <code>Boolean</code> | <code>false</code> | 삭제 등 파괴적 동작 여부
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
+<code>badgeCount</code> | <code>Int</code> | <code>0</code> | 배지 숫자
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭

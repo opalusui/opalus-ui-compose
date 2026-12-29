@@ -16,9 +16,9 @@ title: 그룹 상자 (LiquidGroupBox)
 
 ### LiquidGroupBox
 
-<p>Grouped content card aligned with SwiftUI `GroupBox`. Reuses [LiquidGlassSurface] with backdrop isolation.</p>
+<p>그룹 상자 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidStructureContainers.kt:115](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L115)
+[LiquidStructureContainers.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L116)
 
 ```kotlin
 @Composable
@@ -36,9 +36,9 @@ fun LiquidGroupBox(
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>cornerRadius</code> | <code>Dp</code> | <code>22.dp</code> | Controls how rounded the corners are.
+<code>title</code> | <code>String?</code> | <code>null</code> | 제목
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 표시할 아이콘
+<code>cornerRadius</code> | <code>Dp</code> | <code>22.dp</code> | 모서리 반경
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | Composable content rendered inside the component.
+<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠

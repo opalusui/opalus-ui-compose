@@ -18,7 +18,7 @@ title: LiquidList
 
 <p>Inset-grouped Liquid Glass list / form section aligned with SwiftUI `List { Section(...) }` on iOS 26/27. Renders optional uppercase header, concentric `22dp → 16dp` interactive rows separated by hairlines, and optional footer caption.</p>
 
-[LiquidContainers.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L68)
+[LiquidContainers.kt:69](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L69)
 
 ```kotlin
 @Composable
@@ -40,13 +40,13 @@ fun LiquidList(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>rows</code> | <code>List&lt;LiquidListRow&gt;</code> | Required | Data displayed as rows.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
 <code>footer</code> | <code>String?</code> | <code>null</code> | Content below the items.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>if (LocalLiquidInSheet.current) LiquidGlassDefaults.identity() else LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | Overrides the glass surface appearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle</code> | <code>if (LocalLiquidInSheet.current) LiquidGlassDefaults.identity() else LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark)</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>shape</code> | <code>Shape</code> | <code>RoundedRectangle(22.dp)</code> | Defines the outline of the surface.
-<code>dividerHorizontalPadding</code> | <code>Dp</code> | <code>18.dp</code> | Sets the divider horizontal padding.
+<code>dividerHorizontalPadding</code> | <code>Dp</code> | <code>18.dp</code> | Sets dividerHorizontalPadding.
 <code>centerRows</code> | <code>Boolean</code> | <code>false</code> | Centers row content.
 <code>innerHeader</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Header inside the list surface.
 
@@ -54,7 +54,7 @@ Parameter | Type | Default | Description
 
 <p>Row item model for [LiquidList], aligned with SwiftUI `List` / `Form` inset-grouped rows.</p>
 
-[LiquidContainers.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L51)
+[LiquidContainers.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L52)
 
 ```kotlin
 @Immutable
@@ -89,7 +89,7 @@ Parameter | Type | Default | Description
 
 <p>Horizontally swipeable row aligned with SwiftUI `.swipeActions(edge:allowsFullSwipe:content:)`. Snaps smoothly with spring physics to reveal floating capsule action buttons on leading/trailing edges.</p>
 
-[LiquidDataAndInspector.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L77)
+[LiquidDataAndInspector.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L79)
 
 ```kotlin
 @Composable
@@ -104,17 +104,17 @@ fun LiquidSwipeActionsRow(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
 <code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets the action width.
+<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets actionWidth.
 <code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSwipeAction
 
 <p>Action pill descriptor for [LiquidSwipeActionsRow], aligned with SwiftUI `.swipeActions`.</p>
 
-[LiquidDataAndInspector.kt:66](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L66)
+[LiquidDataAndInspector.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L68)
 
 ```kotlin
 @Immutable
@@ -137,7 +137,7 @@ Parameter | Type | Default | Description
 
 <p>Compact SwiftUI `.badge(...)` capsule pill or dot indicator with automatic contrast text for any arbitrary RGB `tint`.</p>
 
-[LiquidBadge.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L48)
+[LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
 ```kotlin
 @Composable
@@ -154,6 +154,6 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
 <code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
 <code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.

@@ -22,9 +22,9 @@ title: 警告框 (LiquidAlert)
 
 ### LiquidAlert
 
-<p>Floating Liquid Glass alert dialog aligned with SwiftUI `.alert` on iOS 26/27. Renders inline inside the host backdrop with crisp concentric capsule action buttons.</p>
+<p>警告框组件 API：说明组件配置与交互行为。</p>
 
-[LiquidOverlays.kt:262](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L262)
+[LiquidOverlays.kt:263](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L263)
 
 ```kotlin
 @Composable
@@ -44,22 +44,22 @@ fun LiquidAlert(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必填 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
+<code>visible</code> | <code>Boolean</code> | 必填 | 是否显示组件
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
+<code>title</code> | <code>String</code> | 必填 | 主标题
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | <code>emptyList()</code> | Actions available to the user.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>message</code> | <code>String?</code> | <code>null</code> | 提示消息
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | <code>emptyList()</code> | 可用操作
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidAlertAction
 
-<p>Action descriptor for [LiquidAlert] and [LiquidConfirmationDialog], aligned with SwiftUI `Button(role:)`.</p>
+<p>警告框组件 API：说明组件配置与交互行为。</p>
 
-[LiquidOverlays.kt:251](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L251)
+[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
 
 ```kotlin
 @Immutable
@@ -73,16 +73,16 @@ data class LiquidAlertAction(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作的语义角色
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 是否突出主要操作
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | 点击
 
 ### showLiquidAlert
 
-<p>Presents a [LiquidAlert] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system. Returns the clicked action index (or `null` if dismissed by tapping outside).</p>
+<p>警告框组件 API：说明组件配置与交互行为。</p>
 
-[LiquidOverlays.kt:733](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L733)
+[LiquidOverlays.kt:726](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L726)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidAlert(
@@ -99,11 +99,11 @@ suspend fun SurfaceController.showLiquidAlert(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | Actions available to the user.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>message</code> | <code>String?</code> | <code>null</code> | 提示消息
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | 可用操作
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 是否使用深色主题
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。

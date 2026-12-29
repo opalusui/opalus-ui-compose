@@ -16,9 +16,9 @@ title: 安全输入框 (LiquidSecureField)
 
 ### LiquidSecureField
 
-<p>Password / secret input aligned with SwiftUI `SecureField`. Masks characters with `PasswordVisualTransformation` and provides a built-in reveal toggle.</p>
+<p>安全输入框组件 API：说明组件配置与交互行为。</p>
 
-[LiquidTextField.kt:377](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L377)
+[LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
 ```kotlin
 @Composable
@@ -41,16 +41,16 @@ fun LiquidSecureField(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必填 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必填 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 必填 | 当前显示的值
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 接收修改后的值
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | 输入为空时显示的提示
 <code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
-<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
+<code>errorText</code> | <code>String?</code> | <code>null</code> | 输入错误提示
 <code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 选择控件的展示样式。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | Allows switching between masked and visible text.
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | 是否允许切换明文显示
+<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 提交搜索
+<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 焦点变化
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。

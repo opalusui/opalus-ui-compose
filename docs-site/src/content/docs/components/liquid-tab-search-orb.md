@@ -18,7 +18,7 @@ title: LiquidTabSearchOrb
 
 <p>Detached circular iOS 26 search orb aligned with SwiftUI `Tab(role: .search)`. Continuously morphs between a circular glass orb and an expanded [Capsule] search bar with a two-way Liquid Metaball `Cancel` droplet bud-off and merge-back.</p>
 
-[LiquidTabBarExtensions.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L141)
+[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
 
 ```kotlin
 @Composable
@@ -43,10 +43,10 @@ Parameter | Type | Default | Description
 <code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested open or closed state.
 <code>query</code> | <code>String</code> | Required | Current search text.
 <code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives edited search text.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets height.
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets expandedWidth.
 <code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.

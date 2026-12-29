@@ -16,7 +16,7 @@ title: 文本编辑器 (LiquidTextEditor)
 
 ### LiquidTextEditor
 
-<p>iOS 26/27 Liquid Glass multi-line text editor aligned with SwiftUI `TextEditor`. Renders a concentric [RoundedRectangle] Liquid Glass surface with focus ring glow, placeholder hint, optional character counter, and automatic [LocalLiquidAccessibility] fallback.</p>
+<p>文本编辑器组件 API：说明组件配置与交互行为。</p>
 
 [LiquidTextEditor.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextEditor.kt#L46)
 
@@ -42,17 +42,17 @@ fun LiquidTextEditor(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必填 | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必填 | Receives the proposed new value.
+<code>value</code> | <code>String</code> | 必填 | 当前显示的值
+<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 接收修改后的值
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
+<code>placeholder</code> | <code>String</code> | <code>""</code> | 输入为空时显示的提示
 <code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
-<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | Sets the min height.
-<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | Sets the max height.
-<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | Controls how rounded the corners are.
-<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | Maximum input length.
-<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | Typography for the editable text.
+<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
+<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 只允许查看，禁止编辑
+<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | 最小高度
+<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | 最大高度
+<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | 圆角半径
+<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | 可输入的最大字符数
+<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | 编辑区的文字样式
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。

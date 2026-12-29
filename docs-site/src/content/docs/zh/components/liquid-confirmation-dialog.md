@@ -22,9 +22,9 @@ title: 确认对话框 (LiquidConfirmationDialog)
 
 ### LiquidConfirmationDialog
 
-<p>Bottom action sheet aligned with SwiftUI `.confirmationDialog` on iOS 26/27. Separates destructive &amp; standard actions from the detached Cancel capsule below.</p>
+<p>确认对话框组件 API：说明组件配置与交互行为。</p>
 
-[LiquidOverlays.kt:526](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L526)
+[LiquidOverlays.kt:519](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L519)
 
 ```kotlin
 @Composable
@@ -43,21 +43,21 @@ fun LiquidConfirmationDialog(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必填 | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | Handles a request to close the view.
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | Actions available to the user.
+<code>visible</code> | <code>Boolean</code> | 必填 | 是否显示组件
+<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | 可用操作
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | Text of the cancel action.
+<code>message</code> | <code>String?</code> | <code>null</code> | 提示消息
+<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | 取消按钮文字
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 <code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidAlertAction
 
-<p>Action descriptor for [LiquidAlert] and [LiquidConfirmationDialog], aligned with SwiftUI `Button(role:)`.</p>
+<p>确认对话框组件 API：说明组件配置与交互行为。</p>
 
-[LiquidOverlays.kt:251](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L251)
+[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
 
 ```kotlin
 @Immutable
@@ -71,16 +71,16 @@ data class LiquidAlertAction(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | Emphasizes the primary action.
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | Runs when the user activates the item.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作的语义角色
+<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 是否突出主要操作
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | 点击
 
 ### showLiquidConfirmationDialog
 
-<p>Presents a [LiquidConfirmationDialog] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system. Returns the clicked action index (or `null` if cancelled/dismissed).</p>
+<p>确认对话框组件 API：说明组件配置与交互行为。</p>
 
-[LiquidOverlays.kt:803](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L803)
+[LiquidOverlays.kt:796](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L796)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidConfirmationDialog(
@@ -96,10 +96,10 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | Main heading or item caption.
-<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | Actions available to the user.
-<code>message</code> | <code>String?</code> | <code>null</code> | Message presented to the user.
-<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | Text of the cancel action.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>actions</code> | <code>List&lt;LiquidAlertAction&gt;</code> | 必填 | 可用操作
+<code>message</code> | <code>String?</code> | <code>null</code> | 提示消息
+<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | 取消按钮文字
+<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 是否使用深色主题
 <code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。

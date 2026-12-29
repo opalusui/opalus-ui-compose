@@ -36,8 +36,8 @@ fun LiquidMetaballContainer(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>state</code> | <code>LiquidMetaballGroupState</code> | Required | Holds state across recompositions.
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Provides the background sampled for glass effects.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Providesthebackgroundsampledforglasseffects.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | Positions content inside the container.
 <code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
@@ -93,7 +93,7 @@ fun Modifier.liquidMetaballHost(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>state</code> | <code>LiquidMetaballGroupState</code> | Required | Holds state across recompositions.
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Provides the background sampled for glass effects.
+<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidMetaballGroupState
 
@@ -116,10 +116,10 @@ class LiquidMetaballGroupState(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
-<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Starting spacing before updates.
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Starting colors before updates.
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Starting optics before updates.
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Starting physics before updates.
+<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Sets initialSpacing.
+<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Sets initialColors.
+<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Sets initialOptics.
+<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Sets initialPhysics.
 <code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Event handlers registered when state is created.
 
 ### LiquidMetaballGroupState.spacing
@@ -262,11 +262,11 @@ data class LiquidMetaballColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | Required | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | Required | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | Required | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | Required | Sets the inner shadow color.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | Required | Sets borderColor.
+<code>highlightColor</code> | <code>Color</code> | Required | Sets highlightColor.
+<code>shadowColor</code> | <code>Color</code> | Required | Sets shadowColor.
+<code>innerShadowColor</code> | <code>Color</code> | Required | Sets innerShadowColor.
 
 ### LiquidMetaballDefaultUnion
 
@@ -306,11 +306,11 @@ fun colors(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | Sets the surface color.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets the border color.
-<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | Sets the highlight color.
-<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the shadow color.
-<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets the inner shadow color.
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets borderColor.
+<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | Sets highlightColor.
+<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets shadowColor.
+<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets innerShadowColor.
 
 ### LiquidMetaballDefaults.optics
 
@@ -347,17 +347,17 @@ Parameter | Type | Default | Description
 <code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
 <code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
 <code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | Sets the highlight opacity.
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets chromaticAberrationAmount.
+<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | Sets highlightAlpha.
 <code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
 <code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | Sets highlightWidth.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets borderWidth.
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets shadowRadius.
 <code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets the inner shadow opacity.
+<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | Sets shadowAlpha.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets innerShadowRadius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets innerShadowAlpha.
 <code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidMetaballDefaults.physics
@@ -445,17 +445,17 @@ Parameter | Type | Default | Description
 <code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
 <code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
 <code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets the chromatic aberration amount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | Sets the highlight opacity.
+<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets chromaticAberrationAmount.
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | Sets highlightAlpha.
 <code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
 <code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | Sets the highlight width.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets the border width.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets the shadow radius.
+<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | Sets highlightWidth.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets borderWidth.
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets shadowRadius.
 <code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the shadow opacity.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets the inner shadow radius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | Sets the inner shadow opacity.
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets shadowAlpha.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets innerShadowRadius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | Sets innerShadowAlpha.
 <code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
 ### LiquidMetaballPhysics

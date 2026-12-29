@@ -18,7 +18,7 @@ title: LiquidTipView
 
 <p>Contextual guidance card aligned with SwiftUI TipKit `TipView`. Reuses [LiquidGlassSurface], [LiquidIconButton], and [LiquidButton].</p>
 
-[LiquidFeedbackExtras.kt:52](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L52)
+[LiquidFeedbackExtras.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L58)
 
 ```kotlin
 @Composable
@@ -40,11 +40,11 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
 <code>message</code> | <code>String</code> | Required | Message presented to the user.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>visible</code> | <code>Boolean</code> | <code>true</code> | Controls whether the view is shown.
 <code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
 <code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles closing the tip.
 <code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
 <code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.

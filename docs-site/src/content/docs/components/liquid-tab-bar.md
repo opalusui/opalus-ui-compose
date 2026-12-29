@@ -18,7 +18,7 @@ title: LiquidTabBar
 
 <p>iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)</p>
 
-[LiquidTabBar.kt:54](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L54)
+[LiquidTabBar.kt:57](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L57)
 
 ```kotlin
 @Composable
@@ -53,8 +53,8 @@ Parameter | Type | Default | Description
 <code>items</code> | <code>List&lt;T&gt;</code> | Required | Entries displayed in order.
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
 <code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required | Receives the chosen tab index.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
 <code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
@@ -75,7 +75,7 @@ Parameter | Type | Default | Description
 
 <p>针对预定义数据模型 `LiquidTabBarItem` 的便捷重载</p>
 
-[LiquidTabBar.kt:323](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L323)
+[LiquidTabBar.kt:337](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L337)
 
 ```kotlin
 @Composable
@@ -105,8 +105,8 @@ Parameter | Type | Default | Description
 <code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | Required | Entries displayed in order.
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
 <code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | Required | Receives the chosen tab index.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
 <code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
 <code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
@@ -137,8 +137,8 @@ fun LiquidTabItem(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Icon displayed with the content.
-<code>label</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Label displayed alongside the control.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>label</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Labeldisplayedalongsidethecontrol.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>spacing</code> | <code>Dp</code> | <code>2.dp</code> | Gap between adjacent elements.
 
 ### LiquidTabBarItem
@@ -164,7 +164,7 @@ Parameter | Type | Default | Description
 
 <p>Floating capsule accessory bar aligned with SwiftUI iOS 26 `.tabViewBottomAccessory` (e.g. Apple Music mini-player floating directly above [io.github.opalusui.opalus.ui.liquid.LiquidTabBar]). Reuses [LiquidGlassSurface].</p>
 
-[LiquidTabBarExtensions.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L70)
+[LiquidTabBarExtensions.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L71)
 
 ```kotlin
 @Composable
@@ -183,19 +183,19 @@ fun LiquidTabBarBottomAccessory(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
 <code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
 <code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidTabSearchOrb
 
 <p>Detached circular iOS 26 search orb aligned with SwiftUI `Tab(role: .search)`. Continuously morphs between a circular glass orb and an expanded [Capsule] search bar with a two-way Liquid Metaball `Cancel` droplet bud-off and merge-back.</p>
 
-[LiquidTabBarExtensions.kt:141](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L141)
+[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
 
 ```kotlin
 @Composable
@@ -220,19 +220,19 @@ Parameter | Type | Default | Description
 <code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested open or closed state.
 <code>query</code> | <code>String</code> | Required | Current search text.
 <code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives edited search text.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets the height.
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets the expanded width.
+<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets height.
+<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets expandedWidth.
 <code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidPageControl
 
 <p>Floating capsule page indicator aligned with SwiftUI `.tabViewStyle(.page)` / `UIPageControl`. Reuses [LiquidGlassSurface].</p>
 
-[LiquidStructureContainers.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L216)
+[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
 
 ```kotlin
 @Composable
@@ -251,9 +251,9 @@ Parameter | Type | Default | Description
 <code>pageCount</code> | <code>Int</code> | Required | Total number of pages represented.
 <code>currentPage</code> | <code>Int</code> | Required | Index of the currently visible page.
 <code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | Required | Receives the requested page index.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controls layout, appearance and input handling.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Provides the background sampled for glass effects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overrides the glass surface appearance.
+<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidTabBarState
 
@@ -277,7 +277,7 @@ Parameter | Type | Default | Description
 <code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
 <code>initialIndex</code> | <code>Int</code> | Required | Tab selected on initialization.
 <code>tabsCount</code> | <code>Int</code> | Required | Number of tabs available.
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Starting physics before updates.
+<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Sets initialPhysics.
 <code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Event handlers registered when state is created.
 
 ### LiquidTabBarState.currentIndex
@@ -374,7 +374,7 @@ fun updateOverhangBounds(tabWidth: Float, maxOverhangPx: Float, overhangCushionP
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>tabWidth</code> | <code>Float</code> | Required | Sets the tab width.
+<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
 <code>maxOverhangPx</code> | <code>Float</code> | Required | Maximum travel past an edge in pixels.
 <code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
 
@@ -461,8 +461,8 @@ fun computeRawTarget(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets the tab width.
+<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
+<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
 <code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
 <code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
 
@@ -486,8 +486,8 @@ fun computeTargetFromPointer(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets the tab width.
+<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
+<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
 <code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
 <code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
 <code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
@@ -511,8 +511,8 @@ fun computeSlotFromPointer(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets the tab width.
+<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
+<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
 <code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
 <code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
 
@@ -537,8 +537,8 @@ fun onPointerDown(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets the tab width.
+<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
+<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
 <code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
 <code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
 <code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
@@ -565,8 +565,8 @@ fun onPointerMove(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets the tab width.
+<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
+<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
 <code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
 <code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
 <code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
@@ -592,8 +592,8 @@ fun onPointerUp(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>lastX</code> | <code>Float</code> | Required | Previous horizontal pointer position.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets the total width.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets the tab width.
+<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
+<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
 <code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
 <code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
 <code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | Required | Receives the chosen tab index.
@@ -790,13 +790,13 @@ data class LiquidTabBarColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>platterColor</code> | <code>Color</code> | Required | Sets the glass container color.
-<code>platterBorderColor</code> | <code>Color</code> | Required | Sets the glass container border color.
-<code>indicatorIdleColor</code> | <code>Color</code> | Required | Sets the indicator idle color.
-<code>indicatorActiveTint</code> | <code>Color</code> | Required | Sets the indicator active tint.
-<code>indicatorBorderColor</code> | <code>Color</code> | Required | Sets the indicator border color.
-<code>activeItemColor</code> | <code>Color</code> | Required | Sets the active item color.
-<code>inactiveItemColor</code> | <code>Color</code> | Required | Sets the inactive item color.
+<code>platterColor</code> | <code>Color</code> | Required | Sets platterColor.
+<code>platterBorderColor</code> | <code>Color</code> | Required | Sets platterBorderColor.
+<code>indicatorIdleColor</code> | <code>Color</code> | Required | Sets indicatorIdleColor.
+<code>indicatorActiveTint</code> | <code>Color</code> | Required | Sets indicatorActiveTint.
+<code>indicatorBorderColor</code> | <code>Color</code> | Required | Sets indicatorBorderColor.
+<code>activeItemColor</code> | <code>Color</code> | Required | Sets activeItemColor.
+<code>inactiveItemColor</code> | <code>Color</code> | Required | Sets inactiveItemColor.
 
 ### LiquidTabBarDimensions
 
@@ -820,14 +820,14 @@ data class LiquidTabBarDimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets containerHeight.
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets platterHeight.
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets indicatorIdleHeight.
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets indicatorActiveHeightScale.
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets indicatorActiveWidthScale.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets horizontalPadding.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets borderWidth.
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets indicatorBorderWidth.
 
 ### LiquidTabBarDimensions.indicatorActiveHeight
 
@@ -870,18 +870,18 @@ data class LiquidTabBarOptics(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets platterRefractionHeight.
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets platterRefractionAmount.
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | Sets platterHighlightAlpha.
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorRefractionHeightMin.
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets indicatorRefractionHeightMax.
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets indicatorRefractionAmount.
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | Sets indicatorHighlightAlpha.
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorShadowRadius.
 <code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | Sets indicatorShadowAlpha.
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets indicatorInnerShadowRadius.
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets indicatorInnerShadowAlpha.
 <code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
 <code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
@@ -944,26 +944,26 @@ Parameter | Type | Default | Description
 <code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
 <code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
 <code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Sets overhangSettlingStiffness.
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Sets overhangSettlingDampingRatio.
 <code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
 <code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets itemActiveScale.
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets activeItemScale.
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets indicatorActiveScale.
 <code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
 <code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
 <code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
 <code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Sets dragDampingRatio.
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Sets dragStiffness.
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Sets dockingDampingRatio.
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Sets dockingStiffness.
 <code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Sets growDampingRatio.
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Sets growStiffness.
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Sets shrinkDampingRatio.
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Sets shrinkStiffness.
 <code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
 <code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
 <code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
@@ -1008,13 +1008,13 @@ fun colors(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | Sets the glass container color.
-<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | Sets the glass container border color.
-<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator idle color.
-<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets the indicator active tint.
-<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | Sets the indicator border color.
-<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | Sets the active item color.
-<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | Sets the inactive item color.
+<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | Sets platterColor.
+<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | Sets platterBorderColor.
+<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | Sets indicatorIdleColor.
+<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets indicatorActiveTint.
+<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | Sets indicatorBorderColor.
+<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | Sets activeItemColor.
+<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | Sets inactiveItemColor.
 
 ### LiquidTabBarDefaults.dimensions
 
@@ -1037,14 +1037,14 @@ fun dimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets the container height.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets the glass container height.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets the indicator idle height.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets the indicator active height scale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets the indicator active width scale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets the horizontal padding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets the border width.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets the indicator border width.
+<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets containerHeight.
+<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets platterHeight.
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets indicatorIdleHeight.
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets indicatorActiveHeightScale.
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets indicatorActiveWidthScale.
+<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets horizontalPadding.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets borderWidth.
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets indicatorBorderWidth.
 
 ### LiquidTabBarDefaults.optics
 
@@ -1077,18 +1077,18 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
 <code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets the glass container refraction height.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets the glass container refraction amount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | Sets the glass container highlight opacity.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator refraction height minimum.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets the indicator refraction height maximum.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets the indicator refraction amount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | Sets the indicator highlight opacity.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets the indicator shadow radius.
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets platterRefractionHeight.
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets platterRefractionAmount.
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | Sets platterHighlightAlpha.
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorRefractionHeightMin.
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets indicatorRefractionHeightMax.
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets indicatorRefractionAmount.
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | Sets indicatorHighlightAlpha.
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorShadowRadius.
 <code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | Sets the indicator shadow opacity.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets the indicator inner shadow radius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets the indicator inner shadow opacity.
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | Sets indicatorShadowAlpha.
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets indicatorInnerShadowRadius.
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets indicatorInnerShadowAlpha.
 <code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
 <code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
 
@@ -1136,26 +1136,26 @@ Parameter | Type | Default | Description
 <code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
 <code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
 <code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Controls spring strength during overhang settling.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Controls how quickly overhang settling oscillations fade.
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Sets overhangSettlingStiffness.
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Sets overhangSettlingDampingRatio.
 <code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
 <code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the item active scale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets the active item scale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets the indicator active scale.
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets itemActiveScale.
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets activeItemScale.
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets indicatorActiveScale.
 <code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
 <code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
 <code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
 <code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Controls how quickly drag oscillations fade.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Controls spring strength during drag.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Controls how quickly docking oscillations fade.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Controls spring strength during docking.
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Sets dragDampingRatio.
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Sets dragStiffness.
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Sets dockingDampingRatio.
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Sets dockingStiffness.
 <code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Controls how quickly grow oscillations fade.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Controls spring strength during grow.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Controls how quickly shrink oscillations fade.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Controls spring strength during shrink.
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Sets growDampingRatio.
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Sets growStiffness.
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Sets shrinkDampingRatio.
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Sets shrinkStiffness.
 <code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
 <code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
 <code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
