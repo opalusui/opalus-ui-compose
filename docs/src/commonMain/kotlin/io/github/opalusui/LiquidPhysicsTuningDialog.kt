@@ -1712,7 +1712,7 @@ private fun ParamSliderItem(
                 }
             }
 
-            Slider(
+            DocsSlider(
                 value = value,
                 onValueChange = onValueChange,
                 valueRange = valueRange,

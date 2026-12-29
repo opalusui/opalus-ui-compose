@@ -1,7 +1,18 @@
 package io.github.opalusui.opalus.ui.liquid.controls
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -70,23 +81,65 @@ fun LiquidEditButton(
     size: LiquidButtonSize = LiquidButtonSize.Small,
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
+    val baseColors = LiquidButtonDefaults.colors()
+    val animatedSurface by animateColorAsState(
+        targetValue = if (isEditing) baseColors.prominentSurface else baseColors.glassSurface,
+        animationSpec = tween(220),
+        label = "LiquidEditButtonSurface"
+    )
+    val animatedBorder by animateColorAsState(
+        targetValue = if (isEditing) baseColors.prominentBorderColor else baseColors.borderColor,
+        animationSpec = tween(220),
+        label = "LiquidEditButtonBorder"
+    )
+    val animatedContent by animateColorAsState(
+        targetValue = if (isEditing) baseColors.prominentContentColor else baseColors.contentColor,
+        animationSpec = tween(220),
+        label = "LiquidEditButtonContent"
+    )
+    val resolvedColors = if (style == null) {
+        baseColors.copy(
+            glassSurface = animatedSurface,
+            borderColor = animatedBorder,
+            contentColor = animatedContent
+        )
+    } else {
+        baseColors
+    }
+
     LiquidButton(
         onClick = { onToggle(!isEditing) },
         modifier = modifier,
-        style = style ?: if (isEditing) LiquidButtonStyle.GlassProminent else LiquidButtonStyle.Glass,
+        style = style ?: LiquidButtonStyle.Glass,
         size = size,
-        backdrop = backdrop
+        backdrop = backdrop,
+        colors = resolvedColors
     ) {
-        if (isEditing) {
-            LiquidGlyphCheck(size = 14.dp)
-        } else {
-            LiquidGlyphEdit(size = 14.dp)
+        AnimatedContent(
+            targetState = isEditing,
+            contentAlignment = Alignment.Center,
+            transitionSpec = {
+                (fadeIn(tween(200)) togetherWith fadeOut(tween(150)))
+                    .using(SizeTransform(clip = false) { _, _ -> tween(200) })
+            },
+            label = "LiquidEditButtonContentFade"
+        ) { editing ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                if (editing) {
+                    LiquidGlyphCheck(size = 14.dp)
+                } else {
+                    LiquidGlyphEdit(size = 14.dp)
+                }
+                Text(
+                    text = if (editing) "Done" else "Edit",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
-        Text(
-            text = if (isEditing) "Done" else "Edit",
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold
-        )
     }
 }
 

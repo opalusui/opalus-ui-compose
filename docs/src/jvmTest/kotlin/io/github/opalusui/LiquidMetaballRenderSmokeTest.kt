@@ -45,7 +45,7 @@ class LiquidMetaballRenderSmokeTest {
 
     @Test
     fun backdropAndTabBarFusionSurviveQualityChanges() {
-        var quality by mutableStateOf(LiquidRenderQuality.Ultra)
+        var quality by mutableStateOf(LiquidRenderQuality.Liquid)
         lateinit var capturedState: LiquidMetaballGroupState
         val scene = ImageComposeScene(
             width = 640,
@@ -124,15 +124,15 @@ class LiquidMetaballRenderSmokeTest {
 
             val originalGroup = capturedState
             var time = 32_000_000L
-            for (tier in listOf(LiquidRenderQuality.Frosted, LiquidRenderQuality.Solid, LiquidRenderQuality.Ultra)) {
+            for (tier in listOf(LiquidRenderQuality.Frosted, LiquidRenderQuality.Solid, LiquidRenderQuality.Liquid)) {
                 quality = tier
                 repeat(3) {
                     time += 16_000_000L
                     scene.render(time).close()
                 }
                 assertTrue(originalGroup === capturedState)
-                assertEquals(if (tier == LiquidRenderQuality.Ultra) 2 else 0, capturedState.activeDropletCount, tier.name)
-                assertEquals(tier == LiquidRenderQuality.Ultra, capturedState.isMerged("navTab", "searchOrb"), tier.name)
+                assertEquals(if (tier == LiquidRenderQuality.Liquid) 2 else 0, capturedState.activeDropletCount, tier.name)
+                assertEquals(tier == LiquidRenderQuality.Liquid, capturedState.isMerged("navTab", "searchOrb"), tier.name)
             }
         } finally {
             scene.close()

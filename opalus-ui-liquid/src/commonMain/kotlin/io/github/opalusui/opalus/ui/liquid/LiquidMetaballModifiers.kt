@@ -84,7 +84,7 @@ fun Modifier.liquidMetaballHost(
     backdrop: Backdrop = emptyBackdrop()
 ): Modifier = composed {
     when (LocalLiquidRenderQuality.current) {
-        LiquidRenderQuality.Ultra -> Modifier.then(LiquidMetaballHostElement(state, backdrop))
+        LiquidRenderQuality.Liquid -> Modifier.then(LiquidMetaballHostElement(state, backdrop))
         LiquidRenderQuality.Frosted -> Modifier.then(FrostedHost(state, backdrop))
         LiquidRenderQuality.Solid -> Modifier
     }
@@ -101,7 +101,7 @@ fun LiquidMetaballContainer(
     contentAlignment: Alignment = Alignment.TopStart,
     content: @Composable BoxScope.() -> Unit
 ) {
-    if (LocalLiquidRenderQuality.current == LiquidRenderQuality.Ultra) {
+    if (LocalLiquidRenderQuality.current == LiquidRenderQuality.Liquid) {
         LaunchedEffect(state) { state.prewarm() }
     }
     Box(
@@ -134,7 +134,7 @@ fun Modifier.liquidMetaball(
     alpha: (() -> Float)? = null
 ): Modifier = composed {
     val quality = LocalLiquidRenderQuality.current
-    if (quality != LiquidRenderQuality.Ultra) {
+    if (quality != LiquidRenderQuality.Liquid) {
         // Standalone droplets still need a surface and their animated transforms. Controls
         // with their own glass claim the binding and draw their own material instead.
         val transform = if (offset != null || scale != null || alpha != null) {

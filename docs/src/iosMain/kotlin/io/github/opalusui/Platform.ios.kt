@@ -9,3 +9,7 @@ class IOSPlatform: Platform {
 actual fun getPlatform(): Platform = IOSPlatform()
 
 actual fun downloadFile(filename: String, content: String, mimeType: String) {}
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+actual fun plainTextClipEntry(text: String): androidx.compose.ui.platform.ClipEntry =
+    androidx.compose.ui.platform.ClipEntry.withPlainText(text)

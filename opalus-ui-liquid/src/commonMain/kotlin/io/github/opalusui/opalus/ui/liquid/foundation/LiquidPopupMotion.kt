@@ -275,13 +275,14 @@ class LiquidPopupMotionState(initialExpanded: Boolean) {
 fun rememberLiquidPopupMotion(
     expanded: Boolean,
     animateOnEnter: Boolean = true,
-    morphFromTrigger: Boolean = true
+    morphFromTrigger: Boolean = true,
+    animateCorners: Boolean = true
 ): LiquidPopupMotionState {
     val state = remember {
         LiquidPopupMotionState(initialExpanded = if (animateOnEnter) false else expanded)
     }
 
-    LaunchedEffect(expanded) {
+    LaunchedEffect(expanded, animateCorners) {
         state.isClosing = !expanded
         val end = if (expanded) 1f else 0f
         val remaining = abs(end - state.spatial.value).coerceAtMost(1f)
@@ -318,20 +319,22 @@ fun rememberLiquidPopupMotion(
                 }
             }
 
-            launch {
-                if (expanded && state.corners.value < 0.01f) {
-                    while (state.spatial.value < 0.38f) {
-                        withFrameNanos { }
+            if (animateCorners) {
+                launch {
+                    if (expanded && state.corners.value < 0.01f) {
+                        while (state.spatial.value < 0.38f) {
+                            withFrameNanos { }
+                        }
                     }
+                    state.corners.animateTo(
+                        targetValue = end,
+                        animationSpec = if (expanded) {
+                            LiquidPopupMotionDefaults.CornerOpenSpring
+                        } else {
+                            closeSpatial
+                        }
+                    )
                 }
-                state.corners.animateTo(
-                    targetValue = end,
-                    animationSpec = if (expanded) {
-                        LiquidPopupMotionDefaults.CornerOpenSpring
-                    } else {
-                        closeSpatial
-                    }
-                )
             }
 
             launch {

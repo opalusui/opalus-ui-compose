@@ -1,5 +1,5 @@
 group = "io.github.opalusui"
-version = "0.3.9"
+version = "0.3.10"
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
@@ -36,11 +36,11 @@ kotlin {
             api(project(":opalus-ui-core"))
             api(libs.kyant.backdrop)
             api(libs.kyant.shapes)
-            api(compose.runtime)
-            api(compose.foundation)
-            api(compose.material3)
-            api(compose.ui)
-            api(compose.components.resources)
+            api(libs.compose.runtime)
+            api(libs.compose.foundation)
+            api(libs.compose.material3)
+            api(libs.compose.ui)
+            api(libs.compose.components.resources)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.CacheDrawModifierNode
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlurEffect
@@ -15,9 +16,11 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -27,6 +30,7 @@ import androidx.compose.ui.node.DelegatingNode
 import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.node.requireGraphicsContext
 import androidx.compose.ui.node.requireLayoutCoordinates
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -62,7 +66,9 @@ internal fun Modifier.frostedGlass(
     blur: Dp = 10.dp,
     shadow: Dp = 2.dp,
     shadowAlpha: Float = 0.14f,
-    highContrast: Boolean = false
+    highContrast: Boolean = false,
+    progress: (() -> Float)? = null,
+    surfaceFillProvider: ((canBlur: Boolean) -> Color)? = null
 ): Modifier {
     val canBlur = fill.alpha < 1f && backdrop !== emptyBackdrop() && isRenderEffectSupported()
     val film = if (canBlur) fill else fill.copy(alpha = fill.alpha.coerceAtLeast(0.78f))
@@ -80,15 +86,54 @@ internal fun Modifier.frostedGlass(
             )
         )
     } else this
+    if (progress == null && surfaceFillProvider == null) {
+        return shaded
+            .then(if (canBlur) FrostedSample(backdrop, shape, blur, null) else Modifier)
+            .background(film, shape)
+            .background(frostSheen, shape)
+            .then(if (borderWidth > 0.dp && edge.alpha > 0f) Modifier.border(borderWidth, edge, shape) else Modifier)
+    }
+    val fillPath = Path()
+    val borderPath = Path()
     return shaded
-        .then(if (canBlur) FrostedSample(backdrop, shape, blur) else Modifier)
-        .background(film, shape)
-        .background(frostSheen, shape)
-        .then(if (borderWidth > 0.dp && edge.alpha > 0f) Modifier.border(borderWidth, edge, shape) else Modifier)
+        .then(if (canBlur) FrostedSample(backdrop, shape, blur, progress) else Modifier)
+        .drawWithCache {
+            fillPath.reset()
+            fillPath.addOutline(shape.createOutline(size, layoutDirection, this))
+            val strokeW = borderWidth.toPx()
+            val hasEdge = strokeW > 0f && edge.alpha > 0f
+            val borderStroke = if (hasEdge) {
+                val inset = strokeW * 0.5f
+                val borderSize = androidx.compose.ui.geometry.Size(
+                    width = (size.width - strokeW).coerceAtLeast(0f),
+                    height = (size.height - strokeW).coerceAtLeast(0f)
+                )
+                borderPath.reset()
+                borderPath.addOutline(shape.createOutline(borderSize, layoutDirection, this))
+                borderPath.translate(Offset(inset, inset))
+                Stroke(width = strokeW)
+            } else null
+            onDrawWithContent {
+                val frost = progress?.let { liquidSmoothstep(0f, 0.65f, it()) } ?: 1f
+                val activeFill = surfaceFillProvider?.invoke(canBlur) ?: film
+                drawPath(fillPath, activeFill)
+                if (frost > 0.001f) {
+                    drawPath(fillPath, frostSheen, alpha = frost)
+                }
+                drawContent()
+                if (borderStroke != null && frost > 0.001f) {
+                    drawPath(borderPath, edge, alpha = frost, style = borderStroke)
+                }
+            }
+        }
 }
 
-private data class FrostedSample(val backdrop: Backdrop, val shape: Shape, val blur: Dp) :
-    ModifierNodeElement<FrostedSampleNode>() {
+private data class FrostedSample(
+    val backdrop: Backdrop,
+    val shape: Shape,
+    val blur: Dp,
+    val progress: (() -> Float)?
+) : ModifierNodeElement<FrostedSampleNode>() {
     override fun create() = FrostedSampleNode(this)
     override fun update(node: FrostedSampleNode) { node.update(this) }
 }
@@ -97,21 +142,36 @@ private data class FrostedSample(val backdrop: Backdrop, val shape: Shape, val b
 private class FrostedSampleNode(private var sample: FrostedSample) : DelegatingNode(), GlobalPositionAwareModifierNode {
     private var position = Offset.Unspecified
     private var visible = true
+    private var blurLayer: GraphicsLayer? = null
+    private var cachedBlurRadiusPx: Float = Float.NaN
+    private val maskPath = Path()
+
+    private fun obtainReusableLayer(radius: Float): GraphicsLayer {
+        val layer = blurLayer ?: requireGraphicsContext().createGraphicsLayer().also { blurLayer = it }
+        if (cachedBlurRadiusPx != radius) {
+            cachedBlurRadiusPx = radius
+            val applyBlur = radius >= 0.25f
+            layer.renderEffect = if (applyBlur) BlurEffect(radius, radius, TileMode.Clamp) else null
+            layer.colorFilter = if (applyBlur) frostColorFilter else null
+        }
+        return layer
+    }
+
     private val cache = delegate(CacheDrawModifierNode {
-        val (backdrop, shape, blur) = sample
-        val mask = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@CacheDrawModifierNode)) }
+        val (backdrop, shape, blur, _) = sample
+        maskPath.reset()
+        maskPath.addOutline(shape.createOutline(size, layoutDirection, this@CacheDrawModifierNode))
         val radius = blur.toPx() / 2f
         val applyBlur = radius >= 0.25f
         // Include a halo outside the outline so the blur can sample both sides of the edge.
         val pad = if (applyBlur) ceil(radius * 2f).toInt() else 0
         val layerSize = IntSize(ceil(size.width / 2f).toInt() + 2 * pad, ceil(size.height / 2f).toInt() + 2 * pad)
-        val layer = obtainGraphicsLayer().apply {
-            renderEffect = if (applyBlur) BlurEffect(radius, radius, TileMode.Clamp) else null
-            colorFilter = if (applyBlur) frostColorFilter else null
-        }
+        val layer = obtainReusableLayer(radius)
         onDrawWithContent {
-            if (visible && !size.isEmpty()) {
+            val frost = sample.progress?.let { liquidSmoothstep(0f, 0.65f, it()) } ?: 1f
+            if (visible && !size.isEmpty() && frost > 0.005f) {
                 val coords = requireLayoutCoordinates()
+                layer.alpha = frost
                 layer.record(size = layerSize) {
                     translate(pad.toFloat(), pad.toFloat()) {
                         scale(0.5f, pivot = Offset.Zero) {
@@ -119,7 +179,7 @@ private class FrostedSampleNode(private var sample: FrostedSample) : DelegatingN
                         }
                     }
                 }
-                clipPath(mask) {
+                clipPath(maskPath) {
                     scale(2f, pivot = Offset.Zero) {
                         translate(-pad.toFloat(), -pad.toFloat()) { drawLayer(layer) }
                     }
@@ -130,8 +190,22 @@ private class FrostedSampleNode(private var sample: FrostedSample) : DelegatingN
     })
 
     fun update(value: FrostedSample) {
+        val invalidateCache = sample.backdrop !== value.backdrop ||
+            sample.shape != value.shape ||
+            sample.blur != value.blur
+        val invalidateDrawOnly = !invalidateCache && sample.progress !== value.progress
         sample = value
-        cache.invalidateDrawCache()
+        if (invalidateCache) {
+            cache.invalidateDrawCache()
+        } else if (invalidateDrawOnly) {
+            cache.invalidateDraw()
+        }
+    }
+
+    override fun onDetach() {
+        blurLayer?.let { requireGraphicsContext().releaseGraphicsLayer(it) }
+        blurLayer = null
+        cachedBlurRadiusPx = Float.NaN
     }
 
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {

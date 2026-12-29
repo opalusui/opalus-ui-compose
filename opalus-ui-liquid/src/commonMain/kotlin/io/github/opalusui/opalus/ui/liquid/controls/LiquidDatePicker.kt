@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -449,7 +449,7 @@ private fun LiquidGraphicalDatePicker(
     val resolvedStyle = surfaceStyle ?: LiquidGlassDefaults.frosted(isDark = isDark)
 
     LiquidGlassSurface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.widthIn(max = 340.dp).fillMaxWidth(),
         backdrop = backdrop,
         shape = RoundedRectangle(26.dp),
         style = resolvedStyle,
@@ -457,7 +457,7 @@ private fun LiquidGraphicalDatePicker(
         accessibility = accessibility,
         isolateBackdrop = true
     ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
             LiquidGraphicalDatePickerContent(
                 date = date,
                 onDateChange = onDateChange,
@@ -537,11 +537,15 @@ private fun LiquidGraphicalDatePickerContent(
 
             val firstDow = LiquidLocalDate.dayOfWeek(displayYear, displayMonth, 1)
             val daysCount = LiquidLocalDate.daysInMonth(displayYear, displayMonth)
-            val totalCells = ((firstDow + daysCount + 6) / 7) * 7
+            // Always keep 6 week rows (42 cells) like iOS UIDatePicker/DatePicker(.graphical)
+            // so switching months never causes the surface height to jump.
+            val weekRows = 6
+            val rowHeight = 36.dp
+            val selectedSize = 34.dp
             val selectedTextColor = if (scheme.accent.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White
 
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                for (rowIdx in 0 until totalCells / 7) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                for (rowIdx in 0 until weekRows) {
                     Row(modifier = Modifier.fillMaxWidth()) {
                         for (colIdx in 0 until 7) {
                             val cellIdx = rowIdx * 7 + colIdx
@@ -551,24 +555,30 @@ private fun LiquidGraphicalDatePickerContent(
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .aspectRatio(1f)
-                                        .clip(CircleShape)
-                                        .background(if (isSelected) scheme.accent else Color.Transparent)
-                                        .clickable {
-                                            sensoryFeedback(LiquidSensoryFeedback.Selection)
-                                            onDateChange(LiquidLocalDate(displayYear, displayMonth, dayNum))
-                                        },
+                                        .height(rowHeight),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(
-                                        text = dayNum.toString(),
-                                        fontSize = 13.sp,
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (isSelected) selectedTextColor else scheme.onGlass
-                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .size(selectedSize)
+                                            .clip(CircleShape)
+                                            .background(if (isSelected) scheme.accent else Color.Transparent)
+                                            .clickable {
+                                                sensoryFeedback(LiquidSensoryFeedback.Selection)
+                                                onDateChange(LiquidLocalDate(displayYear, displayMonth, dayNum))
+                                            },
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = dayNum.toString(),
+                                            fontSize = 13.sp,
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (isSelected) selectedTextColor else scheme.onGlass
+                                        )
+                                    }
                                 }
                             } else {
-                                Spacer(modifier = Modifier.weight(1f).aspectRatio(1f))
+                                Spacer(modifier = Modifier.weight(1f).height(rowHeight))
                             }
                         }
                     }

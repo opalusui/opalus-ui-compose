@@ -1,5 +1,6 @@
 import java.lang.ProcessHandle
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -11,14 +12,25 @@ plugins {
 kotlin {
     androidTarget { compilerOptions { jvmTarget.set(JvmTarget.JVM_11) } }
     jvm()
+    val xcf = XCFramework("OpalusPlayground")
+    listOf(
+        iosArm64(),
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "OpalusPlayground"
+            isStatic = true
+            xcf.add(this)
+        }
+    }
     sourceSets {
         commonMain.dependencies {
             implementation(project(":opalus-ui-core"))
             implementation(project(":opalus-ui-liquid"))
+            implementation(libs.compose.components.resources)
         }
         androidMain.dependencies { implementation(libs.androidx.activity.compose) }
         jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
         }
         jvmTest.dependencies { implementation(libs.kotlin.test) }
@@ -40,6 +52,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     packaging.resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+}
+
+compose.resources {
+    publicResClass = false
+    packageOfResClass = "io.github.opalusui.playground.resources"
 }
 
 compose.desktop.application {

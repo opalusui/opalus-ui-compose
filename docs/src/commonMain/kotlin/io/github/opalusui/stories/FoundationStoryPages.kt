@@ -119,7 +119,7 @@ fun LiquidThemeStoryPage(isDarkTheme: Boolean) {
                 ParamItem("controlSize", "LiquidControlSize", "Regular", "Mini, Small, Regular, Large, or ExtraLarge subtree scale tier."),
                 ParamItem("onSensoryFeedback", "(LiquidSensoryFeedback) -> Unit", "{}", "Global haptic hook triggered by controls (Selection, Impact, Increase, Decrease)."),
                 ParamItem("backdrop", "Backdrop?", "null", "Optional shared Kyant Backdrop; usually provided automatically by `LiquidBackdropBox`."),
-                ParamItem("renderQuality", "LiquidRenderQuality", "Inherited (Ultra)", "Ultra: refraction and fusion. Frosted: half-resolution blur without refraction or fusion, with a translucent fallback. Solid: opaque fills without background sampling. All three keep gesture animations.")
+                ParamItem("renderQuality", "LiquidRenderQuality", "Inherited (Liquid)", "Liquid: refraction and fusion. Frosted: half-resolution blur without refraction or fusion, with a translucent fallback. Solid: opaque fills without background sampling. All three keep gesture animations.")
             ),
             codeExample = """
 LiquidTheme(

@@ -1,6 +1,7 @@
 package io.github.opalusui.opalus.ui.liquid.controls
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,6 +20,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,20 +43,31 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp as lerpColor
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
+import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.PointerInputModifierNode
+import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlin.math.abs
@@ -741,57 +754,166 @@ internal fun DrawScope.drawLiquidPressFill(isDark: Boolean, p: Float, touchPos: 
 internal fun Modifier.liquidInteractivePress(
     enabled: Boolean,
     physics: LiquidButtonPhysics,
-    shape: Shape = Capsule()
-): Modifier = composed {
-    val isDark = LiquidTheme.isDark
-    val scope = rememberCoroutineScope()
-    val pressAnim = remember { Animatable(0f, 0.001f) }
-    var touchPos by remember { mutableStateOf(Offset.Unspecified) }
+    shape: Shape = Capsule(),
+    showHover: Boolean = false
+): Modifier = this.then(LiquidInteractivePressElement(enabled, shape, showHover))
 
-    this
-        .pointerInput(enabled) {
+private data class LiquidInteractivePressElement(
+    val enabled: Boolean,
+    val shape: Shape,
+    val showHover: Boolean
+) : ModifierNodeElement<LiquidInteractivePressNode>() {
+    override fun create(): LiquidInteractivePressNode =
+        LiquidInteractivePressNode(enabled, shape, showHover)
+
+    override fun update(node: LiquidInteractivePressNode) {
+        node.update(enabled, shape, showHover)
+    }
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "liquidInteractivePress"
+        properties["enabled"] = enabled
+        properties["shape"] = shape
+        properties["showHover"] = showHover
+    }
+}
+
+private class LiquidInteractivePressNode(
+    private var enabled: Boolean,
+    private var shape: Shape,
+    private var showHover: Boolean
+) : Modifier.Node(),
+    PointerInputModifierNode,
+    DrawModifierNode,
+    CompositionLocalConsumerModifierNode {
+
+    private var pressAnim: Animatable<Float, AnimationVector1D>? = null
+    private var hoverAnim: Animatable<Float, AnimationVector1D>? = null
+    private var pressJob: Job? = null
+    private var hoverJob: Job? = null
+    private var wasPressed = false
+    private var isHovered = false
+    private var touchPos = Offset.Unspecified
+    private val clipPath = Path()
+
+    fun update(enabled: Boolean, shape: Shape, showHover: Boolean) {
+        this.shape = shape
+        this.showHover = showHover
+        if (this.enabled != enabled) {
+            this.enabled = enabled
             if (!enabled) {
-                scope.launch { pressAnim.snapTo(0f) }
-                return@pointerInput
+                resetInstant()
             }
-            awaitPointerEventScope {
-                var wasPressed = false
-                while (true) {
-                    val event = awaitPointerEvent(PointerEventPass.Initial)
-                    val active = event.changes.firstOrNull { it.pressed }
-                    if (active != null) {
-                        touchPos = active.position
-                        if (!wasPressed) {
-                            wasPressed = true
-                            scope.launch {
-                                pressAnim.animateTo(
-                                    1f,
-                                    spring(dampingRatio = 0.75f, stiffness = 780f, visibilityThreshold = 0.001f)
-                                )
-                            }
-                        }
-                    } else if (wasPressed) {
-                        wasPressed = false
-                        scope.launch {
-                            pressAnim.animateTo(
-                                0f,
-                                spring(dampingRatio = 0.75f, stiffness = 360f, visibilityThreshold = 0.001f)
-                            )
-                        }
-                    }
+        }
+    }
+
+    private fun resetInstant() {
+        wasPressed = false
+        isHovered = false
+        pressJob?.cancel()
+        hoverJob?.cancel()
+        if (isAttached) {
+            pressAnim?.let { anim ->
+                pressJob = coroutineScope.launch { anim.snapTo(0f) }
+            }
+            hoverAnim?.let { anim ->
+                hoverJob = coroutineScope.launch { anim.snapTo(0f) }
+            }
+        }
+        invalidateDraw()
+    }
+
+    override fun onPointerEvent(
+        pointerEvent: PointerEvent,
+        pass: PointerEventPass,
+        bounds: IntSize
+    ) {
+        if (!enabled) return
+        if (pass != PointerEventPass.Main) return
+        if (showHover) {
+            when (pointerEvent.type) {
+                PointerEventType.Enter -> if (!isHovered) {
+                    isHovered = true
+                    animateHover(1f)
+                }
+                PointerEventType.Exit -> if (isHovered) {
+                    isHovered = false
+                    animateHover(0f)
                 }
             }
         }
-        .drawWithContent {
-            val p = pressAnim.value.coerceIn(0f, 1f)
+        val active = pointerEvent.changes.firstOrNull { it.pressed && !it.isConsumed }
+        if (active != null) {
+            touchPos = active.position
+            if (!wasPressed) {
+                wasPressed = true
+                animatePress(1f)
+            } else {
+                invalidateDraw()
+            }
+        } else if (wasPressed) {
+            wasPressed = false
+            animatePress(0f)
+        }
+    }
+
+    override fun onCancelPointerInput() {
+        if (wasPressed) {
+            wasPressed = false
+            animatePress(0f)
+        }
+        if (isHovered) {
+            isHovered = false
+            animateHover(0f)
+        }
+    }
+
+    private fun animatePress(target: Float) {
+        if (!isAttached) return
+        val anim = pressAnim ?: Animatable(0f, 0.001f).also { pressAnim = it }
+        pressJob?.cancel()
+        pressJob = coroutineScope.launch {
+            anim.animateTo(
+                target,
+                spring(
+                    dampingRatio = 0.75f,
+                    stiffness = if (target > 0.5f) 780f else 360f,
+                    visibilityThreshold = 0.001f
+                )
+            )
+        }
+    }
+
+    private fun animateHover(target: Float) {
+        if (!isAttached) return
+        val anim = hoverAnim ?: Animatable(0f, 0.001f).also { hoverAnim = it }
+        hoverJob?.cancel()
+        hoverJob = coroutineScope.launch {
+            anim.animateTo(target, spring(stiffness = 520f))
+        }
+    }
+
+    override fun ContentDrawScope.draw() {
+        val h = if (showHover) (hoverAnim?.value ?: 0f).coerceIn(0f, 1f) else 0f
+        val p = (pressAnim?.value ?: 0f).coerceIn(0f, 1f)
+        if (h > 0.001f || p > 0.005f) {
+            val isDark = currentValueOf(LocalLiquidColorScheme).isDark
+            clipPath.reset()
+            clipPath.addOutline(shape.createOutline(size, layoutDirection, this))
+            if (h > 0.001f) {
+                val hoverFill = if (isDark) {
+                    Color.White.copy(alpha = 0.14f * h)
+                } else {
+                    Color.Black.copy(alpha = 0.07f * h)
+                }
+                drawPath(clipPath, hoverFill)
+            }
             if (p > 0.005f) {
-                val highlightPath = Path().apply {
-                    addOutline(shape.createOutline(size, layoutDirection, this@drawWithContent))
-                }
-                clipPath(highlightPath) { drawLiquidPressFill(isDark, p, touchPos) }
+                clipPath(clipPath) { drawLiquidPressFill(isDark, p, touchPos) }
             }
-            drawContent()
         }
+        drawContent()
+    }
 }
 
 /**
@@ -840,6 +962,32 @@ fun LiquidButton(
     val contentColor = resolveButtonContentColor(effectiveStyle, colors, role = role, tint = effectiveTint)
     val interactionSource = remember { MutableInteractionSource() }
     val pressState = rememberLiquidPressState()
+    // When style switches between Plain (Identity) and Glass/GlassProminent, LiquidGlassSurface
+    // swaps its sibling-surface branch and cancels liquidPressTracker's in-flight release coroutine.
+    // Releasing press/hover/pull here prevents stuck alpha (fadeOnPress) or stuck scale.
+    LaunchedEffect(effectiveStyle) {
+        if (pressState.pressAnim.value != 0f || pressState.hoverAnim.value != 0f ||
+            pressState.pullXAnim.value != 0f || pressState.pullYAnim.value != 0f
+        ) {
+            coroutineScope {
+                launch {
+                    pressState.pressAnim.animateTo(
+                        0f,
+                        spring(
+                            dampingRatio = physics.releaseDampingRatio,
+                            stiffness = physics.releaseStiffness,
+                            visibilityThreshold = 0.001f
+                        )
+                    )
+                }
+                launch {
+                    pressState.hoverAnim.animateTo(0f, spring(dampingRatio = 0.85f, stiffness = 460f))
+                }
+                launch { pressState.pullXAnim.snapTo(0f) }
+                launch { pressState.pullYAnim.snapTo(0f) }
+            }
+        }
+    }
     val triggerClick = {
         sensoryFeedback(
             if (role == LiquidButtonRole.Destructive) LiquidSensoryFeedback.Warning
@@ -953,6 +1101,32 @@ fun LiquidIconButton(
     val contentColor = resolveButtonContentColor(effectiveStyle, colors, role = role, tint = effectiveTint)
     val interactionSource = remember { MutableInteractionSource() }
     val pressState = rememberLiquidPressState()
+    // When style switches between Plain (Identity) and Glass/GlassProminent, LiquidGlassSurface
+    // swaps its sibling-surface branch and cancels liquidPressTracker's in-flight release coroutine.
+    // Releasing press/hover/pull here prevents stuck alpha (fadeOnPress) or stuck scale.
+    LaunchedEffect(effectiveStyle) {
+        if (pressState.pressAnim.value != 0f || pressState.hoverAnim.value != 0f ||
+            pressState.pullXAnim.value != 0f || pressState.pullYAnim.value != 0f
+        ) {
+            coroutineScope {
+                launch {
+                    pressState.pressAnim.animateTo(
+                        0f,
+                        spring(
+                            dampingRatio = physics.releaseDampingRatio,
+                            stiffness = physics.releaseStiffness,
+                            visibilityThreshold = 0.001f
+                        )
+                    )
+                }
+                launch {
+                    pressState.hoverAnim.animateTo(0f, spring(dampingRatio = 0.85f, stiffness = 460f))
+                }
+                launch { pressState.pullXAnim.snapTo(0f) }
+                launch { pressState.pullYAnim.snapTo(0f) }
+            }
+        }
+    }
 
     LiquidGlassSurface(
         modifier = modifier

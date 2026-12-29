@@ -145,7 +145,7 @@ class LiquidControlsRenderSmokeTest {
         val expanded = mutableStateOf(false)
         val accent = Color(0xFF0A84FF)
         val scene = ImageComposeScene(width = 365, height = 280, density = Density(1f)) {
-            LiquidTheme(isDark = false, renderQuality = LiquidRenderQuality.Ultra) {
+            LiquidTheme(isDark = false, renderQuality = LiquidRenderQuality.Liquid) {
                 LiquidBackdropBox(
                     modifier = Modifier.fillMaxSize(),
                     background = { Box(Modifier.fillMaxSize().background(Color(0xFF99AAFA))) }
@@ -523,7 +523,7 @@ class LiquidControlsRenderSmokeTest {
 
     @Test
     fun phase1ControlsAndMetaballButtonFusionRenderCleanly() {
-        val quality = mutableStateOf(LiquidRenderQuality.Ultra)
+        val quality = mutableStateOf(LiquidRenderQuality.Liquid)
         val scene = ImageComposeScene(width = 720, height = 480, density = Density(1f)) {
             MaterialTheme {
                 LiquidTheme(isDark = false, renderQuality = quality.value) {
@@ -670,7 +670,7 @@ class LiquidControlsRenderSmokeTest {
     @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
     @Test
     fun pressedThumbsShowTrackColorWithBothGlassMaterials() {
-        for (quality in listOf(LiquidRenderQuality.Ultra, LiquidRenderQuality.Frosted)) {
+        for (quality in listOf(LiquidRenderQuality.Liquid, LiquidRenderQuality.Frosted)) {
             checkPressedThumbs(quality)
         }
     }

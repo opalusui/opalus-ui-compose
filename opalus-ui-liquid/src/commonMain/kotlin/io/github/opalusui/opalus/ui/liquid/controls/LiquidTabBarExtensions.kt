@@ -20,8 +20,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -168,7 +168,7 @@ fun LiquidTabSearchOrb(
 
     LaunchedEffect(expanded) {
         if (expanded) {
-            runCatching { focusRequester.requestFocus() }
+            try { focusRequester.requestFocus() } catch (_: Throwable) {}
         } else {
             focusManager.clearFocus()
         }
@@ -307,7 +307,7 @@ fun LiquidTabSearchOrb(
                             sensoryFeedback(LiquidSensoryFeedback.Selection)
                             onExpandedChange(true)
                         } else {
-                            runCatching { focusRequester.requestFocus() }
+                            try { focusRequester.requestFocus() } catch (_: Throwable) {}
                         }
                     },
                 backdrop = backdrop,
@@ -356,10 +356,10 @@ fun LiquidTabSearchOrb(
                                         overflow = TextOverflow.Clip
                                     )
                                 }
+                                val orbSearchState = rememberSyncedTextFieldState(query, onQueryChange)
                                 BasicTextField(
-                                    value = query,
-                                    onValueChange = onQueryChange,
-                                    singleLine = true,
+                                    state = orbSearchState,
+                                    lineLimits = TextFieldLineLimits.SingleLine,
                                     textStyle = TextStyle(
                                         color = scheme.onGlass,
                                         fontSize = 15.sp,
@@ -367,9 +367,9 @@ fun LiquidTabSearchOrb(
                                     ),
                                     cursorBrush = SolidColor(scheme.accent),
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                                    keyboardActions = KeyboardActions(onSearch = {
+                                    onKeyboardAction = {
                                         sensoryFeedback(LiquidSensoryFeedback.Impact)
-                                    }),
+                                    },
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .focusRequester(focusRequester)

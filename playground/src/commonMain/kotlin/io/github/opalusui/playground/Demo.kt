@@ -25,6 +25,7 @@ internal fun Demo(sample: Sample, l: Language, back: () -> Unit) {
     LiquidBackdropBox(Modifier.fillMaxWidth(), background = {
         Box(Modifier.matchParentSize().background(MaterialTheme.colorScheme.background))
     }) { backdrop ->
+        LiquidGlassPrewarm(backdrop = backdrop)
         ProvideLiquidBackdrop(backdrop) {
             CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp),
@@ -227,10 +228,16 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
         Sample.Chip -> FlowRow(horizontalArrangement = gap, verticalArrangement = gap) {
             labels.forEachIndexed { i, label -> LiquidChip(i == index, { index = i }) { Text(label) } }
         }
-        Sample.TipView -> if (visible) LiquidButton(close, style = LiquidButtonStyle.Plain) { Text(open) } else LiquidTipView(
-            l("快速切换 App", "Switch Apps Quickly", "アプリを切り替える", "앱 전환하기"),
-            l("沿屏幕底部边缘左右轻扫，可在打开的 App 之间切换。", "Swipe left or right along the bottom edge to switch between open apps.",
-                "画面の下端を左右にスワイプしてアプリを切り替えます。", "화면 하단 가장자리를 좌우로 쓸어넘겨 앱을 전환하세요."), onDismiss = show)
+        Sample.TipView -> {
+            if (visible) LiquidButton(close, style = LiquidButtonStyle.Plain) { Text(open) }
+            LiquidTipView(
+                l("快速切换 App", "Switch Apps Quickly", "アプリを切り替える", "앱 전환하기"),
+                l("沿屏幕底部边缘左右轻扫，可在打开的 App 之间切换。", "Swipe left or right along the bottom edge to switch between open apps.",
+                    "画面の下端を左右にスワイプしてアプリを切り替えます。", "화면 하단 가장자리를 좌우로 쓸어넘겨 앱을 전환하세요."),
+                visible = !visible,
+                onDismiss = show
+            )
+        }
         Sample.Toast -> {
             LiquidButton(show, style = LiquidButtonStyle.Plain) { Text(open) }
             LiquidToast(visible, l("已添加到阅读列表", "Added to Reading List", "リーディングリストに追加しました", "읽기 목록에 추가됨"), onDismiss = close)
@@ -240,11 +247,87 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
         Sample.ContextMenu -> LiquidContextMenu(labels.mapIndexed { i, label -> LiquidContextMenuAction(label) { index = i } }) {
             Text(labels[index] + " · " + l("长按或右键", "Hold or right-click", "長押しまたは右クリック", "길게 누르거나 우클릭"))
         }
-        Sample.Popover -> LiquidPopover(visible, close,
-            items = listOf(l("图标", "Icons", "アイコン", "아이콘"), l("列表", "List", "リスト", "목록")).mapIndexed { i, label ->
+        Sample.Popover -> {
+            val surface = useSurface()
+            val scope = rememberCoroutineScope()
+            val scheme = LocalLiquidColorScheme.current
+            val accessibility = LocalLiquidAccessibility.current
+            val glassAnchor = rememberLiquidPopoverAnchor()
+            val primaryAnchor = rememberLiquidPopoverAnchor()
+            val viewOptions = listOf(l("图标", "Icons", "アイコン", "아이콘"), l("列表", "List", "リスト", "목록")).mapIndexed { i, label ->
                 LiquidMenuItem(label, selected = i == index,
                     sectionHeader = if (i == 0) l("显示选项", "View Options", "表示オプション", "보기 옵션") else null) { index = i }
-            }) { LiquidButton(show) { Text(open) } }
+            }
+            val subMenuItems = listOf(
+                LiquidMenuItem(l("复制", "Duplicate", "複製", "복제"), sectionHeader = l("二级菜单", "Submenu", "サブメニュー", "하위 메뉴")),
+                LiquidMenuItem(l("导出 PDF", "Export PDF", "PDF を書き出す", "PDF 내보내기")),
+                LiquidMenuItem(l("删除", "Delete", "削除", "삭제"), destructive = true)
+            )
+            fun openPopover(anchor: LiquidPopoverAnchorState, triggerColor: Color) {
+                scope.launch {
+                    surface.showLiquidPopover<Unit>(
+                        anchor = anchor,
+                        triggerSurfaceColor = triggerColor,
+                        minWidth = 224.dp,
+                        maxWidth = 224.dp,
+                        cornerRadius = 24.dp,
+                        contentPadding = PaddingValues(0.dp),
+                        colorScheme = scheme,
+                        accessibility = accessibility,
+                        backdrop = backdrop
+                    ) { dismiss ->
+                        val subAnchor = rememberLiquidPopoverAnchor()
+                        val innerScope = rememberCoroutineScope()
+                        LiquidMenuContent(items = viewOptions, onDismissRequest = { dismiss(Unit) })
+                        Box(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 10.dp)) {
+                            LiquidButton(
+                                onClick = {
+                                    innerScope.launch {
+                                        surface.showLiquidPopover<Unit>(
+                                            anchor = subAnchor,
+                                            triggerSurfaceColor = accent,
+                                            minWidth = 212.dp,
+                                            maxWidth = 212.dp,
+                                            cornerRadius = 24.dp,
+                                            contentPadding = PaddingValues(0.dp),
+                                            colorScheme = scheme,
+                                            accessibility = accessibility,
+                                            backdrop = backdrop
+                                        ) { dismissSub ->
+                                            LiquidMenuContent(
+                                                items = subMenuItems,
+                                                onDismissRequest = {
+                                                    dismissSub(Unit)
+                                                    dismiss(Unit)
+                                                }
+                                            )
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth().liquidPopoverAnchor(subAnchor),
+                                style = LiquidButtonStyle.GlassProminent,
+                                size = LiquidButtonSize.Small,
+                                tint = accent
+                            ) {
+                                Text(l("更多操作", "More Actions", "その他の操作", "추가 작업"))
+                            }
+                        }
+                    }
+                }
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = gap) {
+                LiquidButton(
+                    onClick = { openPopover(glassAnchor, Color.Unspecified) },
+                    modifier = Modifier.liquidPopoverAnchor(glassAnchor)
+                ) { Text(open) }
+                LiquidButton(
+                    onClick = { openPopover(primaryAnchor, accent) },
+                    modifier = Modifier.liquidPopoverAnchor(primaryAnchor),
+                    style = LiquidButtonStyle.GlassProminent,
+                    tint = accent
+                ) { Text(open) }
+            }
+        }
         Sample.Inspector -> {
             LiquidButton(show, style = LiquidButtonStyle.Plain) { Text(open) }
             LiquidInspector(visible, close, Modifier.height(216.dp), title = title) { Text("Opalus") }

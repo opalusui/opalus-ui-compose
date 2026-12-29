@@ -126,16 +126,9 @@ fun LiquidTextEditor(
                             style = textStyle.copy(color = scheme.onGlassSecondary.copy(alpha = 0.65f))
                         )
                     }
+                    val editorState = rememberSyncedTextFieldState(value, onValueChange, maxLength = characterLimit)
                     BasicTextField(
-                        value = value,
-                        onValueChange = { incoming ->
-                            val clamped = if (characterLimit != null && incoming.length > characterLimit) {
-                                incoming.take(characterLimit)
-                            } else {
-                                incoming
-                            }
-                            onValueChange(clamped)
-                        },
+                        state = editorState,
                         enabled = enabled,
                         readOnly = readOnly,
                         textStyle = textStyle.copy(color = scheme.onGlass),

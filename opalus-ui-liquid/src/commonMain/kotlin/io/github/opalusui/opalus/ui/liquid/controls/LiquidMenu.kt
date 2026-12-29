@@ -34,11 +34,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,6 +79,7 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSurfaceMorph
 import io.github.opalusui.opalus.ui.liquid.foundation.ResolvedLiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.resolveForSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
@@ -259,7 +262,7 @@ fun LiquidMenu(
     }
     val elevatedStyle = surfaceStyle ?: liquidPopupStyle(isDark, if (tint != Color.Unspecified) tint.copy(alpha = 0.04f) else Color.Unspecified)
 
-    LiquidPopover(
+    LiquidPopoverImpl(
         expanded = expanded,
         onDismissRequest = { onExpandedChange(false) },
         modifier = modifier,
@@ -275,6 +278,7 @@ fun LiquidMenu(
         backdrop = backdrop,
         surfaceStyle = elevatedStyle,
         triggerSurfaceColor = resolvedTriggerSurfaceColor,
+        isolateBackdrop = false,
         trigger = {
             Box(
                 modifier = Modifier.then(
@@ -350,27 +354,25 @@ fun LiquidMenu(
     // Multi-spring liquid capsule-to-card choreography modeled after mochi-compose & iOS 26/27
     val density = LocalDensity.current
     val densityPx = density.density
-    val motion = rememberLiquidPopupMotion(expanded, morphFromTrigger = false)
+    val motion = rememberLiquidPopupMotion(
+        expanded = expanded,
+        morphFromTrigger = false,
+        animateCorners = false
+    )
+    val expandedState by rememberUpdatedState(expanded)
+    val isMounted by remember(motion) {
+        derivedStateOf { expandedState || motion.isMounted }
+    }
     val stagePadDp = 18.dp
     val stagePadPx = with(density) { stagePadDp.roundToPx() }
     val sizeHolder = remember { IntArray(2) }
 
-    if (expanded || motion.isMounted) {
+    if (isMounted) {
         val menuShape = remember { RoundedRectangle(24.dp) }
         val resolvedStyle = elevatedStyle.resolveForSurface(accessibility)
-        val frostProgress = liquidSmoothstep(0f, 0.65f, motion.settled)
-        val shadowProgress = liquidSmoothstep(0.18f, 0.88f, motion.settled)
-        val animatedStyle = resolvedStyle.copy(
-            borderColor = resolvedStyle.borderColor.copy(alpha = resolvedStyle.borderColor.alpha * frostProgress),
-            optics = resolvedStyle.optics.copy(
-                blurRadius = resolvedStyle.optics.blurRadius * frostProgress,
-                refractionHeight = resolvedStyle.optics.refractionHeight * frostProgress,
-                refractionAmount = resolvedStyle.optics.refractionAmount * frostProgress,
-                highlightAlpha = resolvedStyle.optics.highlightAlpha * frostProgress,
-                shadowAlpha = resolvedStyle.optics.shadowAlpha * shadowProgress,
-                shadowRadius = resolvedStyle.optics.shadowRadius * shadowProgress
-            )
-        )
+        val surfaceMorph = remember(isDark, motion) {
+            LiquidSurfaceMorph(Color.Unspecified, isDark) { motion.settled }
+        }
 
         fun resolveStandaloneFrame(targetW: Int, targetH: Int): io.github.opalusui.opalus.ui.liquid.foundation.LiquidPopupFrame {
             val safeW = targetW.coerceAtLeast(1)
@@ -407,11 +409,13 @@ fun LiquidMenu(
                     },
                     backdrop = backdrop,
                     shape = menuShape,
-                    effectiveStyle = animatedStyle,
+                    effectiveStyle = resolvedStyle,
                     contentColor = scheme.onGlass,
                     accessibility = accessibility,
                     contentAlignment = Alignment.TopStart,
-                    isolateBackdrop = true
+                    isolateBackdrop = false,
+                    useOuterShadow = true,
+                    morph = surfaceMorph
                 ) {
                     Layout(
                         modifier = Modifier.clip(menuShape),
@@ -504,19 +508,16 @@ internal fun LiquidMenuRows(
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.14f)
     val accentActionColor = if (isDark) scheme.onGlass.copy(alpha = 0.92f) else scheme.accent
-    val itemShape = RoundedCornerShape(18.dp) // 24.dp menu radius minus the 6.dp inset
+    val hasSubmenus = remember(orderedItems) { orderedItems.any { it.subItems.isNotEmpty() } }
+    val itemShape = remember { RoundedCornerShape(18.dp) } // 24.dp menu radius minus the 6.dp inset
+    val menuPhysics = remember { LiquidButtonDefaults.physics() }
 
     val currentSubmenu = submenuStack.lastOrNull()
     val activeHeader = currentSubmenu?.title ?: header
     val activeItems = currentSubmenu?.subItems ?: orderedItems
 
-    AnimatedContent(
-        targetState = currentSubmenu?.title to activeItems,
-        transitionSpec = {
-            fadeIn(spring(stiffness = 460f)) togetherWith fadeOut(spring(stiffness = 520f))
-        },
-        label = "LiquidMenuSubmenuContent"
-    ) { (_, displayedItems) ->
+    @Composable
+    fun MenuColumn(displayedItems: List<LiquidMenuItem>) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -622,46 +623,29 @@ internal fun LiquidMenuRows(
                     else -> scheme.onGlass
                 }
                 val isSubmenu = item.subItems.isNotEmpty()
-                var isHovered by remember(item.title) { mutableStateOf(false) }
-                val hoverAlpha by animateFloatAsState(
-                    targetValue = if (isHovered && interactive && item.enabled) 1f else 0f,
-                    animationSpec = spring(stiffness = 520f),
-                    label = "LiquidMenuItemHover"
-                )
-                val hoverFill = if (isDark) {
-                    Color.White.copy(alpha = 0.14f * hoverAlpha)
-                } else {
-                    Color.Black.copy(alpha = 0.07f * hoverAlpha)
-                }
 
-                // Waterfall stagger so rows cascade smoothly downward behind the pouring glass meniscus
-                val rowStart = (0.14f + index * 0.065f).coerceAtMost(0.55f)
-                val rowFlow = ((flowProgress - rowStart) / (1f - rowStart).coerceAtLeast(0.25f)).coerceIn(0f, 1f)
+                val flowModifier = if (flowProgress < 0.999f) {
+                    // Waterfall stagger so rows cascade smoothly downward behind the pouring glass meniscus
+                    val rowStart = (0.14f + index * 0.065f).coerceAtMost(0.55f)
+                    val rowFlow = ((flowProgress - rowStart) / (1f - rowStart).coerceAtLeast(0.25f)).coerceIn(0f, 1f)
+                    Modifier.graphicsLayer {
+                        alpha = rowFlow
+                        translationY = -(1f - rowFlow) * 10.dp.toPx()
+                    }
+                } else {
+                    Modifier
+                }
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .graphicsLayer {
-                            alpha = rowFlow
-                            translationY = -(1f - rowFlow) * 10.dp.toPx()
-                        }
+                        .then(flowModifier)
                         .clip(itemShape)
-                        .background(hoverFill, itemShape)
-                        .pointerInput(interactive, item.enabled) {
-                            awaitPointerEventScope {
-                                while (true) {
-                                    val ev = awaitPointerEvent(PointerEventPass.Main)
-                                    when (ev.type) {
-                                        PointerEventType.Enter -> isHovered = true
-                                        PointerEventType.Exit -> isHovered = false
-                                    }
-                                }
-                            }
-                        }
                         .liquidInteractivePress(
                             enabled = interactive && item.enabled,
-                            physics = LiquidButtonDefaults.physics(),
-                            shape = itemShape
+                            physics = menuPhysics,
+                            shape = itemShape,
+                            showHover = true
                         )
                         .clickable(
                             enabled = interactive && item.enabled,
@@ -764,5 +748,19 @@ internal fun LiquidMenuRows(
                 }
             }
         }
+    }
+
+    if (hasSubmenus) {
+        AnimatedContent(
+            targetState = currentSubmenu?.title to activeItems,
+            transitionSpec = {
+                fadeIn(spring(stiffness = 460f)) togetherWith fadeOut(spring(stiffness = 520f))
+            },
+            label = "LiquidMenuSubmenuContent"
+        ) { (_, displayedItems) ->
+            MenuColumn(displayedItems)
+        }
+    } else {
+        MenuColumn(activeItems)
     }
 }

@@ -10,7 +10,7 @@ import kotlin.math.abs
 /** Controls optical effects only. Gestures, spring physics and layout are shared by all tiers. */
 enum class LiquidRenderQuality {
     /** Original glass, including refraction and metaball fusion. */
-    Ultra,
+    Liquid,
     /** Half-resolution background blur with no refraction or fusion. */
     Frosted,
     /** Opaque material without glass shadows. */
@@ -19,7 +19,7 @@ enum class LiquidRenderQuality {
     val usesBackdrop: Boolean get() = this != Solid
 }
 
-val LocalLiquidRenderQuality = compositionLocalOf { LiquidRenderQuality.Ultra }
+val LocalLiquidRenderQuality = compositionLocalOf { LiquidRenderQuality.Liquid }
 
 @Composable
 fun ProvideLiquidRenderQuality(quality: LiquidRenderQuality, content: @Composable () -> Unit) {
@@ -30,7 +30,7 @@ internal val Color.isProminentSurface: Boolean
     get() = alpha >= 0.85f && (abs(red - blue) > 0.08f || abs(red - green) > 0.08f)
 
 internal fun LiquidGlassStyle.forQuality(quality: LiquidRenderQuality, isDark: Boolean): LiquidGlassStyle {
-    if (variant == LiquidGlassVariant.Identity || quality == LiquidRenderQuality.Ultra) return this
+    if (variant == LiquidGlassVariant.Identity || quality == LiquidRenderQuality.Liquid) return this
     if (quality == LiquidRenderQuality.Solid) return copy(optics = optics.copy(shadowRadius = 0.dp, shadowAlpha = 0f))
     if (variant == LiquidGlassVariant.Solid) return this
     val thin = variant == LiquidGlassVariant.Clear

@@ -1,16 +1,26 @@
 package io.github.opalusui.playground
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import kotlinx.coroutines.launch
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -19,12 +29,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.opalusui.opalus.ui.liquid.foundation.*
 import io.github.opalusui.opalus.ui.liquid.controls.*
 import io.github.opalusui.opalus.ui.surface.SurfaceHost
+import io.github.opalusui.playground.resources.Res
+import io.github.opalusui.playground.resources.noto_sans_sc_vf
+import org.jetbrains.compose.resources.Font
 
 private enum class Accent(val light: Color, val dark: Color, val title: Language.() -> String) {
     Blue(Color(0xff007aff), Color(0xff409cff), { invoke("蓝色", "Blue", "ブルー", "파랑") }),
@@ -60,6 +75,35 @@ private fun AnimatedContentTransitionScope<Page>.navigationTransition(): Content
 }
 
 @Composable
+private fun rememberPlaygroundFontFamily(): FontFamily = FontFamily(
+    Font(Res.font.noto_sans_sc_vf, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+    Font(Res.font.noto_sans_sc_vf, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+    Font(Res.font.noto_sans_sc_vf, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+    Font(Res.font.noto_sans_sc_vf, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700)))
+)
+
+private fun playgroundTypography(fontFamily: FontFamily): Typography {
+    val base = Typography()
+    return Typography(
+        displayLarge = base.displayLarge.copy(fontFamily = fontFamily),
+        displayMedium = base.displayMedium.copy(fontFamily = fontFamily),
+        displaySmall = base.displaySmall.copy(fontFamily = fontFamily),
+        headlineLarge = base.headlineLarge.copy(fontFamily = fontFamily),
+        headlineMedium = base.headlineMedium.copy(fontFamily = fontFamily),
+        headlineSmall = base.headlineSmall.copy(fontFamily = fontFamily),
+        titleLarge = base.titleLarge.copy(fontFamily = fontFamily),
+        titleMedium = base.titleMedium.copy(fontFamily = fontFamily),
+        titleSmall = base.titleSmall.copy(fontFamily = fontFamily),
+        bodyLarge = base.bodyLarge.copy(fontFamily = fontFamily),
+        bodyMedium = base.bodyMedium.copy(fontFamily = fontFamily),
+        bodySmall = base.bodySmall.copy(fontFamily = fontFamily),
+        labelLarge = base.labelLarge.copy(fontFamily = fontFamily),
+        labelMedium = base.labelMedium.copy(fontFamily = fontFamily),
+        labelSmall = base.labelSmall.copy(fontFamily = fontFamily)
+    )
+}
+
+@Composable
 internal fun Playground(
     initial: Sample? = null,
     initialLanguage: Language = Language.ZH,
@@ -68,7 +112,7 @@ internal fun Playground(
 ) {
     var l by rememberSaveable { mutableStateOf(initialLanguage) }
     var dark by rememberSaveable { mutableStateOf(initialDark) }
-    var quality by rememberSaveable { mutableStateOf(LiquidRenderQuality.Ultra) }
+    var quality by rememberSaveable { mutableStateOf(LiquidRenderQuality.Liquid) }
     var section by rememberSaveable { mutableStateOf(initial?.section) }
     var sample by rememberSaveable { mutableStateOf(initial) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -82,16 +126,24 @@ internal fun Playground(
         primary = accent, background = Color(0xfff5f5f7), surface = Color.White,
         onSurface = Color.Black, onSurfaceVariant = Color(0xff76767c), outlineVariant = Color(0xffd1d1d6)
     )
-    MaterialTheme(colorScheme = colors) {
-        LiquidTheme(isDark = dark, colorScheme = scheme, renderQuality = quality) {
-            SurfaceHost {
-                BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().imePadding()) {
+    val fontFamily = rememberPlaygroundFontFamily()
+    val typography = remember(fontFamily) { playgroundTypography(fontFamily) }
+    MaterialTheme(colorScheme = colors, typography = typography) {
+        LiquidTheme(isDark = dark, colorScheme = scheme, fontFamily = fontFamily, renderQuality = quality) {
+            Box(Modifier.fillMaxSize()) {
+                LiquidGlassPrewarm(alpha = 1f)
+                SurfaceHost {
+                    BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().imePadding()) {
                     val split = maxWidth >= 760.dp
                     val current = section ?: if (split) Section.Navigation else null
                     val back = {
                         if (sample != null) sample = null else section = null
                     }
-                    backHandler(sample != null || (!split && section != null), back)
+                    val canGoBack = sample != null || (!split && section != null)
+                    val currentBack by rememberUpdatedState(back)
+                    val swipeOffsetX = remember { Animatable(0f) }
+                    val swipeScope = rememberCoroutineScope()
+                    backHandler(canGoBack, back)
                     val directoryScroll = rememberScrollState()
                     val categoryScroll = Section.entries.associateWith { rememberScrollState() }
                     val settings: @Composable () -> Unit = {
@@ -166,7 +218,48 @@ internal fun Playground(
                         if (split) settings()
                         AnimatedContent(
                             targetState = Page(current, sample),
-                            modifier = Modifier.weight(1f).fillMaxHeight().clipToBounds(),
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clipToBounds()
+                                .pointerInput(canGoBack) {
+                                    if (!canGoBack) return@pointerInput
+                                    val edgeZonePx = 48.dp.toPx()
+                                    val triggerPx = 72.dp.toPx()
+                                    awaitEachGesture {
+                                        val down = awaitFirstDown(requireUnconsumed = false)
+                                        if (down.position.x > edgeZonePx) return@awaitEachGesture
+                                        var dragging = false
+                                        val dragStart = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                                            if (over > 0f) {
+                                                change.consume()
+                                                dragging = true
+                                                swipeScope.launch {
+                                                    swipeOffsetX.snapTo(over.coerceAtLeast(0f))
+                                                }
+                                            }
+                                        }
+                                        if (dragStart == null || !dragging) return@awaitEachGesture
+                                        var totalDx = swipeOffsetX.value
+                                        val completed = horizontalDrag(dragStart.id) { change ->
+                                            val dx = change.positionChange().x
+                                            totalDx = (totalDx + dx).coerceAtLeast(0f)
+                                            change.consume()
+                                            swipeScope.launch { swipeOffsetX.snapTo(totalDx) }
+                                        }
+                                        if (completed && totalDx >= triggerPx) {
+                                            swipeScope.launch { swipeOffsetX.snapTo(0f) }
+                                            currentBack()
+                                        } else {
+                                            swipeScope.launch {
+                                                swipeOffsetX.animateTo(0f, spring(dampingRatio = 0.85f, stiffness = 420f))
+                                            }
+                                        }
+                                    }
+                                }
+                                .graphicsLayer {
+                                    translationX = swipeOffsetX.value
+                                },
                             transitionSpec = { navigationTransition() },
                             label = "Playground navigation"
                         ) { page ->
@@ -206,6 +299,7 @@ internal fun Playground(
                         }
                     }
                 }
+            }
             }
         }
     }

@@ -19,12 +19,14 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -67,6 +69,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSurfaceMorph
 import io.github.opalusui.opalus.ui.liquid.foundation.ResolvedLiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.resolveForSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
@@ -120,56 +123,6 @@ internal fun liquidPopupStyle(isDark: Boolean, tint: Color = Color.Unspecified):
         )
     )
 
-@Composable
-private fun animatedPopoverStyle(
-    surfaceStyle: LiquidGlassStyle?, triggerSurfaceColor: Color, progress: Float
-): LiquidGlassStyle {
-    val isDark = LiquidTheme.isDark
-    val accessibility = LocalLiquidAccessibility.current
-    val target = surfaceStyle ?: liquidPopupStyle(isDark)
-    // Resolve target material (including quality tier and optics override) BEFORE
-    // interpolating so every mode ramps blur, refraction, border, and shadow smoothly
-    // from the trigger without snapping or flashing white.
-    val resolvedStyle = target.resolveForSurface(accessibility)
-    val frostProgress = liquidSmoothstep(0f, 0.65f, progress)
-    val colorMorph = liquidSmoothstep(0.04f, 0.62f, progress)
-    val shadowProgress = liquidSmoothstep(0.18f, 0.88f, progress)
-    // Only morph RGB from triggerSurfaceColor when the trigger actually has a visible
-    // colored surface. Never lerp from Color.Transparent (black RGB 0,0,0), which
-    // turns translucent/light cards muddy grey and double-multiplies alpha against
-    // the outer graphicsLayer's surfaceAlpha.
-    val hasTriggerColor = triggerSurfaceColor != Color.Unspecified && triggerSurfaceColor.alpha > 0.01f
-    val morphedSurfaceColor = if (hasTriggerColor) {
-        lerpColor(triggerSurfaceColor, resolvedStyle.surfaceColor, colorMorph)
-    } else {
-        resolvedStyle.surfaceColor
-    }
-    val baseTargetSolid = when {
-        resolvedStyle.solidFallbackColor != Color.Unspecified -> resolvedStyle.solidFallbackColor
-        resolvedStyle.surfaceColor.alpha >= 0.7f -> resolvedStyle.surfaceColor.copy(alpha = 1f)
-        !isDark -> Color.White
-        else -> Color(0xFF1C1C1E)
-    }
-    val morphedSolidFallback = if (hasTriggerColor) {
-        lerpColor(triggerSurfaceColor.copy(alpha = 1f), baseTargetSolid, colorMorph)
-    } else {
-        resolvedStyle.solidFallbackColor
-    }
-    return resolvedStyle.copy(
-        surfaceColor = morphedSurfaceColor,
-        solidFallbackColor = morphedSolidFallback,
-        borderColor = resolvedStyle.borderColor.copy(alpha = resolvedStyle.borderColor.alpha * frostProgress),
-        optics = resolvedStyle.optics.copy(
-            blurRadius = resolvedStyle.optics.blurRadius * frostProgress,
-            refractionHeight = resolvedStyle.optics.refractionHeight * frostProgress,
-            refractionAmount = resolvedStyle.optics.refractionAmount * frostProgress,
-            highlightAlpha = resolvedStyle.optics.highlightAlpha * frostProgress,
-            shadowAlpha = resolvedStyle.optics.shadowAlpha * shadowProgress,
-            shadowRadius = resolvedStyle.optics.shadowRadius * shadowProgress
-        )
-    )
-}
-
 /**
  * Preferred presentation edge for [LiquidPopover], aligned with SwiftUI `Edge` / `PopoverAttachmentAnchor`
  * and 8-direction menu anchoring.
@@ -206,7 +159,8 @@ private class PopoverCardSizeHolder(
 )
 
 private class PopoverAnchorHolder(
-    var rect: Rect = Rect.Zero
+    var rect: Rect = Rect.Zero,
+    var size: IntSize = IntSize.Zero
 )
 
 /** Menu content owns its row insets; plain popovers keep their normal content padding. */
@@ -218,11 +172,11 @@ fun LiquidPopover(
     modifier: Modifier = Modifier,
     trigger: @Composable () -> Unit
 ) {
-    LiquidPopover(
+    LiquidPopoverImpl(
         expanded = expanded, onDismissRequest = onDismissRequest, modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
         minWidth = 224.dp, maxWidth = 224.dp, cornerRadius = 24.dp,
-        contentPadding = PaddingValues(0.dp), trigger = trigger
+        contentPadding = PaddingValues(0.dp), isolateBackdrop = false, trigger = trigger
     ) {
         LiquidMenuContent(items = items, interactive = expanded, onDismissRequest = onDismissRequest)
     }
@@ -253,6 +207,49 @@ fun LiquidPopover(
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null,
     triggerSurfaceColor: Color = Color.Unspecified,
+    trigger: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    LiquidPopoverImpl(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        modifier = modifier,
+        edge = edge,
+        morphFromTrigger = morphFromTrigger,
+        autoFlip = autoFlip,
+        horizontalAlignment = horizontalAlignment,
+        popupOffset = popupOffset,
+        minWidth = minWidth,
+        maxWidth = maxWidth,
+        cornerRadius = cornerRadius,
+        contentPadding = contentPadding,
+        backdrop = backdrop,
+        surfaceStyle = surfaceStyle,
+        triggerSurfaceColor = triggerSurfaceColor,
+        isolateBackdrop = true,
+        trigger = trigger,
+        content = content
+    )
+}
+
+@Composable
+internal fun LiquidPopoverImpl(
+    expanded: Boolean,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    edge: LiquidPopoverEdge = LiquidPopoverEdge.Bottom,
+    morphFromTrigger: Boolean = true,
+    autoFlip: Boolean = true,
+    horizontalAlignment: Alignment.Horizontal? = null,
+    popupOffset: DpOffset = DpOffset.Zero,
+    minWidth: Dp = 200.dp,
+    maxWidth: Dp = 320.dp,
+    cornerRadius: Dp = 26.dp,
+    contentPadding: PaddingValues = PaddingValues(14.dp),
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    surfaceStyle: LiquidGlassStyle? = null,
+    triggerSurfaceColor: Color = Color.Unspecified,
+    isolateBackdrop: Boolean = true,
     trigger: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -300,13 +297,20 @@ fun LiquidPopover(
             onDismissRequest()
         }
     }
-    val childRetreat by animateFloatAsState(
+    val childRetreatState = animateFloatAsState(
         targetValue = if (myLayerNode.hasOpenChild) 1f else 0f,
         animationSpec = spring(dampingRatio = 0.86f, stiffness = 360f, visibilityThreshold = 0.001f),
         label = "LiquidPopoverChildRetreat"
     )
-    val motion = rememberLiquidPopupMotion(expanded, morphFromTrigger = morphFromTrigger)
-    var anchorSize by remember { mutableStateOf(IntSize.Zero) }
+    val motion = rememberLiquidPopupMotion(
+        expanded = expanded,
+        morphFromTrigger = morphFromTrigger,
+        animateCorners = false
+    )
+    val expandedState by rememberUpdatedState(expanded)
+    val isMounted by remember(motion) {
+        derivedStateOf { expandedState || motion.isMounted }
+    }
     val anchorHolder = remember { PopoverAnchorHolder() }
     val cardSizeHolder = remember { PopoverCardSizeHolder() }
 
@@ -327,7 +331,7 @@ fun LiquidPopover(
         // Reserve exact in-flow trigger slot so surrounding layout NEVER shifts during morph
         Box(
             modifier = Modifier
-                .onSizeChanged { anchorSize = it }
+                .onSizeChanged { anchorHolder.size = it }
                 .popoverTriggerHandoff {
                     if (morphFromTrigger) liquidSmoothstep(0f, 0.34f, motion.settled) else 0f
                 }
@@ -335,10 +339,12 @@ fun LiquidPopover(
             trigger()
         }
 
-        if (expanded || motion.isMounted) {
-            val animatedStyle = animatedPopoverStyle(
-                surfaceStyle, if (morphFromTrigger) triggerSurfaceColor else Color.Unspecified, motion.settled
-            )
+        if (isMounted) {
+            val resolvedStyle = (surfaceStyle ?: liquidPopupStyle(isDark)).resolveForSurface(accessibility)
+            val effectiveTriggerColor = if (morphFromTrigger) triggerSurfaceColor else Color.Unspecified
+            val surfaceMorph = remember(effectiveTriggerColor, isDark, motion) {
+                LiquidSurfaceMorph(effectiveTriggerColor, isDark) { motion.settled }
+            }
             val positionProvider = remember(
                 edge,
                 resolvedHorizontalAlignment,
@@ -518,8 +524,8 @@ fun LiquidPopover(
                     Rect(
                         targetRect.left,
                         targetRect.top,
-                        targetRect.left + anchorSize.width.coerceAtLeast(1),
-                        targetRect.top + anchorSize.height.coerceAtLeast(1)
+                        targetRect.left + anchorHolder.size.width.coerceAtLeast(1),
+                        targetRect.top + anchorHolder.size.height.coerceAtLeast(1)
                     )
                 }
                 return motion.computeFrame(
@@ -547,7 +553,7 @@ fun LiquidPopover(
                                     .graphicsLayer {
                                         clip = false
                                         val frame = resolveFrame(cardSizeHolder.width, cardSizeHolder.height)
-                                        val retreatScale = 1f - 0.035f * childRetreat
+                                        val retreatScale = 1f - 0.035f * childRetreatState.value
                                         alpha = frame.surfaceAlpha
                                         scaleX = retreatScale
                                         scaleY = retreatScale
@@ -559,11 +565,13 @@ fun LiquidPopover(
                                     },
                                 backdrop = backdrop,
                                 shape = cardShape,
-                                effectiveStyle = animatedStyle,
+                                effectiveStyle = resolvedStyle,
                                 contentColor = scheme.onGlass,
                                 accessibility = accessibility,
                                 contentAlignment = Alignment.TopStart,
-                                isolateBackdrop = true
+                                isolateBackdrop = isolateBackdrop,
+                                useOuterShadow = true,
+                                morph = surfaceMorph
                             ) {
                                 // Fixed-size natural content centered inside the morphing platter (GPU-only fade + uniform scale)
                                 Layout(
@@ -652,7 +660,7 @@ fun LiquidContextMenu(
     var expanded by remember { mutableStateOf(false) }
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
 
-    val liftProgress by animateFloatAsState(
+    val liftProgressState = animateFloatAsState(
         targetValue = if (expanded) 1f else 0f,
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f, visibilityThreshold = 0.001f),
         label = "LiquidContextMenuLift"
@@ -672,7 +680,7 @@ fun LiquidContextMenu(
         }
     }
 
-    LiquidPopover(
+    LiquidPopoverImpl(
         expanded = expanded,
         onDismissRequest = { expanded = false },
         edge = LiquidPopoverEdge.Bottom,
@@ -684,13 +692,14 @@ fun LiquidContextMenu(
         contentPadding = PaddingValues(0.dp),
         backdrop = backdrop,
         surfaceStyle = surfaceStyle,
+        isolateBackdrop = false,
         trigger = {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .liquidSmoothScale(
-                        scaleX = { 1f + 0.035f * liftProgress },
-                        scaleY = { 1f + 0.035f * liftProgress },
+                        scaleX = { 1f + 0.035f * liftProgressState.value },
+                        scaleY = { 1f + 0.035f * liftProgressState.value },
                         alwaysRaster = true
                     )
                     .pointerInput(Unit) {
@@ -736,6 +745,7 @@ fun LiquidContextMenu(
 class LiquidPopoverAnchorState {
     internal var boundsInRoot by mutableStateOf(Rect.Zero)
     internal var handoffProgress by mutableFloatStateOf(0f)
+    internal var handoffProvider by mutableStateOf<(() -> Float)?>(null)
     internal var onAnchorDetached: (() -> Unit)? = null
 }
 
@@ -758,6 +768,7 @@ private class LiquidPopoverAnchorLifecycleNode(
 ) : Modifier.Node() {
     override fun onDetach() {
         state.handoffProgress = 0f
+        state.handoffProvider = null
         state.onAnchorDetached?.invoke()
     }
 }
@@ -781,7 +792,7 @@ fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier = th
             state.boundsInRoot = coords.boundsInRoot()
         }
     }
-    .popoverTriggerHandoff { state.handoffProgress }
+    .popoverTriggerHandoff { state.handoffProvider?.invoke() ?: state.handoffProgress }
 
 private fun calculatePopoverCardTopLeft(
     anchorBounds: IntRect,
@@ -971,7 +982,8 @@ suspend fun <T> SurfaceController.showLiquidPopover(
         val motion = rememberLiquidPopupMotion(
             expanded = shown,
             animateOnEnter = true,
-            morphFromTrigger = effectiveMorph
+            morphFromTrigger = effectiveMorph,
+            animateCorners = false
         )
 
         fun dismissWith(result: T?) {
@@ -984,6 +996,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                     snapshotFlow { motion.isMounted }.first { !it }
                 }
                 if (anchor != null) {
+                    anchor.handoffProvider = null
                     anchor.handoffProgress = 0f
                 }
                 state.resolve(result)
@@ -999,21 +1012,21 @@ suspend fun <T> SurfaceController.showLiquidPopover(
             }
         }
 
-        LaunchedEffect(anchor, effectiveMorph) {
-            if (anchor != null && effectiveMorph) {
-                snapshotFlow { motion.settled }.collect { settled ->
-                    anchor.handoffProgress = liquidSmoothstep(0f, 0.34f, settled)
-                }
-            } else if (anchor != null) {
-                anchor.handoffProgress = 0f
-            }
-        }
-        DisposableEffect(anchor, effectiveMorph) {
+        DisposableEffect(anchor, effectiveMorph, motion) {
             if (anchor != null) {
                 anchor.onAnchorDetached = { dismissWith(null) }
+                anchor.handoffProvider = if (effectiveMorph) {
+                    { liquidSmoothstep(0f, 0.34f, motion.settled) }
+                } else {
+                    null
+                }
+                if (!effectiveMorph) {
+                    anchor.handoffProgress = 0f
+                }
             }
             onDispose {
                 if (anchor != null) {
+                    anchor.handoffProvider = null
                     anchor.handoffProgress = 0f
                     anchor.onAnchorDetached = null
                 }
@@ -1025,6 +1038,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
             accessibility = accessibility,
             backdrop = backdrop
         ) {
+            val themeIsDark = LiquidTheme.isDark
             val scheme = LocalLiquidColorScheme.current
             val accessibility = LocalLiquidAccessibility.current
             val resolvedBackdrop = backdrop ?: LocalLiquidBackdrop.current
@@ -1039,9 +1053,11 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                 Alignment.CenterHorizontally
             }
 
-            val animatedStyle = animatedPopoverStyle(
-                surfaceStyle, if (effectiveMorph) triggerSurfaceColor else Color.Unspecified, motion.settled
-            )
+            val resolvedStyle = (surfaceStyle ?: liquidPopupStyle(themeIsDark)).resolveForSurface(accessibility)
+            val effectiveTriggerColor = if (effectiveMorph) triggerSurfaceColor else Color.Unspecified
+            val surfaceMorph = remember(effectiveTriggerColor, themeIsDark, motion) {
+                LiquidSurfaceMorph(effectiveTriggerColor, themeIsDark) { motion.settled }
+            }
 
             fun resolveFrame(targetW: Int, targetH: Int): LiquidPopupFrame {
                 val safeW = targetW.coerceAtLeast(1)
@@ -1131,11 +1147,13 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                         },
                     backdrop = resolvedBackdrop,
                     shape = cardShape,
-                    effectiveStyle = animatedStyle,
+                    effectiveStyle = resolvedStyle,
                     contentColor = scheme.onGlass,
                     accessibility = accessibility,
                     contentAlignment = Alignment.TopStart,
-                    isolateBackdrop = true
+                    isolateBackdrop = true,
+                    useOuterShadow = true,
+                    morph = surfaceMorph
                 ) {
                     Layout(
                         modifier = Modifier.clip(cardShape),

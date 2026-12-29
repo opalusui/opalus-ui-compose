@@ -1,7 +1,14 @@
 package io.github.opalusui.opalus.ui.liquid.controls
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -50,6 +58,7 @@ fun LiquidTipView(
     title: String,
     message: String,
     modifier: Modifier = Modifier,
+    visible: Boolean = true,
     icon: (@Composable () -> Unit)? = null,
     onDismiss: (() -> Unit)? = null,
     actionTitle: String? = null,
@@ -61,72 +70,97 @@ fun LiquidTipView(
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
 
-    LiquidGlassSurface(
+    AnimatedVisibility(
+        visible = visible,
         modifier = modifier.fillMaxWidth(),
-        backdrop = backdrop,
-        shape = RoundedRectangle(22.dp),
-        style = surfaceStyle ?: LiquidGlassDefaults.frosted(isDark = isDark),
-        contentColor = scheme.onGlass,
-        accessibility = accessibility,
-        contentAlignment = Alignment.TopStart,
-        isolateBackdrop = true
+        enter = fadeIn(
+            animationSpec = spring(dampingRatio = 0.86f, stiffness = 380f)
+        ) + scaleIn(
+            initialScale = 0.94f,
+            transformOrigin = TransformOrigin(0.5f, 0f),
+            animationSpec = spring(dampingRatio = 0.82f, stiffness = 360f)
+        ) + expandVertically(
+            expandFrom = Alignment.Top,
+            animationSpec = spring(dampingRatio = 0.84f, stiffness = 340f)
+        ),
+        exit = fadeOut(
+            animationSpec = spring(dampingRatio = 1.0f, stiffness = 460f)
+        ) + scaleOut(
+            targetScale = 0.94f,
+            transformOrigin = TransformOrigin(0.5f, 0f),
+            animationSpec = spring(dampingRatio = 1.0f, stiffness = 440f)
+        ) + shrinkVertically(
+            shrinkTowards = Alignment.Top,
+            animationSpec = spring(dampingRatio = 1.0f, stiffness = 420f)
+        )
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(14.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.Top
+        LiquidGlassSurface(
+            modifier = Modifier.fillMaxWidth(),
+            backdrop = backdrop,
+            shape = RoundedRectangle(22.dp),
+            style = surfaceStyle ?: LiquidGlassDefaults.frosted(isDark = isDark),
+            contentColor = scheme.onGlass,
+            accessibility = accessibility,
+            contentAlignment = Alignment.TopStart,
+            isolateBackdrop = true
         ) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .clip(CircleShape)
-                    .background(scheme.accent.copy(alpha = if (!isDark) 0.14f else 0.24f)),
-                contentAlignment = Alignment.Center
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.Top
             ) {
-                CompositionLocalProvider(LocalContentColor provides scheme.accent) {
-                    if (icon != null) icon() else LiquidGlyphLightbulb(size = 19.dp)
-                }
-            }
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(
-                    text = title,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = scheme.onGlass
-                )
-                Text(
-                    text = message,
-                    fontSize = 13.sp,
-                    lineHeight = 18.sp,
-                    color = scheme.onGlassSecondary
-                )
-                if (actionTitle != null && onAction != null) {
-                    LiquidButton(
-                        onClick = onAction,
-                        style = LiquidButtonStyle.Tinted,
-                        size = LiquidButtonSize.Mini,
-                        modifier = Modifier.padding(top = 4.dp)
-                    ) {
-                        Text(actionTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(scheme.accent.copy(alpha = if (!isDark) 0.14f else 0.24f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CompositionLocalProvider(LocalContentColor provides scheme.accent) {
+                        if (icon != null) icon() else LiquidGlyphLightbulb(size = 19.dp)
                     }
                 }
-            }
 
-            if (onDismiss != null) {
-                LiquidIconButton(
-                    onClick = onDismiss,
-                    style = if (surfaceStyle?.variant == LiquidGlassVariant.Solid) {
-                        LiquidButtonStyle.Solid
-                    } else {
-                        LiquidButtonStyle.Glass
-                    },
-                    size = 26.dp
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    LiquidGlyphClose(size = 12.dp)
+                    Text(
+                        text = title,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = scheme.onGlass
+                    )
+                    Text(
+                        text = message,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = scheme.onGlassSecondary
+                    )
+                    if (actionTitle != null && onAction != null) {
+                        LiquidButton(
+                            onClick = onAction,
+                            style = LiquidButtonStyle.Tinted,
+                            size = LiquidButtonSize.Mini,
+                            modifier = Modifier.padding(top = 4.dp)
+                        ) {
+                            Text(actionTitle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+
+                if (onDismiss != null) {
+                    LiquidIconButton(
+                        onClick = onDismiss,
+                        style = if (surfaceStyle?.variant == LiquidGlassVariant.Solid) {
+                            LiquidButtonStyle.Solid
+                        } else {
+                            LiquidButtonStyle.Glass
+                        },
+                        size = 26.dp
+                    ) {
+                        LiquidGlyphClose(size = 12.dp)
+                    }
                 }
             }
         }

@@ -256,7 +256,7 @@ fun LiquidToggle(
     val quality = LocalLiquidRenderQuality.current
     val needsTrack by remember(quality, accessibility.reduceTransparency) {
         derivedStateOf {
-            !accessibility.reduceTransparency && (quality == LiquidRenderQuality.Ultra ||
+            !accessibility.reduceTransparency && (quality == LiquidRenderQuality.Liquid ||
                 (quality == LiquidRenderQuality.Frosted && pressAnim.value > 0.001f))
         }
     }

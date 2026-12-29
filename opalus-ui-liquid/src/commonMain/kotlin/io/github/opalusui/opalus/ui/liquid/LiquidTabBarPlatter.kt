@@ -81,7 +81,7 @@ internal fun <T> LiquidTabBarPlatter(
     inactiveItem: @Composable (index: Int, item: T) -> Unit
 ) {
     val quality = LocalLiquidRenderQuality.current
-    val fullEffects = quality == LiquidRenderQuality.Ultra
+    val fullEffects = quality == LiquidRenderQuality.Liquid
     val isMetaballManaged = fullEffects && metaballConfigState.value?.enabled == true
     val surfacePath = if (fullEffects && barShape !is Capsule) remember { Path() } else null
 

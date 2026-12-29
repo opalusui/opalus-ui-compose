@@ -9,3 +9,6 @@ class AndroidPlatform : Platform {
 actual fun getPlatform(): Platform = AndroidPlatform()
 
 actual fun downloadFile(filename: String, content: String, mimeType: String) {}
+
+actual fun plainTextClipEntry(text: String): androidx.compose.ui.platform.ClipEntry =
+    androidx.compose.ui.platform.ClipEntry(android.content.ClipData.newPlainText("text", text))

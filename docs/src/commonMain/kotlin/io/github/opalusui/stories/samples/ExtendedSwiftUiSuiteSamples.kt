@@ -608,8 +608,8 @@ internal fun LiquidDataAndFeedbackSuiteSample(part: StoryPart? = null, shell: Sa
 
     val tableRows = remember {
         listOf(
-            SampleRelease("opalus-ui-core", "0.3.9", "Stable"),
-            SampleRelease("opalus-ui-liquid", "0.3.9", "Stable"),
+            SampleRelease("opalus-ui-core", "0.3.10", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.3.10", "Stable"),
             SampleRelease("backdrop", "2.0.1", "External")
         )
     }
@@ -702,17 +702,16 @@ internal fun LiquidDataAndFeedbackSuiteSample(part: StoryPart? = null, shell: Sa
         }
 
         if (part == null || part == StoryPart.Tip) {
-            if (showTip) {
-                LiquidTipView(
-                    title = "TipKit Guidance",
-                    message = "Use LiquidPopover for custom forms and LiquidMenu for concise action lists.",
-                    actionTitle = "Got it",
-                    onAction = { showTip = false; status = "Tip acknowledged" },
-                    onDismiss = { showTip = false },
-                    backdrop = env.backdrop,
-                    surfaceStyle = env.surfaceStyle
-                )
-            }
+            LiquidTipView(
+                title = "TipKit Guidance",
+                message = "Use LiquidPopover for custom forms and LiquidMenu for concise action lists.",
+                visible = showTip,
+                actionTitle = "Got it",
+                onAction = { showTip = false; status = "Tip acknowledged" },
+                onDismiss = { showTip = false },
+                backdrop = env.backdrop,
+                surfaceStyle = env.surfaceStyle
+            )
         }
 
         if (part == null || part == StoryPart.Toast) {

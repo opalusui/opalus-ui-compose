@@ -37,7 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -314,7 +314,7 @@ fun LiquidConfigExportDialog(
     isDarkTheme: Boolean,
     onDismissRequest: () -> Unit
 ) {
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     var copyNotice by remember { mutableStateOf(false) }
 
@@ -413,9 +413,9 @@ fun LiquidConfigExportDialog(
                         ) {
                             OutlinedButton(
                                 onClick = {
-                                    clipboardManager.setText(AnnotatedString(jsonString))
                                     copyNotice = true
                                     scope.launch {
+                                        clipboard.setClipEntry(plainTextClipEntry(jsonString))
                                         delay(2000)
                                         copyNotice = false
                                     }
@@ -500,9 +500,9 @@ fun LiquidConfigExportDialog(
                         ) {
                             OutlinedButton(
                                 onClick = {
-                                    clipboardManager.setText(AnnotatedString(jsonString))
                                     copyNotice = true
                                     scope.launch {
+                                        clipboard.setClipEntry(plainTextClipEntry(jsonString))
                                         delay(2000)
                                         copyNotice = false
                                     }

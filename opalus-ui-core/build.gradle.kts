@@ -1,5 +1,5 @@
 group = "io.github.opalusui"
-version = "0.3.9"
+version = "0.3.10"
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     // 如果你希望纯 Android 项目也能直接依赖这个库（生成 AAR），可以取消下面这行的注释
@@ -24,7 +24,7 @@ kotlin {
     iosSimulatorArm64()    // Apple Silicon Mac 模拟器
 
     // Web (JavaScript)
-    js(IR) {
+    js {
         browser()
         binaries.executable()
     }
@@ -39,11 +39,11 @@ kotlin {
         val commonMain by getting {
             dependencies {
                 //implementation(libs.androidx.material.icons.extended)
-                api(compose.runtime)
-                api(compose.foundation)
-                api(compose.material3)
-                api(compose.ui)
-                api(compose.components.resources)  // 如果你会用到资源，建议加上
+                api(libs.compose.runtime)
+                api(libs.compose.foundation)
+                api(libs.compose.material3)
+                api(libs.compose.ui)
+                api(libs.compose.components.resources)  // 如果你会用到资源，建议加上
                 // api(compose.components.uiToolingPreview) // 预览相关，通常只在 demo 中用
             }
         }

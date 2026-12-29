@@ -19,3 +19,7 @@ actual fun downloadFile(filename: String, content: String, mimeType: String) {
         URL.revokeObjectURL(url);
     """)
 }
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+actual fun plainTextClipEntry(text: String): androidx.compose.ui.platform.ClipEntry =
+    androidx.compose.ui.platform.ClipEntry.withPlainText(text)

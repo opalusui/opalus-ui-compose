@@ -219,15 +219,15 @@ fun LiquidControlsDemoPage(isDarkTheme: Boolean) {
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("R ${accentR.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(38.dp))
-                            Slider(value = accentR, onValueChange = { accentR = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
+                            DocsSlider(value = accentR, onValueChange = { accentR = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("G ${accentG.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(38.dp))
-                            Slider(value = accentG, onValueChange = { accentG = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
+                            DocsSlider(value = accentG, onValueChange = { accentG = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text("B ${accentB.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(38.dp))
-                            Slider(value = accentB, onValueChange = { accentB = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
+                            DocsSlider(value = accentB, onValueChange = { accentB = it }, valueRange = 0f..255f, modifier = Modifier.width(120.dp))
                         }
                     }
 

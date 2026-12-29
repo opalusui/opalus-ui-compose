@@ -178,7 +178,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                                     fontFamily = FontFamily.Monospace,
                                     color = MaterialTheme.colorScheme.primary
                                 )
-                                Slider(
+                                DocsSlider(
                                     value = spacingDp,
                                     onValueChange = { spacingDp = it },
                                     valueRange = 0f..56f
@@ -191,7 +191,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                                     fontFamily = FontFamily.Monospace,
                                     color = MaterialTheme.colorScheme.primary
                                 )
-                                Slider(
+                                DocsSlider(
                                     value = bridgeStrength,
                                     onValueChange = { bridgeStrength = it },
                                     valueRange = 0.25f..1.15f
@@ -542,7 +542,7 @@ fun LiquidMetaballDemoPage(isDarkTheme: Boolean) {
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    Slider(
+                    DocsSlider(
                         value = dockGapDp,
                         onValueChange = { dockGapDp = it },
                         valueRange = -4f..48f

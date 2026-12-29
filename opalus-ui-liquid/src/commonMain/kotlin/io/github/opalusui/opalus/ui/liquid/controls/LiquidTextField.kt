@@ -15,15 +15,24 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.OutputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,8 +46,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,6 +84,40 @@ enum class LiquidTextFieldStyle {
  * `onSubmit`, `onFocusChanged`, and full RGB `tint`.
  */
 @Composable
+internal fun rememberSyncedTextFieldState(
+    value: String,
+    onValueChange: (String) -> Unit,
+    maxLength: Int? = null
+): TextFieldState {
+    val state = rememberTextFieldState(initialText = value)
+    val latestOnValueChange by rememberUpdatedState(onValueChange)
+    val latestValue by rememberUpdatedState(value)
+
+    LaunchedEffect(value) {
+        if (state.text.toString() != value) {
+            state.setTextAndPlaceCursorAtEnd(value)
+        }
+    }
+
+    LaunchedEffect(state, maxLength) {
+        snapshotFlow { state.text.toString() }.collect { current ->
+            val clamped = if (maxLength != null && current.length > maxLength) {
+                current.take(maxLength)
+            } else {
+                current
+            }
+            if (clamped != current) {
+                state.setTextAndPlaceCursorAtEnd(clamped)
+            }
+            if (clamped != latestValue) {
+                latestOnValueChange(clamped)
+            }
+        }
+    }
+    return state
+}
+
+@Composable
 fun LiquidTextField(
     value: String,
     onValueChange: (String) -> Unit,
@@ -92,13 +133,66 @@ fun LiquidTextField(
     showClearButton: Boolean = true,
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
+    outputTransformation: OutputTransformation? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
     onSubmit: ((String) -> Unit)? = null,
     onFocusChanged: ((Boolean) -> Unit)? = null,
     minHeight: Dp = 44.dp,
     tint: Color = Color.Unspecified,
     backdrop: Backdrop = LocalLiquidBackdrop.current
+) {
+    LiquidTextFieldImpl(
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier,
+        placeholder = placeholder,
+        label = label,
+        errorText = errorText,
+        style = style,
+        enabled = enabled,
+        readOnly = readOnly,
+        singleLine = singleLine,
+        maxLines = maxLines,
+        showClearButton = showClearButton,
+        leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
+        outputTransformation = outputTransformation,
+        isSecure = false,
+        revealed = false,
+        keyboardOptions = keyboardOptions,
+        onSubmit = onSubmit,
+        onFocusChanged = onFocusChanged,
+        minHeight = minHeight,
+        tint = tint,
+        backdrop = backdrop
+    )
+}
+
+@Composable
+private fun LiquidTextFieldImpl(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier,
+    placeholder: String,
+    label: String?,
+    errorText: String?,
+    style: LiquidTextFieldStyle,
+    enabled: Boolean,
+    readOnly: Boolean,
+    singleLine: Boolean,
+    maxLines: Int,
+    showClearButton: Boolean,
+    leadingIcon: (@Composable () -> Unit)?,
+    trailingIcon: (@Composable () -> Unit)?,
+    outputTransformation: OutputTransformation?,
+    isSecure: Boolean,
+    revealed: Boolean,
+    keyboardOptions: KeyboardOptions,
+    onSubmit: ((String) -> Unit)?,
+    onFocusChanged: ((Boolean) -> Unit)?,
+    minHeight: Dp,
+    tint: Color,
+    backdrop: Backdrop
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
@@ -193,34 +287,45 @@ fun LiquidTextField(
                             maxLines = if (singleLine) 1 else maxLines
                         )
                     }
-                    BasicTextField(
-                        value = value,
-                        onValueChange = onValueChange,
-                        enabled = enabled,
-                        readOnly = readOnly,
-                        singleLine = singleLine,
-                        maxLines = maxLines,
-                        visualTransformation = visualTransformation,
-                        textStyle = TextStyle(
-                            color = if (enabled) scheme.onGlass else scheme.onGlassSecondary.copy(alpha = 0.45f),
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Normal
-                        ),
-                        cursorBrush = SolidColor(if (hasError) scheme.destructive else activeTint),
-                        keyboardOptions = keyboardOptions,
-                        keyboardActions = KeyboardActions(
-                            onDone = { onSubmit?.invoke(value) },
-                            onSearch = { onSubmit?.invoke(value) },
-                            onGo = { onSubmit?.invoke(value) },
-                            onSend = { onSubmit?.invoke(value) }
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .onFocusChanged {
-                                isFocused = it.isFocused
-                                onFocusChanged?.invoke(it.isFocused)
-                            }
+                    val textFieldState = rememberSyncedTextFieldState(value, onValueChange)
+                    val resolvedTextStyle = TextStyle(
+                        color = if (enabled) scheme.onGlass else scheme.onGlassSecondary.copy(alpha = 0.45f),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Normal
                     )
+                    val cursorBrush = SolidColor(if (hasError) scheme.destructive else activeTint)
+                    val inputModifier = Modifier
+                        .fillMaxWidth()
+                        .onFocusChanged {
+                            isFocused = it.isFocused
+                            onFocusChanged?.invoke(it.isFocused)
+                        }
+                    if (isSecure) {
+                        BasicSecureTextField(
+                            state = textFieldState,
+                            enabled = enabled,
+                            readOnly = readOnly,
+                            textObfuscationMode = if (revealed) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
+                            textStyle = resolvedTextStyle,
+                            cursorBrush = cursorBrush,
+                            keyboardOptions = keyboardOptions,
+                            onKeyboardAction = { onSubmit?.invoke(textFieldState.text.toString()) },
+                            modifier = inputModifier
+                        )
+                    } else {
+                        BasicTextField(
+                            state = textFieldState,
+                            enabled = enabled,
+                            readOnly = readOnly,
+                            lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(maxHeightInLines = maxLines),
+                            outputTransformation = outputTransformation,
+                            textStyle = resolvedTextStyle,
+                            cursorBrush = cursorBrush,
+                            keyboardOptions = keyboardOptions,
+                            onKeyboardAction = { onSubmit?.invoke(textFieldState.text.toString()) },
+                            modifier = inputModifier
+                        )
+                    }
                 }
 
                 if (showClearButton && value.isNotEmpty() && enabled && !readOnly) {
@@ -293,7 +398,7 @@ fun LiquidSecureField(
     val sensoryFeedback = LocalLiquidSensoryFeedback.current
     var revealed by remember { mutableStateOf(false) }
 
-    LiquidTextField(
+    LiquidTextFieldImpl(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier,
@@ -302,13 +407,11 @@ fun LiquidSecureField(
         errorText = errorText,
         style = style,
         enabled = enabled,
+        readOnly = false,
         singleLine = true,
+        maxLines = 1,
         showClearButton = false,
-        visualTransformation = if (revealed) VisualTransformation.None else PasswordVisualTransformation(),
-        keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Password,
-            imeAction = ImeAction.Done
-        ),
+        leadingIcon = null,
         trailingIcon = if (allowRevealToggle) {
             {
                 Text(
@@ -329,8 +432,16 @@ fun LiquidSecureField(
         } else {
             null
         },
+        outputTransformation = null,
+        isSecure = true,
+        revealed = revealed,
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = ImeAction.Done
+        ),
         onSubmit = onSubmit,
         onFocusChanged = onFocusChanged,
+        minHeight = 44.dp,
         tint = tint,
         backdrop = backdrop
     )

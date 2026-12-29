@@ -13,3 +13,7 @@ actual fun downloadFile(filename: String, content: String, mimeType: String) {
         file.writeText(content)
     } catch (_: Exception) {}
 }
+
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+actual fun plainTextClipEntry(text: String): androidx.compose.ui.platform.ClipEntry =
+    androidx.compose.ui.platform.ClipEntry(java.awt.datatransfer.StringSelection(text))

@@ -30,8 +30,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -196,7 +196,7 @@ fun LiquidSearchBar(
     LaunchedEffect(isPresented) {
         when (isPresented) {
             true -> if (!isFocused && enabled) {
-                runCatching { focusRequester.requestFocus() }
+                try { focusRequester.requestFocus() } catch (_: Throwable) {}
             }
             false -> if (isFocused) {
                 focusManager.clearFocus()
@@ -212,17 +212,16 @@ fun LiquidSearchBar(
     }
     val cancelExpanded = showCancelButton && isSearching
 
-    // Gentler liquid spring + nonlinear shrink curve so BOTH split (0->1) and merge (1->0)
-    // dwell visibly in the 0..18dp metaball bridge zone for authentic two-way 拉丝!
+    // Smooth, critically damped-leaning spring with linear shrink mapping and zero velocity
+    // stretch so the leading/trailing edges never jitter horizontally on expand or collapse,
+    // while still dwelling visibly inside the 0..18dp metaball bridge zone in both directions.
     val splitProgress by animateFloatAsState(
         targetValue = if (cancelExpanded) 1f else 0f,
-        animationSpec = spring(dampingRatio = 0.78f, stiffness = 98f, visibilityThreshold = 0.0005f),
+        animationSpec = spring(dampingRatio = 0.86f, stiffness = 135f, visibilityThreshold = 0.0005f),
         label = "LiquidSearchDropletSplit"
     )
     val clampedP = splitProgress.coerceIn(0f, 1f)
-    // Fast-out field shrink: by p = 0.48 the field edge separates from the Cancel pill (gap = 0dp),
-    // leaving p in [0.48..0.84] purely inside the 0..18dp liquid bridge zone in both directions!
-    val shrinkP = 1f - (1f - clampedP).pow(2.4f)
+    val shrinkP = clampedP
 
     val cancelWidth = 88.dp
     val finalGap = 20.dp
@@ -234,7 +233,10 @@ fun LiquidSearchBar(
     val opticsOverride = LocalLiquidGlassOpticsOverride.current
     val metaballState = rememberLiquidMetaballGroupState(
         spacing = metaballSpacing,
-        physics = LiquidMetaballDefaults.physics(bridgeStrength = 1.0f),
+        physics = LiquidMetaballDefaults.physics(
+            bridgeStrength = 1.0f,
+            velocityStretchFactor = 0f
+        ),
         colors = LiquidMetaballDefaults.colors(
             isDark = isDark,
             surfaceColor = when {
@@ -463,11 +465,11 @@ fun LiquidSearchBar(
                         softWrap = false
                                 )
                             }
+                            val searchFieldState = rememberSyncedTextFieldState(query, onQueryChange)
                             BasicTextField(
-                                value = query,
-                                onValueChange = onQueryChange,
+                                state = searchFieldState,
                                 enabled = enabled,
-                                singleLine = true,
+                                lineLimits = TextFieldLineLimits.SingleLine,
                                 textStyle = TextStyle(
                                     color = scheme.onGlass,
                                     fontSize = 15.sp,
@@ -475,10 +477,10 @@ fun LiquidSearchBar(
                                 ),
                                 cursorBrush = SolidColor(activeTint),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                                keyboardActions = KeyboardActions(onSearch = {
+                                onKeyboardAction = {
                                     sensoryFeedback(LiquidSensoryFeedback.Impact)
-                                    onSubmit?.invoke(query)
-                                }),
+                                    onSubmit?.invoke(searchFieldState.text.toString())
+                                },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .focusRequester(focusRequester)

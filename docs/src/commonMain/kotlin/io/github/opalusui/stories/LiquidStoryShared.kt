@@ -40,6 +40,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import io.github.opalusui.i18n.DocsLanguage
+import io.github.opalusui.DocsSlider
 import io.github.opalusui.i18n.LocalDocsLanguage
 import io.github.opalusui.i18n.l10n
 import io.github.opalusui.i18n.pick
@@ -193,27 +194,27 @@ fun StoryPlaygroundShell(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("${l10n("Alpha", "不透明", "透過", "투명")} ${(surfaceOpacity * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(74.dp))
-                            Slider(value = surfaceOpacity, onValueChange = { surfaceOpacity = it }, valueRange = 0f..0.80f, modifier = Modifier.width(108.dp))
+                            DocsSlider(value = surfaceOpacity, onValueChange = { surfaceOpacity = it }, valueRange = 0f..0.80f, modifier = Modifier.width(108.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("${l10n("Blur", "磨砂", "ぼかし", "블러")} ${blurDp.roundToInt()}dp", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(74.dp))
-                            Slider(value = blurDp, onValueChange = { blurDp = it }, valueRange = 0f..24f, modifier = Modifier.width(108.dp))
+                            DocsSlider(value = blurDp, onValueChange = { blurDp = it }, valueRange = 0f..24f, modifier = Modifier.width(108.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("${l10n("RefrH", "折射高", "屈折高", "굴절높이")} ${refractHeightDp.roundToInt()}dp", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(82.dp))
-                            Slider(value = refractHeightDp, onValueChange = { refractHeightDp = it }, valueRange = 0f..36f, modifier = Modifier.width(108.dp))
+                            DocsSlider(value = refractHeightDp, onValueChange = { refractHeightDp = it }, valueRange = 0f..36f, modifier = Modifier.width(108.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("${l10n("RefrAmt", "折射度", "屈折量", "굴절강도")} ${refractAmountDp.roundToInt()}dp", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(84.dp))
-                            Slider(value = refractAmountDp, onValueChange = { refractAmountDp = it }, valueRange = 0f..44f, modifier = Modifier.width(108.dp))
+                            DocsSlider(value = refractAmountDp, onValueChange = { refractAmountDp = it }, valueRange = 0f..44f, modifier = Modifier.width(108.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("${l10n("Rim", "高光边", "縁光", "테두리광")} ${(highlightAlpha * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(78.dp))
-                            Slider(value = highlightAlpha, onValueChange = { highlightAlpha = it }, valueRange = 0f..1f, modifier = Modifier.width(108.dp))
+                            DocsSlider(value = highlightAlpha, onValueChange = { highlightAlpha = it }, valueRange = 0f..1f, modifier = Modifier.width(108.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("${l10n("Shadow", "阴影", "影", "그림자")} ${(shadowAlpha * 100).roundToInt()}%", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(78.dp))
-                            Slider(value = shadowAlpha, onValueChange = { shadowAlpha = it }, valueRange = 0f..0.60f, modifier = Modifier.width(108.dp))
+                            DocsSlider(value = shadowAlpha, onValueChange = { shadowAlpha = it }, valueRange = 0f..0.60f, modifier = Modifier.width(108.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(l10n("Chromatic", "色散", "色収差", "색수차"), style = MaterialTheme.typography.labelSmall)
@@ -267,15 +268,15 @@ fun StoryPlaygroundShell(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("R ${accentR.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(36.dp))
-                            Slider(value = accentR, onValueChange = { accentR = it }, valueRange = 0f..255f, modifier = Modifier.width(115.dp))
+                            DocsSlider(value = accentR, onValueChange = { accentR = it }, valueRange = 0f..255f, modifier = Modifier.width(115.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("G ${accentG.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(36.dp))
-                            Slider(value = accentG, onValueChange = { accentG = it }, valueRange = 0f..255f, modifier = Modifier.width(115.dp))
+                            DocsSlider(value = accentG, onValueChange = { accentG = it }, valueRange = 0f..255f, modifier = Modifier.width(115.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("B ${accentB.roundToInt()}", style = MaterialTheme.typography.labelSmall, modifier = Modifier.width(36.dp))
-                            Slider(value = accentB, onValueChange = { accentB = it }, valueRange = 0f..255f, modifier = Modifier.width(115.dp))
+                            DocsSlider(value = accentB, onValueChange = { accentB = it }, valueRange = 0f..255f, modifier = Modifier.width(115.dp))
                         }
                     }
                 }
