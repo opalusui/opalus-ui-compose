@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import io.github.opalusui.i18n.DocsLanguage
@@ -145,6 +146,7 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
                             edge = LiquidPopoverEdge.Bottom,
                             morphFromTrigger = true,
                             horizontalAlignment = Alignment.CenterHorizontally,
+                            popupOffset = DpOffset(0.dp, 52.dp),
                             minWidth = 224.dp,
                             maxWidth = 224.dp,
                             cornerRadius = 24.dp,
@@ -169,7 +171,7 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
             ) {
                 Text("$selected ▾", fontWeight = FontWeight.SemiBold)
             }
-            Spacer(Modifier.height(100.dp))
+            Spacer(Modifier.height(140.dp))
         }
         "LiquidContextMenu" -> LiquidContextMenu(options.mapIndexed { i, name -> LiquidContextMenuAction(name, onClick = { choose(i) }) }) { Text(selected, Modifier.padding(28.dp)) }
         "LiquidAlert" -> { trigger(); LiquidAlert(open, close, "LiquidAlert", actions = actions.take(2)) }

@@ -11,7 +11,7 @@ description: 在 Kotlin 2.5.0 / Compose Multiplatform 1.13.0 项目中配置 Opa
 
 ```toml
 [versions]
-opalusUi = "0.4.0"
+opalusUi = "0.4.1"
 kyant-backdrop = "2.0.1"
 kyant-shapes = "1.2.1"
 

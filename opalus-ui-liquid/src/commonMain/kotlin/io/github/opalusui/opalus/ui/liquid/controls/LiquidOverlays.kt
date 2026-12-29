@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -169,6 +170,9 @@ fun LiquidSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = detent.minHeight)
+                    .pointerInput(Unit) {
+                        detectTapGestures { }
+                    }
                     .pointerInput(visible) {
                     detectVerticalDragGestures(
                         onDragEnd = {
@@ -329,7 +333,11 @@ fun LiquidAlert(
                 .padding(32.dp)
         ) {
             LiquidGlassSurface(
-                modifier = Modifier.widthIn(min = 276.dp, max = 320.dp),
+                modifier = Modifier
+                    .widthIn(min = 276.dp, max = 320.dp)
+                    .pointerInput(Unit) {
+                        detectTapGestures { }
+                    },
                 backdrop = backdrop,
             shape = RoundedRectangle(34.dp),
             style = alertStyle,
@@ -586,7 +594,11 @@ fun LiquidConfirmationDialog(
                 )
             )
             LiquidGlassSurface(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .pointerInput(Unit) {
+                        detectTapGestures { }
+                    },
                 backdrop = backdrop,
                 shape = RoundedRectangle(34.dp),
                 style = dialogStyle,
@@ -760,25 +772,25 @@ suspend fun SurfaceController.showLiquidAlert(
             }
         }
         LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .drawBehind {
-                        val a = scrimAlphaState.value
-                        if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
-                    }
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { dismissWith(null) },
-                contentAlignment = Alignment.Center
-            ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .drawBehind {
+                            val a = scrimAlphaState.value
+                            if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
+                        }
+                        .pointerInput(Unit) {
+                            detectTapGestures { dismissWith(null) }
+                        }
+                )
                 LiquidAlert(
                     visible = shown,
                     onDismissRequest = { dismissWith(null) },
                     title = title,
                     message = message,
                     icon = icon,
+                    modifier = Modifier.align(Alignment.Center),
                     tint = tint,
                     surfaceStyle = surfaceStyle,
                     actions = actions.mapIndexed { idx, action ->
@@ -828,26 +840,25 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
             }
         }
         LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .drawBehind {
-                        val a = scrimAlphaState.value
-                        if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
-                    }
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { dismissWith(null) }
-                    .padding(bottom = 28.dp),
-                contentAlignment = Alignment.BottomCenter
-            ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .drawBehind {
+                            val a = scrimAlphaState.value
+                            if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
+                        }
+                        .pointerInput(Unit) {
+                            detectTapGestures { dismissWith(null) }
+                        }
+                )
                 LiquidConfirmationDialog(
                     visible = shown,
                     onDismissRequest = { dismissWith(null) },
                     title = title,
                     message = message,
                     cancelTitle = cancelTitle,
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp),
                     surfaceStyle = surfaceStyle,
                     actions = actions.mapIndexed { idx, action ->
                         action.copy(onClick = {
@@ -895,19 +906,18 @@ suspend fun SurfaceController.showLiquidSheet(
             }
         }
         LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .drawBehind {
-                        val a = scrimAlphaState.value
-                        if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
-                    }
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { dismiss() },
-                contentAlignment = Alignment.BottomCenter
-            ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .drawBehind {
+                            val a = scrimAlphaState.value
+                            if (a > 0.001f) drawRect(Color.Black.copy(alpha = a))
+                        }
+                        .pointerInput(Unit) {
+                            detectTapGestures { dismiss() }
+                        }
+                )
                 LiquidSheet(
                     visible = shown,
                     onDismissRequest = { dismiss() },
@@ -915,7 +925,7 @@ suspend fun SurfaceController.showLiquidSheet(
                     detent = detent,
                     showDragIndicator = showDragIndicator,
                     surfaceStyle = surfaceStyle,
-                    modifier = Modifier.widthIn(max = 520.dp)
+                    modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 520.dp)
                 ) {
                     content { dismiss() }
                 }

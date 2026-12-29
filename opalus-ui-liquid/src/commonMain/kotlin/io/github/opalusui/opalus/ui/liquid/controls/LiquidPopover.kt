@@ -1133,10 +1133,14 @@ suspend fun <T> SurfaceController.showLiquidPopover(
                             hostBoundsHolder.size = coords.size
                         }
                     }
-                    .pointerInput(Unit) {
-                        detectTapGestures { dismissWith(null) }
-                    }
             ) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .pointerInput(Unit) {
+                            detectTapGestures { dismissWith(null) }
+                        }
+                )
                 ResolvedLiquidGlassSurface(
                     modifier = Modifier
                         .graphicsLayer {

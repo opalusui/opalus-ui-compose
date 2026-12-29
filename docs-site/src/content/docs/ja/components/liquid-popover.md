@@ -59,6 +59,7 @@ LiquidButton(
             surface.showLiquidPopover<Unit>(
                 anchor = morphAnchor,
                 morphFromTrigger = true,
+                popupOffset = DpOffset(0.dp, 52.dp),
                 triggerSurfaceColor = Color.Transparent
             ) { dismiss ->
                 Text("Morphed content")

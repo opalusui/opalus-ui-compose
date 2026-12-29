@@ -11,7 +11,7 @@ Add the dependencies to `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-opalusUi = "0.4.0"
+opalusUi = "0.4.1"
 kyant-backdrop = "2.0.1"
 kyant-shapes = "1.2.1"
 
