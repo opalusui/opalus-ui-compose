@@ -58,4 +58,14 @@ Parameter | Type | Default | Description
 <code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | Accent color applied to the control.
+<code>tint</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive</code> | Accent color applied to the control.
+
+## Related types & defaults
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
+```

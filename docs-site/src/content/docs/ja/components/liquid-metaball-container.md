@@ -61,7 +61,7 @@ fun LiquidMetaballContainer(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | 再コンポーズ時に保持する状態
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | 内容の配置
@@ -91,9 +91,9 @@ fun Modifier.liquidMetaball(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | 再コンポーズ時に保持する状態
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
 <code>key</code> | <code>Any?</code> | <code>null</code> | 一意の識別子
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | 結合するグループの識別子
+<code>unionId</code> | <code>Any</code> | <code><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 結合するグループの識別子
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面の形状
 <code>tint</code> | <code>Color?</code> | <code>null</code> | アクセント色
 <code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | 滑らかさの 拡大率
@@ -118,7 +118,7 @@ fun Modifier.liquidMetaballHost(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必須 | 再コンポーズ時に保持する状態
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
 
 ### LiquidMetaballGroupState
@@ -143,10 +143,10 @@ class LiquidMetaballGroupState(
 ---|---|---|---
 <code>animationScope</code> | <code>CoroutineScope</code> | 必須 | アニメーション用コルーチンスコープ
 <code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | 初期の 間隔
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 初期の 配色
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 初期の 光学設定
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 初期の 動きの設定
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 初期の イベント処理
+<code>initialColors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 初期の 配色
+<code>initialOptics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | 初期の 光学設定
+<code>initialPhysics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 初期の 動きの設定
+<code>initialEvents</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | 初期の イベント処理
 
 ### LiquidMetaballGroupState.spacing
 
@@ -264,10 +264,10 @@ fun rememberLiquidMetaballGroupState(
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
 <code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | 間隔
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 状態別の配色
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | ガラスの光学効果
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 動きとばねの設定
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | イベント処理の一覧
+<code>colors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 状態別の配色
+<code>optics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | ガラスの光学効果
+<code>physics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 動きとばねの設定
+<code>events</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | イベント処理の一覧
 
 ### LiquidMetaballColors
 

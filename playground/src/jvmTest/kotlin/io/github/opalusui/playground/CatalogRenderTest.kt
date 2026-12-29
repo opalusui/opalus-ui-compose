@@ -175,6 +175,50 @@ class CatalogRenderTest {
         }
     }
 
+    @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+    @Test fun openCoreDialogsAndDrawer() {
+        val targets = listOf(
+            Triple(Sample.Dialogs, 195f, "alert"),
+            Triple(Sample.Dialogs, 249f, "confirm"),
+            Triple(Sample.Drawers, 195f, "drawer")
+        )
+        for ((sample, y, label) in targets) for (dark in listOf(false, true)) {
+            val panelRows = if (sample == Sample.Dialogs) 250..550 else 650..790
+            val scene = ImageComposeScene(360, 800, density = Density(1f)) {
+                Playground(sample, Language.ZH, initialDark = dark)
+            }
+            var frame = 0L
+            fun capture(name: String) = scene.render(frame++ * 16_000_000L).use { image ->
+                image.encodeToData()!!.use {
+                    val suffix = if (dark) "-dark" else ""
+                    java.io.File("build/$name$suffix.png").writeBytes(it.bytes)
+                }
+                org.jetbrains.skia.Bitmap.makeFromImage(image).use { bitmap ->
+                    (90..270 step 10).flatMap { x -> (panelRows step 10).map { row -> bitmap.getColor(x, row) } }
+                }
+            }
+            try {
+                fun advance(count: Int) = repeat(count) { scene.render(frame++ * 16_000_000L).close() }
+                advance(5)
+                val idle = capture("before-core-$label")
+                for (down in listOf(true, false)) {
+                    scene.sendPointerEvent(
+                        if (down) PointerEventType.Press else PointerEventType.Release,
+                        listOf(ComposeScenePointer(PointerId(1), Offset(180f, y), pressed = down, type = PointerType.Mouse)),
+                        buttons = PointerButtons(isPrimaryPressed = down),
+                        timeMillis = frame * 16
+                    )
+                    advance(3)
+                }
+                advance(35)
+                val shown = capture("open-core-$label")
+                assertTrue(shown.indices.count { shown[it] != idle[it] } > 20, "Core $label did not open (dark=$dark)")
+            } finally {
+                scene.close()
+            }
+        }
+    }
+
     @Test fun renderEveryPage() {
         for (compact in listOf(false, true)) {
             for (sample in listOf(null) + Sample.entries) {

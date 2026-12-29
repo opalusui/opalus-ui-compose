@@ -73,7 +73,7 @@ fun LiquidTextField(
 <code>placeholder</code> | <code>String</code> | <code>""</code> | 空欄時のヒント
 <code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
 <code>errorText</code> | <code>String?</code> | <code>null</code> | 入力エラーの説明
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 表示スタイルを選びます。
+<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 表示スタイルを選びます。
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
 <code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 編集を禁止して表示のみ許可
 <code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 一行のみ入力可能
@@ -87,7 +87,7 @@ fun LiquidTextField(
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
 <code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 最小 高さ
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
 
 ### LiquidTextFieldStyle
 
@@ -137,4 +137,14 @@ Clear,
 
 ```kotlin
 Solid
+```
+
+## 関連型・デフォルト設定
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

@@ -53,72 +53,11 @@ fun LiquidFloatingToolbar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidToolbarItem&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>items</code> | <code>List&lt;<a href="#liquidtoolbaritem">LiquidToolbarItem</a>&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-
-### LiquidNavigationBar
-
-<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
-
-[LiquidBars.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L42)
-
-```kotlin
-@Composable
-fun LiquidNavigationBar(
-    title: String,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null,
-    titleMode: LiquidNavigationTitleMode = LiquidNavigationTitleMode.Inline,
-    leading: (@Composable () -> Unit)? = null,
-    trailing: (@Composable RowScope.() -> Unit)? = null,
-    surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
-)
-```
-
-매개변수 | 타입 | 기본값 | 설명
----|---|---|---
-<code>title</code> | <code>String</code> | 필수 | 제목
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | 제목 표시 방식
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 끝부분 콘텐츠
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-
-### LiquidNavigationTitleMode
-
-<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
-
-[LiquidBars.kt:31](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L31)
-
-```kotlin
-enum class LiquidNavigationTitleMode
-```
-
-### LiquidNavigationTitleMode.Inline
-
-<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
-
-[LiquidBars.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L36)
-
-```kotlin
-Inline,
-```
-
-### LiquidNavigationTitleMode.Large
-
-<p>플로팅 도구 모음 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
-
-[LiquidBars.kt:39](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L39)
-
-```kotlin
-Large
-```
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidToolbarItem
 
@@ -148,3 +87,44 @@ data class LiquidToolbarItem(
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>badgeCount</code> | <code>Int</code> | <code>0</code> | 배지 숫자
 <code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭
+
+## 관련 타입 및 기본값
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```

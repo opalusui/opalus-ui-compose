@@ -64,10 +64,193 @@ fun LiquidChip(
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | 움직임과 스프링 설정
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code>physics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.physics</a>(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | 움직임과 스프링 설정
 <code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
 <code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 끝부분 콘텐츠
 <code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
+
+## 관련 타입 및 기본값
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidButtonPhysics
+
+[LiquidButton.kt:191](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L191)
+
+```kotlin
+@Immutable
+data class LiquidButtonPhysics(
+    val pressedScale: Float = 1.032f,
+    val pressDampingRatio: Float = 0.44f,
+    val pressStiffness: Float = 500f,
+    val highlightSheenAlpha: Float = 0.32f,
+    val releaseDampingRatio: Float = 0.58f,
+    val releaseStiffness: Float = 260f,
+    val maxPullOffsetDp: Float = 1.8f,
+    val maxStretchRatio: Float = 0.045f,
+    val dragDeformationEnabled: Boolean = true,
+    val deformationFactor: Float = 1f,
+    val glowFactor: Float = 1f
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | 누름 배율
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | 누름
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | 누름 스프링강성
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | 하이라이트 광택 불투명도
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | 해제
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | 해제 스프링강성
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | 최대 드래그 거리(dp)
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | 최대 늘림 비율
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | 드래그 변형 허용 여부
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 변형 계수
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 발광 계수
+
+### LiquidButtonDefaults
+
+[LiquidButton.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L206)
+
+```kotlin
+object LiquidButtonDefaults
+```
+
+### LiquidButtonDefaults.colors
+
+[LiquidButton.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L209)
+
+```kotlin
+@Composable
+    fun colors(
+        isDark: Boolean = LiquidTheme.isDark,
+        accentColor: Color = LocalLiquidColorScheme.current.accent,
+        glassSurface: Color = LocalLiquidColorScheme.current.glassSurface,
+        prominentSurface: Color = accentColor.copy(alpha = 0.98f),
+        secondarySurface: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D),
+        clearSurface: Color = LocalLiquidColorScheme.current.glassClearSurface,
+        tintedSurface: Color = if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f),
+        borderColor: Color = LocalLiquidColorScheme.current.glassBorder,
+        prominentBorderColor: Color = Color.White.copy(alpha = 0.14f),
+        contentColor: Color = LocalLiquidColorScheme.current.onGlass,
+        prominentContentColor: Color = if (accentColor.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White,
+        tintedContentColor: Color = if (!isDark) {
+            if (accentColor.luminance() > 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor
+        } else {
+            if (accentColor.luminance() < 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)
+        }
+    ): LiquidButtonColors
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code><a href="../liquid-button/#liquidthemeisdark">LiquidTheme.isDark</a></code> | 다크 테마 사용 여부
+<code>accentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | 강조 색상
+<code>glassSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | 유리 표면
+<code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | 강조버튼 표면
+<code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | 보조버튼 표면
+<code>clearSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassClearSurface</code> | 투명 표면
+<code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | 색상버튼 표면
+<code>borderColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | 테두리 색상
+<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | 강조버튼 테두리 색상
+<code>contentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | 콘텐츠 색상
+<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | 강조버튼 콘텐츠 색상
+<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | 색상버튼 콘텐츠 색상
+
+### LiquidButtonDefaults.dimensions
+
+[LiquidButton.kt:240](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L240)
+
+```kotlin
+fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDimensions
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>size</code> | <code><a href="../liquid-button/#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="../liquid-button/#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | 컨트롤 크기
+
+### LiquidButtonDefaults.optics
+
+[LiquidButton.kt:274](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L274)
+
+```kotlin
+fun optics(isDark: Boolean = false): LiquidGlassOptics
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+
+### LiquidButtonDefaults.physics
+
+[LiquidButton.kt:287](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L287)
+
+```kotlin
+fun physics(
+        pressedScale: Float = 1.032f,
+        pressDampingRatio: Float = 0.44f,
+        pressStiffness: Float = 500f,
+        highlightSheenAlpha: Float = 0.32f,
+        releaseDampingRatio: Float = 0.58f,
+        releaseStiffness: Float = 260f,
+        maxPullOffsetDp: Float = 1.8f,
+        maxStretchRatio: Float = 0.045f,
+        dragDeformationEnabled: Boolean = true,
+        deformationFactor: Float = 1f,
+        glowFactor: Float = 1f
+    ): LiquidButtonPhysics
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | 누름 배율
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | 누름
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | 누름 스프링강성
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | 하이라이트 광택 불투명도
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | 해제
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | 해제 스프링강성
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | 최대 드래그 거리(dp)
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | 최대 늘림 비율
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | 드래그 변형 허용 여부
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 변형 계수
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 발광 계수

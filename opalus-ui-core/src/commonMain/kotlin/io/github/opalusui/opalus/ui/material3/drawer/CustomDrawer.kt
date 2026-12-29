@@ -66,8 +66,11 @@ suspend fun <T> Drawers.custom(
     content: @Composable ColumnScope.(close: (value: T?) -> Unit) -> Unit
 ): T? {
     val surface = Surface.create { state ->
-        val visibleState = remember { MutableTransitionState(false) }
-        var firstRun by remember { mutableStateOf(true) }
+        val visibleState = remember {
+            MutableTransitionState(false).apply {
+                targetState = true
+            }
+        }
         var result: T? by remember { mutableStateOf(null) }
 
         val closeWithAnimation: (value: T?) -> Unit = { value ->
@@ -75,12 +78,14 @@ suspend fun <T> Drawers.custom(
             visibleState.targetState = false
         }
 
-        LaunchedEffect(visibleState.currentState, visibleState.targetState, firstRun) {
-            if (visibleState.isIdle && !visibleState.targetState) {
-                state.close()
-                state.resolve(result)
+        LaunchedEffect(state.visible) {
+            if (!state.visible) {
+                visibleState.targetState = false
             }
-            if (!visibleState.targetState && !visibleState.currentState && !firstRun) {
+        }
+
+        LaunchedEffect(visibleState.currentState, visibleState.targetState) {
+            if (!visibleState.currentState && !visibleState.targetState) {
                 state.close()
                 state.resolve(result)
             }
@@ -108,13 +113,6 @@ suspend fun <T> Drawers.custom(
             }
 
             key(state.id) {
-                SideEffect {
-                    if (firstRun) {
-                        visibleState.targetState = true
-                        firstRun = false
-                    }
-                }
-
                 // Drawer (rendered last, so it's on top of scrim)
                 AnimatedVisibility(
                     visibleState = visibleState,

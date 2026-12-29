@@ -57,7 +57,30 @@ fun LiquidSwipeActionsRow(
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 행 시작 쪽 밀기 동작
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 행 끝 쪽 밀기 동작
+<code>leadingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 행 시작 쪽 밀기 동작
+<code>trailingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 행 끝 쪽 밀기 동작
 <code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | 작업버튼 너비
 <code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+
+### LiquidSwipeAction
+
+<p>스와이프 동작 행 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
+
+[LiquidDataAndInspector.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L68)
+
+```kotlin
+@Immutable
+data class LiquidSwipeAction(
+    val title: String,
+    val tint: Color,
+    val icon: (@Composable () -> Unit)? = null,
+    val onClick: () -> Unit
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>title</code> | <code>String</code> | 필수 | 제목
+<code>tint</code> | <code>Color</code> | 필수 | 강조 색상
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 표시할 아이콘
+<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭

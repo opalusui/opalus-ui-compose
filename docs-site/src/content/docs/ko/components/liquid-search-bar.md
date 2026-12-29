@@ -83,23 +83,23 @@ fun LiquidSearchBar(
 <code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 표시 상태 변경
 <code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | 취소 버튼 표시 여부
 <code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 취소 버튼 문구
-<code>cancelPosition</code> | <code>LiquidSearchCancelPosition</code> | <code>LiquidSearchCancelPosition.End</code> | 취소 버튼 위치
-<code>tokens</code> | <code>List&lt;LiquidSearchToken&gt;</code> | <code>emptyList()</code> | 추가한 검색 토큰
-<code>onTokenRemove</code> | <code>((LiquidSearchToken) -&gt; Unit)?</code> | <code>null</code> | 토큰 삭제
+<code>cancelPosition</code> | <code><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.End</a></code> | 취소 버튼 위치
+<code>tokens</code> | <code>List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code>emptyList()</code> | 추가한 검색 토큰
+<code>onTokenRemove</code> | <code>((<a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; Unit)?</code> | <code>null</code> | 토큰 삭제
 <code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | 선택 가능한 검색 범위
 <code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | 선택한 검색 범위 인덱스
 <code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | 검색 범위 선택
-<code>scopeActivation</code> | <code>LiquidSearchScopeActivation</code> | <code>LiquidSearchScopeActivation.OnSearchPresentation</code> | 검색 범위 표시 조건
-<code>suggestions</code> | <code>List&lt;LiquidSearchSuggestion&gt;</code> | <code>emptyList()</code> | 검색 추천 목록
-<code>onSuggestionSelected</code> | <code>((LiquidSearchSuggestion) -&gt; Unit)?</code> | <code>null</code> | 검색 추천 선택
+<code>scopeActivation</code> | <code><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.OnSearchPresentation</a></code> | 검색 범위 표시 조건
+<code>suggestions</code> | <code>List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code>emptyList()</code> | 검색 추천 목록
+<code>onSuggestionSelected</code> | <code>((<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; Unit)?</code> | <code>null</code> | 검색 추천 선택
 <code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 음성 버튼 클릭
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 검색 제출
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
 <code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 검색 취소
 <code>height</code> | <code>Dp</code> | <code>44.dp</code> | 높이
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidSearchToken
 
@@ -143,7 +143,7 @@ data class LiquidSearchSuggestion(
 <code>title</code> | <code>String</code> | 필수 | 제목
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
 <code>completionText</code> | <code>String</code> | <code>title</code> | 검색 자동 완성 텍스트
-<code>token</code> | <code>LiquidSearchToken?</code> | <code>null</code> | 관련 검색 토큰
+<code>token</code> | <code><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code>null</code> | 관련 검색 토큰
 
 ### LiquidSearchScopeActivation
 
@@ -213,4 +213,45 @@ End,
 
 ```kotlin
 Start
+```
+
+## 관련 타입 및 기본값
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

@@ -62,11 +62,11 @@ fun LiquidGlassSurface(
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
-<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark)</code> | 표시 스타일을 선택합니다.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | 콘텐츠 색상
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LocalLiquidAccessibility.current</code> | 접근성 설정
+<code>style</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a></code> | <code><a href="#liquidglassdefaultsregular">LiquidGlassDefaults.regular</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 표시 스타일을 선택합니다.
+<code>contentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | 콘텐츠 색상
+<code>accessibility</code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 접근성 설정
 <code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | 콘텐츠 정렬 방식
 <code>scaleObserver</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 배율 변경 감지
 <code>overlayModifier</code> | <code>Modifier</code> | <code>Modifier</code> | 오버레이 수정자
@@ -96,8 +96,8 @@ fun Modifier.liquidGlass(
 ---|---|---|---
 <code>backdrop</code> | <code>Backdrop</code> | 필수 | 유리 효과에 사용할 배경입니다.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
-<code>style</code> | <code>LiquidGlassStyle</code> | 필수 | 표시 스타일을 선택합니다.
-<code>accessibility</code> | <code>LiquidAccessibility</code> | <code>LiquidAccessibility()</code> | 접근성 설정
+<code>style</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a></code> | 필수 | 표시 스타일을 선택합니다.
+<code>accessibility</code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a>()</code> | 접근성 설정
 <code>isMetaballManaged</code> | <code>Boolean</code> | <code>false</code> | 메타볼 관리 여부
 <code>drawShadow</code> | <code>Boolean</code> | <code>true</code> | 외부 그림자 표시 여부
 
@@ -123,11 +123,11 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code>LiquidGlassVariant</code> | 필수 | 유리 렌더링 방식
+<code>variant</code> | <code><a href="#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
 <code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics()</code> | 유리 광학 효과
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
 <code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
 <code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
@@ -268,7 +268,7 @@ fun regular(
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
 <code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | 표면 색상
 <code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 테두리 색상
 <code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code> | 유리 효과 대신 사용할 색상
@@ -311,7 +311,7 @@ fun clear(
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
 <code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
 <code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | 표면 색상
 <code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | 테두리 색상
 <code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code> | 유리 효과 대신 사용할 색상
@@ -348,7 +348,7 @@ fun prominent(
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
 <code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | 강조 색상
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
 <code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | 표면 색상
 <code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | 테두리 색상
 <code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code> | 유리 효과 대신 사용할 색상
@@ -387,7 +387,7 @@ fun frosted(
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
 <code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
 <code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | 표면 색상
 <code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | 테두리 색상
 <code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | 유리 효과 대신 사용할 색상
@@ -426,7 +426,7 @@ fun solid(
 <code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
 <code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | 표면 색상
 <code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | 테두리 색상
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidGlassOptics( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 유리 광학 효과
 
 ### LiquidGlassDefaults.identity
 
@@ -434,4 +434,154 @@ fun solid(
 
 ```kotlin
 fun identity(): LiquidGlassStyle
+```
+
+## 관련 타입 및 기본값
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidTheme
+
+<p>LiquidTheme: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme 오버로드
+
+<p>LiquidTheme: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 다크 테마 사용 여부
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 테마 색 구성
+<code>accessibility</code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 접근성 설정
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 기본 컨트롤 크기
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 기본 글꼴 패밀리
+<code>glassOpticsOverride</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 전역 유리 광학 설정 재정의
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 촉각 피드백 콜백
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 렌더링 품질 프리셋(리퀴드/반투명/단색)
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 제로 점유 셰이더 예열 자동 실행 여부
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 네이티브 햅틱 정책 설정
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
+```
+
+### LiquidAccessibility
+
+<p>LiquidAccessibility: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTheme.kt:67](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L67)
+
+```kotlin
+@Immutable
+data class LiquidAccessibility(
+    val reduceTransparency: Boolean = false,
+    val increaseContrast: Boolean = false
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>reduceTransparency</code> | <code>Boolean</code> | <code>false</code> | 투명도를 줄이고 불투명하게 표시할지 여부
+<code>increaseContrast</code> | <code>Boolean</code> | <code>false</code> | 대비를 높일지 여부
+
+### LocalLiquidAccessibility
+
+[LiquidTheme.kt:176](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L176)
+
+```kotlin
+val LocalLiquidAccessibility = staticCompositionLocalOf { LiquidAccessibility() }
 ```

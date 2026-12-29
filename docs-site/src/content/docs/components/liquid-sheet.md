@@ -69,10 +69,10 @@ Parameter | Type | Default | Description
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
+<code>detent</code> | <code><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code><a href="#liquidsheetdetentmedium">LiquidSheetDetent.Medium</a></code> | Sets the resting height of the sheet.
 <code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSheetDetent
@@ -140,9 +140,110 @@ suspend fun SurfaceController.showLiquidSheet(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code>LiquidSheetDetent</code> | <code>LiquidSheetDetent.Medium</code> | Sets the resting height of the sheet.
+<code>detent</code> | <code><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code><a href="#liquidsheetdetentmedium">LiquidSheetDetent.Medium</a></code> | Sets the resting height of the sheet.
 <code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
 <code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
 <code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | Required | Composable content rendered inside the component.
+
+## Related types & defaults
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### SurfaceController
+
+[SurfaceHost.kt:16](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-core/src/commonMain/kotlin/io/github/opalusui/opalus/ui/surface/SurfaceHost.kt#L16)
+
+```kotlin
+open class SurfaceController
+```
+
+### SurfaceController.clear
+
+[SurfaceHost.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-core/src/commonMain/kotlin/io/github/opalusui/opalus/ui/surface/SurfaceHost.kt#L23)
+
+```kotlin
+suspend fun clear()
+```
+
+### SurfaceController.getSurface
+
+[SurfaceHost.kt:32](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-core/src/commonMain/kotlin/io/github/opalusui/opalus/ui/surface/SurfaceHost.kt#L32)
+
+```kotlin
+fun getSurface(id: String): Surface<Any?>?
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>id</code> | <code>String</code> | Required | Identifies the item across updates.
+
+### SurfaceController.removeSurface
+
+[SurfaceHost.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-core/src/commonMain/kotlin/io/github/opalusui/opalus/ui/surface/SurfaceHost.kt#L36)
+
+```kotlin
+suspend fun removeSurface(id: String)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>id</code> | <code>String</code> | Required | Identifies the item across updates.
+
+### SurfaceController.hideAll
+
+[SurfaceHost.kt:45](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-core/src/commonMain/kotlin/io/github/opalusui/opalus/ui/surface/SurfaceHost.kt#L45)
+
+```kotlin
+suspend fun hideAll()
+```
+
+### SurfaceController.show
+
+[SurfaceHost.kt:56](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-core/src/commonMain/kotlin/io/github/opalusui/opalus/ui/surface/SurfaceHost.kt#L56)
+
+```kotlin
+suspend fun <T> show(surface: Surface<T>): T?
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>surface</code> | <code>Surface&lt;T&gt;</code> | Required | Surface descriptor to present in the SurfaceHost overlay stack.

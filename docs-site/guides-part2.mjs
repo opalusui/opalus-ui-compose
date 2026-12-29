@@ -418,18 +418,43 @@ LiquidSheet(
     usage: `val surface = useSurface()
 val scope = rememberCoroutineScope()
 val anchor = rememberLiquidPopoverAnchor()
+val morphAnchor = rememberLiquidPopoverAnchor()
+val accent = LocalLiquidColorScheme.current.accent
 
+// Anchored below the trigger without covering it
 LiquidButton(
     modifier = Modifier.liquidPopoverAnchor(anchor),
     onClick = {
         scope.launch {
-            surface.showLiquidPopover<Unit>(anchor = anchor) { dismiss ->
+            surface.showLiquidPopover<Unit>(
+                anchor = anchor,
+                morphFromTrigger = false
+            ) { dismiss ->
                 Text("Popover content")
                 LiquidButton(onClick = { dismiss(Unit) }) { Text("Close") }
             }
         }
     }
-) { Text("Open Popover") }`,
+) { Text("Open Popover") }
+
+// Primary-colored text trigger morphing into the popover
+LiquidButton(
+    modifier = Modifier.liquidPopoverAnchor(morphAnchor),
+    style = LiquidButtonStyle.Plain,
+    tint = accent,
+    onClick = {
+        scope.launch {
+            surface.showLiquidPopover<Unit>(
+                anchor = morphAnchor,
+                morphFromTrigger = true,
+                triggerSurfaceColor = Color.Transparent
+            ) { dismiss ->
+                Text("Morphed content")
+                LiquidButton(onClick = { dismiss(Unit) }) { Text("Close") }
+            }
+        }
+    }
+) { Text("Open Morph ▾") }`,
   },
   LiquidInspector: {
     shortDesc: [

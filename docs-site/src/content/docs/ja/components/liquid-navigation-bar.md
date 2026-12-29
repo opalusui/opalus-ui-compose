@@ -59,8 +59,79 @@ fun LiquidNavigationBar(
 <code>title</code> | <code>String</code> | 必須 | タイトル
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
-<code>titleMode</code> | <code>LiquidNavigationTitleMode</code> | <code>LiquidNavigationTitleMode.Inline</code> | タイトルの表示方法
+<code>titleMode</code> | <code><a href="#liquidnavigationtitlemode">LiquidNavigationTitleMode</a></code> | <code><a href="#liquidnavigationtitlemodeinline">LiquidNavigationTitleMode.Inline</a></code> | タイトルの表示方法
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 先頭のコンテンツ
 <code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 末尾のコンテンツ
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+
+### LiquidNavigationTitleMode
+
+<p>ナビゲーションバー コンポーネント API：設定と操作方法を説明します。</p>
+
+[LiquidBars.kt:31](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L31)
+
+```kotlin
+enum class LiquidNavigationTitleMode
+```
+
+### LiquidNavigationTitleMode.Inline
+
+<p>ナビゲーションバー コンポーネント API：設定と操作方法を説明します。</p>
+
+[LiquidBars.kt:36](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L36)
+
+```kotlin
+Inline,
+```
+
+### LiquidNavigationTitleMode.Large
+
+<p>ナビゲーションバー コンポーネント API：設定と操作方法を説明します。</p>
+
+[LiquidBars.kt:39](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L39)
+
+```kotlin
+Large
+```
+
+## 関連型・デフォルト設定
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```

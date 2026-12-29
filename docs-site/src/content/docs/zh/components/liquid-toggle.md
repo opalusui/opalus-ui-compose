@@ -67,11 +67,11 @@ fun LiquidToggle(
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
 <code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 编辑状态变化
 <code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 跨过切换阈值
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>colors</code> | <code>LiquidToggleColors</code> | <code>LiquidToggleDefaults.colors( checkedTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.success )</code> | 各状态的配色
-<code>dimensions</code> | <code>LiquidToggleDimensions</code> | <code>LiquidToggleDefaults.dimensions()</code> | 尺寸和间距配置
-<code>optics</code> | <code>LiquidToggleOptics</code> | <code>LiquidToggleDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
-<code>physics</code> | <code>LiquidTogglePhysics</code> | <code>LiquidToggleDefaults.physics()</code> | 动画和弹簧参数
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code>colors</code> | <code><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>( checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success )</code> | 各状态的配色
+<code>dimensions</code> | <code><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.dimensions</a>()</code> | 尺寸和间距配置
+<code>optics</code> | <code><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 玻璃光学效果
+<code>physics</code> | <code><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.physics</a>()</code> | 动画和弹簧参数
 
 ### LiquidToggleColors
 
@@ -228,11 +228,11 @@ object LiquidToggleDefaults
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | 是否使用深色主题
-<code>checkedTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.success</code> | 开启时的轨道颜色
+<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | 是否使用深色主题
+<code>checkedTrackColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success</code> | 开启时的轨道颜色
 <code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | 关闭时的轨道颜色
 <code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | 轨道边框颜色
-<code>thumbColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.controlThumb</code> | 滑块颜色
+<code>thumbColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.controlThumb</code> | 滑块颜色
 <code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | 滑块激活时的着色
 <code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | 滑块边框颜色
 
@@ -279,3 +279,126 @@ fun optics(isDark: Boolean = false): LiquidToggleOptics
 ```kotlin
 fun physics(): LiquidTogglePhysics
 ```
+
+## 附属类型与默认配置
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
+```
+
+### LiquidTheme
+
+<p>LiquidTheme：附属参数类型与配置说明。</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme 重载
+
+<p>LiquidTheme：附属参数类型与配置说明。</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 是否使用深色主题
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 主题配色方案
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 辅助功能设置
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 默认控件尺寸
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 默认字体族
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 全局玻璃光学参数覆盖
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触感反馈回调
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 渲染质量预设（流体/磨砂/纯色）
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 是否自动执行零占位着色器预热
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 原生触觉马达策略配置
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容

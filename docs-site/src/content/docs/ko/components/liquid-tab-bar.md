@@ -74,17 +74,17 @@ fun <T> LiquidTabBar(
 <code>items</code> | <code>List&lt;T&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | 선택한 탭 인덱스
 <code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 필수 | 탭 선택
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 상태별 색상
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 크기 및 간격 설정
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 움직임과 스프링 설정
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 이벤트 처리기 모음
-<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | 컨테이너와 표시기 모양
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 재구성 시 유지할 상태
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | 상태별 색상
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | 크기 및 간격 설정
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 유리 광학 효과
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 움직임과 스프링 설정
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 이벤트 처리기 모음
+<code>shapes</code> | <code><a href="#liquidtabbarshapes">LiquidTabBarShapes</a></code> | <code><a href="#liquidtabbardefaultsshapes">LiquidTabBarDefaults.shapes</a>()</code> | 컨테이너와 표시기 모양
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | 재구성 시 유지할 상태
 <code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 필수 | 대기 상태의 콘텐츠
 <code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | 활성 상태의 콘텐츠
 <code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | 탭 바 윤곽
@@ -123,17 +123,17 @@ fun LiquidTabBar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code>items</code> | <code>List&lt;<a href="#liquidtabbaritem">LiquidTabBarItem</a>&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | 선택한 탭 인덱스
 <code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 필수 | 탭 선택
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 상태별 색상
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 크기 및 간격 설정
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 움직임과 스프링 설정
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 이벤트 처리기 모음
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 재구성 시 유지할 상태
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | 상태별 색상
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | 크기 및 간격 설정
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 유리 광학 효과
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 움직임과 스프링 설정
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 이벤트 처리기 모음
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | 재구성 시 유지할 상태
 <code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 탭 바 윤곽
 <code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양
 <code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 대기 상태 표시기 모양
@@ -209,72 +209,8 @@ fun LiquidTabBarBottomAccessory(
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 시작 부분 콘텐츠
 <code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 끝부분 콘텐츠
 <code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 클릭
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-
-### LiquidTabSearchOrb
-
-<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
-
-[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
-
-```kotlin
-@Composable
-fun LiquidTabSearchOrb(
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    query: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    placeholder: String = "Search",
-    height: Dp = 54.dp,
-    expandedWidth: Dp = 360.dp,
-    cancelText: String = "Cancel",
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-매개변수 | 타입 | 기본값 | 설명
----|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수 | 펼침 여부
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | 펼침 상태 변경
-<code>query</code> | <code>String</code> | 필수 | 현재 검색어
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 검색어 변경
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 입력값이 없을 때 표시할 힌트
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 높이
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 확장시 너비
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 취소 버튼 문구
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-
-### LiquidPageControl
-
-<p>탭 바 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
-
-[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
-
-```kotlin
-@Composable
-fun LiquidPageControl(
-    pageCount: Int,
-    currentPage: Int,
-    onPageSelected: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-매개변수 | 타입 | 기본값 | 설명
----|---|---|---
-<code>pageCount</code> | <code>Int</code> | 필수 | 전체 페이지 수
-<code>currentPage</code> | <code>Int</code> | 필수 | 현재 페이지 인덱스
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 필수 | 페이지 선택
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidTabBarState
 
@@ -298,8 +234,8 @@ class LiquidTabBarState(
 <code>animationScope</code> | <code>CoroutineScope</code> | 필수 | 애니메이션 코루틴 범위
 <code>initialIndex</code> | <code>Int</code> | 필수 | 초기 선택 인덱스
 <code>tabsCount</code> | <code>Int</code> | 필수 | 탭 수
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 초기 물리설정
-<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 초기 이벤트처리기
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 초기 물리설정
+<code>initialEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 초기 이벤트처리기
 
 ### LiquidTabBarState.currentIndex
 
@@ -361,7 +297,7 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 필수 | 새 애니메이션 설정
+<code>newPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | 필수 | 새 애니메이션 설정
 
 ### LiquidTabBarState.updateEvents
 
@@ -373,7 +309,7 @@ fun updateEvents(newEvents: LiquidTabBarEvents)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 필수 | 새 이벤트 처리기
+<code>newEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | 필수 | 새 이벤트 처리기
 
 ### LiquidTabBarState.prewarm
 
@@ -653,8 +589,8 @@ fun rememberLiquidTabBarState(
 ---|---|---|---
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 필수 | 선택한 탭 인덱스
 <code>tabsCount</code> | <code>Int</code> | 필수 | 탭 수
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 움직임과 스프링 설정
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 이벤트 처리기 모음
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 움직임과 스프링 설정
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 이벤트 처리기 모음
 
 ### LiquidTabBarEvents
 
@@ -733,9 +669,9 @@ data class LiquidTabBarEvents(
 <code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 물방울 비활성화
 <code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 탭 통과
 <code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 슬롯 위로 이동
-<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 경계 도달
-<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 초과 한도 도달
-<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 경계 당김
+<code>onBoundaryReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 경계 도달
+<code>onMaxOverhangReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 초과 한도 도달
+<code>onBoundaryPull</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 경계 당김
 <code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 정착 시작
 <code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 정착 완료
 
@@ -1220,3 +1156,333 @@ fun events(): LiquidTabBarEvents
 ```kotlin
 val LocalLiquidTabBarItemScale = staticCompositionLocalOf { 1f }
 ```
+
+## 관련 타입 및 기본값
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidTheme
+
+<p>LiquidTheme: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme 오버로드
+
+<p>LiquidTheme: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 다크 테마 사용 여부
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 테마 색 구성
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 접근성 설정
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 기본 컨트롤 크기
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 기본 글꼴 패밀리
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 전역 유리 광학 설정 재정의
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 촉각 피드백 콜백
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 렌더링 품질 프리셋(리퀴드/반투명/단색)
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 제로 점유 셰이더 예열 자동 실행 여부
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 네이티브 햅틱 정책 설정
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+
+### DampedDragAnimation
+
+[DampedDragAnimation.kt:29](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L29)
+
+```kotlin
+class DampedDragAnimation(
+    private val animationScope: CoroutineScope,
+    val initialValue: Float,
+    initialValueRange: ClosedRange<Float>,
+    val visibilityThreshold: Float,
+    val initialScale: Float,
+    val pressedScale: Float = 1.03f,
+    val pressedScaleX: Float = pressedScale,
+    val pressedScaleY: Float = pressedScale,
+    val tabsCount: Int = 1,
+    initialPhysics: LiquidTabBarPhysics = LiquidTabBarDefaults.physics(),
+    val onDragStarted: DampedDragAnimation.(position: Offset) -> Unit = {},
+    val onDragStopped: DampedDragAnimation.() -> Unit = {},
+    val onDrag: DampedDragAnimation.(size: IntSize, dragAmount: Offset) -> Unit = { _, _ -> },
+    val onAnimationSettled: (Int) -> Unit = {}
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>animationScope</code> | <code>CoroutineScope</code> | 필수 | 애니메이션 코루틴 범위
+<code>initialValue</code> | <code>Float</code> | 필수 | 애니메이션 초기 값
+<code>initialValueRange</code> | <code>ClosedRange&lt;Float&gt;</code> | 필수 | 초기 허용 값 범위
+<code>visibilityThreshold</code> | <code>Float</code> | 필수 | 수렴 판정 최소 임계값
+<code>initialScale</code> | <code>Float</code> | 필수 | 대기 시 초기 배율
+<code>pressedScale</code> | <code>Float</code> | <code>1.03f</code> | 누름 배율
+<code>pressedScaleX</code> | <code>Float</code> | <code>pressedScale</code> | 누름 시 가로 배율
+<code>pressedScaleY</code> | <code>Float</code> | <code>pressedScale</code> | 누름 시 세로 배율
+<code>tabsCount</code> | <code>Int</code> | <code>1</code> | 탭 수
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 초기 물리설정
+<code>onDragStarted</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(position: Offset) -&gt; Unit</code> | <code>{}</code> | 드래그 시작 콜백
+<code>onDragStopped</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.() -&gt; Unit</code> | <code>{}</code> | 드래그 종료 콜백
+<code>onDrag</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(size: IntSize, dragAmount: Offset) -&gt; Unit</code> | <code>{ _, _ -&gt; }</code> | 드래그 업데이트 콜백
+<code>onAnimationSettled</code> | <code>(Int) -&gt; Unit</code> | <code>{}</code> | 스프링 애니메이션 종료 콜백
+
+### DampedDragAnimation.valueRange
+
+[DampedDragAnimation.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L46)
+
+```kotlin
+var valueRange: ClosedRange<Float>
+```
+
+### DampedDragAnimation.physics
+
+[DampedDragAnimation.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L47)
+
+```kotlin
+var physics: LiquidTabBarPhysics
+```
+
+### DampedDragAnimation.value
+
+[DampedDragAnimation.kt:96](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L96)
+
+```kotlin
+val value: Float
+```
+
+### DampedDragAnimation.progress
+
+[DampedDragAnimation.kt:97](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L97)
+
+```kotlin
+val progress: Float
+```
+
+### DampedDragAnimation.targetValue
+
+[DampedDragAnimation.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L98)
+
+```kotlin
+val targetValue: Float
+```
+
+### DampedDragAnimation.pressProgress
+
+[DampedDragAnimation.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L99)
+
+```kotlin
+val pressProgress: Float
+```
+
+### DampedDragAnimation.shapeProgress
+
+[DampedDragAnimation.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L100)
+
+```kotlin
+val shapeProgress: Float
+```
+
+### DampedDragAnimation.scaleX
+
+[DampedDragAnimation.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L101)
+
+```kotlin
+val scaleX: Float
+```
+
+### DampedDragAnimation.scaleY
+
+[DampedDragAnimation.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L102)
+
+```kotlin
+val scaleY: Float
+```
+
+### DampedDragAnimation.velocity
+
+[DampedDragAnimation.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L103)
+
+```kotlin
+val velocity: Float
+```
+
+### DampedDragAnimation.jelly
+
+[DampedDragAnimation.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L104)
+
+```kotlin
+val jelly: Float
+```
+
+### DampedDragAnimation.modifier
+
+[DampedDragAnimation.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L106)
+
+```kotlin
+val modifier: Modifier
+```
+
+### DampedDragAnimation.prewarm
+
+[DampedDragAnimation.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L130)
+
+```kotlin
+suspend fun prewarm()
+```
+
+### DampedDragAnimation.press
+
+[DampedDragAnimation.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L163)
+
+```kotlin
+fun press()
+```
+
+### DampedDragAnimation.release
+
+[DampedDragAnimation.kt:190](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L190)
+
+```kotlin
+fun release()
+```
+
+### DampedDragAnimation.updateValue
+
+[DampedDragAnimation.kt:285](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L285)
+
+```kotlin
+fun updateValue(value: Float)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>value</code> | <code>Float</code> | 필수 | 현재 표시 값
+
+### DampedDragAnimation.animateToValue
+
+[DampedDragAnimation.kt:296](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L296)
+
+```kotlin
+fun animateToValue(value: Float)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>value</code> | <code>Float</code> | 필수 | 현재 표시 값

@@ -11,7 +11,7 @@ Compose Multiplatform 프로젝트(**Kotlin `2.5.0` · Compose Multiplatform `1.
 
 ```toml
 [versions]
-opalusUi = "0.3.10"
+opalusUi = "0.4.0"
 kyant-backdrop = "2.0.1"
 kyant-shapes = "1.2.1"
 

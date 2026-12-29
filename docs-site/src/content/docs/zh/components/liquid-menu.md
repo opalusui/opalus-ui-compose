@@ -79,23 +79,23 @@ fun LiquidMenu(
 ---|---|---|---
 <code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
 <code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 展开状态变化
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必填 | 按顺序显示的条目
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>header</code> | <code>String?</code> | <code>null</code> | 顶部内容
 <code>menuWidth</code> | <code>Dp</code> | <code>240.dp</code> | 菜单宽度
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | 菜单项顺序
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | 关闭菜单的时机
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | 菜单项顺序
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | 关闭菜单的时机
 <code>primaryAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 直接点击时执行的操作
-<code>triggerStyle</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 触发按钮样式
-<code>triggerSize</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code> | 触发按钮尺寸
-<code>triggerRole</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 触发按钮角色
+<code>triggerStyle</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleglass">LiquidButtonStyle.Glass</a></code> | 触发按钮样式
+<code>triggerSize</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | 触发按钮尺寸
+<code>triggerRole</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | 触发按钮角色
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 <code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 从触发控件变形展开
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | 弹层定位锚点
+<code>anchor</code> | <code><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.TopStart</a></code> | 弹层定位锚点
 <code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 弹窗相对锚点的偏移
 <code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
 <code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 打开弹层的控件
 
 ### LiquidMenu 重载
@@ -125,15 +125,15 @@ fun LiquidMenu(
 ---|---|---|---
 <code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必填 | 按顺序显示的条目
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>header</code> | <code>String?</code> | <code>null</code> | 顶部内容
 <code>width</code> | <code>Dp</code> | <code>240.dp</code> | 宽度
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | 菜单项顺序
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | 关闭菜单的时机
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | 弹层定位锚点
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | 菜单项顺序
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | 关闭菜单的时机
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>anchor</code> | <code><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.TopStart</a></code> | 弹层定位锚点
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidMenuContent
 
@@ -156,10 +156,10 @@ fun LiquidMenuContent(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必填 | 按顺序显示的条目
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
 <code>header</code> | <code>String?</code> | <code>null</code> | 顶部内容
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | 菜单项顺序
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | 关闭菜单的时机
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | 菜单项顺序
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | 关闭菜单的时机
 <code>interactive</code> | <code>Boolean</code> | <code>true</code> | 是否响应交互
 <code>flowProgress</code> | <code>Float</code> | <code>1f</code> | 菜单过渡进度
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
@@ -197,7 +197,7 @@ data class LiquidMenuItem(
 <code>destructive</code> | <code>Boolean</code> | <code>false</code> | 是否为破坏性操作
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
 <code>sectionHeader</code> | <code>String?</code> | <code>null</code> | 分组标题
-<code>subItems</code> | <code>List&lt;LiquidMenuItem&gt;</code> | <code>emptyList()</code> | 子菜单项
+<code>subItems</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code>emptyList()</code> | 子菜单项
 <code>dismissOnClick</code> | <code>Boolean?</code> | <code>null</code> | 点击后是否关闭
 <code>onClick</code> | <code>() -&gt; Unit</code> | <code>{}</code> | 点击
 
@@ -351,4 +351,211 @@ Automatic,
 
 ```kotlin
 Disabled
+```
+
+## 附属类型与默认配置
+
+### LiquidButtonStyle
+
+<p>LiquidButtonStyle：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
+
+```kotlin
+enum class LiquidButtonStyle
+```
+
+### LiquidButtonStyle.Glass
+
+[LiquidButton.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L98)
+
+```kotlin
+Glass,
+```
+
+### LiquidButtonStyle.GlassProminent
+
+[LiquidButton.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L99)
+
+```kotlin
+GlassProminent,
+```
+
+### LiquidButtonStyle.Secondary
+
+[LiquidButton.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L100)
+
+```kotlin
+Secondary,
+```
+
+### LiquidButtonStyle.Solid
+
+[LiquidButton.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L101)
+
+```kotlin
+Solid,
+```
+
+### LiquidButtonStyle.Clear
+
+[LiquidButton.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L102)
+
+```kotlin
+Clear,
+```
+
+### LiquidButtonStyle.Tinted
+
+[LiquidButton.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L103)
+
+```kotlin
+Tinted,
+```
+
+### LiquidButtonStyle.Plain
+
+[LiquidButton.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L104)
+
+```kotlin
+Plain
+```
+
+### LiquidButtonSize
+
+<p>LiquidButtonSize：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
+
+```kotlin
+enum class LiquidButtonSize
+```
+
+### LiquidButtonSize.Mini
+
+[LiquidButton.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L128)
+
+```kotlin
+Mini,
+```
+
+### LiquidButtonSize.Small
+
+[LiquidButton.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L129)
+
+```kotlin
+Small,
+```
+
+### LiquidButtonSize.Medium
+
+[LiquidButton.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L130)
+
+```kotlin
+Medium,
+```
+
+### LiquidButtonSize.Large
+
+[LiquidButton.kt:131](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L131)
+
+```kotlin
+Large,
+```
+
+### LiquidButtonSize.ExtraLarge
+
+[LiquidButton.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L132)
+
+```kotlin
+ExtraLarge
+```
+
+### LiquidButtonRole
+
+<p>LiquidButtonRole：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L106)
+
+```kotlin
+enum class LiquidButtonRole
+```
+
+### LiquidButtonRole.Default
+
+<p>LiquidButtonRole.Default：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L111)
+
+```kotlin
+Default,
+```
+
+### LiquidButtonRole.Destructive
+
+<p>LiquidButtonRole.Destructive：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L114)
+
+```kotlin
+Destructive,
+```
+
+### LiquidButtonRole.Cancel
+
+<p>LiquidButtonRole.Cancel：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L117)
+
+```kotlin
+Cancel,
+```
+
+### LiquidButtonRole.Confirm
+
+<p>LiquidButtonRole.Confirm：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L120)
+
+```kotlin
+Confirm
+```
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：附属参数类型与配置说明。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

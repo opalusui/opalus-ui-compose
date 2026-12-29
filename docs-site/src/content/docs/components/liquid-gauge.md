@@ -65,18 +65,18 @@ Parameter | Type | Default | Description
 <code>value</code> | <code>Float</code> | Required | Current value displayed by the control.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | Defines the lower and upper bounds of the value.
-<code>style</code> | <code>LiquidGaugeStyle</code> | <code>LiquidGaugeStyle.AccessoryCircular</code> | Selectshowthecontrolispresented.
+<code>style</code> | <code><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.AccessoryCircular</a></code> | Selectshowthecontrolispresented.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
 <code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | Ordered color stops for the gradient.
 <code>size</code> | <code>Dp</code> | <code>68.dp</code> | Selects the size of the control.
 <code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | Sets strokeWidth.
 <code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | Wraps the control in a glass container.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
 <code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
 <code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
 <code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidGaugeStyle
 
@@ -116,4 +116,45 @@ AccessoryCircular,
 
 ```kotlin
 AccessoryCircularCapacity
+```
+
+## Related types & defaults
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

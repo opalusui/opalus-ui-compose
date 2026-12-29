@@ -74,17 +74,17 @@ Parameter | Type | Default | Description
 <code>items</code> | <code>List&lt;T&gt;</code> | Required | Entries displayed in order.
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
 <code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required | Receives the chosen tab index.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
-<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | Defines the outlines of the container and indicator.
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Controls motion and spring behavior.
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Handlers for merge and separation events.
+<code>shapes</code> | <code><a href="#liquidtabbarshapes">LiquidTabBarShapes</a></code> | <code><a href="#liquidtabbardefaultsshapes">LiquidTabBarDefaults.shapes</a>()</code> | Defines the outlines of the container and indicator.
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
 <code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | Required | Renders a tab in its resting state.
 <code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | Renders an active tab.
 <code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | Outline of the tab bar.
@@ -123,17 +123,17 @@ fun LiquidTabBar(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | Required | Entries displayed in order.
+<code>items</code> | <code>List&lt;<a href="#liquidtabbaritem">LiquidTabBarItem</a>&gt;</code> | Required | Entries displayed in order.
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
 <code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | Required | Receives the chosen tab index.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Controls motion and spring behavior.
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Handlers for merge and separation events.
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
 <code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
 <code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
 <code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
@@ -209,72 +209,8 @@ Parameter | Type | Default | Description
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
 <code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
 <code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-
-### LiquidTabSearchOrb
-
-<p>Detached circular iOS 26 search orb aligned with SwiftUI <code>Tab(role: .search)</code>. Continuously morphs between a circular glass orb and an expanded [Capsule] search bar with a two-way Liquid Metaball <code>Cancel</code> droplet bud-off and merge-back.</p>
-
-[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
-
-```kotlin
-@Composable
-fun LiquidTabSearchOrb(
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    query: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    placeholder: String = "Search",
-    height: Dp = 54.dp,
-    expandedWidth: Dp = 360.dp,
-    cancelText: String = "Cancel",
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-Parameter | Type | Default | Description
----|---|---|---
-<code>expanded</code> | <code>Boolean</code> | Required | Controls whether the content is open.
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested open or closed state.
-<code>query</code> | <code>String</code> | Required | Current search text.
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives edited search text.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | Hint displayed when the input is empty.
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | Sets height.
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | Sets expandedWidth.
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-
-### LiquidPageControl
-
-<p>Floating capsule page indicator aligned with SwiftUI <code>.tabViewStyle(.page)</code> / <code>UIPageControl</code>. Reuses [LiquidGlassSurface].</p>
-
-[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
-
-```kotlin
-@Composable
-fun LiquidPageControl(
-    pageCount: Int,
-    currentPage: Int,
-    onPageSelected: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-Parameter | Type | Default | Description
----|---|---|---
-<code>pageCount</code> | <code>Int</code> | Required | Total number of pages represented.
-<code>currentPage</code> | <code>Int</code> | Required | Index of the currently visible page.
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | Required | Receives the requested page index.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidTabBarState
 
@@ -298,8 +234,8 @@ Parameter | Type | Default | Description
 <code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
 <code>initialIndex</code> | <code>Int</code> | Required | Tab selected on initialization.
 <code>tabsCount</code> | <code>Int</code> | Required | Number of tabs available.
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Sets initialPhysics.
-<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Event handlers registered when state is created.
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Sets initialPhysics.
+<code>initialEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Event handlers registered when state is created.
 
 ### LiquidTabBarState.currentIndex
 
@@ -361,7 +297,7 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | Required | Replaces the motion settings.
+<code>newPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | Required | Replaces the motion settings.
 
 ### LiquidTabBarState.updateEvents
 
@@ -373,7 +309,7 @@ fun updateEvents(newEvents: LiquidTabBarEvents)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>newEvents</code> | <code>LiquidTabBarEvents</code> | Required | Replaces the event handlers.
+<code>newEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | Required | Replaces the event handlers.
 
 ### LiquidTabBarState.prewarm
 
@@ -653,8 +589,8 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
 <code>tabsCount</code> | <code>Int</code> | Required | Number of tabs available.
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | Handlers for merge and separation events.
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Controls motion and spring behavior.
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Handlers for merge and separation events.
 
 ### LiquidTabBarEvents
 
@@ -733,9 +669,9 @@ Parameter | Type | Default | Description
 <code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标抬起松开时触发，水滴退出拖拽状态并开始收拢 @param finalIndex 最终决策选中的目标 Tab 槽位索引
 <code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴几何中心在拖拽穿行过程中，跨过相邻两个槽位的中线分界时触发 适合在此处触发系统的轻微触感振动 (Tick / Haptic) 或音效 @param fromIndex 离开的槽位索引 @param toIndex 进入的槽位索引
 <code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 拖拽中途水滴当前悬停对齐的潜在落点槽位发生改变时触发 @param slotIndex 当前光标若松开将会落入的槽位索引
-<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End)
-<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘
-<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f)
+<code>onBoundaryReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End)
+<code>onMaxOverhangReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘
+<code>onBoundaryPull</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f)
 <code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 松手后水滴确定目标并启动平滑飞行吸附弹簧动画时触发 @param targetIndex 目标槽位索引
 <code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴完成定值冲量偏转、欠阻尼果冻回弹并完全恢复静止（物理速度衰减归零）时触发 标志着一次完整交互生命周期的结束 @param settledIndex 最终归正停靠的槽位索引
 
@@ -1220,3 +1156,333 @@ fun events(): LiquidTabBarEvents
 ```kotlin
 val LocalLiquidTabBarItemScale = staticCompositionLocalOf { 1f }
 ```
+
+## Related types & defaults
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidTheme
+
+<p>Convenience accessors for the current [LiquidTheme] CompositionLocals.</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme overload
+
+<p>Provides Liquid Glass color tokens, accessibility flags, control size, sensory feedback hook, Apple SF-matched typography, optional global glass optics override, and a shared [Backdrop] to all descendant Opalus Liquid components.</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | Selects defaults for dark or light surfaces.
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | Palette used to resolve theme colors.
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | Accessibility settings used when rendering the surface.
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | Default control size token applied to descendant components.
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | Default font family for descendant Liquid components.
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | Global override for glass refraction, blur, and rim optics.
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | Callback invoked when a component emits sensory feedback.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### DampedDragAnimation
+
+[DampedDragAnimation.kt:29](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L29)
+
+```kotlin
+class DampedDragAnimation(
+    private val animationScope: CoroutineScope,
+    val initialValue: Float,
+    initialValueRange: ClosedRange<Float>,
+    val visibilityThreshold: Float,
+    val initialScale: Float,
+    val pressedScale: Float = 1.03f,
+    val pressedScaleX: Float = pressedScale,
+    val pressedScaleY: Float = pressedScale,
+    val tabsCount: Int = 1,
+    initialPhysics: LiquidTabBarPhysics = LiquidTabBarDefaults.physics(),
+    val onDragStarted: DampedDragAnimation.(position: Offset) -> Unit = {},
+    val onDragStopped: DampedDragAnimation.() -> Unit = {},
+    val onDrag: DampedDragAnimation.(size: IntSize, dragAmount: Offset) -> Unit = { _, _ -> },
+    val onAnimationSettled: (Int) -> Unit = {}
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
+<code>initialValue</code> | <code>Float</code> | Required | Initial drag animation value.
+<code>initialValueRange</code> | <code>ClosedRange&lt;Float&gt;</code> | Required | Initial allowed range for the animated value.
+<code>visibilityThreshold</code> | <code>Float</code> | Required | Minimum change threshold before settling completes.
+<code>initialScale</code> | <code>Float</code> | Required | Resting scale applied to the animated indicator.
+<code>pressedScale</code> | <code>Float</code> | <code>1.03f</code> | Sets pressedScale.
+<code>pressedScaleX</code> | <code>Float</code> | <code>pressedScale</code> | Horizontal scale applied while pressed.
+<code>pressedScaleY</code> | <code>Float</code> | <code>pressedScale</code> | Vertical scale applied while pressed.
+<code>tabsCount</code> | <code>Int</code> | <code>1</code> | Number of tabs available.
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Sets initialPhysics.
+<code>onDragStarted</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(position: Offset) -&gt; Unit</code> | <code>{}</code> | Callback invoked when a drag gesture starts.
+<code>onDragStopped</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.() -&gt; Unit</code> | <code>{}</code> | Callback invoked when a drag gesture ends.
+<code>onDrag</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(size: IntSize, dragAmount: Offset) -&gt; Unit</code> | <code>{ _, _ -&gt; }</code> | Callback invoked on each drag movement update.
+<code>onAnimationSettled</code> | <code>(Int) -&gt; Unit</code> | <code>{}</code> | Callback invoked when the spring animation settles.
+
+### DampedDragAnimation.valueRange
+
+[DampedDragAnimation.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L46)
+
+```kotlin
+var valueRange: ClosedRange<Float>
+```
+
+### DampedDragAnimation.physics
+
+[DampedDragAnimation.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L47)
+
+```kotlin
+var physics: LiquidTabBarPhysics
+```
+
+### DampedDragAnimation.value
+
+[DampedDragAnimation.kt:96](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L96)
+
+```kotlin
+val value: Float
+```
+
+### DampedDragAnimation.progress
+
+[DampedDragAnimation.kt:97](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L97)
+
+```kotlin
+val progress: Float
+```
+
+### DampedDragAnimation.targetValue
+
+[DampedDragAnimation.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L98)
+
+```kotlin
+val targetValue: Float
+```
+
+### DampedDragAnimation.pressProgress
+
+[DampedDragAnimation.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L99)
+
+```kotlin
+val pressProgress: Float
+```
+
+### DampedDragAnimation.shapeProgress
+
+[DampedDragAnimation.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L100)
+
+```kotlin
+val shapeProgress: Float
+```
+
+### DampedDragAnimation.scaleX
+
+[DampedDragAnimation.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L101)
+
+```kotlin
+val scaleX: Float
+```
+
+### DampedDragAnimation.scaleY
+
+[DampedDragAnimation.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L102)
+
+```kotlin
+val scaleY: Float
+```
+
+### DampedDragAnimation.velocity
+
+[DampedDragAnimation.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L103)
+
+```kotlin
+val velocity: Float
+```
+
+### DampedDragAnimation.jelly
+
+[DampedDragAnimation.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L104)
+
+```kotlin
+val jelly: Float
+```
+
+### DampedDragAnimation.modifier
+
+[DampedDragAnimation.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L106)
+
+```kotlin
+val modifier: Modifier
+```
+
+### DampedDragAnimation.prewarm
+
+[DampedDragAnimation.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L130)
+
+```kotlin
+suspend fun prewarm()
+```
+
+### DampedDragAnimation.press
+
+[DampedDragAnimation.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L163)
+
+```kotlin
+fun press()
+```
+
+### DampedDragAnimation.release
+
+[DampedDragAnimation.kt:190](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L190)
+
+```kotlin
+fun release()
+```
+
+### DampedDragAnimation.updateValue
+
+[DampedDragAnimation.kt:285](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L285)
+
+```kotlin
+fun updateValue(value: Float)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>value</code> | <code>Float</code> | Required | Current value displayed by the control.
+
+### DampedDragAnimation.animateToValue
+
+[DampedDragAnimation.kt:296](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L296)
+
+```kotlin
+fun animateToValue(value: Float)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>value</code> | <code>Float</code> | Required | Current value displayed by the control.

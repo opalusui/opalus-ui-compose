@@ -66,10 +66,70 @@ Parameter | Type | Default | Description
 <code>placeholder</code> | <code>String</code> | <code>"Password"</code> | Hint displayed when the input is empty.
 <code>label</code> | <code>String?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
 <code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | Selectshowthecontrolispresented.
+<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | Selectshowthecontrolispresented.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | Allows switching between masked and visible text.
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+
+## Related types & defaults
+
+### LiquidTextFieldStyle
+
+<p>Shape &amp; surface style aligned with SwiftUI <code>TextFieldStyle</code>.</p>
+
+[LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
+
+```kotlin
+enum class LiquidTextFieldStyle
+```
+
+### LiquidTextFieldStyle.Capsule
+
+<p>Pill-shaped Liquid Glass input capsule (default iOS 26 floating style).</p>
+
+[LiquidTextField.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L70)
+
+```kotlin
+Capsule,
+```
+
+### LiquidTextFieldStyle.RoundedBorder
+
+<p>Rounded-rectangle Liquid Glass input matching <code>.roundedBorder</code> / multi-line fields.</p>
+
+[LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
+
+```kotlin
+RoundedBorder,
+```
+
+### LiquidTextFieldStyle.Clear
+
+<p>High-transparency Clear glass field over vivid media.</p>
+
+[LiquidTextField.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L76)
+
+```kotlin
+Clear,
+```
+
+### LiquidTextFieldStyle.Solid
+
+<p>100% opaque native iOS solid form field (<code>Color(.secondarySystemGroupedBackground)</code>).</p>
+
+[LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
+
+```kotlin
+Solid
+```
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```

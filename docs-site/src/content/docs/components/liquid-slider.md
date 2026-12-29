@@ -77,14 +77,14 @@ Parameter | Type | Default | Description
 <code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
 <code>onValueChangeFinished</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs after the user finishes changing the value.
 <code>onStepCrossed</code> | <code>((stepIndex: Int) -&gt; Unit)?</code> | <code>null</code> | Reports crossing a discrete step.
-<code>onBoundaryReached</code> | <code>((LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | Reports reaching a range limit.
+<code>onBoundaryReached</code> | <code>((<a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | Reports reaching a range limit.
 <code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
 <code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>colors</code> | <code>LiquidSliderColors</code> | <code>LiquidSliderDefaults.colors( activeTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidSliderDimensions</code> | <code>LiquidSliderDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidSliderOptics</code> | <code>LiquidSliderDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidSliderPhysics</code> | <code>LiquidSliderDefaults.physics()</code> | Controls motion and spring behavior.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>colors</code> | <code><a href="#liquidslidercolors">LiquidSliderColors</a></code> | <code><a href="#liquidsliderdefaultscolors">LiquidSliderDefaults.colors</a>( activeTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent )</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code><a href="#liquidsliderdimensions">LiquidSliderDimensions</a></code> | <code><a href="#liquidsliderdefaultsdimensions">LiquidSliderDefaults.dimensions</a>()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code><a href="#liquidslideroptics">LiquidSliderOptics</a></code> | <code><a href="#liquidsliderdefaultsoptics">LiquidSliderDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code><a href="#liquidsliderphysics">LiquidSliderPhysics</a></code> | <code><a href="#liquidsliderdefaultsphysics">LiquidSliderDefaults.physics</a>()</code> | Controls motion and spring behavior.
 
 ### LiquidSliderColors
 
@@ -241,8 +241,8 @@ object LiquidSliderDefaults
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>activeTrackColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | Sets activeTrackColor.
+<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | Selects defaults for dark or light surfaces.
+<code>activeTrackColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | Sets activeTrackColor.
 <code>inactiveTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.24f) else Color.White.copy(alpha = 0.28f)</code> | Sets inactiveTrackColor.
 <code>tickColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.35f)</code> | Sets tickColor.
 <code>thumbColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFFF2F4F7)</code> | Sets thumbColor.
@@ -276,3 +276,156 @@ Parameter | Type | Default | Description
 ```kotlin
 fun physics(): LiquidSliderPhysics
 ```
+
+## Related types & defaults
+
+### LiquidBoundaryEdge
+
+<p>水滴触碰容器边界的方位枚举</p>
+
+[LiquidTabBarEvents.kt:5](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarEvents.kt#L5)
+
+```kotlin
+enum class LiquidBoundaryEdge
+```
+
+### LiquidBoundaryEdge.Start
+
+<p>容器起点边角 (在 LTR 从左到右布局下为左边缘，在 RTL 从右到左布局下为右边缘)</p>
+
+[LiquidTabBarEvents.kt:10](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarEvents.kt#L10)
+
+```kotlin
+Start,
+```
+
+### LiquidBoundaryEdge.End
+
+<p>容器终点边角 (在 LTR 从左到右布局下为右边缘，在 RTL 从右到左布局下为左边缘)</p>
+
+[LiquidTabBarEvents.kt:15](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarEvents.kt#L15)
+
+```kotlin
+End
+```
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
+```
+
+### LiquidTheme
+
+<p>Convenience accessors for the current [LiquidTheme] CompositionLocals.</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme overload
+
+<p>Provides Liquid Glass color tokens, accessibility flags, control size, sensory feedback hook, Apple SF-matched typography, optional global glass optics override, and a shared [Backdrop] to all descendant Opalus Liquid components.</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | Selects defaults for dark or light surfaces.
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | Palette used to resolve theme colors.
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | Accessibility settings used when rendering the surface.
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | Default control size token applied to descendant components.
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | Default font family for descendant Liquid components.
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | Global override for glass refraction, blur, and rim optics.
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | Callback invoked when a component emits sensory feedback.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.

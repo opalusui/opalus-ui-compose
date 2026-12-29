@@ -58,14 +58,14 @@ fun LiquidControlGroup(
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面形状
-<code>style</code> | <code>LiquidGlassStyle</code> | <code>LiquidGlassDefaults.regular(isDark = LiquidTheme.isDark, interactive = true)</code> | 选择控件的展示样式。
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | 内容颜色
-<code>dividerColor</code> | <code>Color</code> | <code>if (!LiquidTheme.isDark) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | 分隔线颜色
-<code>dimensions</code> | <code>LiquidControlGroupDimensions</code> | <code>LiquidControlGroupDefaults.dimensions()</code> | 尺寸和间距配置
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code> | 动画和弹簧参数
-<code>content</code> | <code>@Composable LiquidControlGroupScope.() -&gt; Unit</code> | 必填 | 组件内部显示的内容
+<code>style</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a></code> | <code><a href="#liquidglassdefaultsregular">LiquidGlassDefaults.regular</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, interactive = true)</code> | 选择控件的展示样式。
+<code>contentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | 内容颜色
+<code>dividerColor</code> | <code>Color</code> | <code>if (!<a href="#liquidthemeisdark">LiquidTheme.isDark</a>) Color.Black.copy(alpha = 0.12f) else Color.White.copy(alpha = 0.16f)</code> | 分隔线颜色
+<code>dimensions</code> | <code><a href="#liquidcontrolgroupdimensions">LiquidControlGroupDimensions</a></code> | <code><a href="#liquidcontrolgroupdefaultsdimensions">LiquidControlGroupDefaults.dimensions</a>()</code> | 尺寸和间距配置
+<code>physics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.physics</a>(pressedScale = 1.028f, maxPullOffsetDp = 1.2f)</code> | 动画和弹簧参数
+<code>content</code> | <code>@Composable <a href="#liquidcontrolgroupscope">LiquidControlGroupScope</a>.() -&gt; Unit</code> | 必填 | 组件内部显示的内容
 
 ### LiquidControlGroupScope
 
@@ -161,3 +161,509 @@ fun dimensions(
 <code>itemSpacing</code> | <code>Dp</code> | <code>0.dp</code> | 条目间距
 <code>dividerHeight</code> | <code>Dp</code> | <code>20.dp</code> | 分隔线高度
 <code>dividerThickness</code> | <code>Dp</code> | <code>0.6.dp</code> | 分隔线粗细
+
+## 附属类型与默认配置
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：附属参数类型与配置说明。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+
+### LiquidGlassDefaults
+
+<p>LiquidGlassDefaults：附属参数类型与配置说明。</p>
+
+[LiquidGlassSurface.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L117)
+
+```kotlin
+object LiquidGlassDefaults
+```
+
+### LiquidGlassDefaults.regular
+
+[LiquidGlassSurface.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L123)
+
+```kotlin
+fun regular(
+        isDark: Boolean = false,
+        tint: Color = Color.Unspecified,
+        interactive: Boolean = false,
+        optics: LiquidGlassOptics = LiquidGlassOptics(
+            blurRadius = 10.dp,
+            refractionHeight = 12.dp,
+            refractionAmount = 10.dp,
+            highlightAlpha = if (!isDark) 0.52f else 0.30f,
+            shadowRadius = 10.dp,
+            shadowOffsetY = 2.5.dp,
+            shadowAlpha = if (!isDark) 0.07f else 0.22f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        ),
+        surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f),
+        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f),
+        solidFallbackColor: Color = if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)
+    ): LiquidGlassStyle
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 玻璃光学效果
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | 表面颜色
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 边框颜色
+<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code> | 玻璃效果不可用时的填充色
+
+### LiquidGlassDefaults.clear
+
+[LiquidGlassSurface.kt:153](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L153)
+
+```kotlin
+fun clear(
+        isDark: Boolean = false,
+        tint: Color = Color.Unspecified,
+        interactive: Boolean = false,
+        dimmingScrim: Boolean = false,
+        optics: LiquidGlassOptics = LiquidGlassOptics(
+            blurRadius = 4.dp,
+            refractionHeight = 14.dp,
+            refractionAmount = 14.dp,
+            highlightAlpha = if (!isDark) 0.44f else 0.36f,
+            shadowRadius = 8.dp,
+            shadowOffsetY = 2.dp,
+            shadowAlpha = if (!isDark) 0.06f else 0.18f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        ),
+        surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f),
+        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f),
+        solidFallbackColor: Color = when {
+            dimmingScrim -> Color(0xFF1C1C1E).copy(alpha = 0.98f)
+            !isDark -> Color(0xFFE5E5EA).copy(alpha = 0.98f)
+            else -> Color(0xFF3A3A3C).copy(alpha = 0.96f)
+        }
+    ): LiquidGlassStyle
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 玻璃光学效果
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | 表面颜色
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | 边框颜色
+<code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code> | 玻璃效果不可用时的填充色
+
+### LiquidGlassDefaults.prominent
+
+[LiquidGlassSurface.kt:188](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L188)
+
+```kotlin
+fun prominent(
+        isDark: Boolean = false,
+        accentColor: Color = if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF),
+        interactive: Boolean = false,
+        optics: LiquidGlassOptics = LiquidGlassOptics(
+            blurRadius = 8.dp,
+            refractionHeight = 10.dp,
+            refractionAmount = 8.dp,
+            highlightAlpha = 0.30f,
+            shadowRadius = 10.dp,
+            shadowOffsetY = 2.5.dp,
+            shadowAlpha = if (!isDark) 0.12f else 0.24f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        ),
+        surfaceColor: Color = accentColor.copy(alpha = 0.96f),
+        borderColor: Color = Color.White.copy(alpha = 0.16f),
+        solidFallbackColor: Color = surfaceColor.copy(alpha = 0.98f)
+    ): LiquidGlassStyle
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | 强调颜色
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 玻璃光学效果
+<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | 表面颜色
+<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | 边框颜色
+<code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code> | 玻璃效果不可用时的填充色
+
+### LiquidGlassDefaults.frosted
+
+[LiquidGlassSurface.kt:218](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L218)
+
+```kotlin
+fun frosted(
+        isDark: Boolean = false,
+        tint: Color = Color.Unspecified,
+        interactive: Boolean = false,
+        optics: LiquidGlassOptics = LiquidGlassOptics(
+            blurRadius = 20.dp,
+            refractionHeight = 18.dp,
+            refractionAmount = 20.dp,
+            depthEffect = true,
+            chromaticAberration = true,
+            highlightAlpha = if (!isDark) 0.56f else 0.36f,
+            shadowRadius = 24.dp,
+            shadowOffsetY = 8.dp,
+            shadowAlpha = if (!isDark) 0.14f else 0.34f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        ),
+        surfaceColor: Color = if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f),
+        borderColor: Color = if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f),
+        solidFallbackColor: Color = if (!isDark) Color.White else Color(0xFF1C1C1E)
+    ): LiquidGlassStyle
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 玻璃光学效果
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | 表面颜色
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | 边框颜色
+<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | 玻璃效果不可用时的填充色
+
+### LiquidGlassDefaults.solid
+
+<p>LiquidGlassDefaults.solid：附属参数类型与配置说明。</p>
+
+[LiquidGlassSurface.kt:250](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L250)
+
+```kotlin
+fun solid(
+        isDark: Boolean = false,
+        surfaceColor: Color = if (!isDark) Color.White else Color(0xFF1C1C1E),
+        borderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f),
+        optics: LiquidGlassOptics = LiquidGlassOptics(
+            blurRadius = 0.dp,
+            refractionHeight = 0.dp,
+            refractionAmount = 0.dp,
+            depthEffect = false,
+            chromaticAberration = false,
+            adaptiveLuminance = false,
+            highlightAlpha = 0f,
+            shadowRadius = 10.dp,
+            shadowOffsetY = 2.dp,
+            shadowAlpha = if (!isDark) 0.06f else 0.24f,
+            innerShadowRadius = 0.dp,
+            innerShadowAlpha = 0f,
+            borderWidth = 0.5.dp
+        )
+    ): LiquidGlassStyle
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | 表面颜色
+<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | 边框颜色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | 玻璃光学效果
+
+### LiquidGlassDefaults.identity
+
+[LiquidGlassSurface.kt:285](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L285)
+
+```kotlin
+fun identity(): LiquidGlassStyle
+```
+
+### LiquidTheme
+
+<p>LiquidTheme：附属参数类型与配置说明。</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme 重载
+
+<p>LiquidTheme：附属参数类型与配置说明。</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 是否使用深色主题
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 主题配色方案
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 辅助功能设置
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 默认控件尺寸
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 默认字体族
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 全局玻璃光学参数覆盖
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触感反馈回调
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 渲染质量预设（流体/磨砂/纯色）
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 是否自动执行零占位着色器预热
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 原生触觉马达策略配置
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
+```
+
+### LiquidButtonPhysics
+
+[LiquidButton.kt:191](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L191)
+
+```kotlin
+@Immutable
+data class LiquidButtonPhysics(
+    val pressedScale: Float = 1.032f,
+    val pressDampingRatio: Float = 0.44f,
+    val pressStiffness: Float = 500f,
+    val highlightSheenAlpha: Float = 0.32f,
+    val releaseDampingRatio: Float = 0.58f,
+    val releaseStiffness: Float = 260f,
+    val maxPullOffsetDp: Float = 1.8f,
+    val maxStretchRatio: Float = 0.045f,
+    val dragDeformationEnabled: Boolean = true,
+    val deformationFactor: Float = 1f,
+    val glowFactor: Float = 1f
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | 按下时的缩放比例
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | 按下
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | 按下弹簧刚度
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | 高光光泽不透明度
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | 松开
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | 松开弹簧刚度
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | 最大拖动偏移量（dp）
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | 最大拉伸比例
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许拖动形变
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 形变系数
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 发光系数
+
+### LiquidButtonDefaults
+
+[LiquidButton.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L206)
+
+```kotlin
+object LiquidButtonDefaults
+```
+
+### LiquidButtonDefaults.colors
+
+[LiquidButton.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L209)
+
+```kotlin
+@Composable
+    fun colors(
+        isDark: Boolean = LiquidTheme.isDark,
+        accentColor: Color = LocalLiquidColorScheme.current.accent,
+        glassSurface: Color = LocalLiquidColorScheme.current.glassSurface,
+        prominentSurface: Color = accentColor.copy(alpha = 0.98f),
+        secondarySurface: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D),
+        clearSurface: Color = LocalLiquidColorScheme.current.glassClearSurface,
+        tintedSurface: Color = if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f),
+        borderColor: Color = LocalLiquidColorScheme.current.glassBorder,
+        prominentBorderColor: Color = Color.White.copy(alpha = 0.14f),
+        contentColor: Color = LocalLiquidColorScheme.current.onGlass,
+        prominentContentColor: Color = if (accentColor.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White,
+        tintedContentColor: Color = if (!isDark) {
+            if (accentColor.luminance() > 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor
+        } else {
+            if (accentColor.luminance() < 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)
+        }
+    ): LiquidButtonColors
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | 是否使用深色主题
+<code>accentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | 强调颜色
+<code>glassSurface</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | 玻璃表面
+<code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | 强调按钮表面
+<code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | 次要按钮表面
+<code>clearSurface</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassClearSurface</code> | 高透明表面
+<code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | 着色按钮表面
+<code>borderColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | 边框颜色
+<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | 强调按钮边框颜色
+<code>contentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | 内容颜色
+<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | 强调按钮内容颜色
+<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | 着色按钮内容颜色
+
+### LiquidButtonDefaults.dimensions
+
+[LiquidButton.kt:240](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L240)
+
+```kotlin
+fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDimensions
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>size</code> | <code><a href="../liquid-button/#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="../liquid-button/#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | 控件尺寸
+
+### LiquidButtonDefaults.optics
+
+[LiquidButton.kt:274](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L274)
+
+```kotlin
+fun optics(isDark: Boolean = false): LiquidGlassOptics
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+
+### LiquidButtonDefaults.physics
+
+[LiquidButton.kt:287](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L287)
+
+```kotlin
+fun physics(
+        pressedScale: Float = 1.032f,
+        pressDampingRatio: Float = 0.44f,
+        pressStiffness: Float = 500f,
+        highlightSheenAlpha: Float = 0.32f,
+        releaseDampingRatio: Float = 0.58f,
+        releaseStiffness: Float = 260f,
+        maxPullOffsetDp: Float = 1.8f,
+        maxStretchRatio: Float = 0.045f,
+        dragDeformationEnabled: Boolean = true,
+        deformationFactor: Float = 1f,
+        glowFactor: Float = 1f
+    ): LiquidButtonPhysics
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | 按下时的缩放比例
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | 按下
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | 按下弹簧刚度
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | 高光光泽不透明度
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | 松开
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | 松开弹簧刚度
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | 最大拖动偏移量（dp）
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | 最大拉伸比例
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许拖动形变
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 形变系数
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 发光系数

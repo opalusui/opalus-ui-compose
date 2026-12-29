@@ -54,6 +54,132 @@ Parameter | Type | Default | Description
 <code>onPaste</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates Paste.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>label</code> | <code>String</code> | <code>"Paste"</code> | Labeldisplayedalongsidethecontrol.
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Tinted</code> | Selectshowthecontrolispresented.
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyletinted">LiquidButtonStyle.Tinted</a></code> | Selectshowthecontrolispresented.
+<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | Selects the size of the control.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+
+## Related types & defaults
+
+### LiquidButtonStyle
+
+<p>Button visual hierarchy aligned with SwiftUI <code>.buttonStyle(.glass / .glassProminent)</code>.</p>
+
+[LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
+
+```kotlin
+enum class LiquidButtonStyle
+```
+
+### LiquidButtonStyle.Glass
+
+[LiquidButton.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L98)
+
+```kotlin
+Glass,
+```
+
+### LiquidButtonStyle.GlassProminent
+
+[LiquidButton.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L99)
+
+```kotlin
+GlassProminent,
+```
+
+### LiquidButtonStyle.Secondary
+
+[LiquidButton.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L100)
+
+```kotlin
+Secondary,
+```
+
+### LiquidButtonStyle.Solid
+
+[LiquidButton.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L101)
+
+```kotlin
+Solid,
+```
+
+### LiquidButtonStyle.Clear
+
+[LiquidButton.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L102)
+
+```kotlin
+Clear,
+```
+
+### LiquidButtonStyle.Tinted
+
+[LiquidButton.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L103)
+
+```kotlin
+Tinted,
+```
+
+### LiquidButtonStyle.Plain
+
+[LiquidButton.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L104)
+
+```kotlin
+Plain
+```
+
+### LiquidButtonSize
+
+<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code>.controlSize(_:)</code>.</p>
+
+[LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
+
+```kotlin
+enum class LiquidButtonSize
+```
+
+### LiquidButtonSize.Mini
+
+[LiquidButton.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L128)
+
+```kotlin
+Mini,
+```
+
+### LiquidButtonSize.Small
+
+[LiquidButton.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L129)
+
+```kotlin
+Small,
+```
+
+### LiquidButtonSize.Medium
+
+[LiquidButton.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L130)
+
+```kotlin
+Medium,
+```
+
+### LiquidButtonSize.Large
+
+[LiquidButton.kt:131](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L131)
+
+```kotlin
+Large,
+```
+
+### LiquidButtonSize.ExtraLarge
+
+[LiquidButton.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L132)
+
+```kotlin
+ExtraLarge
+```
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```

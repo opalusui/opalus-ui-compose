@@ -74,17 +74,17 @@ fun <T> LiquidTabBar(
 <code>items</code> | <code>List&lt;T&gt;</code> | 必填 | 按顺序显示的条目
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | 当前标签页索引
 <code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必填 | 选择标签页
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 是否使用纯色背景
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 各状态的配色
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 尺寸和间距配置
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 动画和弹簧参数
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 事件处理函数集合
-<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | 容器和指示器的形状
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 重组时保留的状态
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | 各状态的配色
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | 尺寸和间距配置
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 玻璃光学效果
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 动画和弹簧参数
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 事件处理函数集合
+<code>shapes</code> | <code><a href="#liquidtabbarshapes">LiquidTabBarShapes</a></code> | <code><a href="#liquidtabbardefaultsshapes">LiquidTabBarDefaults.shapes</a>()</code> | 容器和指示器的形状
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | 重组时保留的状态
 <code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 必填 | 静止时显示的内容
 <code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | 激活时显示的内容
 <code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | 标签栏轮廓
@@ -123,17 +123,17 @@ fun LiquidTabBar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 必填 | 按顺序显示的条目
+<code>items</code> | <code>List&lt;<a href="#liquidtabbaritem">LiquidTabBarItem</a>&gt;</code> | 必填 | 按顺序显示的条目
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | 当前标签页索引
 <code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 必填 | 选择标签页
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 各状态的配色
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | 尺寸和间距配置
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | 玻璃光学效果
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 动画和弹簧参数
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 事件处理函数集合
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 重组时保留的状态
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | 各状态的配色
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | 尺寸和间距配置
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 玻璃光学效果
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 动画和弹簧参数
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 事件处理函数集合
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | 重组时保留的状态
 <code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | 标签栏轮廓
 <code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 指示器形状
 <code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 静止时的指示器形状
@@ -209,72 +209,8 @@ fun LiquidTabBarBottomAccessory(
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 起始侧内容
 <code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 末尾内容
 <code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 点击
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-
-### LiquidTabSearchOrb
-
-<p>标签栏组件 API：说明组件配置与交互行为。</p>
-
-[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
-
-```kotlin
-@Composable
-fun LiquidTabSearchOrb(
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    query: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    placeholder: String = "Search",
-    height: Dp = 54.dp,
-    expandedWidth: Dp = 360.dp,
-    cancelText: String = "Cancel",
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-参数 | 类型 | 默认值 | 说明
----|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 展开状态变化
-<code>query</code> | <code>String</code> | 必填 | 当前搜索词
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 搜索词变化
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 输入为空时显示的提示
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 高度
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 展开后的宽度
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 取消按钮文字
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-
-### LiquidPageControl
-
-<p>标签栏组件 API：说明组件配置与交互行为。</p>
-
-[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
-
-```kotlin
-@Composable
-fun LiquidPageControl(
-    pageCount: Int,
-    currentPage: Int,
-    onPageSelected: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-参数 | 类型 | 默认值 | 说明
----|---|---|---
-<code>pageCount</code> | <code>Int</code> | 必填 | 总页数
-<code>currentPage</code> | <code>Int</code> | 必填 | 当前页索引
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必填 | 选择页面
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidTabBarState
 
@@ -298,8 +234,8 @@ class LiquidTabBarState(
 <code>animationScope</code> | <code>CoroutineScope</code> | 必填 | 运行动画的协程作用域
 <code>initialIndex</code> | <code>Int</code> | 必填 | 初始选中索引
 <code>tabsCount</code> | <code>Int</code> | 必填 | 标签页数量
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 初始动画参数
-<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 初始事件处理函数
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 初始动画参数
+<code>initialEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 初始事件处理函数
 
 ### LiquidTabBarState.currentIndex
 
@@ -361,7 +297,7 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 必填 | 替换原有动画参数
+<code>newPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | 必填 | 替换原有动画参数
 
 ### LiquidTabBarState.updateEvents
 
@@ -373,7 +309,7 @@ fun updateEvents(newEvents: LiquidTabBarEvents)
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 必填 | 替换原有事件处理函数
+<code>newEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | 必填 | 替换原有事件处理函数
 
 ### LiquidTabBarState.prewarm
 
@@ -653,8 +589,8 @@ fun rememberLiquidTabBarState(
 ---|---|---|---
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必填 | 当前标签页索引
 <code>tabsCount</code> | <code>Int</code> | 必填 | 标签页数量
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 动画和弹簧参数
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 事件处理函数集合
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 动画和弹簧参数
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 事件处理函数集合
 
 ### LiquidTabBarEvents
 
@@ -733,9 +669,9 @@ data class LiquidTabBarEvents(
 <code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 液滴停用
 <code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 跨过标签页
 <code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 悬停在槽位
-<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 到达边界
-<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 达到越界上限
-<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 拉动边界
+<code>onBoundaryReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 到达边界
+<code>onMaxOverhangReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 达到越界上限
+<code>onBoundaryPull</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 拉动边界
 <code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 开始停靠
 <code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 停靠完成
 
@@ -1220,3 +1156,333 @@ fun events(): LiquidTabBarEvents
 ```kotlin
 val LocalLiquidTabBarItemScale = staticCompositionLocalOf { 1f }
 ```
+
+## 附属类型与默认配置
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidTheme
+
+<p>LiquidTheme：附属参数类型与配置说明。</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme 重载
+
+<p>LiquidTheme：附属参数类型与配置说明。</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 是否使用深色主题
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 主题配色方案
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 辅助功能设置
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 默认控件尺寸
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 默认字体族
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 全局玻璃光学参数覆盖
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触感反馈回调
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 渲染质量预设（流体/磨砂/纯色）
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 是否自动执行零占位着色器预热
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 原生触觉马达策略配置
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：附属参数类型与配置说明。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+
+### DampedDragAnimation
+
+[DampedDragAnimation.kt:29](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L29)
+
+```kotlin
+class DampedDragAnimation(
+    private val animationScope: CoroutineScope,
+    val initialValue: Float,
+    initialValueRange: ClosedRange<Float>,
+    val visibilityThreshold: Float,
+    val initialScale: Float,
+    val pressedScale: Float = 1.03f,
+    val pressedScaleX: Float = pressedScale,
+    val pressedScaleY: Float = pressedScale,
+    val tabsCount: Int = 1,
+    initialPhysics: LiquidTabBarPhysics = LiquidTabBarDefaults.physics(),
+    val onDragStarted: DampedDragAnimation.(position: Offset) -> Unit = {},
+    val onDragStopped: DampedDragAnimation.() -> Unit = {},
+    val onDrag: DampedDragAnimation.(size: IntSize, dragAmount: Offset) -> Unit = { _, _ -> },
+    val onAnimationSettled: (Int) -> Unit = {}
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>animationScope</code> | <code>CoroutineScope</code> | 必填 | 运行动画的协程作用域
+<code>initialValue</code> | <code>Float</code> | 必填 | 动画初始值
+<code>initialValueRange</code> | <code>ClosedRange&lt;Float&gt;</code> | 必填 | 初始允许取值范围
+<code>visibilityThreshold</code> | <code>Float</code> | 必填 | 判定动画收敛的最小阈值
+<code>initialScale</code> | <code>Float</code> | 必填 | 静止初始缩放比例
+<code>pressedScale</code> | <code>Float</code> | <code>1.03f</code> | 按下时的缩放比例
+<code>pressedScaleX</code> | <code>Float</code> | <code>pressedScale</code> | 按下时的水平缩放比例
+<code>pressedScaleY</code> | <code>Float</code> | <code>pressedScale</code> | 按下时的垂直缩放比例
+<code>tabsCount</code> | <code>Int</code> | <code>1</code> | 标签页数量
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 初始动画参数
+<code>onDragStarted</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(position: Offset) -&gt; Unit</code> | <code>{}</code> | 拖动开始回调
+<code>onDragStopped</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.() -&gt; Unit</code> | <code>{}</code> | 拖动结束回调
+<code>onDrag</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(size: IntSize, dragAmount: Offset) -&gt; Unit</code> | <code>{ _, _ -&gt; }</code> | 拖动更新回调
+<code>onAnimationSettled</code> | <code>(Int) -&gt; Unit</code> | <code>{}</code> | 弹簧动画稳定后的回调
+
+### DampedDragAnimation.valueRange
+
+[DampedDragAnimation.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L46)
+
+```kotlin
+var valueRange: ClosedRange<Float>
+```
+
+### DampedDragAnimation.physics
+
+[DampedDragAnimation.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L47)
+
+```kotlin
+var physics: LiquidTabBarPhysics
+```
+
+### DampedDragAnimation.value
+
+[DampedDragAnimation.kt:96](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L96)
+
+```kotlin
+val value: Float
+```
+
+### DampedDragAnimation.progress
+
+[DampedDragAnimation.kt:97](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L97)
+
+```kotlin
+val progress: Float
+```
+
+### DampedDragAnimation.targetValue
+
+[DampedDragAnimation.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L98)
+
+```kotlin
+val targetValue: Float
+```
+
+### DampedDragAnimation.pressProgress
+
+[DampedDragAnimation.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L99)
+
+```kotlin
+val pressProgress: Float
+```
+
+### DampedDragAnimation.shapeProgress
+
+[DampedDragAnimation.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L100)
+
+```kotlin
+val shapeProgress: Float
+```
+
+### DampedDragAnimation.scaleX
+
+[DampedDragAnimation.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L101)
+
+```kotlin
+val scaleX: Float
+```
+
+### DampedDragAnimation.scaleY
+
+[DampedDragAnimation.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L102)
+
+```kotlin
+val scaleY: Float
+```
+
+### DampedDragAnimation.velocity
+
+[DampedDragAnimation.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L103)
+
+```kotlin
+val velocity: Float
+```
+
+### DampedDragAnimation.jelly
+
+[DampedDragAnimation.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L104)
+
+```kotlin
+val jelly: Float
+```
+
+### DampedDragAnimation.modifier
+
+[DampedDragAnimation.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L106)
+
+```kotlin
+val modifier: Modifier
+```
+
+### DampedDragAnimation.prewarm
+
+[DampedDragAnimation.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L130)
+
+```kotlin
+suspend fun prewarm()
+```
+
+### DampedDragAnimation.press
+
+[DampedDragAnimation.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L163)
+
+```kotlin
+fun press()
+```
+
+### DampedDragAnimation.release
+
+[DampedDragAnimation.kt:190](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L190)
+
+```kotlin
+fun release()
+```
+
+### DampedDragAnimation.updateValue
+
+[DampedDragAnimation.kt:285](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L285)
+
+```kotlin
+fun updateValue(value: Float)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>value</code> | <code>Float</code> | 必填 | 当前显示的值
+
+### DampedDragAnimation.animateToValue
+
+[DampedDragAnimation.kt:296](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L296)
+
+```kotlin
+fun animateToValue(value: Float)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>value</code> | <code>Float</code> | 必填 | 当前显示的值

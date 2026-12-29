@@ -422,19 +422,34 @@ LiquidStepper(
       '`LiquidPicker`는 SwiftUI `Picker`에 대응하며 메뉴 및 휠 스타일을 지원합니다. 휠 모드에서는 스크롤 시작 시 `prepare()`, 항목 이동마다 `Selection` 햅틱을 발생시킵니다.',
     ],
     highlights: [
-      ['Snapping lazy wheel with 3D perspective alpha/scale falloff.', 'Automatic `PickerWheel` `Selection` haptics on scroll ticks and item taps.', 'Menu mode reuses `LiquidMenu` morph choreography and `SurfaceHost` support.'],
-      ['支持中心吸附与透视缩放透明度的滚轮列表。', '滚动过格与点选均触发 `PickerWheel` `Selection` 原版触感。', '菜单模式复用 `LiquidMenu` 液态展开动效与 Surface API。'],
-      ['スナップ付き 3D 遠近ホイール表示。', 'スクロール目盛りとタップで `PickerWheel` `Selection` 触覚を発火。', 'メニュー形式は `LiquidMenu` モーフと Surface API を再利用。'],
-      ['스냅과 3D 원근 축소가 적용된 휠 리스트.', '스크롤 눈금과 탭 시 `PickerWheel` `Selection` 햅틱 실행.', '메뉴 모드는 `LiquidMenu` 모프 및 Surface API 재사용.'],
+      ['Snapping lazy wheel with 3D perspective alpha/scale falloff.', 'Automatic `PickerWheel` `Selection` haptics on scroll ticks and item taps.', 'Use `LiquidWheelPickerContent` or `SurfaceController.showLiquidPicker` directly with zero double glass shells.'],
+      ['支持中心吸附与透视缩放透明度的滚轮列表。', '滚动过格与点选均触发 `PickerWheel` `Selection` 原版触感。', '提供无外壳 `LiquidWheelPickerContent` 与命令式 `SurfaceController.showLiquidPicker`，直接弹出且绝不双层套壳。'],
+      ['スナップ付き 3D 遠近ホイール表示。', 'スクロール目盛りとタップで `PickerWheel` `Selection` 触覚を発火。', '外枠なしの `LiquidWheelPickerContent` と `SurfaceController.showLiquidPicker` で二重ガラスを回避。'],
+      ['스냅과 3D 원근 축소가 적용된 휠 리스트.', '스크롤 눈금과 탭 시 `PickerWheel` `Selection` 햅틱 실행.', '외곽선 없는 `LiquidWheelPickerContent`와 `SurfaceController.showLiquidPicker`로 이중 유리 방지.'],
     ],
     usage: `val options = listOf("1080p", "2K", "4K", "8K")
 var selected by remember { mutableIntStateOf(2) }
+val surface = useSurface()
+val scope = rememberCoroutineScope()
+
+// Inline wheel picker
 LiquidPicker(
     items = options,
     selectedIndex = selected,
     onSelectedIndexChange = { i, _ -> selected = i },
     style = LiquidPickerStyle.Wheel
-)`,
+)
+
+// Imperative Surface API (opens panel directly, no nested trigger)
+LiquidButton(onClick = {
+    scope.launch {
+        surface.showLiquidPicker(
+            items = options,
+            selectedIndex = selected,
+            style = LiquidPickerStyle.Wheel
+        )?.let { selected = it }
+    }
+}) { Text(options[selected]) }`,
   },
   LiquidDatePicker: {
     shortDesc: [
@@ -451,13 +466,17 @@ LiquidPicker(
       '`LiquidDatePicker`는 `Compact`, `Graphical`, `Wheel` 스타일을 지원합니다. `Graphical` 모드는 최대 너비 `340.dp`와 고정 6주 격자로 월 이동 시 높이 점프를 없애고 날짜/월 변경 시 `Selection` 햅틱을 발생시킵니다.',
     ],
     highlights: [
-      ['Fixed 6-week `Graphical` grid (`max = 340.dp`, `36.dp` rows) prevents height jumping.', 'Selection haptics fire on day taps, month arrows, and embedded time steppers.', 'Supports both inline popovers and `SurfaceController.showLiquidPopover`.'],
-      ['`Graphical` 固定 6 周网格（最大 `340.dp`，行高 `36.dp`），切换月份绝不跳高。', '点选日期、切换月份与调整时间步进均触发 `AppleNative` 触感。', '支持声明式气泡与命令式 `SurfaceController.showLiquidPopover`。'],
-      ['固定 6 週グリッド（最大 `340.dp`・行高 `36.dp`）で高さジャンプを解消。', '日付タップ・月矢印・時刻ステッパーで `AppleNative` 触覚を発火。', '宣言的ポップオーバーと `SurfaceController.showLiquidPopover` の両対応。'],
-      ['고정 6주 격자(최대 `340.dp`, 행 높이 `36.dp`)로 높이 점프 제거.', '날짜 탭, 월 화살표, 시간 스테퍼에 `AppleNative` 햅틱 실행.', '선언형 팝오버와 `SurfaceController.showLiquidPopover` 동시 지원.'],
+      ['Fixed 6-week `Graphical` grid (`max = 340.dp`, `36.dp` rows) prevents height jumping.', 'Selection haptics fire on day taps, month arrows, and embedded time steppers.', 'Embed bare `LiquidDatePickerContent` or call `SurfaceController.showLiquidDatePicker` directly without nested triggers.'],
+      ['`Graphical` 固定 6 周网格（最大 `340.dp`，行高 `36.dp`），切换月份绝不跳高。', '点选日期、切换月份与调整时间步进均触发 `AppleNative` 触感。', '提供无外壳裸内容 `LiquidDatePickerContent` 与一步式 `SurfaceController.showLiquidDatePicker`，彻底与 trigger 解耦。'],
+      ['固定 6 週グリッド（最大 `340.dp`・行高 `36.dp`）で高さジャンプを解消。', '日付タップ・月矢印・時刻ステッパーで `AppleNative` 触覚を発火。', '外枠なしの `LiquidDatePickerContent` と `SurfaceController.showLiquidDatePicker` でトリガーから完全分離。'],
+      ['고정 6주 격자(최대 `340.dp`, 행 높이 `36.dp`)로 높이 점프 제거.', '날짜 탭, 월 화살표, 시간 스테퍼에 `AppleNative` 햅틱 실행.', '외곽선 없는 `LiquidDatePickerContent`와 `SurfaceController.showLiquidDatePicker`로 트리거와 분리.'],
     ],
     usage: `var date by remember { mutableStateOf(LiquidLocalDate(2026, 12, 26)) }
 var time by remember { mutableStateOf(LiquidLocalTime(9, 41)) }
+val surface = useSurface()
+val scope = rememberCoroutineScope()
+
+// Inline graphical card
 LiquidDatePicker(
     date = date,
     onDateChange = { date = it },
@@ -465,7 +484,18 @@ LiquidDatePicker(
     onTimeChange = { time = it },
     style = LiquidDatePickerStyle.Graphical,
     components = LiquidDatePickerComponents.DateAndTime
-)`,
+)
+
+// Imperative Surface API (opens panel directly, no nested trigger)
+LiquidButton(onClick = {
+    scope.launch {
+        surface.showLiquidDatePicker(
+            initialDate = date,
+            initialTime = time,
+            components = LiquidDatePickerComponents.DateAndTime
+        )?.let { date = it }
+    }
+}) { Text(date.formatShort()) }`,
   },
   LiquidColorPicker: {
     shortDesc: [
@@ -482,16 +512,30 @@ LiquidDatePicker(
       '`LiquidColorPicker`는 SwiftUI `ColorPicker`에 대응하며 `Grid`, `Spectrum`, `Sliders` 탭 팝오버를 열고 스와치 선택 시 `Selection` 햅틱을 발생시킵니다.',
     ],
     highlights: [
-      ['Three input modes: preset swatch grid, 2D hue-saturation spectrum, and sliders.', 'Optional alpha channel support via `supportsAlpha`.', 'Available as both declarative popover and `SurfaceController.showLiquidPopover`.'],
-      ['内置预设色板、二维色相饱和度色谱与滑块三种选色模式。', '通过 `supportsAlpha` 支持透明度调节。', '同时支持声明式与 `SurfaceController.showLiquidPopover` 调用。'],
-      ['グリッド・2D スペクトラム・スライダーの 3 モードを内蔵。', '`supportsAlpha` で透明度調整にも対応。', '宣言的ポップオーバーと Surface API の両方に対応。'],
-      ['그리드, 2D 스펙트럼, 슬라이더 3가지 모드 내장.', '`supportsAlpha`로 투명도 조절 지원.', '선언형 및 Surface API 호출 모두 지원.'],
+      ['Three input modes: preset swatch grid, 2D hue-saturation spectrum, and RGB/Alpha sliders.', 'Supports `LiquidColorPickerStyle.Compact` (trigger) and `Inline` (direct card).', 'Embed bare `LiquidColorPickerContent` or call `SurfaceController.showLiquidColorPicker` directly (like `UIColorPickerViewController`).'],
+      ['内置预设色板、二维色相饱和度色谱与 RGB/透明度滑块三种选色模式。', '支持 `LiquidColorPickerStyle.Compact`（圆环触发）与 `Inline`（内联卡片）。', '提供无外壳裸内容 `LiquidColorPickerContent` 与一步式 `SurfaceController.showLiquidColorPicker`（对齐 UIKit 解耦体验）。'],
+      ['グリッド・2D スペクトラム・RGB/アルファスライダーの 3 モードを内蔵。', '`LiquidColorPickerStyle.Compact` と `Inline` の両スタイルに対応。', '外枠なしの `LiquidColorPickerContent` と `SurfaceController.showLiquidColorPicker` で直接表示可能。'],
+      ['그리드, 2D 스펙트럼, RGB/투명도 슬라이더 3가지 모드 내장.', '`LiquidColorPickerStyle.Compact` 및 `Inline` 스타일 지원.', '외곽선 없는 `LiquidColorPickerContent`와 `SurfaceController.showLiquidColorPicker`로 직접 표시 가능.'],
     ],
     usage: `var color by remember { mutableStateOf(Color(0xFF007AFF)) }
+val surface = useSurface()
+val scope = rememberCoroutineScope()
+
+// Compact swatch trigger
 LiquidColorPicker(
     selectedColor = color,
     onColorChange = { color = it },
     label = "Accent"
-)`,
+)
+
+// Imperative Surface API (opens panel directly, no nested trigger)
+LiquidButton(onClick = {
+    scope.launch {
+        surface.showLiquidColorPicker(
+            initialColor = color,
+            onColorChange = { color = it }
+        )?.let { color = it }
+    }
+}) { Text("Pick Color") }`,
   },
 };

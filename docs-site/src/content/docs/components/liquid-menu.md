@@ -79,23 +79,23 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>expanded</code> | <code>Boolean</code> | Required | Controls whether the content is open.
 <code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested open or closed state.
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | Required | Entries displayed in order.
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | Required | Entries displayed in order.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
 <code>menuWidth</code> | <code>Dp</code> | <code>240.dp</code> | Sets menuWidth.
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | Determines the order of menu entries.
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | Controls when the menu closes.
 <code>primaryAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Action for direct activation of the trigger.
-<code>triggerStyle</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | Appearance of the button that opens the menu.
-<code>triggerSize</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code> | Size of the menu button.
-<code>triggerRole</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role of the menu button.
+<code>triggerStyle</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleglass">LiquidButtonStyle.Glass</a></code> | Appearance of the button that opens the menu.
+<code>triggerSize</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | Size of the menu button.
+<code>triggerRole</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | Semantic role of the menu button.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | Animates opening from the trigger shape.
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | Reference point for popup positioning.
+<code>anchor</code> | <code><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.TopStart</a></code> | Reference point for popup positioning.
 <code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
 <code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>trigger</code> | <code>@Composable () -&gt; Unit</code> | Required | Content that opens the popup.
 
 ### LiquidMenu overload
@@ -125,15 +125,15 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>expanded</code> | <code>Boolean</code> | Required | Controls whether the content is open.
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | Required | Entries displayed in order.
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | Required | Entries displayed in order.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
 <code>width</code> | <code>Dp</code> | <code>240.dp</code> | Sets width.
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | Reference point for popup positioning.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | Determines the order of menu entries.
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | Controls when the menu closes.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>anchor</code> | <code><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.TopStart</a></code> | Reference point for popup positioning.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidMenuContent
 
@@ -156,10 +156,10 @@ fun LiquidMenuContent(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | Required | Entries displayed in order.
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | Required | Entries displayed in order.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | Determines the order of menu entries.
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | Controls when the menu closes.
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | Determines the order of menu entries.
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | Controls when the menu closes.
 <code>interactive</code> | <code>Boolean</code> | <code>true</code> | Enables visual responses to interaction.
 <code>flowProgress</code> | <code>Float</code> | <code>1f</code> | Progress of the menu transition.
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
@@ -197,7 +197,7 @@ Parameter | Type | Default | Description
 <code>destructive</code> | <code>Boolean</code> | <code>false</code> | Marks an action that removes or discards data.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>sectionHeader</code> | <code>String?</code> | <code>null</code> | Heading for a group of items.
-<code>subItems</code> | <code>List&lt;LiquidMenuItem&gt;</code> | <code>emptyList()</code> | Entries in the nested menu.
+<code>subItems</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code>emptyList()</code> | Entries in the nested menu.
 <code>dismissOnClick</code> | <code>Boolean?</code> | <code>null</code> | Closes the menu after activation.
 <code>onClick</code> | <code>() -&gt; Unit</code> | <code>{}</code> | Runs when the user activates the item.
 
@@ -351,4 +351,211 @@ Automatic,
 
 ```kotlin
 Disabled
+```
+
+## Related types & defaults
+
+### LiquidButtonStyle
+
+<p>Button visual hierarchy aligned with SwiftUI <code>.buttonStyle(.glass / .glassProminent)</code>.</p>
+
+[LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
+
+```kotlin
+enum class LiquidButtonStyle
+```
+
+### LiquidButtonStyle.Glass
+
+[LiquidButton.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L98)
+
+```kotlin
+Glass,
+```
+
+### LiquidButtonStyle.GlassProminent
+
+[LiquidButton.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L99)
+
+```kotlin
+GlassProminent,
+```
+
+### LiquidButtonStyle.Secondary
+
+[LiquidButton.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L100)
+
+```kotlin
+Secondary,
+```
+
+### LiquidButtonStyle.Solid
+
+[LiquidButton.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L101)
+
+```kotlin
+Solid,
+```
+
+### LiquidButtonStyle.Clear
+
+[LiquidButton.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L102)
+
+```kotlin
+Clear,
+```
+
+### LiquidButtonStyle.Tinted
+
+[LiquidButton.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L103)
+
+```kotlin
+Tinted,
+```
+
+### LiquidButtonStyle.Plain
+
+[LiquidButton.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L104)
+
+```kotlin
+Plain
+```
+
+### LiquidButtonSize
+
+<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code>.controlSize(_:)</code>.</p>
+
+[LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
+
+```kotlin
+enum class LiquidButtonSize
+```
+
+### LiquidButtonSize.Mini
+
+[LiquidButton.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L128)
+
+```kotlin
+Mini,
+```
+
+### LiquidButtonSize.Small
+
+[LiquidButton.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L129)
+
+```kotlin
+Small,
+```
+
+### LiquidButtonSize.Medium
+
+[LiquidButton.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L130)
+
+```kotlin
+Medium,
+```
+
+### LiquidButtonSize.Large
+
+[LiquidButton.kt:131](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L131)
+
+```kotlin
+Large,
+```
+
+### LiquidButtonSize.ExtraLarge
+
+[LiquidButton.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L132)
+
+```kotlin
+ExtraLarge
+```
+
+### LiquidButtonRole
+
+<p>Semantic button role aligned with SwiftUI <code>ButtonRole</code> (including iOS 26 <code>.confirm</code>).</p>
+
+[LiquidButton.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L106)
+
+```kotlin
+enum class LiquidButtonRole
+```
+
+### LiquidButtonRole.Default
+
+<p>Standard action button using the current theme or explicit tint.</p>
+
+[LiquidButton.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L111)
+
+```kotlin
+Default,
+```
+
+### LiquidButtonRole.Destructive
+
+<p>Destructive action (delete/remove) automatically tinted with system red.</p>
+
+[LiquidButton.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L114)
+
+```kotlin
+Destructive,
+```
+
+### LiquidButtonRole.Cancel
+
+<p>Dismissal/cancel action with neutral subdued emphasis.</p>
+
+[LiquidButton.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L117)
+
+```kotlin
+Cancel,
+```
+
+### LiquidButtonRole.Confirm
+
+<p>Confirmation action (SwiftUI iOS 26 <code>.confirm</code>) with high-emphasis accent styling.</p>
+
+[LiquidButton.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L120)
+
+```kotlin
+Confirm
+```
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

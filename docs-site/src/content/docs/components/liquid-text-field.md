@@ -73,7 +73,7 @@ Parameter | Type | Default | Description
 <code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
 <code>label</code> | <code>String?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
 <code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | Selectshowthecontrolispresented.
+<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | Selectshowthecontrolispresented.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
 <code>singleLine</code> | <code>Boolean</code> | <code>true</code> | Restricts input to one line.
@@ -87,7 +87,7 @@ Parameter | Type | Default | Description
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
 <code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | Sets minHeight.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidTextFieldStyle
 
@@ -137,4 +137,14 @@ Clear,
 
 ```kotlin
 Solid
+```
+
+## Related types & defaults
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

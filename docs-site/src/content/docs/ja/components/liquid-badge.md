@@ -58,4 +58,14 @@ fun LiquidBadge(
 <code>text</code> | <code>String?</code> | <code>null</code> | 表示テキスト
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>maxCount</code> | <code>Int</code> | <code>99</code> | バッジの表示上限
-<code>tint</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.destructive</code> | アクセント色
+<code>tint</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive</code> | アクセント色
+
+## 関連型・デフォルト設定
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
+```

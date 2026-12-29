@@ -29,7 +29,7 @@ internal fun AlertExamples(l: Language) {
             LiquidAlertAction(l("关闭", "Close", "閉じる", "닫기"), LiquidButtonRole.Cancel) {},
             LiquidAlertAction(l("低电量模式", "Low Power Mode", "低電力モード", "저전력 모드"), LiquidButtonRole.Confirm) {}
         ))
-    }, style = LiquidButtonStyle.Plain) { Text(low) }
+    }, modifier = Modifier.blockPredictiveBack(), style = LiquidButtonStyle.Plain) { Text(low) }
     LiquidButton(onClick = {
         present(l("允许“Opalus”访问你的照片吗？", "Allow “Opalus” to access your photos?", "“Opalus”に写真へのアクセスを許可しますか？", "‘Opalus’이(가) 사진에 접근하도록 허용하겠습니까?"),
             l("你可以选择照片用作个人头像。", "Choose a photo for your profile picture.", "プロフィール画像に使う写真を選択できます。", "프로필 사진을 선택할 수 있습니다."), listOf(
@@ -37,7 +37,7 @@ internal fun AlertExamples(l: Language) {
                 LiquidAlertAction(l("允许完全访问", "Allow Full Access", "フルアクセスを許可", "전체 접근 허용")) {},
                 LiquidAlertAction(l("不允许", "Don’t Allow", "許可しない", "허용 안 함"), LiquidButtonRole.Cancel) {}
             ))
-    }, style = LiquidButtonStyle.Plain) { Text(photos) }
+    }, modifier = Modifier.blockPredictiveBack(), style = LiquidButtonStyle.Plain) { Text(photos) }
     selection?.let { Text(l("已选择：$it", "Selected: $it", "選択：$it", "선택: $it"), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
@@ -56,7 +56,7 @@ internal fun DraftConfirmation(l: Language) {
                 actions, cancelTitle = l("取消", "Cancel", "キャンセル", "취소"))
             selection = result?.let { actions[it].title }
         }
-    }, style = LiquidButtonStyle.Plain) { Text(l("显示操作表", "Show Action Sheet", "アクションシートを表示", "동작 시트 보기")) }
+    }, modifier = Modifier.blockPredictiveBack(), style = LiquidButtonStyle.Plain) { Text(l("显示操作表", "Show Action Sheet", "アクションシートを表示", "동작 시트 보기")) }
     selection?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
@@ -78,5 +78,5 @@ internal fun ReminderSheet(l: Language) {
                 }, modifier = Modifier.verticalScroll(rememberScrollState()))
             }
         }
-    }, style = LiquidButtonStyle.Plain) { Text("$title · ${choices[selected]}") }
+    }, modifier = Modifier.blockPredictiveBack(), style = LiquidButtonStyle.Plain) { Text("$title · ${choices[selected]}") }
 }

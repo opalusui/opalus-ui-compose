@@ -76,13 +76,13 @@ Parameter | Type | Default | Description
 <code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests an increase.
 <code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user requests a decrease.
 <code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>colors</code> | <code>LiquidStepperColors</code> | <code>LiquidStepperDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code>LiquidStepperDimensions</code> | <code>LiquidStepperDefaults.dimensions()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidStepperDefaults.optics(isDark = LiquidTheme.isDark)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidStepperPhysics</code> | <code>LiquidStepperDefaults.physics()</code> | Controls motion and spring behavior.
+<code>colors</code> | <code><a href="#liquidsteppercolors">LiquidStepperColors</a></code> | <code><a href="#liquidstepperdefaultscolors">LiquidStepperDefaults.colors</a>()</code> | Sets the palette for the different visual states.
+<code>dimensions</code> | <code><a href="#liquidstepperdimensions">LiquidStepperDimensions</a></code> | <code><a href="#liquidstepperdefaultsdimensions">LiquidStepperDefaults.dimensions</a>()</code> | Sets sizes, spacing and padding.
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidstepperdefaultsoptics">LiquidStepperDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code><a href="#liquidstepperphysics">LiquidStepperPhysics</a></code> | <code><a href="#liquidstepperdefaultsphysics">LiquidStepperDefaults.physics</a>()</code> | Controls motion and spring behavior.
 
 ### LiquidStepperColors
 
@@ -158,7 +158,7 @@ Parameter | Type | Default | Description
 <code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code> | Milliseconds between repeated actions.
 <code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code> | Milliseconds between accelerated actions.
 <code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code> | Point at which repetition accelerates.
-<code>buttonPhysics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonPhysics( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code> | Motion settings for the stepper buttons.
+<code>buttonPhysics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a>( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code> | Motion settings for the stepper buttons.
 
 ### LiquidStepperDefaults
 
@@ -185,10 +185,10 @@ object LiquidStepperDefaults
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | Sets surfaceColor.
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | Sets borderColor.
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | Sets contentColor.
+<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | Selects defaults for dark or light surfaces.
+<code>surfaceColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | Sets surfaceColor.
+<code>borderColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | Sets borderColor.
+<code>contentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | Sets contentColor.
 <code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | Sets dividerColor.
 
 ### LiquidStepperDefaults.dimensions
@@ -217,4 +217,237 @@ Parameter | Type | Default | Description
 
 ```kotlin
 fun physics(): LiquidStepperPhysics
+```
+
+## Related types & defaults
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidGlassOptics
+
+<p>Optical parameters for a [LiquidGlassStyle]. [shadowAlpha] and [innerShadowAlpha] are passed as explicit <code>Color.Black.copy(alpha = ...)</code> into Kyant's [Shadow] / [InnerShadow] so elevation stays deterministic across themes.</p>
+
+[LiquidGlassSurface.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L77)
+
+```kotlin
+@Immutable
+data class LiquidGlassOptics(
+    val blurRadius: Dp = 10.dp,
+    val refractionHeight: Dp = 12.dp,
+    val refractionAmount: Dp = 10.dp,
+    val depthEffect: Boolean = true,
+    val chromaticAberration: Boolean = false,
+    val adaptiveLuminance: Boolean = true,
+    val highlightAlpha: Float = 0.52f,
+    val shadowRadius: Dp = 10.dp,
+    val shadowOffsetY: Dp = 2.5.dp,
+    val shadowAlpha: Float = 0.08f,
+    val innerShadowRadius: Dp = 0.dp,
+    val innerShadowAlpha: Float = 0f,
+    val borderWidth: Dp = 0.5.dp,
+    /** Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha. */
+    val surfaceAlpha: Float = Float.NaN
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>blurRadius</code> | <code>Dp</code> | <code>10.dp</code> | Controls how strongly the background is blurred.
+<code>refractionHeight</code> | <code>Dp</code> | <code>12.dp</code> | Depth of the refracting edge of the glass.
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
+<code>depthEffect</code> | <code>Boolean</code> | <code>true</code> | Controls the appearance of depth.
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | Sets highlightAlpha.
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets shadowRadius.
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Shifts the shadow vertically.
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | Sets shadowAlpha.
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets innerShadowRadius.
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets innerShadowAlpha.
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets borderWidth.
+<code>surfaceAlpha</code> | <code>Float</code> | <code>Float.NaN</code> | Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha.
+
+### LiquidTheme
+
+<p>Convenience accessors for the current [LiquidTheme] CompositionLocals.</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme overload
+
+<p>Provides Liquid Glass color tokens, accessibility flags, control size, sensory feedback hook, Apple SF-matched typography, optional global glass optics override, and a shared [Backdrop] to all descendant Opalus Liquid components.</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | Selects defaults for dark or light surfaces.
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | Palette used to resolve theme colors.
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | Accessibility settings used when rendering the surface.
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | Default control size token applied to descendant components.
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | Default font family for descendant Liquid components.
+<code>glassOpticsOverride</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | Global override for glass refraction, blur, and rim optics.
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | Callback invoked when a component emits sensory feedback.
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
+
+### LiquidButtonPhysics
+
+[LiquidButton.kt:191](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L191)
+
+```kotlin
+@Immutable
+data class LiquidButtonPhysics(
+    val pressedScale: Float = 1.032f,
+    val pressDampingRatio: Float = 0.44f,
+    val pressStiffness: Float = 500f,
+    val highlightSheenAlpha: Float = 0.32f,
+    val releaseDampingRatio: Float = 0.58f,
+    val releaseStiffness: Float = 260f,
+    val maxPullOffsetDp: Float = 1.8f,
+    val maxStretchRatio: Float = 0.045f,
+    val dragDeformationEnabled: Boolean = true,
+    val deformationFactor: Float = 1f,
+    val glowFactor: Float = 1f
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets pressedScale.
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Sets pressDampingRatio.
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Sets pressStiffness.
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets highlightSheenAlpha.
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Sets releaseDampingRatio.
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Sets releaseStiffness.
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | Controls how much the shape deforms during interaction.
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | Controls the intensity of the glow.
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
 ```

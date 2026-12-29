@@ -1,25 +1,34 @@
 package io.github.opalusui.playground
 
 import androidx.compose.animation.*
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import kotlin.math.abs
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -40,6 +49,26 @@ import io.github.opalusui.opalus.ui.surface.SurfaceHost
 import io.github.opalusui.playground.resources.Res
 import io.github.opalusui.playground.resources.noto_sans_sc_vf
 import org.jetbrains.compose.resources.Font
+
+internal class SwipeBackBlocker {
+    var blocked: Boolean = false
+}
+
+internal val LocalSwipeBackBlocker = staticCompositionLocalOf<SwipeBackBlocker?> { null }
+
+internal fun Modifier.blockPredictiveBack(): Modifier = composed {
+    val blocker = LocalSwipeBackBlocker.current ?: return@composed this
+    this.pointerInput(blocker) {
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Initial)
+                if (event.changes.any { it.changedToDownIgnoreConsumed() }) {
+                    blocker.blocked = true
+                }
+            }
+        }
+    }
+}
 
 private enum class Accent(val light: Color, val dark: Color, val title: Language.() -> String) {
     Blue(Color(0xff007aff), Color(0xff409cff), { invoke("蓝色", "Blue", "ブルー", "파랑") }),
@@ -111,6 +140,12 @@ internal fun Playground(
     initial: Sample? = null,
     initialLanguage: Language = Language.ZH,
     initialDark: Boolean = isSystemInDarkTheme(),
+    predictiveBackHandler: @Composable (
+        enabled: Boolean,
+        onProgress: (Float) -> Unit,
+        onCancel: () -> Unit,
+        onCommit: () -> Unit
+    ) -> Unit = { _, _, _, _ -> },
     backHandler: @Composable (Boolean, () -> Unit) -> Unit = { _, _ -> }
 ) {
     var l by rememberSaveable { mutableStateOf(initialLanguage) }
@@ -138,6 +173,13 @@ internal fun Playground(
             preset = hapticsPreset
         )
     }
+    val edgeShadowBrushLight = remember {
+        Brush.horizontalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.16f)))
+    }
+    val edgeShadowBrushDark = remember {
+        Brush.horizontalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.34f)))
+    }
+    val edgeShadowBrush = if (dark) edgeShadowBrushDark else edgeShadowBrushLight
     MaterialTheme(colorScheme = colors, typography = typography) {
         LiquidTheme(
             isDark = dark,
@@ -149,14 +191,166 @@ internal fun Playground(
             SurfaceHost {
                 BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().imePadding()) {
                     val split = maxWidth >= 760.dp
-                    val current = section ?: if (split) Section.Navigation else null
-                    val back = {
-                        if (sample != null) sample = null else section = null
-                    }
-                    val canGoBack = sample != null || (!split && section != null)
-                    val currentBack by rememberUpdatedState(back)
-                    val swipeOffsetX = remember { Animatable(0f) }
+                    var renderedSection by rememberSaveable { mutableStateOf(initial?.section) }
+                    var renderedSample by rememberSaveable { mutableStateOf(initial) }
+                    var layer1Progress by remember { mutableFloatStateOf(if (initial?.section != null) 0f else 1f) }
+                    var layer2Progress by remember { mutableFloatStateOf(if (initial != null) 0f else 1f) }
+                    var containerWidthPx by remember { mutableFloatStateOf(1f) }
+                    var isTransitioning by remember { mutableStateOf(false) }
+                    var activeAnimJob by remember { mutableStateOf<Job?>(null) }
+                    val swipeBackBlocker = remember { SwipeBackBlocker() }
+                    val velocityTracker = remember { VelocityTracker() }
                     val swipeScope = rememberCoroutineScope()
+
+                    LaunchedEffect(split) {
+                        if (split && renderedSection == null) {
+                            renderedSection = Section.Navigation
+                            layer1Progress = 0f
+                        }
+                    }
+
+                    val current = renderedSection ?: if (split) Section.Navigation else null
+                    val canGoBack = renderedSample != null || (!split && renderedSection != null)
+
+                    fun setActiveLayerProgress(progress: Float) {
+                        if (isTransitioning) return
+                        activeAnimJob?.cancel()
+                        activeAnimJob = null
+                        val clamped = progress.coerceIn(0f, 1f)
+                        if (renderedSample != null) {
+                            layer2Progress = clamped
+                        } else if (!split && renderedSection != null) {
+                            layer1Progress = clamped
+                        }
+                    }
+
+                    fun activeLayerProgress(): Float = when {
+                        renderedSample != null -> layer2Progress
+                        !split && renderedSection != null -> layer1Progress
+                        else -> 0f
+                    }
+
+                    fun pushSection(target: Section) {
+                        activeAnimJob?.cancel()
+                        isTransitioning = false
+                        section = target
+                        renderedSection = target
+                        sample = null
+                        renderedSample = null
+                        layer2Progress = 1f
+                        if (split) {
+                            layer1Progress = 0f
+                        } else {
+                            layer1Progress = 1f
+                            activeAnimJob = swipeScope.launch {
+                                try {
+                                    animate(
+                                        initialValue = 1f,
+                                        targetValue = 0f,
+                                        animationSpec = tween(300, easing = CubicBezierEasing(.22f, .8f, .2f, 1f))
+                                    ) { value, _ ->
+                                        layer1Progress = value
+                                    }
+                                    layer1Progress = 0f
+                                } finally {
+                                    activeAnimJob = null
+                                }
+                            }
+                        }
+                    }
+
+                    fun pushSample(targetSection: Section, targetSample: Sample) {
+                        activeAnimJob?.cancel()
+                        isTransitioning = false
+                        section = targetSection
+                        renderedSection = targetSection
+                        layer1Progress = 0f
+                        sample = targetSample
+                        renderedSample = targetSample
+                        layer2Progress = 1f
+                        activeAnimJob = swipeScope.launch {
+                            try {
+                                animate(
+                                    initialValue = 1f,
+                                    targetValue = 0f,
+                                    animationSpec = tween(300, easing = CubicBezierEasing(.22f, .8f, .2f, 1f))
+                                ) { value, _ ->
+                                    layer2Progress = value
+                                }
+                                layer2Progress = 0f
+                            } finally {
+                                activeAnimJob = null
+                            }
+                        }
+                    }
+
+                    fun cancelBack() {
+                        if (!canGoBack || isTransitioning) return
+                        activeAnimJob?.cancel()
+                        val poppingSample = renderedSample != null
+                        val start = (if (poppingSample) layer2Progress else layer1Progress).coerceIn(0f, 1f)
+                        if (start <= 0.001f) {
+                            if (poppingSample) layer2Progress = 0f else layer1Progress = 0f
+                            activeAnimJob = null
+                            return
+                        }
+                        activeAnimJob = swipeScope.launch {
+                            try {
+                                animate(
+                                    initialValue = start,
+                                    targetValue = 0f,
+                                    animationSpec = spring(dampingRatio = 0.88f, stiffness = 440f)
+                                ) { value, _ ->
+                                    if (poppingSample) layer2Progress = value else layer1Progress = value
+                                }
+                                if (poppingSample) layer2Progress = 0f else layer1Progress = 0f
+                            } finally {
+                                activeAnimJob = null
+                            }
+                        }
+                    }
+
+                    fun commitBack() {
+                        if (!canGoBack || isTransitioning) return
+                        activeAnimJob?.cancel()
+                        isTransitioning = true
+                        val poppingSample = renderedSample != null
+                        val start = (if (poppingSample) layer2Progress else layer1Progress).coerceIn(0f, 1f)
+                        val durationMs = ((1f - start) * 220f).toInt().coerceIn(60, 220)
+                        activeAnimJob = swipeScope.launch {
+                            try {
+                                animate(
+                                    initialValue = start,
+                                    targetValue = 1f,
+                                    animationSpec = tween(durationMs, easing = CubicBezierEasing(.22f, .8f, .2f, 1f))
+                                ) { value, _ ->
+                                    if (poppingSample) layer2Progress = value else layer1Progress = value
+                                }
+                                if (poppingSample) {
+                                    sample = null
+                                    renderedSample = null
+                                    layer2Progress = 1f
+                                } else {
+                                    section = null
+                                    renderedSection = null
+                                    layer1Progress = 1f
+                                }
+                            } catch (_: CancellationException) {
+                                if (poppingSample) layer2Progress = 0f else layer1Progress = 0f
+                            } finally {
+                                activeAnimJob = null
+                                isTransitioning = false
+                            }
+                        }
+                    }
+
+                    val back: () -> Unit = { commitBack() }
+                    predictiveBackHandler(
+                        canGoBack,
+                        { progress -> setActiveLayerProgress(progress) },
+                        { cancelBack() },
+                        { commitBack() }
+                    )
                     backHandler(canGoBack, back)
                     val directoryScroll = rememberScrollState()
                     val categoryScroll = Section.entries.associateWith { rememberScrollState() }
@@ -218,7 +412,7 @@ internal fun Playground(
                                             trailing = if (split && current == category) {
                                                 { Text("✓", color = colors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
                                             } else null,
-                                            onClick = { section = category; sample = null }
+                                            onClick = { pushSection(category) }
                                         )
                                     })
                                 } else {
@@ -228,7 +422,7 @@ internal fun Playground(
                                     }
                                     Caption(l("搜索结果", "Results", "検索結果", "검색 결과"))
                                     if (results.isEmpty()) Text(l("没有匹配的组件", "No results", "該当なし", "결과 없음"), color = colors.onSurfaceVariant)
-                                    ComponentList(results, l) { section = it.section; sample = it }
+                                    ComponentList(results, l) { pushSample(it.section, it) }
                                 }
                                 Spacer(Modifier.height(18.dp))
                             }
@@ -237,67 +431,18 @@ internal fun Playground(
                                 cancelText = l("取消", "Cancel", "キャンセル", "취소"), height = 48.dp)
                         }
                     }
-                    Row(Modifier.fillMaxSize()) {
-                        if (split) settings()
-                        AnimatedContent(
-                            targetState = Page(current, sample),
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .clipToBounds()
-                                .pointerInput(canGoBack) {
-                                    if (!canGoBack) return@pointerInput
-                                    val edgeZonePx = 48.dp.toPx()
-                                    val triggerPx = 72.dp.toPx()
-                                    awaitEachGesture {
-                                        val down = awaitFirstDown(requireUnconsumed = false)
-                                        if (down.position.x > edgeZonePx) return@awaitEachGesture
-                                        var dragging = false
-                                        val dragStart = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
-                                            if (over > 0f) {
-                                                change.consume()
-                                                dragging = true
-                                                swipeScope.launch {
-                                                    swipeOffsetX.snapTo(over.coerceAtLeast(0f))
-                                                }
-                                            }
-                                        }
-                                        if (dragStart == null || !dragging) return@awaitEachGesture
-                                        var totalDx = swipeOffsetX.value
-                                        val completed = horizontalDrag(dragStart.id) { change ->
-                                            val dx = change.positionChange().x
-                                            totalDx = (totalDx + dx).coerceAtLeast(0f)
-                                            change.consume()
-                                            swipeScope.launch { swipeOffsetX.snapTo(totalDx) }
-                                        }
-                                        if (completed && totalDx >= triggerPx) {
-                                            swipeScope.launch { swipeOffsetX.snapTo(0f) }
-                                            currentBack()
-                                        } else {
-                                            swipeScope.launch {
-                                                swipeOffsetX.animateTo(0f, spring(dampingRatio = 0.85f, stiffness = 420f))
-                                            }
-                                        }
-                                    }
-                                }
-                                .graphicsLayer {
-                                    translationX = swipeOffsetX.value
-                                },
-                            transitionSpec = { navigationTransition() },
-                            label = "Playground navigation"
-                        ) { page ->
-                            val category = page.section
-                            if (category == null) {
-                                settings()
-                                return@AnimatedContent
-                            }
+                    val renderPage: @Composable (Page) -> Unit = { page ->
+                        val category = page.section
+                        if (category == null) {
+                            settings()
+                        } else {
                             Column(Modifier.fillMaxSize().background(colors.background),
                                 horizontalAlignment = Alignment.CenterHorizontally) {
                                 Box(Modifier.widthIn(max = 680.dp).fillMaxWidth().height(76.dp).padding(horizontal = 18.dp),
                                     contentAlignment = Alignment.Center) {
                                     if (!split || page.sample != null) {
                                         val description = l("返回", "Back", "戻る", "뒤로")
-                                        LiquidIconButton(back, Modifier.align(Alignment.CenterStart).semantics { contentDescription = description }) {
+                                        LiquidIconButton(back, Modifier.align(Alignment.CenterStart).blockPredictiveBack().semantics { contentDescription = description }) {
                                             Chevron(reverse = true)
                                         }
                                         Text(page.sample?.title(l) ?: category.title(l), Modifier.padding(horizontal = 52.dp),
@@ -311,12 +456,197 @@ internal fun Playground(
                                 val scroll = if (item == null) categoryScroll.getValue(category) else rememberScrollState()
                                 Column(Modifier.widthIn(max = 680.dp).fillMaxWidth().verticalScroll(scroll).padding(18.dp)) {
                                     if (item == null) {
-                                        ComponentList(Sample.entries.filter { it.section == category }, l) { sample = it }
+                                        ComponentList(Sample.entries.filter { it.section == category }, l) { pushSample(category, it) }
                                     } else {
                                         Caption(item.api)
                                         Demo(item, l, back)
                                     }
                                     Spacer(Modifier.height(44.dp))
+                                }
+                            }
+                        }
+                    }
+                    Row(Modifier.fillMaxSize()) {
+                        if (split) settings()
+                        CompositionLocalProvider(LocalSwipeBackBlocker provides swipeBackBlocker) {
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .clipToBounds()
+                                    .onSizeChanged { containerWidthPx = it.width.toFloat().coerceAtLeast(1f) }
+                                    .pointerInput(swipeBackBlocker) {
+                                        awaitPointerEventScope {
+                                            while (true) {
+                                                val event = awaitPointerEvent(PointerEventPass.Initial)
+                                                if (event.changes.any { it.changedToDownIgnoreConsumed() }) {
+                                                    swipeBackBlocker.blocked = false
+                                                }
+                                            }
+                                        }
+                                    }
+                                    .pointerInput(canGoBack) {
+                                        if (!canGoBack) return@pointerInput
+                                        val commitVelocityPx = 500.dp.toPx()
+                                        awaitEachGesture {
+                                            val down = awaitFirstDown(requireUnconsumed = true, pass = PointerEventPass.Main)
+                                            if (isTransitioning || swipeBackBlocker.blocked) return@awaitEachGesture
+                                            val touchSlop = viewConfiguration.touchSlop
+                                            var activated = false
+                                            var aborted = false
+                                            var totalDx = 0f
+                                            while (!activated && !aborted) {
+                                                val event = awaitPointerEvent(PointerEventPass.Main)
+                                                val change = event.changes.firstOrNull { it.id == down.id } ?: run {
+                                                    aborted = true
+                                                    break
+                                                }
+                                                if (change.changedToUpIgnoreConsumed() || change.isConsumed || swipeBackBlocker.blocked) {
+                                                    aborted = true
+                                                    break
+                                                }
+                                                val dx = change.position.x - down.position.x
+                                                val dy = change.position.y - down.position.y
+                                                if (abs(dy) >= touchSlop && abs(dy) >= abs(dx)) {
+                                                    aborted = true
+                                                } else if (dx <= -touchSlop) {
+                                                    aborted = true
+                                                } else if (dx >= touchSlop && dx > abs(dy) * 1.35f) {
+                                                    activated = true
+                                                    totalDx = dx.coerceAtLeast(0f)
+                                                    change.consume()
+                                                }
+                                            }
+                                            if (!activated) return@awaitEachGesture
+                                            velocityTracker.resetTracking()
+                                            velocityTracker.addPosition(down.uptimeMillis, down.position)
+                                            setActiveLayerProgress(totalDx / containerWidthPx)
+                                            var settled = false
+                                            try {
+                                                var completed = false
+                                                while (true) {
+                                                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                                                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                                    if (change.changedToUpIgnoreConsumed()) {
+                                                        velocityTracker.addPosition(change.uptimeMillis, change.position)
+                                                        change.consume()
+                                                        completed = true
+                                                        break
+                                                    }
+                                                    velocityTracker.addPosition(change.uptimeMillis, change.position)
+                                                    totalDx = (change.position.x - down.position.x).coerceAtLeast(0f)
+                                                    change.consume()
+                                                    setActiveLayerProgress(totalDx / containerWidthPx)
+                                                }
+                                                settled = true
+                                                if (completed) {
+                                                    val velocityX = velocityTracker.calculateVelocity().x
+                                                    val progress = activeLayerProgress()
+                                                    if (progress >= 0.28f || velocityX >= commitVelocityPx) {
+                                                        commitBack()
+                                                    } else {
+                                                        cancelBack()
+                                                    }
+                                                } else {
+                                                    cancelBack()
+                                                }
+                                            } finally {
+                                                if (!settled) cancelBack()
+                                            }
+                                        }
+                                    }
+                            ) {
+                                // Layer 0: persistent settings page (single-pane mode)
+                                if (!split) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .graphicsLayer {
+                                                val p = if (renderedSection == null) 1f else layer1Progress.coerceIn(0f, 1f)
+                                                translationX = if (renderedSection == null) 0f else -size.width * 0.25f * (1f - p)
+                                            }
+                                            .drawWithContent {
+                                                if (renderedSection != null && layer1Progress <= 0.001f) {
+                                                    return@drawWithContent
+                                                }
+                                                drawContent()
+                                                if (renderedSection != null) {
+                                                    val scrimAlpha = (if (dark) 0.24f else 0.14f) * (1f - layer1Progress.coerceIn(0f, 1f))
+                                                    if (scrimAlpha > 0.001f) {
+                                                        drawRect(Color.Black.copy(alpha = scrimAlpha))
+                                                    }
+                                                }
+                                            }
+                                    ) {
+                                        settings()
+                                    }
+                                }
+                                // Layer 1: persistent category list page
+                                if (split || renderedSection != null) {
+                                    val activeCat = renderedSection ?: Section.Navigation
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .graphicsLayer {
+                                                translationX = when {
+                                                    renderedSample != null -> -size.width * 0.25f * (1f - layer2Progress.coerceIn(0f, 1f))
+                                                    !split -> size.width * layer1Progress.coerceIn(0f, 1f)
+                                                    else -> 0f
+                                                }
+                                            }
+                                            .drawWithContent {
+                                                if (renderedSample != null && layer2Progress <= 0.001f) {
+                                                    return@drawWithContent
+                                                }
+                                                drawContent()
+                                                if (renderedSample != null) {
+                                                    val scrimAlpha = (if (dark) 0.24f else 0.14f) * (1f - layer2Progress.coerceIn(0f, 1f))
+                                                    if (scrimAlpha > 0.001f) {
+                                                        drawRect(Color.Black.copy(alpha = scrimAlpha))
+                                                    }
+                                                } else if (!split && layer1Progress > 0.001f) {
+                                                    val shadowW = 18.dp.toPx()
+                                                    drawRect(
+                                                        brush = edgeShadowBrush,
+                                                        topLeft = Offset(-shadowW, 0f),
+                                                        size = Size(shadowW, size.height),
+                                                        alpha = (1f - layer1Progress.coerceIn(0f, 1f))
+                                                    )
+                                                }
+                                            }
+                                            .pointerInput(Unit) {}
+                                    ) {
+                                        renderPage(Page(activeCat, null))
+                                    }
+                                }
+                                // Layer 2: active component demo page
+                                val activeSample = renderedSample
+                                if (activeSample != null) {
+                                    val activeCat = renderedSection ?: activeSample.section
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .graphicsLayer {
+                                                translationX = size.width * layer2Progress.coerceIn(0f, 1f)
+                                            }
+                                            .drawWithContent {
+                                                drawContent()
+                                                if (layer2Progress > 0.001f) {
+                                                    val shadowW = 18.dp.toPx()
+                                                    drawRect(
+                                                        brush = edgeShadowBrush,
+                                                        topLeft = Offset(-shadowW, 0f),
+                                                        size = Size(shadowW, size.height),
+                                                        alpha = (1f - layer2Progress.coerceIn(0f, 1f))
+                                                    )
+                                                }
+                                            }
+                                            .pointerInput(Unit) {}
+                                    ) {
+                                        key(activeSample) {
+                                            renderPage(Page(activeCat, activeSample))
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -329,9 +659,12 @@ internal fun Playground(
 
 @Composable
 private fun ComponentList(samples: List<Sample>, l: Language, select: (Sample) -> Unit) {
-    LiquidList(rows = samples.map { sample ->
-        LiquidListRow(title = sample.title(l), subtitle = sample.api, showChevron = true, onClick = { select(sample) })
-    })
+    LiquidList(
+        rows = samples.map { sample ->
+            LiquidListRow(title = sample.title(l), subtitle = sample.api, showChevron = true, onClick = { select(sample) })
+        },
+        modifier = Modifier.blockPredictiveBack()
+    )
 }
 
 @Composable

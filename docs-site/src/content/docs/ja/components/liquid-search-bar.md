@@ -83,23 +83,23 @@ fun LiquidSearchBar(
 <code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 表示状態の変更
 <code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | キャンセルボタンの表示
 <code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | キャンセルボタンの文言
-<code>cancelPosition</code> | <code>LiquidSearchCancelPosition</code> | <code>LiquidSearchCancelPosition.End</code> | キャンセルボタンの位置
-<code>tokens</code> | <code>List&lt;LiquidSearchToken&gt;</code> | <code>emptyList()</code> | 追加済みの検索トークン
-<code>onTokenRemove</code> | <code>((LiquidSearchToken) -&gt; Unit)?</code> | <code>null</code> | トークン削除
+<code>cancelPosition</code> | <code><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.End</a></code> | キャンセルボタンの位置
+<code>tokens</code> | <code>List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code>emptyList()</code> | 追加済みの検索トークン
+<code>onTokenRemove</code> | <code>((<a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; Unit)?</code> | <code>null</code> | トークン削除
 <code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | 検索範囲の候補
 <code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | 選択した検索範囲のインデックス
 <code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | 検索範囲の選択
-<code>scopeActivation</code> | <code>LiquidSearchScopeActivation</code> | <code>LiquidSearchScopeActivation.OnSearchPresentation</code> | 検索範囲を表示する条件
-<code>suggestions</code> | <code>List&lt;LiquidSearchSuggestion&gt;</code> | <code>emptyList()</code> | 検索候補の一覧
-<code>onSuggestionSelected</code> | <code>((LiquidSearchSuggestion) -&gt; Unit)?</code> | <code>null</code> | 検索候補の選択
+<code>scopeActivation</code> | <code><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.OnSearchPresentation</a></code> | 検索範囲を表示する条件
+<code>suggestions</code> | <code>List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code>emptyList()</code> | 検索候補の一覧
+<code>onSuggestionSelected</code> | <code>((<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; Unit)?</code> | <code>null</code> | 検索候補の選択
 <code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 音声ボタンの押下
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 検索送信
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
 <code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 検索キャンセル
 <code>height</code> | <code>Dp</code> | <code>44.dp</code> | 高さ
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
 
 ### LiquidSearchToken
 
@@ -143,7 +143,7 @@ data class LiquidSearchSuggestion(
 <code>title</code> | <code>String</code> | 必須 | タイトル
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
 <code>completionText</code> | <code>String</code> | <code>title</code> | 検索の補完文字列
-<code>token</code> | <code>LiquidSearchToken?</code> | <code>null</code> | 関連する検索トークン
+<code>token</code> | <code><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code>null</code> | 関連する検索トークン
 
 ### LiquidSearchScopeActivation
 
@@ -213,4 +213,45 @@ End,
 
 ```kotlin
 Start
+```
+
+## 関連型・デフォルト設定
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

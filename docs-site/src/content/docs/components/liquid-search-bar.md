@@ -83,23 +83,23 @@ Parameter | Type | Default | Description
 <code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Receives the requested search presentation state.
 <code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | Displays a button to end search.
 <code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | Caption of the cancel button.
-<code>cancelPosition</code> | <code>LiquidSearchCancelPosition</code> | <code>LiquidSearchCancelPosition.End</code> | Placement of the cancel button.
-<code>tokens</code> | <code>List&lt;LiquidSearchToken&gt;</code> | <code>emptyList()</code> | Search terms displayed as individual tokens.
-<code>onTokenRemove</code> | <code>((LiquidSearchToken) -&gt; Unit)?</code> | <code>null</code> | Handles removal of a search token.
+<code>cancelPosition</code> | <code><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.End</a></code> | Placement of the cancel button.
+<code>tokens</code> | <code>List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code>emptyList()</code> | Search terms displayed as individual tokens.
+<code>onTokenRemove</code> | <code>((<a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; Unit)?</code> | <code>null</code> | Handles removal of a search token.
 <code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | Available search categories.
 <code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | Index of the current search category.
 <code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | Receives the chosen search category.
-<code>scopeActivation</code> | <code>LiquidSearchScopeActivation</code> | <code>LiquidSearchScopeActivation.OnSearchPresentation</code> | Controls when search categories appear.
-<code>suggestions</code> | <code>List&lt;LiquidSearchSuggestion&gt;</code> | <code>emptyList()</code> | Completions offered for the query.
-<code>onSuggestionSelected</code> | <code>((LiquidSearchSuggestion) -&gt; Unit)?</code> | <code>null</code> | Handles selection of a search suggestion.
+<code>scopeActivation</code> | <code><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.OnSearchPresentation</a></code> | Controls when search categories appear.
+<code>suggestions</code> | <code>List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code>emptyList()</code> | Completions offered for the query.
+<code>onSuggestionSelected</code> | <code>((<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; Unit)?</code> | <code>null</code> | Handles selection of a search suggestion.
 <code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Starts the app’s voice input action.
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
 <code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Handles cancellation of search.
 <code>height</code> | <code>Dp</code> | <code>44.dp</code> | Sets height.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidSearchToken
 
@@ -143,7 +143,7 @@ Parameter | Type | Default | Description
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
 <code>completionText</code> | <code>String</code> | <code>title</code> | Text used to complete the query.
-<code>token</code> | <code>LiquidSearchToken?</code> | <code>null</code> | Token associated with the search entry.
+<code>token</code> | <code><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code>null</code> | Token associated with the search entry.
 
 ### LiquidSearchScopeActivation
 
@@ -213,4 +213,45 @@ End,
 
 ```kotlin
 Start
+```
+
+## Related types & defaults
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

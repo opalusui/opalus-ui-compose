@@ -59,13 +59,13 @@ fun LiquidContextMenu(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>actions</code> | <code>List&lt;LiquidContextMenuAction&gt;</code> | Required | Actions available to the user.
+<code>actions</code> | <code>List&lt;<a href="#liquidcontextmenuaction">LiquidContextMenuAction</a>&gt;</code> | Required | Actions available to the user.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
 <code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets menuWidth.
 <code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidContextMenuAction
@@ -91,8 +91,99 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>title</code> | <code>String</code> | Required | Main heading or item caption.
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | Semantic role used to style the action.
+<code>role</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | Semantic role used to style the action.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
 <code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
 <code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
+
+## Related types & defaults
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LiquidButtonRole
+
+<p>Semantic button role aligned with SwiftUI <code>ButtonRole</code> (including iOS 26 <code>.confirm</code>).</p>
+
+[LiquidButton.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L106)
+
+```kotlin
+enum class LiquidButtonRole
+```
+
+### LiquidButtonRole.Default
+
+<p>Standard action button using the current theme or explicit tint.</p>
+
+[LiquidButton.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L111)
+
+```kotlin
+Default,
+```
+
+### LiquidButtonRole.Destructive
+
+<p>Destructive action (delete/remove) automatically tinted with system red.</p>
+
+[LiquidButton.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L114)
+
+```kotlin
+Destructive,
+```
+
+### LiquidButtonRole.Cancel
+
+<p>Dismissal/cancel action with neutral subdued emphasis.</p>
+
+[LiquidButton.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L117)
+
+```kotlin
+Cancel,
+```
+
+### LiquidButtonRole.Confirm
+
+<p>Confirmation action (SwiftUI iOS 26 <code>.confirm</code>) with high-emphasis accent styling.</p>
+
+[LiquidButton.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L120)
+
+```kotlin
+Confirm
+```

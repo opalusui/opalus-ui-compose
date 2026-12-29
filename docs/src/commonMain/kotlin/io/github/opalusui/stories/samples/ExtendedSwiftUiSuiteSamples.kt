@@ -608,8 +608,8 @@ internal fun LiquidDataAndFeedbackSuiteSample(part: StoryPart? = null, shell: Sa
 
     val tableRows = remember {
         listOf(
-            SampleRelease("opalus-ui-core", "0.3.10", "Stable"),
-            SampleRelease("opalus-ui-liquid", "0.3.10", "Stable"),
+            SampleRelease("opalus-ui-core", "0.4.0", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.4.0", "Stable"),
             SampleRelease("backdrop", "2.0.1", "External")
         )
     }

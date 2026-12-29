@@ -64,9 +64,100 @@ fun LiquidToast(
 <code>title</code> | <code>String</code> | 必須 | タイトル
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
-<code>tone</code> | <code>LiquidToastTone</code> | <code>LiquidToastTone.Neutral</code> | 通知の表示スタイル
+<code>tone</code> | <code><a href="#liquidtoasttone">LiquidToastTone</a></code> | <code><a href="#liquidtoasttoneneutral">LiquidToastTone.Neutral</a></code> | 通知の表示スタイル
 <code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
 <code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 終了
 <code>autoDismissMillis</code> | <code>Long?</code> | <code>2800L</code> | 自動で閉じるまでの時間（ミリ秒）
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+
+### LiquidToastTone
+
+<p>トースト通知 コンポーネント API：設定と操作方法を説明します。</p>
+
+[LiquidFeedbackExtras.kt:176](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L176)
+
+```kotlin
+enum class LiquidToastTone
+```
+
+### LiquidToastTone.Neutral
+
+[LiquidFeedbackExtras.kt:179](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L179)
+
+```kotlin
+Neutral,
+```
+
+### LiquidToastTone.Info
+
+[LiquidFeedbackExtras.kt:180](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L180)
+
+```kotlin
+Info,
+```
+
+### LiquidToastTone.Success
+
+[LiquidFeedbackExtras.kt:181](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L181)
+
+```kotlin
+Success,
+```
+
+### LiquidToastTone.Warning
+
+[LiquidFeedbackExtras.kt:182](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L182)
+
+```kotlin
+Warning,
+```
+
+### LiquidToastTone.Error
+
+[LiquidFeedbackExtras.kt:183](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L183)
+
+```kotlin
+Error
+```
+
+## 関連型・デフォルト設定
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色

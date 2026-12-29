@@ -64,10 +64,193 @@ Parameter | Type | Default | Description
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code>physics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.physics</a>(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
 <code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
 <code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
 <code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required | Labeldisplayedalongsidethecontrol.
+
+## Related types & defaults
+
+### LiquidGlassStyle
+
+<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidButtonPhysics
+
+[LiquidButton.kt:191](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L191)
+
+```kotlin
+@Immutable
+data class LiquidButtonPhysics(
+    val pressedScale: Float = 1.032f,
+    val pressDampingRatio: Float = 0.44f,
+    val pressStiffness: Float = 500f,
+    val highlightSheenAlpha: Float = 0.32f,
+    val releaseDampingRatio: Float = 0.58f,
+    val releaseStiffness: Float = 260f,
+    val maxPullOffsetDp: Float = 1.8f,
+    val maxStretchRatio: Float = 0.045f,
+    val dragDeformationEnabled: Boolean = true,
+    val deformationFactor: Float = 1f,
+    val glowFactor: Float = 1f
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets pressedScale.
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Sets pressDampingRatio.
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Sets pressStiffness.
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets highlightSheenAlpha.
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Sets releaseDampingRatio.
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Sets releaseStiffness.
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | Controls how much the shape deforms during interaction.
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | Controls the intensity of the glow.
+
+### LiquidButtonDefaults
+
+[LiquidButton.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L206)
+
+```kotlin
+object LiquidButtonDefaults
+```
+
+### LiquidButtonDefaults.colors
+
+[LiquidButton.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L209)
+
+```kotlin
+@Composable
+    fun colors(
+        isDark: Boolean = LiquidTheme.isDark,
+        accentColor: Color = LocalLiquidColorScheme.current.accent,
+        glassSurface: Color = LocalLiquidColorScheme.current.glassSurface,
+        prominentSurface: Color = accentColor.copy(alpha = 0.98f),
+        secondarySurface: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D),
+        clearSurface: Color = LocalLiquidColorScheme.current.glassClearSurface,
+        tintedSurface: Color = if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f),
+        borderColor: Color = LocalLiquidColorScheme.current.glassBorder,
+        prominentBorderColor: Color = Color.White.copy(alpha = 0.14f),
+        contentColor: Color = LocalLiquidColorScheme.current.onGlass,
+        prominentContentColor: Color = if (accentColor.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White,
+        tintedContentColor: Color = if (!isDark) {
+            if (accentColor.luminance() > 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor
+        } else {
+            if (accentColor.luminance() < 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)
+        }
+    ): LiquidButtonColors
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code><a href="../liquid-button/#liquidthemeisdark">LiquidTheme.isDark</a></code> | Selects defaults for dark or light surfaces.
+<code>accentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | Sets accentColor.
+<code>glassSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | Glass style for the standard button.
+<code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | Surface style for emphasized actions.
+<code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | Surface style for secondary actions.
+<code>clearSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassClearSurface</code> | Surface style for clear buttons.
+<code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | Surface style for tinted buttons.
+<code>borderColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | Sets borderColor.
+<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | Sets prominentBorderColor.
+<code>contentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | Sets contentColor.
+<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | Sets prominentContentColor.
+<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | Sets tintedContentColor.
+
+### LiquidButtonDefaults.dimensions
+
+[LiquidButton.kt:240](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L240)
+
+```kotlin
+fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDimensions
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>size</code> | <code><a href="../liquid-button/#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="../liquid-button/#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | Selects the size of the control.
+
+### LiquidButtonDefaults.optics
+
+[LiquidButton.kt:274](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L274)
+
+```kotlin
+fun optics(isDark: Boolean = false): LiquidGlassOptics
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+
+### LiquidButtonDefaults.physics
+
+[LiquidButton.kt:287](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L287)
+
+```kotlin
+fun physics(
+        pressedScale: Float = 1.032f,
+        pressDampingRatio: Float = 0.44f,
+        pressStiffness: Float = 500f,
+        highlightSheenAlpha: Float = 0.32f,
+        releaseDampingRatio: Float = 0.58f,
+        releaseStiffness: Float = 260f,
+        maxPullOffsetDp: Float = 1.8f,
+        maxStretchRatio: Float = 0.045f,
+        dragDeformationEnabled: Boolean = true,
+        deformationFactor: Float = 1f,
+        glowFactor: Float = 1f
+    ): LiquidButtonPhysics
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets pressedScale.
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Sets pressDampingRatio.
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Sets pressStiffness.
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets highlightSheenAlpha.
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Sets releaseDampingRatio.
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Sets releaseStiffness.
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | Controls how much the shape deforms during interaction.
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | Controls the intensity of the glow.

@@ -9,12 +9,14 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,12 +40,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorScheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
+import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
+import io.github.opalusui.opalus.ui.surface.SurfaceController
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -111,6 +120,15 @@ val LiquidColorPresets: List<Color> = listOf(
  *
  * Reuses [LiquidPopover], [LiquidSegmentedControl], [LiquidSlider], and [LiquidBadge] directly.
  */
+/** Presentation style for [LiquidColorPicker]. */
+enum class LiquidColorPickerStyle {
+    /** Rainbow-ring swatch trigger that opens a [LiquidPopover] containing [LiquidColorPickerContent]. */
+    Compact,
+
+    /** Inline glass card displaying [LiquidColorPickerContent] directly without a trigger. */
+    Inline
+}
+
 @Composable
 fun LiquidColorPicker(
     selectedColor: Color,
@@ -123,26 +141,37 @@ fun LiquidColorPicker(
     popoverOffset: DpOffset = DpOffset.Zero,
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
+    surfaceStyle: LiquidGlassStyle? = null,
+    style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact
 ) {
+    val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
+    val accessibility = LocalLiquidAccessibility.current
     val haptics = LocalLiquidHapticsController.current
-    var expanded by remember { mutableStateOf(false) }
-    var tabIndex by remember { mutableStateOf(0) }
-    val initialHsv = remember { rgbToHsv(selectedColor) }
-    var localHue by remember { mutableFloatStateOf(initialHsv.first) }
-    var localSat by remember { mutableFloatStateOf(initialHsv.second) }
-    var localVal by remember { mutableFloatStateOf(initialHsv.third) }
-    var lastEmittedColor by remember { mutableStateOf(selectedColor) }
-    if (selectedColor != lastEmittedColor) {
-        val (eh, es, ev) = rgbToHsv(selectedColor)
-        if (ev > 0.001f && es > 0.001f) localHue = eh
-        if (ev > 0.001f) localSat = es
-        localVal = ev
-        lastEmittedColor = selectedColor
+
+    if (style == LiquidColorPickerStyle.Inline) {
+        val resolvedStyle = surfaceStyle ?: LiquidGlassDefaults.frosted(isDark = isDark)
+        LiquidGlassSurface(
+            modifier = modifier.widthIn(max = 300.dp).fillMaxWidth(),
+            backdrop = backdrop,
+            shape = RoundedRectangle(26.dp),
+            style = resolvedStyle,
+            contentColor = scheme.onGlass,
+            accessibility = accessibility,
+            isolateBackdrop = true
+        ) {
+            LiquidColorPickerContent(
+                selectedColor = selectedColor,
+                onColorChange = onColorChange,
+                modifier = Modifier.padding(14.dp),
+                supportsAlpha = supportsAlpha,
+                presets = presets
+            )
+        }
+        return
     }
-    val currentOnColorChange by rememberUpdatedState(onColorChange)
-    val currentAlpha by rememberUpdatedState(selectedColor.alpha)
+
+    var expanded by remember { mutableStateOf(false) }
 
     val rainbowBrush = remember {
         Brush.sweepGradient(
@@ -195,170 +224,275 @@ fun LiquidColorPicker(
                 )
             }
         ) {
-            LiquidSegmentedControl(
-                items = listOf("Grid", "Spectrum", "Sliders"),
-                selectedIndex = tabIndex,
-                onSelectedIndexChange = { tabIndex = it },
-                modifier = Modifier.fillMaxWidth()
+            LiquidColorPickerContent(
+                selectedColor = selectedColor,
+                onColorChange = onColorChange,
+                supportsAlpha = supportsAlpha,
+                presets = presets
             )
+        }
+    }
+}
 
-            when (tabIndex) {
-                0 -> {
-                    val columns = 6
-                    val rows = presets.chunked(columns)
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        rows.forEach { rowColors ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                rowColors.forEach { swatch ->
-                                    val isCurrent = abs(swatch.red - selectedColor.red) < 0.02f &&
-                                        abs(swatch.green - selectedColor.green) < 0.02f &&
-                                        abs(swatch.blue - selectedColor.blue) < 0.02f
-                                    Box(
-                                        modifier = Modifier
-                                            .size(34.dp)
-                                            .clip(CircleShape)
-                                            .background(swatch)
-                                            .then(
-                                                if (isCurrent) {
-                                                    Modifier.border(2.5.dp, Color.White, CircleShape)
-                                                } else {
-                                                    Modifier.border(0.5.dp, Color.Black.copy(alpha = 0.14f), CircleShape)
-                                                }
-                                            )
-                                            .clickable {
-                                                haptics.perform(LiquidHapticSource.ColorPicker, LiquidSensoryFeedback.Selection)
-                                                onColorChange(swatch.copy(alpha = selectedColor.alpha))
-                                            }
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+/**
+ * Trigger-free, container-free color picker content panel (Grid, Spectrum, Sliders, and hex preview).
+ *
+ * Embed directly inside [LiquidPopover], `SurfaceController.showLiquidPopover`, or sheets without
+ * introducing a nested trigger or double glass container.
+ */
+@Composable
+fun LiquidColorPickerContent(
+    selectedColor: Color,
+    onColorChange: (Color) -> Unit,
+    modifier: Modifier = Modifier,
+    supportsAlpha: Boolean = true,
+    presets: List<Color> = LiquidColorPresets
+) {
+    val scheme = LocalLiquidColorScheme.current
+    val haptics = LocalLiquidHapticsController.current
+    var tabIndex by remember { mutableStateOf(0) }
+    val initialHsv = remember { rgbToHsv(selectedColor) }
+    var localHue by remember { mutableFloatStateOf(initialHsv.first) }
+    var localSat by remember { mutableFloatStateOf(initialHsv.second) }
+    var localVal by remember { mutableFloatStateOf(initialHsv.third) }
+    var lastEmittedColor by remember { mutableStateOf(selectedColor) }
+    if (selectedColor != lastEmittedColor) {
+        val (eh, es, ev) = rgbToHsv(selectedColor)
+        if (ev > 0.001f && es > 0.001f) localHue = eh
+        if (ev > 0.001f) localSat = es
+        localVal = ev
+        lastEmittedColor = selectedColor
+    }
+    val currentOnColorChange by rememberUpdatedState(onColorChange)
+    val currentAlpha by rememberUpdatedState(selectedColor.alpha)
 
-                1 -> {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(136.dp)
-                                .clip(RoundedRectangle(16.dp))
-                                .pointerInput(Unit) {
-                                    fun updateSpectrum(pos: Offset) {
-                                        val w = size.width.toFloat().coerceAtLeast(1f)
-                                        val h = size.height.toFloat().coerceAtLeast(1f)
-                                        val nextH = (pos.x / w).coerceIn(0f, 1f) * 360f
-                                        val nextS = 1f - (pos.y / h).coerceIn(0f, 1f)
-                                        localHue = nextH
-                                        localSat = nextS
-                                        val nextColor = hsvToColor(nextH, nextS, localVal, currentAlpha)
-                                        lastEmittedColor = nextColor
-                                        currentOnColorChange(nextColor)
-                                    }
-                                    awaitEachGesture {
-                                        val down = awaitFirstDown(requireUnconsumed = false)
-                                        down.consume()
-                                        updateSpectrum(down.position)
-                                        while (true) {
-                                            val event = awaitPointerEvent()
-                                            val change = event.changes.firstOrNull { it.id == down.id }
-                                            if (change == null || !change.pressed) break
-                                            change.consume()
-                                            updateSpectrum(change.position)
-                                        }
-                                    }
-                                }
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        LiquidSegmentedControl(
+            items = listOf("Grid", "Spectrum", "Sliders"),
+            selectedIndex = tabIndex,
+            onSelectedIndexChange = { tabIndex = it },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        when (tabIndex) {
+            0 -> {
+                val columns = 6
+                val rows = presets.chunked(columns)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rows.forEach { rowColors ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Canvas(modifier = Modifier.fillMaxWidth().height(136.dp)) {
-                                drawRect(
-                                    brush = Brush.horizontalGradient(
-                                        listOf(
-                                            Color.Red, Color.Yellow, Color.Green,
-                                            Color.Cyan, Color.Blue, Color.Magenta, Color.Red
+                            rowColors.forEach { swatch ->
+                                val isCurrent = abs(swatch.red - selectedColor.red) < 0.02f &&
+                                    abs(swatch.green - selectedColor.green) < 0.02f &&
+                                    abs(swatch.blue - selectedColor.blue) < 0.02f
+                                Box(
+                                    modifier = Modifier
+                                        .size(34.dp)
+                                        .clip(CircleShape)
+                                        .background(swatch)
+                                        .then(
+                                            if (isCurrent) {
+                                                Modifier.border(2.5.dp, Color.White, CircleShape)
+                                            } else {
+                                                Modifier.border(0.5.dp, Color.Black.copy(alpha = 0.14f), CircleShape)
+                                            }
                                         )
-                                    )
+                                        .clickable {
+                                            haptics.perform(LiquidHapticSource.ColorPicker, LiquidSensoryFeedback.Selection)
+                                            onColorChange(swatch.copy(alpha = selectedColor.alpha))
+                                        }
                                 )
-                                drawRect(
-                                    brush = Brush.verticalGradient(
-                                        listOf(Color.Transparent, Color.White)
-                                    )
-                                )
-                                val marker = Offset(
-                                    x = (localHue / 360f) * size.width,
-                                    y = (1f - localSat) * size.height
-                                )
-                                drawCircle(color = Color.White, radius = 10.dp.toPx(), center = marker)
-                                drawCircle(color = selectedColor.copy(alpha = 1f), radius = 7.dp.toPx(), center = marker)
                             }
-                        }
-
-                        ColorChannelSlider(
-                            label = "Brightness",
-                            value = localVal,
-                            onValueChange = { nextV ->
-                                localVal = nextV
-                                val nextColor = hsvToColor(localHue, localSat, nextV, currentAlpha)
-                                lastEmittedColor = nextColor
-                                currentOnColorChange(nextColor)
-                            },
-                            tint = hsvToColor(localHue, localSat, localVal.coerceAtLeast(0.25f))
-                        )
-                    }
-                }
-
-                else -> {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ColorChannelSlider(
-                            label = "R",
-                            value = selectedColor.red,
-                            onValueChange = { onColorChange(selectedColor.copy(red = it)) },
-                            tint = Color(0xFFFF3B30)
-                        )
-                        ColorChannelSlider(
-                            label = "G",
-                            value = selectedColor.green,
-                            onValueChange = { onColorChange(selectedColor.copy(green = it)) },
-                            tint = Color(0xFF34C759)
-                        )
-                        ColorChannelSlider(
-                            label = "B",
-                            value = selectedColor.blue,
-                            onValueChange = { onColorChange(selectedColor.copy(blue = it)) },
-                            tint = Color(0xFF007AFF)
-                        )
-                        if (supportsAlpha) {
-                            ColorChannelSlider(
-                                label = "A",
-                                value = selectedColor.alpha,
-                                onValueChange = { onColorChange(selectedColor.copy(alpha = it)) },
-                                tint = scheme.onGlassSecondary
-                            )
                         }
                     }
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .background(selectedColor)
-                        .border(0.5.dp, Color.Black.copy(alpha = 0.16f), CircleShape)
-                )
-                LiquidBadge(
-                    text = colorToHex(selectedColor, includeAlpha = false),
-                    tint = scheme.accent
-                )
+            1 -> {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(136.dp)
+                            .clip(RoundedRectangle(16.dp))
+                            .pointerInput(Unit) {
+                                fun updateSpectrum(pos: Offset) {
+                                    val w = size.width.toFloat().coerceAtLeast(1f)
+                                    val h = size.height.toFloat().coerceAtLeast(1f)
+                                    val nextH = (pos.x / w).coerceIn(0f, 1f) * 360f
+                                    val nextS = 1f - (pos.y / h).coerceIn(0f, 1f)
+                                    localHue = nextH
+                                    localSat = nextS
+                                    val nextColor = hsvToColor(nextH, nextS, localVal, currentAlpha)
+                                    lastEmittedColor = nextColor
+                                    currentOnColorChange(nextColor)
+                                }
+                                awaitEachGesture {
+                                    val down = awaitFirstDown(requireUnconsumed = false)
+                                    down.consume()
+                                    updateSpectrum(down.position)
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        val change = event.changes.firstOrNull { it.id == down.id }
+                                        if (change == null || !change.pressed) break
+                                        change.consume()
+                                        updateSpectrum(change.position)
+                                    }
+                                }
+                            }
+                    ) {
+                        Canvas(modifier = Modifier.fillMaxWidth().height(136.dp)) {
+                            drawRect(
+                                brush = Brush.horizontalGradient(
+                                    listOf(
+                                        Color.Red, Color.Yellow, Color.Green,
+                                        Color.Cyan, Color.Blue, Color.Magenta, Color.Red
+                                    )
+                                )
+                            )
+                            drawRect(
+                                brush = Brush.verticalGradient(
+                                    listOf(Color.Transparent, Color.White)
+                                )
+                            )
+                            val marker = Offset(
+                                x = (localHue / 360f) * size.width,
+                                y = (1f - localSat) * size.height
+                            )
+                            drawCircle(color = Color.White, radius = 10.dp.toPx(), center = marker)
+                            drawCircle(color = selectedColor.copy(alpha = 1f), radius = 7.dp.toPx(), center = marker)
+                        }
+                    }
+
+                    ColorChannelSlider(
+                        label = "Brightness",
+                        value = localVal,
+                        onValueChange = { nextV ->
+                            localVal = nextV
+                            val nextColor = hsvToColor(localHue, localSat, nextV, currentAlpha)
+                            lastEmittedColor = nextColor
+                            currentOnColorChange(nextColor)
+                        },
+                        tint = hsvToColor(localHue, localSat, localVal.coerceAtLeast(0.25f))
+                    )
+                }
+            }
+
+            else -> {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ColorChannelSlider(
+                        label = "R",
+                        value = selectedColor.red,
+                        onValueChange = { onColorChange(selectedColor.copy(red = it)) },
+                        tint = Color(0xFFFF3B30)
+                    )
+                    ColorChannelSlider(
+                        label = "G",
+                        value = selectedColor.green,
+                        onValueChange = { onColorChange(selectedColor.copy(green = it)) },
+                        tint = Color(0xFF34C759)
+                    )
+                    ColorChannelSlider(
+                        label = "B",
+                        value = selectedColor.blue,
+                        onValueChange = { onColorChange(selectedColor.copy(blue = it)) },
+                        tint = Color(0xFF007AFF)
+                    )
+                    if (supportsAlpha) {
+                        ColorChannelSlider(
+                            label = "A",
+                            value = selectedColor.alpha,
+                            onValueChange = { onColorChange(selectedColor.copy(alpha = it)) },
+                            tint = scheme.onGlassSecondary
+                        )
+                    }
+                }
             }
         }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(selectedColor)
+                    .border(0.5.dp, Color.Black.copy(alpha = 0.16f), CircleShape)
+            )
+            LiquidBadge(
+                text = colorToHex(selectedColor, includeAlpha = false),
+                tint = scheme.accent
+            )
+        }
+    }
+}
+
+/**
+ * Presents a standalone [LiquidColorPickerContent] popover directly through [SurfaceController],
+ * suspending until confirmed or dismissed.
+ */
+suspend fun SurfaceController.showLiquidColorPicker(
+    initialColor: Color,
+    anchor: LiquidPopoverAnchorState? = null,
+    edge: LiquidPopoverEdge = LiquidPopoverEdge.Bottom,
+    morphFromTrigger: Boolean = false,
+    autoFlip: Boolean = true,
+    horizontalAlignment: Alignment.Horizontal? = null,
+    alignment: Alignment = Alignment.Center,
+    popupOffset: DpOffset = DpOffset.Zero,
+    supportsAlpha: Boolean = true,
+    presets: List<Color> = LiquidColorPresets,
+    confirmTitle: String = "Done",
+    onColorChange: ((Color) -> Unit)? = null,
+    isDark: Boolean? = null,
+    colorScheme: LiquidColorScheme? = null,
+    accessibility: LiquidAccessibility = LiquidAccessibility(),
+    surfaceStyle: LiquidGlassStyle? = null,
+    backdrop: Backdrop? = null
+): Color? = showLiquidPopover<Color>(
+    anchor = anchor,
+    edge = edge,
+    morphFromTrigger = morphFromTrigger,
+    autoFlip = autoFlip,
+    horizontalAlignment = horizontalAlignment,
+    alignment = alignment,
+    popupOffset = popupOffset,
+    minWidth = 264.dp,
+    maxWidth = 300.dp,
+    cornerRadius = 26.dp,
+    contentPadding = PaddingValues(14.dp),
+    isDark = isDark,
+    colorScheme = colorScheme,
+    accessibility = accessibility,
+    surfaceStyle = surfaceStyle,
+    backdrop = backdrop
+) { dismiss ->
+    var current by remember { mutableStateOf(initialColor) }
+    LiquidColorPickerContent(
+        selectedColor = current,
+        onColorChange = { next ->
+            current = next
+            onColorChange?.invoke(next)
+        },
+        supportsAlpha = supportsAlpha,
+        presets = presets
+    )
+    LiquidButton(
+        onClick = { dismiss(current) },
+        style = LiquidButtonStyle.GlassProminent,
+        size = LiquidButtonSize.Small,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(confirmTitle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

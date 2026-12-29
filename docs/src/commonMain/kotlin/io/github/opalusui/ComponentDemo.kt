@@ -3,13 +3,17 @@ package io.github.opalusui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import io.github.opalusui.i18n.DocsLanguage
 import io.github.opalusui.i18n.pick
 import io.github.opalusui.opalus.ui.liquid.*
@@ -59,11 +63,25 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
             Box(Modifier.size(32.dp).background(color))
             LiquidColorPicker(color, { color = it })
         }
+        "LiquidColorPickerContent" -> {
+            var color by remember { mutableStateOf(Color(0xFF0088FF)) }
+            LiquidColorPickerContent(color, { color = it }, Modifier.width(268.dp))
+        }
         "LiquidDatePicker" -> {
             var date by remember { mutableStateOf(LiquidLocalDate(2026, 6, 15)) }
             LiquidDatePicker(date, { date = it })
         }
+        "LiquidDatePickerContent" -> {
+            var date by remember { mutableStateOf(LiquidLocalDate(2026, 6, 15)) }
+            LiquidDatePickerContent(date, { date = it }, Modifier.width(296.dp))
+        }
         "LiquidPicker" -> LiquidPicker(options, count, { i, _ -> choose(i) })
+        "LiquidWheelPickerContent" -> LiquidWheelPickerContent(
+            options,
+            count % options.size,
+            { i, _ -> count = i },
+            modifier = Modifier.width(220.dp)
+        )
         "LiquidSegmentedControl" -> LiquidSegmentedControl(options, count, onSelectedIndexChange = choose)
         "LiquidPageControl" -> { Text(selected); LiquidPageControl(3, count, choose) }
         "LiquidProgressView" -> { LiquidProgressView(progress); adjust() }
@@ -95,7 +113,64 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
         "LiquidShareLink" -> { LiquidShareLink(onShare = next); Text(action) }
         "LiquidMenu" -> LiquidMenu(open, { open = it }, menus, trigger = { Text(selected) })
         "LiquidMenuContent" -> { Text(selected); LiquidMenuContent(menus, onDismissRequest = close) }
-        "LiquidPopover" -> LiquidPopover(open, close, menus, trigger = trigger)
+        "LiquidPopover" -> {
+            LiquidPopover(
+                expanded = open,
+                onDismissRequest = close,
+                edge = LiquidPopoverEdge.Bottom,
+                morphFromTrigger = false,
+                horizontalAlignment = Alignment.CenterHorizontally,
+                minWidth = 224.dp,
+                maxWidth = 224.dp,
+                cornerRadius = 24.dp,
+                contentPadding = PaddingValues(0.dp),
+                trigger = trigger
+            ) {
+                LiquidMenuContent(items = menus, interactive = open, onDismissRequest = close)
+            }
+            Spacer(Modifier.height(120.dp))
+        }
+        "LiquidPopoverMorph" -> {
+            val host = useSurface()
+            val scope = rememberCoroutineScope()
+            val anchor = rememberLiquidPopoverAnchor()
+            val scheme = LocalLiquidColorScheme.current
+            val accessibility = LocalLiquidAccessibility.current
+            val backdrop = LocalLiquidBackdrop.current
+            LiquidButton(
+                onClick = {
+                    scope.launch {
+                        host.showLiquidPopover<Unit>(
+                            anchor = anchor,
+                            edge = LiquidPopoverEdge.Bottom,
+                            morphFromTrigger = true,
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            minWidth = 224.dp,
+                            maxWidth = 224.dp,
+                            cornerRadius = 24.dp,
+                            contentPadding = PaddingValues(0.dp),
+                            colorScheme = scheme,
+                            accessibility = accessibility,
+                            backdrop = backdrop,
+                            triggerSurfaceColor = Color.Transparent
+                        ) { dismiss ->
+                            LiquidMenuContent(
+                                items = options.mapIndexed { i, name ->
+                                    LiquidMenuItem(name, selected = i == count % options.size) { count = i }
+                                },
+                                onDismissRequest = { dismiss(Unit) }
+                            )
+                        }
+                    }
+                },
+                modifier = Modifier.liquidPopoverAnchor(anchor),
+                style = LiquidButtonStyle.Plain,
+                tint = scheme.accent
+            ) {
+                Text("$selected ▾", fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(Modifier.height(100.dp))
+        }
         "LiquidContextMenu" -> LiquidContextMenu(options.mapIndexed { i, name -> LiquidContextMenuAction(name, onClick = { choose(i) }) }) { Text(selected, Modifier.padding(28.dp)) }
         "LiquidAlert" -> { trigger(); LiquidAlert(open, close, "LiquidAlert", actions = actions.take(2)) }
         "LiquidConfirmationDialog" -> { trigger(); LiquidConfirmationDialog(open, close, "LiquidConfirmationDialog", actions) }
@@ -125,7 +200,15 @@ internal fun ComponentDemo(id: String?, lang: DocsLanguage) {
 private fun SurfaceApiDemo(id: String, lang: DocsLanguage) {
     val host = useSurface()
     val scope = rememberCoroutineScope()
+    val anchor = rememberLiquidPopoverAnchor()
+    val scheme = LocalLiquidColorScheme.current
+    val accessibility = LocalLiquidAccessibility.current
+    val backdrop = LocalLiquidBackdrop.current
     var status by remember { mutableStateOf(lang.pick("Open with Surface API", "使用 Surface API 打开", "Surface API で開く", "Surface API로 열기")) }
+    var pickedColor by remember { mutableStateOf(Color(0xFF0088FF)) }
+    var pickedDate by remember { mutableStateOf(LiquidLocalDate(2026, 6, 15)) }
+    var pickedIndex by remember { mutableIntStateOf(0) }
+    val doneTitle = lang.pick("Done", "完成", "完了", "완료")
     val options = (1..3).map { lang.pick("Option $it", "选项 $it", "項目 $it", "항목 $it") }
     val actions = options.map { name -> LiquidAlertAction(name, onClick = { status = name }) }
     val open: () -> Unit = {
@@ -142,41 +225,88 @@ private fun SurfaceApiDemo(id: String, lang: DocsLanguage) {
                     LiquidList(options.map { name -> LiquidListRow(name, onClick = { status = name; dismiss() }) })
                 }
                 "LiquidPopover", "LiquidMenu" -> host.showLiquidPopover<Unit>(
-                    minWidth = 220.dp, contentPadding = PaddingValues(10.dp)
+                    anchor = anchor,
+                    edge = LiquidPopoverEdge.Bottom,
+                    morphFromTrigger = false,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    minWidth = 224.dp,
+                    maxWidth = 224.dp,
+                    cornerRadius = 24.dp,
+                    contentPadding = PaddingValues(0.dp),
+                    colorScheme = scheme,
+                    accessibility = accessibility,
+                    backdrop = backdrop
                 ) { dismiss ->
-                    options.forEach { name ->
-                        LiquidButton(onClick = { status = name; dismiss(Unit) }) { Text(name) }
-                    }
+                    LiquidMenuContent(
+                        items = options.map { name ->
+                            LiquidMenuItem(name, selected = status == name) { status = name }
+                        },
+                        onDismissRequest = { dismiss(Unit) }
+                    )
                 }
                 "LiquidColorPicker" -> {
-                    var color = Color.Blue
-                    host.showLiquidPopover<Unit>(minWidth = 280.dp) { dismiss ->
-                        LiquidColorPicker(color, { color = it })
-                        Spacer(Modifier.height(12.dp))
-                        LiquidButton(onClick = { status = color.toString(); dismiss(Unit) }) { Text(lang.pick("Done", "完成", "完了", "완료")) }
+                    host.showLiquidColorPicker(
+                        initialColor = pickedColor,
+                        confirmTitle = doneTitle,
+                        onColorChange = { pickedColor = it },
+                        colorScheme = scheme,
+                        accessibility = accessibility,
+                        backdrop = backdrop
+                    )?.let {
+                        pickedColor = it
+                        status = it.toHexLabel()
                     }
                 }
                 "LiquidDatePicker" -> {
-                    var date = LiquidLocalDate(2026, 6, 15)
-                    host.showLiquidPopover<Unit>(minWidth = 300.dp) { dismiss ->
-                        LiquidDatePicker(date, { date = it })
-                        Spacer(Modifier.height(12.dp))
-                        LiquidButton(onClick = { status = date.toString(); dismiss(Unit) }) { Text(lang.pick("Done", "完成", "完了", "완료")) }
+                    host.showLiquidDatePicker(
+                        initialDate = pickedDate,
+                        confirmTitle = doneTitle,
+                        onDateChange = { pickedDate = it },
+                        colorScheme = scheme,
+                        accessibility = accessibility,
+                        backdrop = backdrop
+                    )?.let {
+                        pickedDate = it
+                        status = it.formatShort()
                     }
                 }
                 "LiquidPicker" -> {
-                    var selected = 0
-                    host.showLiquidPopover<Unit>(minWidth = 240.dp) { dismiss ->
-                        options.forEachIndexed { index, name ->
-                            LiquidButton(onClick = { selected = index; status = name; dismiss(Unit) }) { Text(name) }
-                        }
+                    host.showLiquidPicker(
+                        items = options,
+                        selectedIndex = pickedIndex,
+                        style = LiquidPickerStyle.Wheel,
+                        confirmTitle = doneTitle,
+                        colorScheme = scheme,
+                        accessibility = accessibility,
+                        backdrop = backdrop
+                    )?.let {
+                        pickedIndex = it
+                        status = options[it]
                     }
                 }
             }
         }
     }
+    val anchoredBelow = id == "LiquidPopover" || id == "LiquidMenu"
+    val caption = lang.pick("Presented through SurfaceController", "通过 SurfaceController 呈现", "SurfaceController 経由で表示", "SurfaceController로 표시")
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        LiquidButton(onClick = open) { Text(status) }
-        Text(lang.pick("Presented through SurfaceController", "通过 SurfaceController 呈现", "SurfaceController 経由で表示", "SurfaceController로 표시"))
+        if (anchoredBelow) {
+            Text(caption)
+            LiquidButton(onClick = open, modifier = Modifier.liquidPopoverAnchor(anchor)) { Text(status) }
+            Spacer(Modifier.height(120.dp))
+        } else {
+            LiquidButton(onClick = open) {
+                if (id == "LiquidColorPicker") {
+                    Box(Modifier.size(14.dp).clip(CircleShape).background(pickedColor))
+                }
+                Text(status)
+            }
+            Text(caption)
+        }
     }
+}
+
+private fun Color.toHexLabel(): String {
+    fun byteHex(v: Float) = (v.coerceIn(0f, 1f) * 255f).roundToInt().toString(16).uppercase().padStart(2, '0')
+    return "#${byteHex(red)}${byteHex(green)}${byteHex(blue)}"
 }

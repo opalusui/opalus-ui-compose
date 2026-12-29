@@ -66,10 +66,70 @@ fun LiquidSecureField(
 <code>placeholder</code> | <code>String</code> | <code>"Password"</code> | 空欄時のヒント
 <code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
 <code>errorText</code> | <code>String?</code> | <code>null</code> | 入力エラーの説明
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 表示スタイルを選びます。
+<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 表示スタイルを選びます。
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
 <code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | 文字の表示と非表示の切替を許可
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 検索送信
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+
+## 関連型・デフォルト設定
+
+### LiquidTextFieldStyle
+
+<p>LiquidTextFieldStyle：関連パラメータ型・設定。</p>
+
+[LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
+
+```kotlin
+enum class LiquidTextFieldStyle
+```
+
+### LiquidTextFieldStyle.Capsule
+
+<p>LiquidTextFieldStyle.Capsule：関連パラメータ型・設定。</p>
+
+[LiquidTextField.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L70)
+
+```kotlin
+Capsule,
+```
+
+### LiquidTextFieldStyle.RoundedBorder
+
+<p>LiquidTextFieldStyle.RoundedBorder：関連パラメータ型・設定。</p>
+
+[LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
+
+```kotlin
+RoundedBorder,
+```
+
+### LiquidTextFieldStyle.Clear
+
+<p>LiquidTextFieldStyle.Clear：関連パラメータ型・設定。</p>
+
+[LiquidTextField.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L76)
+
+```kotlin
+Clear,
+```
+
+### LiquidTextFieldStyle.Solid
+
+<p>LiquidTextFieldStyle.Solid：関連パラメータ型・設定。</p>
+
+[LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
+
+```kotlin
+Solid
+```
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```

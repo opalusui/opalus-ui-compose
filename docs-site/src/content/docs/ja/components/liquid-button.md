@@ -73,66 +73,19 @@ fun LiquidButton(
 <code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 表示スタイルを選びます。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LocalLiquidControlSize.current.toButtonSize()</code> | コントロールのサイズ
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作の役割
+<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleglass">LiquidButtonStyle.Glass</a></code> | 表示スタイルを選びます。
+<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#localliquidcontrolsize">LocalLiquidControlSize</a>.current.toButtonSize()</code> | コントロールのサイズ
+<code>role</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | 操作の役割
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderShape</code> | <code>LiquidButtonBorderShape</code> | <code>LiquidButtonBorderShape.Automatic</code> | ボタンの輪郭
-<code>repeatBehavior</code> | <code>LiquidButtonRepeatBehavior</code> | <code>LiquidButtonRepeatBehavior.Automatic</code> | 長押し時の繰り返し動作
+<code>borderShape</code> | <code><a href="#liquidbuttonbordershape">LiquidButtonBorderShape</a></code> | <code><a href="#liquidbuttonbordershapeautomatic">LiquidButtonBorderShape.Automatic</a></code> | ボタンの輪郭
+<code>repeatBehavior</code> | <code><a href="#liquidbuttonrepeatbehavior">LiquidButtonRepeatBehavior</a></code> | <code><a href="#liquidbuttonrepeatbehaviorautomatic">LiquidButtonRepeatBehavior.Automatic</a></code> | 長押し時の繰り返し動作
 <code>shape</code> | <code>Shape</code> | <code>borderShape.toComposeShape(Capsule())</code> | 表面の形状
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | 状態別の配色
-<code>dimensions</code> | <code>LiquidButtonDimensions</code> | <code>LiquidButtonDefaults.dimensions(size)</code> | サイズと間隔の設定
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | 動きとばねの設定
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code>colors</code> | <code><a href="#liquidbuttoncolors">LiquidButtonColors</a></code> | <code><a href="#liquidbuttondefaultscolors">LiquidButtonDefaults.colors</a>( accentColor = when { tint != Color.Unspecified -&gt; tint role == <a href="#liquidbuttonroledestructive">LiquidButtonRole.Destructive</a> -&gt; <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive else -&gt; <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent } )</code> | 状態別の配色
+<code>dimensions</code> | <code><a href="#liquidbuttondimensions">LiquidButtonDimensions</a></code> | <code><a href="#liquidbuttondefaultsdimensions">LiquidButtonDefaults.dimensions</a>(size)</code> | サイズと間隔の設定
+<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidbuttondefaultsoptics">LiquidButtonDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | ガラスの光学効果
+<code>physics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.physics</a>()</code> | 動きとばねの設定
 <code>content</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容
-
-### LiquidIconButton
-
-<p>リキッドガラスボタン コンポーネント API：設定と操作方法を説明します。</p>
-
-[LiquidButton.kt:1063](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L1063)
-
-```kotlin
-@Composable
-fun LiquidIconButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    style: LiquidButtonStyle = LiquidButtonStyle.Glass,
-    role: LiquidButtonRole = LiquidButtonRole.Default,
-    tint: Color = Color.Unspecified,
-    shape: Shape = CircleShape,
-    size: Dp = 44.dp,
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    colors: LiquidButtonColors = LiquidButtonDefaults.colors(
-        accentColor = when {
-            tint != Color.Unspecified -> tint
-            role == LiquidButtonRole.Destructive -> LocalLiquidColorScheme.current.destructive
-            else -> LocalLiquidColorScheme.current.accent
-        }
-    ),
-    optics: LiquidGlassOptics = LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark),
-    physics: LiquidButtonPhysics = LiquidButtonDefaults.physics(),
-    content: @Composable BoxScope.() -> Unit
-)
-```
-
-引数 | 型 | 既定値 | 説明
----|---|---|---
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>style</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 表示スタイルを選びます。
-<code>role</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 操作の役割
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>shape</code> | <code>Shape</code> | <code>CircleShape</code> | 表面の形状
-<code>size</code> | <code>Dp</code> | <code>44.dp</code> | コントロールのサイズ
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>colors</code> | <code>LiquidButtonColors</code> | <code>LiquidButtonDefaults.colors( accentColor = when { tint != Color.Unspecified -&gt; tint role == LiquidButtonRole.Destructive -&gt; LocalLiquidColorScheme.current.destructive else -&gt; LocalLiquidColorScheme.current.accent } )</code> | 状態別の配色
-<code>optics</code> | <code>LiquidGlassOptics</code> | <code>LiquidButtonDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics()</code> | 動きとばねの設定
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidButtonStyle
 
@@ -506,16 +459,16 @@ object LiquidButtonDefaults
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>LiquidTheme.isDark</code> | ダークテーマの使用
-<code>accentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.accent</code> | アクセント 色
-<code>glassSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassSurface</code> | ガラス 表面
+<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | ダークテーマの使用
+<code>accentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | アクセント 色
+<code>glassSurface</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | ガラス 表面
 <code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | 強調ボタン 表面
 <code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | 補助ボタン 表面
-<code>clearSurface</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassClearSurface</code> | 透明 表面
+<code>clearSurface</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassClearSurface</code> | 透明 表面
 <code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | 着色ボタン 表面
-<code>borderColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.glassBorder</code> | 枠線 色
+<code>borderColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | 枠線 色
 <code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | 強調ボタン 枠線 色
-<code>contentColor</code> | <code>Color</code> | <code>LocalLiquidColorScheme.current.onGlass</code> | コンテンツ 色
+<code>contentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | コンテンツ 色
 <code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | 強調ボタン コンテンツ 色
 <code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | 着色ボタン コンテンツ 色
 
@@ -529,7 +482,7 @@ fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDi
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code> | コントロールのサイズ
+<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | コントロールのサイズ
 
 ### LiquidButtonDefaults.optics
 
@@ -576,3 +529,178 @@ fun physics(
 <code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | ドラッグによる変形を許可
 <code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 変形 係数
 <code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 発光 係数
+
+## 関連型・デフォルト設定
+
+### LocalLiquidControlSize
+
+[LiquidTheme.kt:178](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L178)
+
+```kotlin
+val LocalLiquidControlSize = staticCompositionLocalOf { LiquidControlSize.Regular }
+```
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LocalLiquidColorScheme
+
+[LiquidTheme.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L175)
+
+```kotlin
+val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefaults.light() }
+```
+
+### LiquidGlassOptics
+
+<p>LiquidGlassOptics：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L77)
+
+```kotlin
+@Immutable
+data class LiquidGlassOptics(
+    val blurRadius: Dp = 10.dp,
+    val refractionHeight: Dp = 12.dp,
+    val refractionAmount: Dp = 10.dp,
+    val depthEffect: Boolean = true,
+    val chromaticAberration: Boolean = false,
+    val adaptiveLuminance: Boolean = true,
+    val highlightAlpha: Float = 0.52f,
+    val shadowRadius: Dp = 10.dp,
+    val shadowOffsetY: Dp = 2.5.dp,
+    val shadowAlpha: Float = 0.08f,
+    val innerShadowRadius: Dp = 0.dp,
+    val innerShadowAlpha: Float = 0f,
+    val borderWidth: Dp = 0.5.dp,
+    /** Optional glass translucency override (0f..1f); `Float.NaN` preserves the style's default alpha. */
+    val surfaceAlpha: Float = Float.NaN
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>blurRadius</code> | <code>Dp</code> | <code>10.dp</code> | ぼかし 半径
+<code>refractionHeight</code> | <code>Dp</code> | <code>12.dp</code> | 屈折 高さ
+<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 屈折 強度
+<code>depthEffect</code> | <code>Boolean</code> | <code>true</code> | ガラスの奥行き効果
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 輪郭の色収差
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 背景に合わせて明るさを調整
+<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | ハイライト 不透明度
+<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 影 半径
+<code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | 影 縦方向
+<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | 影 不透明度
+<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 内側の 影 半径
+<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 内側の 影 不透明度
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 枠線 幅
+<code>surfaceAlpha</code> | <code>Float</code> | <code>Float.NaN</code> | 表面 不透明度
+
+### LiquidTheme
+
+<p>LiquidTheme：関連パラメータ型・設定。</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme オーバーロード
+
+<p>LiquidTheme：関連パラメータ型・設定。</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | ダークテーマの使用
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | テーマの配色
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | アクセシビリティ設定
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 既定のコントロールサイズ
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 既定のフォントファミリー
+<code>glassOpticsOverride</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | ガラス光学パラメータ上書き
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触覚フィードバックコールバック
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | ネイティブ触覚ポリシー設定
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容

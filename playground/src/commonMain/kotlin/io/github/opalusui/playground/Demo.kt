@@ -57,10 +57,12 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
     when (sample) {
         Sample.TabBar -> LiquidTabBar(
             items = labels, selectedTabIndex = { index }, onTabSelected = { i, _ -> index = i },
+            modifier = Modifier.blockPredictiveBack(),
             inactiveItem = { _, item -> LiquidTabItem(label = { Text(item) }) }
         )
         Sample.NavigationBar -> {
             LiquidNavigationBar(title,
+                modifier = Modifier.blockPredictiveBack(),
                 titleMode = if (visible) LiquidNavigationTitleMode.Large else LiquidNavigationTitleMode.Inline,
                 leading = { LiquidIconButton(back) { Chevron(reverse = true) } },
                 trailing = {
@@ -71,7 +73,7 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
         }
         Sample.FloatingToolbar -> LiquidFloatingToolbar(labels.mapIndexed { i, label ->
             LiquidToolbarItem("$i", label, prominent = index == i, badgeCount = if (i == 1) 3 else 0) { index = i }
-        })
+        }, modifier = Modifier.blockPredictiveBack())
         Sample.Sidebar, Sample.NavigationSplitView -> {
             val mail = l("邮件", "Mail", "メール", "메일")
             val system = l("系统", "System", "システム", "시스템")
@@ -83,9 +85,9 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             var selected by remember { mutableStateOf("inbox") }
             val onSelect: (LiquidSidebarItem) -> Unit = { selected = it.id }
             if (sample == Sample.Sidebar) {
-                LiquidSidebar(items, selected, onSelect)
+                LiquidSidebar(items, selected, onSelect, modifier = Modifier.blockPredictiveBack())
             } else {
-                LiquidNavigationSplitView(items, selected, onSelect) { _, _ ->
+                LiquidNavigationSplitView(items, selected, onSelect, modifier = Modifier.blockPredictiveBack()) { _, _ ->
                     Text(items.first { it.id == selected }.title, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     Text(when (selected) {
                         "inbox" -> l("4 封未读邮件", "4 unread messages", "未開封 4 件", "읽지 않은 메일 4개")
@@ -96,57 +98,58 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             }
         }
         Sample.TabBarBottomAccessory -> LiquidTabBarBottomAccessory("Midnight Waves", subtitle = "Opalus Soundscapes",
+            modifier = Modifier.blockPredictiveBack(),
             leading = { Text("♪", fontSize = 20.sp) },
             trailing = {
                 LiquidIconButton({ visible = !visible }, style = LiquidButtonStyle.Plain, size = 34.dp) {
                     Text(if (visible) "❚❚" else "▶", color = LiquidTheme.colorScheme.onGlass)
                 }
             }, onClick = { visible = !visible })
-        Sample.TabSearchOrb -> LiquidTabSearchOrb(visible, { visible = it }, text, { text = it }, placeholder = search, cancelText = cancel)
-        Sample.PageControl -> LiquidPageControl(5, index, select)
+        Sample.TabSearchOrb -> LiquidTabSearchOrb(visible, { visible = it }, text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = search, cancelText = cancel)
+        Sample.PageControl -> LiquidPageControl(5, index, select, modifier = Modifier.blockPredictiveBack())
         Sample.Button -> FlowRow(horizontalArrangement = gap, verticalArrangement = gap) {
             LiquidButtonStyle.entries.forEach { style ->
-                LiquidButton({ text = style.name }, style = style) { Text(style.name) }
+                LiquidButton({ text = style.name }, modifier = Modifier.blockPredictiveBack(), style = style) { Text(style.name) }
             }
-            LiquidButton({ text = done }, role = LiquidButtonRole.Confirm) { Text(done) }
-            LiquidButton({ text = cancel }, role = LiquidButtonRole.Cancel) { Text(cancel) }
+            LiquidButton({ text = done }, modifier = Modifier.blockPredictiveBack(), role = LiquidButtonRole.Confirm) { Text(done) }
+            LiquidButton({ text = cancel }, modifier = Modifier.blockPredictiveBack(), role = LiquidButtonRole.Cancel) { Text(cancel) }
         }
         Sample.IconButton -> FlowRow(horizontalArrangement = gap, verticalArrangement = gap) {
             listOf(LiquidButtonStyle.Glass, LiquidButtonStyle.GlassProminent, LiquidButtonStyle.Tinted,
                 LiquidButtonStyle.Clear).forEachIndexed { i, style ->
-                LiquidIconButton({ index = i }, style = style) { Text(listOf("+", "✦", "♥", "★")[i]) }
+                LiquidIconButton({ index = i }, modifier = Modifier.blockPredictiveBack(), style = style) { Text(listOf("+", "✦", "♥", "★")[i]) }
             }
         }
-        Sample.ControlGroup -> LiquidControlGroup {
+        Sample.ControlGroup -> LiquidControlGroup(modifier = Modifier.blockPredictiveBack()) {
             labels.forEachIndexed { i, label ->
                 if (i > 0) Divider()
                 Item({ index = i }) { Text(label, color = if (i == index) accent else LocalContentColor.current) }
             }
         }
-        Sample.Link -> LiquidLink("Opalus", onOpen = { index++ })
-        Sample.ShareLink -> LiquidShareLink(label = title, onShare = { index++ })
-        Sample.EditButton -> LiquidEditButton(visible, { visible = it })
-        Sample.PasteButton -> LiquidPasteButton({ index++ }, label = title)
+        Sample.Link -> LiquidLink("Opalus", modifier = Modifier.blockPredictiveBack(), onOpen = { index++ })
+        Sample.ShareLink -> LiquidShareLink(label = title, modifier = Modifier.blockPredictiveBack(), onShare = { index++ })
+        Sample.EditButton -> LiquidEditButton(visible, { visible = it }, modifier = Modifier.blockPredictiveBack())
+        Sample.PasteButton -> LiquidPasteButton({ index++ }, modifier = Modifier.blockPredictiveBack(), label = title)
         Sample.Toggle -> {
             var enabled by remember { mutableStateOf(true) }
-            LiquidToggle(enabled, { enabled = it })
-            LiquidToggle(visible, { visible = it })
+            LiquidToggle(enabled, { enabled = it }, modifier = Modifier.blockPredictiveBack())
+            LiquidToggle(visible, { visible = it }, modifier = Modifier.blockPredictiveBack())
         }
         Sample.Slider -> {
             var value by remember { mutableFloatStateOf(.55f) }
             var stepped by remember { mutableFloatStateOf(.5f) }
             Text("${(value * 100).roundToInt()}%")
-            LiquidSlider(value, { value = it })
+            LiquidSlider(value, { value = it }, modifier = Modifier.blockPredictiveBack())
             Text("${(stepped * 4).roundToInt()}/4")
-            LiquidSlider(stepped, { stepped = it }, steps = 3)
+            LiquidSlider(stepped, { stepped = it }, modifier = Modifier.blockPredictiveBack(), steps = 3)
         }
         Sample.Stepper -> {
             var count by remember { mutableIntStateOf(3) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
-                LiquidStepper(count, { count = it }, valueRange = 0..10); Text("$count / 10")
+                LiquidStepper(count, { count = it }, modifier = Modifier.blockPredictiveBack(), valueRange = 0..10); Text("$count / 10")
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
-                LiquidStepper(index, select, valueRange = 0..4, wraps = true); Text("$index / 4")
+                LiquidStepper(index, select, modifier = Modifier.blockPredictiveBack(), valueRange = 0..4, wraps = true); Text("$index / 4")
             }
         }
         Sample.SegmentedControl -> {
@@ -154,50 +157,51 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             var media by remember { mutableIntStateOf(0) }
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 LiquidSegmentedControl(listOf("Day", "Week", "Month", "Year"), period,
-                    onSelectedIndexChange = { period = it })
+                    onSelectedIndexChange = { period = it }, modifier = Modifier.blockPredictiveBack())
                 LiquidSegmentedControl(listOf("Photos", "Videos"), media,
-                    onSelectedIndexChange = { media = it })
+                    onSelectedIndexChange = { media = it }, modifier = Modifier.blockPredictiveBack())
             }
         }
-        Sample.TextField -> LiquidTextField(text, { text = it }, placeholder = "name@icloud.com", label = "Apple ID")
-        Sample.SecureField -> LiquidSecureField(text, { text = it }, placeholder = title)
-        Sample.TextEditor -> LiquidTextEditor(text, { text = it }, placeholder = title, characterLimit = 180)
-        Sample.SearchBar -> LiquidSearchBar(text, { text = it }, placeholder = search, cancelText = cancel)
+        Sample.TextField -> LiquidTextField(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = "name@icloud.com", label = "Apple ID")
+        Sample.SecureField -> LiquidSecureField(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = title)
+        Sample.TextEditor -> LiquidTextEditor(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = title, characterLimit = 180)
+        Sample.SearchBar -> LiquidSearchBar(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = search, cancelText = cancel)
         Sample.Picker -> {
             val options = listOf("1080p", "2K", "4K", "8K")
-            LiquidPicker(options, index, { i, _ -> index = i }, label = l("分辨率", "Resolution", "解像度", "해상도"))
-            LiquidPicker(options, index, { i, _ -> index = i }, style = LiquidPickerStyle.Wheel)
+            LiquidPicker(options, index, { i, _ -> index = i }, modifier = Modifier.blockPredictiveBack(), label = l("分辨率", "Resolution", "解像度", "해상도"))
+            LiquidPicker(options, index, { i, _ -> index = i }, modifier = Modifier.blockPredictiveBack(), style = LiquidPickerStyle.Wheel)
         }
         Sample.DatePicker -> {
             var date by remember { mutableStateOf(LiquidLocalDate(2026, 12, 26)) }
             var time by remember { mutableStateOf(LiquidLocalTime(9, 41)) }
             LiquidDatePickerStyle.entries.forEach { style ->
-                LiquidDatePicker(date, { date = it }, time = time, onTimeChange = { time = it }, style = style,
+                LiquidDatePicker(date, { date = it }, modifier = Modifier.blockPredictiveBack(), time = time, onTimeChange = { time = it }, style = style,
                     components = if (style == LiquidDatePickerStyle.Wheel) LiquidDatePickerComponents.HourAndMinute
                         else LiquidDatePickerComponents.DateAndTime)
             }
         }
         Sample.ColorPicker -> {
             var color by remember(accent) { mutableStateOf(accent) }
-            LiquidColorPicker(color, { color = it }, label = l("主题色", "Accent", "テーマ色", "테마 색상"))
+            LiquidColorPicker(color, { color = it }, modifier = Modifier.blockPredictiveBack(), label = l("主题色", "Accent", "テーマ色", "테마 색상"))
         }
 
         Sample.List -> LiquidList(rows = labels.mapIndexed { i, label ->
             LiquidListRow(label, selected = index == i, onClick = { index = i })
-        })
-        Sample.DisclosureGroup -> LiquidDisclosureGroup(title, visible, { visible = it }) {
+        }, modifier = Modifier.blockPredictiveBack())
+        Sample.DisclosureGroup -> LiquidDisclosureGroup(title, visible, { visible = it }, modifier = Modifier.blockPredictiveBack()) {
             labels.forEach { Text(it) }
         }
         Sample.GroupBox -> LiquidGroupBox(title = title) { labels.forEach { Text(it) } }
         Sample.LabeledContent -> LiquidLabeledContent("Opalus", subtitle = title, value = "1.0")
         Sample.SwipeActionsRow -> LiquidSwipeActionsRow(
+            modifier = Modifier.blockPredictiveBack(),
             leadingActions = listOf(LiquidSwipeAction("+1", accent) { index++ }),
             trailingActions = listOf(LiquidSwipeAction("−1", Color.Red) { index-- })
         ) { Text("$title   $index", Modifier.fillMaxWidth().padding(16.dp)) }
         Sample.Table -> LiquidTable(labels, listOf(
             LiquidTableColumn(title, sortKey = { it }) { Text(it) },
             LiquidTableColumn("ID") { Text("0${labels.indexOf(it) + 1}") }
-        ), selectedIndex = index, onRowClick = { i, _ -> index = i })
+        ), modifier = Modifier.blockPredictiveBack(), selectedIndex = index, onRowClick = { i, _ -> index = i })
         Sample.ContentUnavailableView -> LiquidContentUnavailableView(
             l("没有结果", "No results", "結果なし", "결과 없음"), description = title)
         Sample.Gauge -> {
@@ -225,25 +229,27 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             LiquidBadge(); LiquidBadge(3); LiquidBadge(120); LiquidBadge(text = done, tint = accent)
         }
         Sample.Chip -> FlowRow(horizontalArrangement = gap, verticalArrangement = gap) {
-            labels.forEachIndexed { i, label -> LiquidChip(i == index, { index = i }) { Text(label) } }
+            labels.forEachIndexed { i, label -> LiquidChip(i == index, { index = i }, modifier = Modifier.blockPredictiveBack()) { Text(label) } }
         }
         Sample.TipView -> {
-            if (visible) LiquidButton(close, style = LiquidButtonStyle.Plain) { Text(open) }
+            if (visible) LiquidButton(close, modifier = Modifier.blockPredictiveBack(), style = LiquidButtonStyle.Plain) { Text(open) }
             LiquidTipView(
                 l("快速切换 App", "Switch Apps Quickly", "アプリを切り替える", "앱 전환하기"),
                 l("沿屏幕底部边缘左右轻扫，可在打开的 App 之间切换。", "Swipe left or right along the bottom edge to switch between open apps.",
                     "画面の下端を左右にスワイプしてアプリを切り替えます。", "화면 하단 가장자리를 좌우로 쓸어넘겨 앱을 전환하세요."),
+                modifier = Modifier.blockPredictiveBack(),
                 visible = !visible,
                 onDismiss = show
             )
         }
         Sample.Toast -> {
-            LiquidButton(show, style = LiquidButtonStyle.Plain) { Text(open) }
+            LiquidButton(show, modifier = Modifier.blockPredictiveBack(), style = LiquidButtonStyle.Plain) { Text(open) }
             LiquidToast(visible, l("已添加到阅读列表", "Added to Reading List", "リーディングリストに追加しました", "읽기 목록에 추가됨"), onDismiss = close)
         }
         Sample.Menu -> LiquidMenu(visible, onExpandedChange = { visible = it },
+            modifier = Modifier.blockPredictiveBack(),
             items = labels.mapIndexed { i, label -> LiquidMenuItem(label, selected = i == index) { index = i } }) { Text(labels[index]) }
-        Sample.ContextMenu -> LiquidContextMenu(labels.mapIndexed { i, label -> LiquidContextMenuAction(label) { index = i } }) {
+        Sample.ContextMenu -> LiquidContextMenu(labels.mapIndexed { i, label -> LiquidContextMenuAction(label) { index = i } }, modifier = Modifier.blockPredictiveBack()) {
             Text(labels[index] + " · " + l("长按或右键", "Hold or right-click", "長押しまたは右クリック", "길게 누르거나 우클릭"))
         }
         Sample.Popover -> {
@@ -317,18 +323,18 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = gap) {
                 LiquidButton(
                     onClick = { openPopover(glassAnchor, Color.Unspecified) },
-                    modifier = Modifier.liquidPopoverAnchor(glassAnchor)
+                    modifier = Modifier.blockPredictiveBack().liquidPopoverAnchor(glassAnchor)
                 ) { Text(open) }
                 LiquidButton(
                     onClick = { openPopover(primaryAnchor, accent) },
-                    modifier = Modifier.liquidPopoverAnchor(primaryAnchor),
+                    modifier = Modifier.blockPredictiveBack().liquidPopoverAnchor(primaryAnchor),
                     style = LiquidButtonStyle.GlassProminent,
                     tint = accent
                 ) { Text(open) }
             }
         }
         Sample.Inspector -> {
-            LiquidButton(show, style = LiquidButtonStyle.Plain) { Text(open) }
+            LiquidButton(show, modifier = Modifier.blockPredictiveBack(), style = LiquidButtonStyle.Plain) { Text(open) }
             LiquidInspector(visible, close, Modifier.height(216.dp), title = title) { Text("Opalus") }
         }
         Sample.Sheet -> ReminderSheet(l)
@@ -338,7 +344,7 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
         Sample.MetaballContainer -> {
             val group = rememberLiquidMetaballGroupState(spacing = 32.dp)
             val space by animateDpAsState(if (visible) 4.dp else 36.dp)
-            LiquidMetaballContainer(group, backdrop, Modifier.fillMaxWidth().height(120.dp).clickable { visible = !visible }, Alignment.Center) {
+            LiquidMetaballContainer(group, backdrop, Modifier.blockPredictiveBack().fillMaxWidth().height(120.dp).clickable { visible = !visible }, Alignment.Center) {
                 Row(horizontalArrangement = Arrangement.spacedBy(space)) {
                     repeat(2) { i -> LiquidGlassSurface(Modifier.size(78.dp).liquidMetaball(group, key = i)) { Text("${i + 1}") } }
                 }
@@ -364,13 +370,13 @@ private fun CoreDemo(sample: Sample, l: Language) {
     val scope = rememberCoroutineScope()
     if (sample == Sample.Dialogs) {
         LiquidButton({ scope.launch { host.dialogs.alert(l("电池电量低", "Low Battery", "バッテリー残量が少なくなっています", "배터리 부족"),
-            l("还剩 20% 的电量。", "20% battery remaining.", "バッテリー残量は20%です。", "배터리가 20% 남았습니다."), ok) } }) { Text(Sample.Alert.title(l)) }
+            l("还剩 20% 的电量。", "20% battery remaining.", "バッテリー残量は20%です。", "배터리가 20% 남았습니다."), ok) } }, modifier = Modifier.blockPredictiveBack()) { Text(Sample.Alert.title(l)) }
         LiquidButton({ scope.launch { host.dialogs.confirm(l("删除相簿？", "Delete Album?", "アルバムを削除しますか？", "앨범을 삭제하겠습니까?"),
             l("照片和视频仍将保留在你的图库中。", "Photos and videos will remain in your library.", "写真とビデオはライブラリに残ります。", "사진과 비디오는 보관함에 남아 있습니다."),
-            confirmText = l("删除", "Delete", "削除", "삭제"), cancelText = cancel) } }) { Text(Sample.ConfirmationDialog.title(l)) }
+            confirmText = l("删除", "Delete", "削除", "삭제"), cancelText = cancel) } }, modifier = Modifier.blockPredictiveBack()) { Text(Sample.ConfirmationDialog.title(l)) }
     } else LiquidButton({ scope.launch {
         host.drawers.custom<Unit> { dismiss ->
             Text(title, Modifier.padding(18.dp)); LiquidButton({ dismiss(Unit) }) { Text(ok) }
         }
-    } }) { Text(open) }
+    } }, modifier = Modifier.blockPredictiveBack()) { Text(open) }
 }

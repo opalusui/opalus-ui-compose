@@ -57,7 +57,30 @@ fun LiquidSwipeActionsRow(
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行首滑动操作
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行尾滑动操作
+<code>leadingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 行首滑动操作
+<code>trailingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 行尾滑动操作
 <code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | 操作按钮宽度
 <code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容
+
+### LiquidSwipeAction
+
+<p>滑动操作行组件 API：说明组件配置与交互行为。</p>
+
+[LiquidDataAndInspector.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L68)
+
+```kotlin
+@Immutable
+data class LiquidSwipeAction(
+    val title: String,
+    val tint: Color,
+    val icon: (@Composable () -> Unit)? = null,
+    val onClick: () -> Unit
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必填 | 主标题
+<code>tint</code> | <code>Color</code> | 必填 | 组件强调色
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | 点击

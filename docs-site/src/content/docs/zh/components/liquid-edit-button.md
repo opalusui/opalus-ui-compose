@@ -55,6 +55,132 @@ fun LiquidEditButton(
 <code>isEditing</code> | <code>Boolean</code> | 必填 | 是否处于编辑模式
 <code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 切换编辑模式
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>style</code> | <code>LiquidButtonStyle?</code> | <code>null</code> | 选择控件的展示样式。
-<code>size</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Small</code> | 控件尺寸
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code>null</code> | 选择控件的展示样式。
+<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | 控件尺寸
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+
+## 附属类型与默认配置
+
+### LiquidButtonStyle
+
+<p>LiquidButtonStyle：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
+
+```kotlin
+enum class LiquidButtonStyle
+```
+
+### LiquidButtonStyle.Glass
+
+[LiquidButton.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L98)
+
+```kotlin
+Glass,
+```
+
+### LiquidButtonStyle.GlassProminent
+
+[LiquidButton.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L99)
+
+```kotlin
+GlassProminent,
+```
+
+### LiquidButtonStyle.Secondary
+
+[LiquidButton.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L100)
+
+```kotlin
+Secondary,
+```
+
+### LiquidButtonStyle.Solid
+
+[LiquidButton.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L101)
+
+```kotlin
+Solid,
+```
+
+### LiquidButtonStyle.Clear
+
+[LiquidButton.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L102)
+
+```kotlin
+Clear,
+```
+
+### LiquidButtonStyle.Tinted
+
+[LiquidButton.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L103)
+
+```kotlin
+Tinted,
+```
+
+### LiquidButtonStyle.Plain
+
+[LiquidButton.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L104)
+
+```kotlin
+Plain
+```
+
+### LiquidButtonSize
+
+<p>LiquidButtonSize：附属参数类型与配置说明。</p>
+
+[LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
+
+```kotlin
+enum class LiquidButtonSize
+```
+
+### LiquidButtonSize.Mini
+
+[LiquidButton.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L128)
+
+```kotlin
+Mini,
+```
+
+### LiquidButtonSize.Small
+
+[LiquidButton.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L129)
+
+```kotlin
+Small,
+```
+
+### LiquidButtonSize.Medium
+
+[LiquidButton.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L130)
+
+```kotlin
+Medium,
+```
+
+### LiquidButtonSize.Large
+
+[LiquidButton.kt:131](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L131)
+
+```kotlin
+Large,
+```
+
+### LiquidButtonSize.ExtraLarge
+
+[LiquidButton.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L132)
+
+```kotlin
+ExtraLarge
+```
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```

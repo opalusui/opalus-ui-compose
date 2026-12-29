@@ -61,7 +61,7 @@ fun LiquidMetaballContainer(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | 重组时保留的状态
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 提供玻璃效果采样的背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
 <code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | 内容对齐方式
@@ -91,9 +91,9 @@ fun Modifier.liquidMetaball(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | 重组时保留的状态
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
 <code>key</code> | <code>Any?</code> | <code>null</code> | 唯一标识符
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | 允许融合的分组标识
+<code>unionId</code> | <code>Any</code> | <code><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 允许融合的分组标识
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面形状
 <code>tint</code> | <code>Color?</code> | <code>null</code> | 组件强调色
 <code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | 平滑度缩放比例
@@ -118,7 +118,7 @@ fun Modifier.liquidMetaballHost(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 必填 | 重组时保留的状态
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 提供玻璃效果采样的背景。
 
 ### LiquidMetaballGroupState
@@ -143,10 +143,10 @@ class LiquidMetaballGroupState(
 ---|---|---|---
 <code>animationScope</code> | <code>CoroutineScope</code> | 必填 | 运行动画的协程作用域
 <code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | 初始间距
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 初始配色
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 初始光学设置
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 初始动画参数
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 初始事件处理函数
+<code>initialColors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 初始配色
+<code>initialOptics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | 初始光学设置
+<code>initialPhysics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 初始动画参数
+<code>initialEvents</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | 初始事件处理函数
 
 ### LiquidMetaballGroupState.spacing
 
@@ -264,10 +264,10 @@ fun rememberLiquidMetaballGroupState(
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
 <code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | 间距
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 各状态的配色
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 玻璃光学效果
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 动画和弹簧参数
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 事件处理函数集合
+<code>colors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 各状态的配色
+<code>optics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | 玻璃光学效果
+<code>physics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 动画和弹簧参数
+<code>events</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | 事件处理函数集合
 
 ### LiquidMetaballColors
 

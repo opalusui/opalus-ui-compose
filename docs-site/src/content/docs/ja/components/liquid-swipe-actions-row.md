@@ -57,7 +57,30 @@ fun LiquidSwipeActionsRow(
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>leadingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行頭のスワイプ操作
-<code>trailingActions</code> | <code>List&lt;LiquidSwipeAction&gt;</code> | <code>emptyList()</code> | 行末のスワイプ操作
+<code>leadingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 行頭のスワイプ操作
+<code>trailingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 行末のスワイプ操作
 <code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | 操作ボタン 幅
 <code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容
+
+### LiquidSwipeAction
+
+<p>スワイプアクション行 コンポーネント API：設定と操作方法を説明します。</p>
+
+[LiquidDataAndInspector.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L68)
+
+```kotlin
+@Immutable
+data class LiquidSwipeAction(
+    val title: String,
+    val tint: Color,
+    val icon: (@Composable () -> Unit)? = null,
+    val onClick: () -> Unit
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>title</code> | <code>String</code> | 必須 | タイトル
+<code>tint</code> | <code>Color</code> | 必須 | アクセント色
+<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック

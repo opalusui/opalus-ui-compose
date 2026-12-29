@@ -61,7 +61,7 @@ fun LiquidMetaballContainer(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | Required | Holds state across recompositions.
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Providesthebackgroundsampledforglasseffects.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
 <code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | Positions content inside the container.
@@ -91,9 +91,9 @@ fun Modifier.liquidMetaball(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | Required | Holds state across recompositions.
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
 <code>key</code> | <code>Any?</code> | <code>null</code> | Stable identifier for a shape.
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | Groups shapes that can merge.
+<code>unionId</code> | <code>Any</code> | <code><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | Groups shapes that can merge.
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
 <code>tint</code> | <code>Color?</code> | <code>null</code> | Accent color applied to the control.
 <code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | Adjusts the smoothness of the bridge between shapes.
@@ -118,7 +118,7 @@ fun Modifier.liquidMetaballHost(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | Required | Holds state across recompositions.
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidMetaballGroupState
@@ -143,10 +143,10 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
 <code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Sets initialSpacing.
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Sets initialColors.
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Sets initialOptics.
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Sets initialPhysics.
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Event handlers registered when state is created.
+<code>initialColors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | Sets initialColors.
+<code>initialOptics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | Sets initialOptics.
+<code>initialPhysics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | Sets initialPhysics.
+<code>initialEvents</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | Event handlers registered when state is created.
 
 ### LiquidMetaballGroupState.spacing
 
@@ -264,10 +264,10 @@ fun rememberLiquidMetaballGroupState(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | Gap between adjacent elements.
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | Sets the palette for the different visual states.
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | Controls motion and spring behavior.
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | Handlers for merge and separation events.
+<code>colors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | Sets the palette for the different visual states.
+<code>optics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | Configures glass rendering and lighting.
+<code>physics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | Controls motion and spring behavior.
+<code>events</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | Handlers for merge and separation events.
 
 ### LiquidMetaballColors
 

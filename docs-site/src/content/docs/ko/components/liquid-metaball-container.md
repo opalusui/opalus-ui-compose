@@ -61,7 +61,7 @@ fun LiquidMetaballContainer(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | 재구성 시 유지할 상태
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 유리 효과에 사용할 배경입니다.
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
 <code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | 콘텐츠 정렬 방식
@@ -91,9 +91,9 @@ fun Modifier.liquidMetaball(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | 재구성 시 유지할 상태
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
 <code>key</code> | <code>Any?</code> | <code>null</code> | 고유 식별자
-<code>unionId</code> | <code>Any</code> | <code>LiquidMetaballDefaultUnion</code> | 병합 그룹 식별자
+<code>unionId</code> | <code>Any</code> | <code><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 병합 그룹 식별자
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 표면 모양
 <code>tint</code> | <code>Color?</code> | <code>null</code> | 강조 색상
 <code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | 부드러움 배율
@@ -118,7 +118,7 @@ fun Modifier.liquidMetaballHost(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>state</code> | <code>LiquidMetaballGroupState</code> | 필수 | 재구성 시 유지할 상태
+<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
 <code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidMetaballGroupState
@@ -143,10 +143,10 @@ class LiquidMetaballGroupState(
 ---|---|---|---
 <code>animationScope</code> | <code>CoroutineScope</code> | 필수 | 애니메이션 코루틴 범위
 <code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | 초기 간격
-<code>initialColors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 초기 색상
-<code>initialOptics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 초기 광학설정
-<code>initialPhysics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 초기 물리설정
-<code>initialEvents</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 초기 이벤트처리기
+<code>initialColors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 초기 색상
+<code>initialOptics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | 초기 광학설정
+<code>initialPhysics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 초기 물리설정
+<code>initialEvents</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | 초기 이벤트처리기
 
 ### LiquidMetaballGroupState.spacing
 
@@ -264,10 +264,10 @@ fun rememberLiquidMetaballGroupState(
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
 <code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | 간격
-<code>colors</code> | <code>LiquidMetaballColors</code> | <code>LiquidMetaballDefaults.colors()</code> | 상태별 색상
-<code>optics</code> | <code>LiquidMetaballOptics</code> | <code>LiquidMetaballDefaults.optics()</code> | 유리 광학 효과
-<code>physics</code> | <code>LiquidMetaballPhysics</code> | <code>LiquidMetaballDefaults.physics()</code> | 움직임과 스프링 설정
-<code>events</code> | <code>LiquidMetaballEvents</code> | <code>LiquidMetaballDefaults.events()</code> | 이벤트 처리기 모음
+<code>colors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 상태별 색상
+<code>optics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | 유리 광학 효과
+<code>physics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 움직임과 스프링 설정
+<code>events</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | 이벤트 처리기 모음
 
 ### LiquidMetaballColors
 

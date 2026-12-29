@@ -73,7 +73,7 @@ fun LiquidTextField(
 <code>placeholder</code> | <code>String</code> | <code>""</code> | 输入为空时显示的提示
 <code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
 <code>errorText</code> | <code>String?</code> | <code>null</code> | 输入错误提示
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 选择控件的展示样式。
+<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 选择控件的展示样式。
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
 <code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 只允许查看，禁止编辑
 <code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 限制为单行输入
@@ -87,7 +87,7 @@ fun LiquidTextField(
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 焦点变化
 <code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 最小高度
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 提供玻璃效果采样的背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidTextFieldStyle
 
@@ -137,4 +137,14 @@ Clear,
 
 ```kotlin
 Solid
+```
+
+## 附属类型与默认配置
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

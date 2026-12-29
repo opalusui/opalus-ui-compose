@@ -74,17 +74,17 @@ fun <T> LiquidTabBar(
 <code>items</code> | <code>List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須 | 選択中のタブのインデックス
 <code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | タブ選択
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 単色背景を使うか
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 状態別の配色
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | サイズと間隔の設定
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 動きとばねの設定
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | イベント処理の一覧
-<code>shapes</code> | <code>LiquidTabBarShapes</code> | <code>LiquidTabBarDefaults.shapes()</code> | コンテナとインジケータの形状
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 再コンポーズ時に保持する状態
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | 状態別の配色
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | サイズと間隔の設定
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | ガラスの光学効果
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 動きとばねの設定
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | イベント処理の一覧
+<code>shapes</code> | <code><a href="#liquidtabbarshapes">LiquidTabBarShapes</a></code> | <code><a href="#liquidtabbardefaultsshapes">LiquidTabBarDefaults.shapes</a>()</code> | コンテナとインジケータの形状
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | 再コンポーズ時に保持する状態
 <code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | 必須 | 静止時の表示内容
 <code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | アクティブ時の表示内容
 <code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | タブバーの輪郭
@@ -123,17 +123,17 @@ fun LiquidTabBar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidTabBarItem&gt;</code> | 必須 | 表示順の項目一覧
+<code>items</code> | <code>List&lt;<a href="#liquidtabbaritem">LiquidTabBarItem</a>&gt;</code> | 必須 | 表示順の項目一覧
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須 | 選択中のタブのインデックス
 <code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | 必須 | タブ選択
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>colors</code> | <code>LiquidTabBarColors</code> | <code>LiquidTabBarDefaults.colors( isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent )</code> | 状態別の配色
-<code>dimensions</code> | <code>LiquidTabBarDimensions</code> | <code>LiquidTabBarDefaults.dimensions()</code> | サイズと間隔の設定
-<code>optics</code> | <code>LiquidTabBarOptics</code> | <code>LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark)</code> | ガラスの光学効果
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 動きとばねの設定
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | イベント処理の一覧
-<code>state</code> | <code>LiquidTabBarState</code> | <code>rememberLiquidTabBarState(selectedTabIndex, items.size, physics, events)</code> | 再コンポーズ時に保持する状態
+<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | 状態別の配色
+<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | サイズと間隔の設定
+<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | ガラスの光学効果
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 動きとばねの設定
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | イベント処理の一覧
+<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | 再コンポーズ時に保持する状態
 <code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | タブバーの輪郭
 <code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | インジケータの形状
 <code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | 静止時のインジケータ形状
@@ -209,72 +209,8 @@ fun LiquidTabBarBottomAccessory(
 <code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 先頭のコンテンツ
 <code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | 末尾のコンテンツ
 <code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | クリック
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-
-### LiquidTabSearchOrb
-
-<p>タブバー コンポーネント API：設定と操作方法を説明します。</p>
-
-[LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
-
-```kotlin
-@Composable
-fun LiquidTabSearchOrb(
-    expanded: Boolean,
-    onExpandedChange: (Boolean) -> Unit,
-    query: String,
-    onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    placeholder: String = "Search",
-    height: Dp = 54.dp,
-    expandedWidth: Dp = 360.dp,
-    cancelText: String = "Cancel",
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-引数 | 型 | 既定値 | 説明
----|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必須 | 展開状態
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | 展開状態の変更
-<code>query</code> | <code>String</code> | 必須 | 現在の検索語
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 検索語の変更
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 空欄時のヒント
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 高さ
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 展開時の 幅
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | キャンセルボタンの文言
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-
-### LiquidPageControl
-
-<p>タブバー コンポーネント API：設定と操作方法を説明します。</p>
-
-[LiquidStructureContainers.kt:217](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L217)
-
-```kotlin
-@Composable
-fun LiquidPageControl(
-    pageCount: Int,
-    currentPage: Int,
-    onPageSelected: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
-)
-```
-
-引数 | 型 | 既定値 | 説明
----|---|---|---
-<code>pageCount</code> | <code>Int</code> | 必須 | 総ページ数
-<code>currentPage</code> | <code>Int</code> | 必須 | 現在のページ番号
-<code>onPageSelected</code> | <code>(Int) -&gt; Unit</code> | 必須 | ページ選択
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidTabBarState
 
@@ -298,8 +234,8 @@ class LiquidTabBarState(
 <code>animationScope</code> | <code>CoroutineScope</code> | 必須 | アニメーション用コルーチンスコープ
 <code>initialIndex</code> | <code>Int</code> | 必須 | 初期選択位置
 <code>tabsCount</code> | <code>Int</code> | 必須 | タブ数
-<code>initialPhysics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 初期の 動きの設定
-<code>initialEvents</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | 初期の イベント処理
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 初期の 動きの設定
+<code>initialEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | 初期の イベント処理
 
 ### LiquidTabBarState.currentIndex
 
@@ -361,7 +297,7 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>newPhysics</code> | <code>LiquidTabBarPhysics</code> | 必須 | 新しい動きの設定
+<code>newPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | 必須 | 新しい動きの設定
 
 ### LiquidTabBarState.updateEvents
 
@@ -373,7 +309,7 @@ fun updateEvents(newEvents: LiquidTabBarEvents)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>newEvents</code> | <code>LiquidTabBarEvents</code> | 必須 | 新しいイベント処理
+<code>newEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | 必須 | 新しいイベント処理
 
 ### LiquidTabBarState.prewarm
 
@@ -653,8 +589,8 @@ fun rememberLiquidTabBarState(
 ---|---|---|---
 <code>selectedTabIndex</code> | <code>() -&gt; Int</code> | 必須 | 選択中のタブのインデックス
 <code>tabsCount</code> | <code>Int</code> | 必須 | タブ数
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidTabBarDefaults.physics()</code> | 動きとばねの設定
-<code>events</code> | <code>LiquidTabBarEvents</code> | <code>LiquidTabBarDefaults.events()</code> | イベント処理の一覧
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 動きとばねの設定
+<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | イベント処理の一覧
 
 ### LiquidTabBarEvents
 
@@ -733,9 +669,9 @@ data class LiquidTabBarEvents(
 <code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | しずくの無効化
 <code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | タブの通過
 <code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | スロット上のホバー
-<code>onBoundaryReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 端への到達
-<code>onMaxOverhangReached</code> | <code>((edge: LiquidBoundaryEdge) -&gt; Unit)?</code> | <code>null</code> | 超過上限への到達
-<code>onBoundaryPull</code> | <code>((edge: LiquidBoundaryEdge, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 端の引っ張り
+<code>onBoundaryReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 端への到達
+<code>onMaxOverhangReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 超過上限への到達
+<code>onBoundaryPull</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 端の引っ張り
 <code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 停止開始
 <code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 停止完了
 
@@ -1220,3 +1156,333 @@ fun events(): LiquidTabBarEvents
 ```kotlin
 val LocalLiquidTabBarItemScale = staticCompositionLocalOf { 1f }
 ```
+
+## 関連型・デフォルト設定
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidTheme
+
+<p>LiquidTheme：関連パラメータ型・設定。</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme オーバーロード
+
+<p>LiquidTheme：関連パラメータ型・設定。</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | ダークテーマの使用
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | テーマの配色
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | アクセシビリティ設定
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 既定のコントロールサイズ
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 既定のフォントファミリー
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | ガラス光学パラメータ上書き
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触覚フィードバックコールバック
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | ネイティブ触覚ポリシー設定
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+
+### DampedDragAnimation
+
+[DampedDragAnimation.kt:29](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L29)
+
+```kotlin
+class DampedDragAnimation(
+    private val animationScope: CoroutineScope,
+    val initialValue: Float,
+    initialValueRange: ClosedRange<Float>,
+    val visibilityThreshold: Float,
+    val initialScale: Float,
+    val pressedScale: Float = 1.03f,
+    val pressedScaleX: Float = pressedScale,
+    val pressedScaleY: Float = pressedScale,
+    val tabsCount: Int = 1,
+    initialPhysics: LiquidTabBarPhysics = LiquidTabBarDefaults.physics(),
+    val onDragStarted: DampedDragAnimation.(position: Offset) -> Unit = {},
+    val onDragStopped: DampedDragAnimation.() -> Unit = {},
+    val onDrag: DampedDragAnimation.(size: IntSize, dragAmount: Offset) -> Unit = { _, _ -> },
+    val onAnimationSettled: (Int) -> Unit = {}
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>animationScope</code> | <code>CoroutineScope</code> | 必須 | アニメーション用コルーチンスコープ
+<code>initialValue</code> | <code>Float</code> | 必須 | アニメーション初期値
+<code>initialValueRange</code> | <code>ClosedRange&lt;Float&gt;</code> | 必須 | 初期許容範囲
+<code>visibilityThreshold</code> | <code>Float</code> | 必須 | 収束判定の最小しきい値
+<code>initialScale</code> | <code>Float</code> | 必須 | 静止時の初期倍率
+<code>pressedScale</code> | <code>Float</code> | <code>1.03f</code> | 押した時の 拡大率
+<code>pressedScaleX</code> | <code>Float</code> | <code>pressedScale</code> | 押下時の横倍率
+<code>pressedScaleY</code> | <code>Float</code> | <code>pressedScale</code> | 押下時の縦倍率
+<code>tabsCount</code> | <code>Int</code> | <code>1</code> | タブ数
+<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | 初期の 動きの設定
+<code>onDragStarted</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(position: Offset) -&gt; Unit</code> | <code>{}</code> | ドラッグ開始コールバック
+<code>onDragStopped</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.() -&gt; Unit</code> | <code>{}</code> | ドラッグ終了コールバック
+<code>onDrag</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(size: IntSize, dragAmount: Offset) -&gt; Unit</code> | <code>{ _, _ -&gt; }</code> | ドラッグ更新コールバック
+<code>onAnimationSettled</code> | <code>(Int) -&gt; Unit</code> | <code>{}</code> | スプリング終了時のコールバック
+
+### DampedDragAnimation.valueRange
+
+[DampedDragAnimation.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L46)
+
+```kotlin
+var valueRange: ClosedRange<Float>
+```
+
+### DampedDragAnimation.physics
+
+[DampedDragAnimation.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L47)
+
+```kotlin
+var physics: LiquidTabBarPhysics
+```
+
+### DampedDragAnimation.value
+
+[DampedDragAnimation.kt:96](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L96)
+
+```kotlin
+val value: Float
+```
+
+### DampedDragAnimation.progress
+
+[DampedDragAnimation.kt:97](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L97)
+
+```kotlin
+val progress: Float
+```
+
+### DampedDragAnimation.targetValue
+
+[DampedDragAnimation.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L98)
+
+```kotlin
+val targetValue: Float
+```
+
+### DampedDragAnimation.pressProgress
+
+[DampedDragAnimation.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L99)
+
+```kotlin
+val pressProgress: Float
+```
+
+### DampedDragAnimation.shapeProgress
+
+[DampedDragAnimation.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L100)
+
+```kotlin
+val shapeProgress: Float
+```
+
+### DampedDragAnimation.scaleX
+
+[DampedDragAnimation.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L101)
+
+```kotlin
+val scaleX: Float
+```
+
+### DampedDragAnimation.scaleY
+
+[DampedDragAnimation.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L102)
+
+```kotlin
+val scaleY: Float
+```
+
+### DampedDragAnimation.velocity
+
+[DampedDragAnimation.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L103)
+
+```kotlin
+val velocity: Float
+```
+
+### DampedDragAnimation.jelly
+
+[DampedDragAnimation.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L104)
+
+```kotlin
+val jelly: Float
+```
+
+### DampedDragAnimation.modifier
+
+[DampedDragAnimation.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L106)
+
+```kotlin
+val modifier: Modifier
+```
+
+### DampedDragAnimation.prewarm
+
+[DampedDragAnimation.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L130)
+
+```kotlin
+suspend fun prewarm()
+```
+
+### DampedDragAnimation.press
+
+[DampedDragAnimation.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L163)
+
+```kotlin
+fun press()
+```
+
+### DampedDragAnimation.release
+
+[DampedDragAnimation.kt:190](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L190)
+
+```kotlin
+fun release()
+```
+
+### DampedDragAnimation.updateValue
+
+[DampedDragAnimation.kt:285](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L285)
+
+```kotlin
+fun updateValue(value: Float)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>value</code> | <code>Float</code> | 必須 | 現在の表示値
+
+### DampedDragAnimation.animateToValue
+
+[DampedDragAnimation.kt:296](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/DampedDragAnimation.kt#L296)
+
+```kotlin
+fun animateToValue(value: Float)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>value</code> | <code>Float</code> | 必須 | 現在の表示値

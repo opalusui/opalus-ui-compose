@@ -60,16 +60,16 @@ fun LiquidNavigationSplitView(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>sidebarItems</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必須 | サイドバーの項目
+<code>sidebarItems</code> | <code>List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | 必須 | サイドバーの項目
 <code>selectedId</code> | <code>String</code> | 必須 | 選択項目の識別子
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必須 | 項目選択
+<code>onSelect</code> | <code>(<a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; Unit</code> | 必須 | 項目選択
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | サイドバー上部の内容
 <code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | サイドバー下部の内容
 <code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | サイドバー 幅
 <code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | サイドバーの初期表示状態
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 必須 | 選択項目の詳細
 
 ### LiquidSidebar
@@ -95,15 +95,15 @@ fun LiquidSidebar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidSidebarItem&gt;</code> | 必須 | 表示順の項目一覧
+<code>items</code> | <code>List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | 必須 | 表示順の項目一覧
 <code>selectedId</code> | <code>String</code> | 必須 | 選択項目の識別子
-<code>onSelect</code> | <code>(LiquidSidebarItem) -&gt; Unit</code> | 必須 | 項目選択
+<code>onSelect</code> | <code>(<a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; Unit</code> | 必須 | 項目選択
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | ヘッダーの内容
 <code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | フッターの内容
 <code>width</code> | <code>Dp</code> | <code>228.dp</code> | 幅
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
 
 ### LiquidSidebarItem
 
@@ -129,3 +129,44 @@ data class LiquidSidebarItem(
 <code>section</code> | <code>String?</code> | <code>null</code> | 項目の所属セクション
 <code>badge</code> | <code>String?</code> | <code>null</code> | 項目横のバッジ
 <code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+
+## 関連型・デフォルト設定
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色

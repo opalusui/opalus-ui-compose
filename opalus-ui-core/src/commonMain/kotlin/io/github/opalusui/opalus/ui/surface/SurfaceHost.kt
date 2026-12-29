@@ -72,9 +72,9 @@ open class SurfaceController {
                 }
             }, hide = {
                 mutex.withLock {
-                    val state = surfaceStates[surface.id]!!
-                    state.visible = false
-                    surfaceStates[surface.id] = state
+                    surfaceStates[surface.id]?.let { current ->
+                        surfaceStates[surface.id] = current.copy(visible = false)
+                    }
                 }
                
             })

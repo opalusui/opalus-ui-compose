@@ -66,10 +66,70 @@ fun LiquidSecureField(
 <code>placeholder</code> | <code>String</code> | <code>"Password"</code> | 입력값이 없을 때 표시할 힌트
 <code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
 <code>errorText</code> | <code>String?</code> | <code>null</code> | 입력 오류 메시지
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 표시 스타일을 선택합니다.
+<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 표시 스타일을 선택합니다.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | 입력 내용 표시 전환 허용 여부
 <code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 검색 제출
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+
+## 관련 타입 및 기본값
+
+### LiquidTextFieldStyle
+
+<p>LiquidTextFieldStyle: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
+
+```kotlin
+enum class LiquidTextFieldStyle
+```
+
+### LiquidTextFieldStyle.Capsule
+
+<p>LiquidTextFieldStyle.Capsule: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTextField.kt:70](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L70)
+
+```kotlin
+Capsule,
+```
+
+### LiquidTextFieldStyle.RoundedBorder
+
+<p>LiquidTextFieldStyle.RoundedBorder: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
+
+```kotlin
+RoundedBorder,
+```
+
+### LiquidTextFieldStyle.Clear
+
+<p>LiquidTextFieldStyle.Clear: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTextField.kt:76](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L76)
+
+```kotlin
+Clear,
+```
+
+### LiquidTextFieldStyle.Solid
+
+<p>LiquidTextFieldStyle.Solid: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
+
+```kotlin
+Solid
+```
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```

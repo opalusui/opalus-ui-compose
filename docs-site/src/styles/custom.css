@@ -238,3 +238,14 @@ pre {
   gap: 0.4rem;
   margin: -0.4rem 0 1.1rem;
 }
+
+.sl-markdown-content code a {
+  color: var(--sl-color-accent);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+
+.sl-markdown-content code a:hover {
+  text-decoration-style: solid;
+}

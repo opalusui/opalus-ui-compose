@@ -1,5 +1,5 @@
 group = "io.github.opalusui"
-version = "0.3.10"
+version = "0.4.0"
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
@@ -51,11 +51,9 @@ kotlin {
         }
         val iosArm64Main by getting {
             kotlin.srcDir("src/skikoMain/kotlin")
-            kotlin.srcDir("src/iosMain/kotlin")
         }
         val iosSimulatorArm64Main by getting {
             kotlin.srcDir("src/skikoMain/kotlin")
-            kotlin.srcDir("src/iosMain/kotlin")
         }
         val jsMain by getting {
             kotlin.srcDir("src/skikoMain/kotlin")

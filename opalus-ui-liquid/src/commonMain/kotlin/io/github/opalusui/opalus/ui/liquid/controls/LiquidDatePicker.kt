@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -27,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpOffset
@@ -35,6 +37,8 @@ import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.Capsule
 import com.kyant.shapes.RoundedRectangle
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidAccessibility
+import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
@@ -45,6 +49,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
+import io.github.opalusui.opalus.ui.surface.SurfaceController
 
 /**
  * Pure Kotlin Multiplatform date model for [LiquidDatePicker] (no `java.time` dependency).
@@ -228,6 +233,46 @@ fun LiquidDatePicker(
                 }
             }
         ) {
+            LiquidDatePickerContent(
+                date = date,
+                onDateChange = onDateChange,
+                time = time,
+                onTimeChange = onTimeChange,
+                style = LiquidDatePickerStyle.Graphical,
+                components = components
+            )
+        }
+    }
+}
+
+/**
+ * Trigger-free, container-free date/time picker content supporting [LiquidDatePickerStyle.Graphical]
+ * and [LiquidDatePickerStyle.Wheel].
+ *
+ * Embed directly inside [LiquidPopover], `SurfaceController.showLiquidPopover`, or sheets without
+ * introducing a nested trigger or double glass container.
+ */
+@Composable
+fun LiquidDatePickerContent(
+    date: LiquidLocalDate,
+    onDateChange: (LiquidLocalDate) -> Unit,
+    modifier: Modifier = Modifier,
+    time: LiquidLocalTime = LiquidLocalTime(9, 41),
+    onTimeChange: ((LiquidLocalTime) -> Unit)? = null,
+    style: LiquidDatePickerStyle = LiquidDatePickerStyle.Graphical,
+    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date
+) {
+    if (style == LiquidDatePickerStyle.Wheel) {
+        LiquidWheelDatePickerContent(
+            date = date,
+            onDateChange = onDateChange,
+            time = time,
+            onTimeChange = onTimeChange,
+            components = components,
+            modifier = modifier
+        )
+    } else {
+        Box(modifier = modifier) {
             LiquidGraphicalDatePickerContent(
                 date = date,
                 onDateChange = onDateChange,
@@ -236,6 +281,78 @@ fun LiquidDatePicker(
                 components = components
             )
         }
+    }
+}
+
+/**
+ * Presents a standalone [LiquidDatePickerContent] popover directly through [SurfaceController],
+ * suspending until confirmed or dismissed.
+ */
+suspend fun SurfaceController.showLiquidDatePicker(
+    initialDate: LiquidLocalDate,
+    initialTime: LiquidLocalTime = LiquidLocalTime(9, 41),
+    anchor: LiquidPopoverAnchorState? = null,
+    edge: LiquidPopoverEdge = LiquidPopoverEdge.Bottom,
+    morphFromTrigger: Boolean = false,
+    autoFlip: Boolean = true,
+    horizontalAlignment: Alignment.Horizontal? = null,
+    alignment: Alignment = Alignment.Center,
+    popupOffset: DpOffset = DpOffset.Zero,
+    style: LiquidDatePickerStyle = LiquidDatePickerStyle.Graphical,
+    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date,
+    confirmTitle: String = "Done",
+    onDateChange: ((LiquidLocalDate) -> Unit)? = null,
+    onTimeChange: ((LiquidLocalTime) -> Unit)? = null,
+    isDark: Boolean? = null,
+    colorScheme: LiquidColorScheme? = null,
+    accessibility: LiquidAccessibility = LiquidAccessibility(),
+    surfaceStyle: LiquidGlassStyle? = null,
+    backdrop: Backdrop? = null
+): LiquidLocalDate? = showLiquidPopover<LiquidLocalDate>(
+    anchor = anchor,
+    edge = edge,
+    morphFromTrigger = morphFromTrigger,
+    autoFlip = autoFlip,
+    horizontalAlignment = horizontalAlignment,
+    alignment = alignment,
+    popupOffset = popupOffset,
+    minWidth = 288.dp,
+    maxWidth = 328.dp,
+    cornerRadius = 26.dp,
+    contentPadding = PaddingValues(14.dp),
+    isDark = isDark,
+    colorScheme = colorScheme,
+    accessibility = accessibility,
+    surfaceStyle = surfaceStyle,
+    backdrop = backdrop
+) { dismiss ->
+    var currentDate by remember { mutableStateOf(initialDate) }
+    var currentTime by remember { mutableStateOf(initialTime) }
+    LiquidDatePickerContent(
+        date = currentDate,
+        onDateChange = { next ->
+            currentDate = next
+            onDateChange?.invoke(next)
+        },
+        time = currentTime,
+        onTimeChange = if (components != LiquidDatePickerComponents.Date) {
+            { next ->
+                currentTime = next
+                onTimeChange?.invoke(next)
+            }
+        } else {
+            null
+        },
+        style = if (style == LiquidDatePickerStyle.Compact) LiquidDatePickerStyle.Graphical else style,
+        components = components
+    )
+    LiquidButton(
+        onClick = { dismiss(currentDate) },
+        style = LiquidButtonStyle.GlassProminent,
+        size = LiquidButtonSize.Small,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(confirmTitle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -253,24 +370,12 @@ private fun LiquidWheelDatePicker(
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
     val accessibility = LocalLiquidAccessibility.current
+    val density = LocalDensity.current
     val itemHeight = 36.dp
+    val itemHeightPx = with(density) { itemHeight.roundToPx().coerceAtLeast(1) }
     val visibleCount = 5
-    val totalHeight = itemHeight * visibleCount
-
+    val totalHeight = with(density) { (itemHeightPx * visibleCount).toDp() }
     val containerStyle = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark)
-    val bandFill = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.12f)
-    val bandBorder = if (accessibility.increaseContrast) {
-        if (!isDark) Color.Black else Color.White
-    } else {
-        Color.Transparent
-    }
-
-    val years = remember(date.year) { ((date.year - 10)..(date.year + 10)).toList() }
-    val months = remember { (1..12).toList() }
-    val daysInCurrentMonth = LiquidLocalDate.daysInMonth(date.year, date.month)
-    val days = remember(daysInCurrentMonth) { (1..daysInCurrentMonth).toList() }
-    val hours = remember { (0..23).toList() }
-    val minutes = remember { (0..59).toList() }
 
     LiquidGlassSurface(
         modifier = modifier.height(totalHeight),
@@ -281,152 +386,196 @@ private fun LiquidWheelDatePicker(
         accessibility = accessibility,
         isolateBackdrop = true
     ) {
+        LiquidWheelDatePickerContent(
+            date = date,
+            onDateChange = onDateChange,
+            time = time,
+            onTimeChange = onTimeChange,
+            components = components
+        )
+    }
+}
+
+@Composable
+private fun LiquidWheelDatePickerContent(
+    date: LiquidLocalDate,
+    onDateChange: (LiquidLocalDate) -> Unit,
+    time: LiquidLocalTime,
+    onTimeChange: ((LiquidLocalTime) -> Unit)?,
+    components: LiquidDatePickerComponents,
+    modifier: Modifier = Modifier
+) {
+    val isDark = LiquidTheme.isDark
+    val scheme = LocalLiquidColorScheme.current
+    val accessibility = LocalLiquidAccessibility.current
+    val density = LocalDensity.current
+    val itemHeight = 36.dp
+    val itemHeightPx = with(density) { itemHeight.roundToPx().coerceAtLeast(1) }
+    val exactItemHeight = with(density) { itemHeightPx.toDp() }
+    val visibleCount = 5
+    val totalHeight = with(density) { (itemHeightPx * visibleCount).toDp() }
+
+    val bandFill = if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.12f)
+    val bandBorder = if (accessibility.increaseContrast) {
+        if (!isDark) Color.Black else Color.White
+    } else {
+        Color.Transparent
+    }
+
+    val yearStart = minOf(1900, date.year - 10)
+    val yearEnd = maxOf(2100, date.year + 10)
+    val years = remember(yearStart, yearEnd) { (yearStart..yearEnd).toList() }
+    val months = remember { (1..12).toList() }
+    val daysInCurrentMonth = LiquidLocalDate.daysInMonth(date.year, date.month)
+    val days = remember(daysInCurrentMonth) { (1..daysInCurrentMonth).toList() }
+    val hours = remember { (0..23).toList() }
+    val minutes = remember { (0..59).toList() }
+
+    Box(
+        modifier = modifier.fillMaxWidth().height(totalHeight),
+        contentAlignment = Alignment.Center
+    ) {
         Box(
-            modifier = Modifier.fillMaxWidth().height(totalHeight),
-            contentAlignment = Alignment.Center
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp)
+                .height(exactItemHeight)
+                .background(bandFill, Capsule())
+                .then(
+                    if (accessibility.increaseContrast) {
+                        Modifier.border(width = 1.dp, color = bandBorder, shape = Capsule())
+                    } else {
+                        Modifier
+                    }
+                )
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp)
-                    .height(itemHeight)
-                    .background(bandFill, Capsule())
-                    .then(
-                        if (accessibility.increaseContrast) {
-                            Modifier.border(width = 1.dp, color = bandBorder, shape = Capsule())
-                        } else {
-                            Modifier
-                        }
+            when (components) {
+                LiquidDatePickerComponents.HourAndMinute -> {
+                    LiquidWheelColumn(
+                        items = hours,
+                        selectedIndex = time.hour.coerceIn(0, 23),
+                        onSelectedIndexChange = { _, h ->
+                            onTimeChange?.invoke(time.copy(hour = h))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(1f)
                     )
-            )
+                    Text(
+                        text = ":",
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onGlass
+                    )
+                    LiquidWheelColumn(
+                        items = minutes,
+                        selectedIndex = time.minute.coerceIn(0, 59),
+                        onSelectedIndexChange = { _, m ->
+                            onTimeChange?.invoke(time.copy(minute = m))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
 
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                when (components) {
-                    LiquidDatePickerComponents.HourAndMinute -> {
-                        LiquidWheelColumn(
-                            items = hours,
-                            selectedIndex = time.hour.coerceIn(0, 23),
-                            onSelectedIndexChange = { _, h ->
-                                onTimeChange?.invoke(time.copy(hour = h))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Text(
-                            text = ":",
-                            fontSize = 19.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = scheme.onGlass
-                        )
-                        LiquidWheelColumn(
-                            items = minutes,
-                            selectedIndex = time.minute.coerceIn(0, 59),
-                            onSelectedIndexChange = { _, m ->
-                                onTimeChange?.invoke(time.copy(minute = m))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+                LiquidDatePickerComponents.Date -> {
+                    LiquidWheelColumn(
+                        items = years,
+                        selectedIndex = years.indexOf(date.year).coerceAtLeast(0),
+                        onSelectedIndexChange = { _, y ->
+                            val maxD = LiquidLocalDate.daysInMonth(y, date.month)
+                            onDateChange(date.copy(year = y, day = date.day.coerceAtMost(maxD)))
+                        },
+                        itemLabel = { it.toString() },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(1.2f)
+                    )
+                    LiquidWheelColumn(
+                        items = months,
+                        selectedIndex = (date.month - 1).coerceIn(0, 11),
+                        onSelectedIndexChange = { _, m ->
+                            val maxD = LiquidLocalDate.daysInMonth(date.year, m)
+                            onDateChange(date.copy(month = m, day = date.day.coerceAtMost(maxD)))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(1f)
+                    )
+                    LiquidWheelColumn(
+                        items = days,
+                        selectedIndex = (date.day - 1).coerceIn(0, days.lastIndex),
+                        onSelectedIndexChange = { _, d ->
+                            onDateChange(date.copy(day = d))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
 
-                    LiquidDatePickerComponents.Date -> {
-                        LiquidWheelColumn(
-                            items = years,
-                            selectedIndex = years.indexOf(date.year).coerceAtLeast(0),
-                            onSelectedIndexChange = { _, y ->
-                                val maxD = LiquidLocalDate.daysInMonth(y, date.month)
-                                onDateChange(date.copy(year = y, day = date.day.coerceAtMost(maxD)))
-                            },
-                            itemLabel = { it.toString() },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(1.2f)
-                        )
-                        LiquidWheelColumn(
-                            items = months,
-                            selectedIndex = (date.month - 1).coerceIn(0, 11),
-                            onSelectedIndexChange = { _, m ->
-                                val maxD = LiquidLocalDate.daysInMonth(date.year, m)
-                                onDateChange(date.copy(month = m, day = date.day.coerceAtMost(maxD)))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(1f)
-                        )
-                        LiquidWheelColumn(
-                            items = days,
-                            selectedIndex = (date.day - 1).coerceIn(0, days.lastIndex),
-                            onSelectedIndexChange = { _, d ->
-                                onDateChange(date.copy(day = d))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-
-                    LiquidDatePickerComponents.DateAndTime -> {
-                        LiquidWheelColumn(
-                            items = months,
-                            selectedIndex = (date.month - 1).coerceIn(0, 11),
-                            onSelectedIndexChange = { _, m ->
-                                val maxD = LiquidLocalDate.daysInMonth(date.year, m)
-                                onDateChange(date.copy(month = m, day = date.day.coerceAtMost(maxD)))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(0.9f)
-                        )
-                        LiquidWheelColumn(
-                            items = days,
-                            selectedIndex = (date.day - 1).coerceIn(0, days.lastIndex),
-                            onSelectedIndexChange = { _, d ->
-                                onDateChange(date.copy(day = d))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(0.9f)
-                        )
-                        LiquidWheelColumn(
-                            items = hours,
-                            selectedIndex = time.hour.coerceIn(0, 23),
-                            onSelectedIndexChange = { _, h ->
-                                onTimeChange?.invoke(time.copy(hour = h))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(0.9f)
-                        )
-                        Text(
-                            text = ":",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = scheme.onGlass
-                        )
-                        LiquidWheelColumn(
-                            items = minutes,
-                            selectedIndex = time.minute.coerceIn(0, 59),
-                            onSelectedIndexChange = { _, m ->
-                                onTimeChange?.invoke(time.copy(minute = m))
-                            },
-                            itemLabel = { it.toString().padStart(2, '0') },
-                            visibleCount = visibleCount,
-                            itemHeight = itemHeight,
-                            modifier = Modifier.weight(0.9f)
-                        )
-                    }
+                LiquidDatePickerComponents.DateAndTime -> {
+                    LiquidWheelColumn(
+                        items = months,
+                        selectedIndex = (date.month - 1).coerceIn(0, 11),
+                        onSelectedIndexChange = { _, m ->
+                            val maxD = LiquidLocalDate.daysInMonth(date.year, m)
+                            onDateChange(date.copy(month = m, day = date.day.coerceAtMost(maxD)))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(0.9f)
+                    )
+                    LiquidWheelColumn(
+                        items = days,
+                        selectedIndex = (date.day - 1).coerceIn(0, days.lastIndex),
+                        onSelectedIndexChange = { _, d ->
+                            onDateChange(date.copy(day = d))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(0.9f)
+                    )
+                    LiquidWheelColumn(
+                        items = hours,
+                        selectedIndex = time.hour.coerceIn(0, 23),
+                        onSelectedIndexChange = { _, h ->
+                            onTimeChange?.invoke(time.copy(hour = h))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(0.9f)
+                    )
+                    Text(
+                        text = ":",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onGlass
+                    )
+                    LiquidWheelColumn(
+                        items = minutes,
+                        selectedIndex = time.minute.coerceIn(0, 59),
+                        onSelectedIndexChange = { _, m ->
+                            onTimeChange?.invoke(time.copy(minute = m))
+                        },
+                        itemLabel = { it.toString().padStart(2, '0') },
+                        visibleCount = visibleCount,
+                        itemHeight = itemHeight,
+                        modifier = Modifier.weight(0.9f)
+                    )
                 }
             }
         }
@@ -458,15 +607,15 @@ private fun LiquidGraphicalDatePicker(
         accessibility = accessibility,
         isolateBackdrop = true
     ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
-            LiquidGraphicalDatePickerContent(
-                date = date,
-                onDateChange = onDateChange,
-                time = time,
-                onTimeChange = onTimeChange,
-                components = components
-            )
-        }
+        LiquidDatePickerContent(
+            date = date,
+            onDateChange = onDateChange,
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            time = time,
+            onTimeChange = onTimeChange,
+            style = LiquidDatePickerStyle.Graphical,
+            components = components
+        )
     }
 }
 

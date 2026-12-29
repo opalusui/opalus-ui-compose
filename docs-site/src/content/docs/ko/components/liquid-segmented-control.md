@@ -70,12 +70,12 @@ fun <T> LiquidSegmentedControl(
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
 <code>onSegmentCrossed</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 구간 통과
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 상태별 색상
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 크기 및 간격 설정
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 움직임과 스프링 설정
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 컨테이너와 표시기 모양
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code>colors</code> | <code><a href="#liquidsegmentedcontrolcolors">LiquidSegmentedControlColors</a></code> | <code><a href="#liquidsegmentedcontroldefaultscolors">LiquidSegmentedControlDefaults.colors</a>()</code> | 상태별 색상
+<code>dimensions</code> | <code><a href="#liquidsegmentedcontroldimensions">LiquidSegmentedControlDimensions</a></code> | <code><a href="#liquidsegmentedcontroldefaultsdimensions">LiquidSegmentedControlDefaults.dimensions</a>()</code> | 크기 및 간격 설정
+<code>optics</code> | <code><a href="#liquidsegmentedcontroloptics">LiquidSegmentedControlOptics</a></code> | <code><a href="#liquidsegmentedcontroldefaultsoptics">LiquidSegmentedControlDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 유리 광학 효과
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidsegmentedcontroldefaultsphysics">LiquidSegmentedControlDefaults.physics</a>()</code> | 움직임과 스프링 설정
+<code>shapes</code> | <code><a href="#liquidsegmentedcontrolshapes">LiquidSegmentedControlShapes</a></code> | <code><a href="#liquidsegmentedcontroldefaultsshapes">LiquidSegmentedControlDefaults.shapes</a>()</code> | 컨테이너와 표시기 모양
 <code>itemContent</code> | <code>@Composable (index: Int, item: T, selected: Boolean) -&gt; Unit</code> | 필수 | 개별 항목 내용
 
 ### LiquidSegmentedControl 오버로드
@@ -112,9 +112,412 @@ fun LiquidSegmentedControl(
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | 단색 배경 사용 여부
 <code>onSegmentCrossed</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 구간 통과
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code>LiquidSegmentedControlColors</code> | <code>LiquidSegmentedControlDefaults.colors()</code> | 상태별 색상
-<code>dimensions</code> | <code>LiquidSegmentedControlDimensions</code> | <code>LiquidSegmentedControlDefaults.dimensions()</code> | 크기 및 간격 설정
-<code>optics</code> | <code>LiquidSegmentedControlOptics</code> | <code>LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark)</code> | 유리 광학 효과
-<code>physics</code> | <code>LiquidTabBarPhysics</code> | <code>LiquidSegmentedControlDefaults.physics()</code> | 움직임과 스프링 설정
-<code>shapes</code> | <code>LiquidSegmentedControlShapes</code> | <code>LiquidSegmentedControlDefaults.shapes()</code> | 컨테이너와 표시기 모양
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code>colors</code> | <code><a href="#liquidsegmentedcontrolcolors">LiquidSegmentedControlColors</a></code> | <code><a href="#liquidsegmentedcontroldefaultscolors">LiquidSegmentedControlDefaults.colors</a>()</code> | 상태별 색상
+<code>dimensions</code> | <code><a href="#liquidsegmentedcontroldimensions">LiquidSegmentedControlDimensions</a></code> | <code><a href="#liquidsegmentedcontroldefaultsdimensions">LiquidSegmentedControlDefaults.dimensions</a>()</code> | 크기 및 간격 설정
+<code>optics</code> | <code><a href="#liquidsegmentedcontroloptics">LiquidSegmentedControlOptics</a></code> | <code><a href="#liquidsegmentedcontroldefaultsoptics">LiquidSegmentedControlDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 유리 광학 효과
+<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidsegmentedcontroldefaultsphysics">LiquidSegmentedControlDefaults.physics</a>()</code> | 움직임과 스프링 설정
+<code>shapes</code> | <code><a href="#liquidsegmentedcontrolshapes">LiquidSegmentedControlShapes</a></code> | <code><a href="#liquidsegmentedcontroldefaultsshapes">LiquidSegmentedControlDefaults.shapes</a>()</code> | 컨테이너와 표시기 모양
+
+### LiquidSegmentedControlColors
+
+[LiquidSegmentedControl.kt:37](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L37)
+
+```kotlin
+@Immutable
+data class LiquidSegmentedControlColors(
+    val containerColor: Color,
+    val containerBorderColor: Color,
+    val selectedPillColor: Color,
+    val selectedActiveTint: Color,
+    val selectedBorderColor: Color,
+    val selectedContentColor: Color,
+    val unselectedContentColor: Color
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>containerColor</code> | <code>Color</code> | 필수 | 컨테이너 색상
+<code>containerBorderColor</code> | <code>Color</code> | 필수 | 컨테이너 테두리 색상
+<code>selectedPillColor</code> | <code>Color</code> | 필수 | 선택항목 캡슐 색상
+<code>selectedActiveTint</code> | <code>Color</code> | 필수 | 선택항목 활성 색조
+<code>selectedBorderColor</code> | <code>Color</code> | 필수 | 선택항목 테두리 색상
+<code>selectedContentColor</code> | <code>Color</code> | 필수 | 선택항목 콘텐츠 색상
+<code>unselectedContentColor</code> | <code>Color</code> | 필수 | 미선택항목 콘텐츠 색상
+
+### LiquidSegmentedControlDimensions
+
+[LiquidSegmentedControl.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L48)
+
+```kotlin
+@Immutable
+data class LiquidSegmentedControlDimensions(
+    val containerHeight: Dp = 46.dp,
+    val platterHeight: Dp = 36.dp,
+    val indicatorIdleHeight: Dp = 30.dp,
+    val indicatorActiveHeightScale: Float = 1.44f,
+    val indicatorActiveWidthScale: Float = 1.0f,
+    val horizontalPadding: Dp = 3.dp,
+    val borderWidth: Dp = 0.5.dp,
+    val indicatorBorderWidth: Dp = 0.5.dp
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>containerHeight</code> | <code>Dp</code> | <code>46.dp</code> | 컨테이너 높이
+<code>platterHeight</code> | <code>Dp</code> | <code>36.dp</code> | 유리판 높이
+<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>30.dp</code> | 표시기 대기 높이
+<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | 표시기 활성 높이 배율
+<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | 표시기 활성 너비 배율
+<code>horizontalPadding</code> | <code>Dp</code> | <code>3.dp</code> | 가로 안쪽여백
+<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 테두리 너비
+<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 표시기 테두리 너비
+
+### LiquidSegmentedControlOptics
+
+[LiquidSegmentedControl.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L60)
+
+```kotlin
+@Immutable
+data class LiquidSegmentedControlOptics(
+    val platterBlur: Dp = 4.dp,
+    val platterRefractionHeight: Dp = 10.dp,
+    val platterRefractionAmount: Dp = 6.dp,
+    val platterHighlightAlpha: Float = 0.42f,
+    val indicatorRefractionHeightMin: Dp = 5.dp,
+    val indicatorRefractionHeightMax: Dp = 14.dp,
+    val indicatorRefractionAmount: Dp = 12.dp,
+    val indicatorHighlightAlpha: Float = 0.56f,
+    val indicatorShadowRadius: Dp = 8.dp,
+    val indicatorShadowOffsetY: Dp = 2.dp,
+    val indicatorShadowAlpha: Float = 0.16f,
+    val indicatorInnerShadowRadius: Dp = 0.dp,
+    val indicatorInnerShadowAlpha: Float = 0f,
+    val chromaticAberration: Boolean = true,
+    val adaptiveLuminance: Boolean = true
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>platterBlur</code> | <code>Dp</code> | <code>4.dp</code> | 유리 컨테이너 배경 흐림
+<code>platterRefractionHeight</code> | <code>Dp</code> | <code>10.dp</code> | 유리판 굴절 높이
+<code>platterRefractionAmount</code> | <code>Dp</code> | <code>6.dp</code> | 유리판 굴절 강도
+<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.42f</code> | 유리판 하이라이트 불투명도
+<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>5.dp</code> | 표시기 굴절 높이 최소
+<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>14.dp</code> | 표시기 굴절 높이 최대
+<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>12.dp</code> | 표시기 굴절 강도
+<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.56f</code> | 표시기 하이라이트 불투명도
+<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | 표시기 그림자 반경
+<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.dp</code> | 표시기 그림자 세로
+<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.16f</code> | 표시기 그림자 불투명도
+<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 표시기 내부 그림자 반경
+<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 표시기 내부 그림자 불투명도
+<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 가장자리 색수차
+<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
+
+### LiquidSegmentedControlShapes
+
+[LiquidSegmentedControl.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L79)
+
+```kotlin
+@Immutable
+data class LiquidSegmentedControlShapes(
+    val containerShape: Shape = Capsule(),
+    val indicatorShape: Shape = Capsule()
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | 컨테이너 윤곽
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양
+
+### LiquidSegmentedControlDefaults
+
+[LiquidSegmentedControl.kt:85](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L85)
+
+```kotlin
+object LiquidSegmentedControlDefaults
+```
+
+### LiquidSegmentedControlDefaults.colors
+
+[LiquidSegmentedControl.kt:88](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L88)
+
+```kotlin
+@Composable
+    fun colors(
+        isDark: Boolean = LiquidTheme.isDark,
+        containerColor: Color = if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f),
+        containerBorderColor: Color = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent,
+        selectedPillColor: Color = if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f),
+        selectedActiveTint: Color = Color.White.copy(alpha = 0.06f),
+        selectedBorderColor: Color = if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f),
+        selectedContentColor: Color = if (!isDark) Color.Black else Color.White,
+        unselectedContentColor: Color = if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)
+    ): LiquidSegmentedControlColors
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | 다크 테마 사용 여부
+<code>containerColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.56f) else Color(0xFF767680).copy(alpha = 0.24f)</code> | 컨테이너 색상
+<code>containerBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.Transparent</code> | 컨테이너 테두리 색상
+<code>selectedPillColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.09f) else Color.White.copy(alpha = 0.22f)</code> | 선택항목 캡슐 색상
+<code>selectedActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.06f)</code> | 선택항목 활성 색조
+<code>selectedBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.22f)</code> | 선택항목 테두리 색상
+<code>selectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black else Color.White</code> | 선택항목 콘텐츠 색상
+<code>unselectedContentColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.78f) else Color(0xFFEBEBF5).copy(alpha = 0.76f)</code> | 미선택항목 콘텐츠 색상
+
+### LiquidSegmentedControlDefaults.dimensions
+
+[LiquidSegmentedControl.kt:108](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L108)
+
+```kotlin
+fun dimensions(): LiquidSegmentedControlDimensions
+```
+
+### LiquidSegmentedControlDefaults.optics
+
+[LiquidSegmentedControl.kt:110](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L110)
+
+```kotlin
+fun optics(isDark: Boolean = false): LiquidSegmentedControlOptics
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+
+### LiquidSegmentedControlDefaults.physics
+
+[LiquidSegmentedControl.kt:116](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L116)
+
+```kotlin
+fun physics(): LiquidTabBarPhysics
+```
+
+### LiquidSegmentedControlDefaults.shapes
+
+[LiquidSegmentedControl.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L124)
+
+```kotlin
+fun shapes(
+        containerShape: Shape = Capsule(),
+        indicatorShape: Shape = Capsule()
+    ): LiquidSegmentedControlShapes
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>containerShape</code> | <code>Shape</code> | <code>Capsule()</code> | 컨테이너 윤곽
+<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | 표시기 모양
+
+## 관련 타입 및 기본값
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidTheme
+
+<p>LiquidTheme: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+
+```kotlin
+object LiquidTheme
+```
+
+### LiquidTheme.renderQuality
+
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+
+```kotlin
+val renderQuality: LiquidRenderQuality
+```
+
+### LiquidTheme.colorScheme
+
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+
+```kotlin
+val colorScheme: LiquidColorScheme
+```
+
+### LiquidTheme.accessibility
+
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+
+```kotlin
+val accessibility: LiquidAccessibility
+```
+
+### LiquidTheme.backdrop
+
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+
+```kotlin
+val backdrop: Backdrop
+```
+
+### LiquidTheme.controlSize
+
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+
+```kotlin
+val controlSize: LiquidControlSize
+```
+
+### LiquidTheme.fontFamily
+
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+
+```kotlin
+val fontFamily: FontFamily
+```
+
+### LiquidTheme.isDark
+
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+
+```kotlin
+val isDark: Boolean
+```
+
+### LiquidTheme 오버로드
+
+<p>LiquidTheme: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+
+```kotlin
+@Composable
+fun LiquidTheme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    colorScheme: LiquidColorScheme = if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light(),
+    accessibility: LiquidAccessibility = LocalLiquidAccessibility.current,
+    controlSize: LiquidControlSize = LocalLiquidControlSize.current,
+    fontFamily: FontFamily? = null,
+    glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
+    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
+    backdrop: Backdrop? = null,
+    renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
+    prewarmShaders: Boolean = true,
+    hapticsPolicy: LiquidHapticsPolicy = LocalLiquidHapticsPolicy.current,
+    content: @Composable () -> Unit
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 다크 테마 사용 여부
+<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 테마 색 구성
+<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 접근성 설정
+<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 기본 컨트롤 크기
+<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 기본 글꼴 패밀리
+<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 전역 유리 광학 설정 재정의
+<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 촉각 피드백 콜백
+<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
+<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 렌더링 품질 프리셋(리퀴드/반투명/단색)
+<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 제로 점유 셰이더 예열 자동 실행 여부
+<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 네이티브 햅틱 정책 설정
+<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+
+### LiquidTabBarPhysics
+
+<p>LiquidTabBarPhysics: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidTabBarDefaults.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L77)
+
+```kotlin
+@Immutable
+data class LiquidTabBarPhysics(
+    val maxOverhang: Dp = 14.dp,
+    val overhangResistance: Float = 1.8f,
+    val overhangBounceAmplitude: Float = 1.90f,
+    val overhangCushion: Dp = 4.dp,
+    val overhangSettlingStiffness: Float = 85f,
+    val overhangSettlingDampingRatio: Float = 0.60f,
+    val platterActiveScaleX: Float = 1.03f,
+    val platterActiveScaleY: Float = 1.03f,
+    val itemActiveScale: Float = 1.05f,
+    val activeItemScale: Float = 1.15f,
+    val indicatorActiveScale: Float = 1.05f,
+    val velocityHorizontalFactor: Float = 0.65f,
+    val velocityVerticalFactor: Float = 0.098f,
+    val maxVelocityCoerce: Float = 0.16f,
+    val dragVisibilityThreshold: Float = 0.001f,
+
+    // 水滴位移物理参数：拖拽流动阻尼与跟手刚度 (0.70f 阻尼比；205f 刚度呈现跟手流体拖拽感)
+    val dragDampingRatio: Float = 0.70f,
+    val dragStiffness: Float = 205f,
+
+    // 槽位吸附惯性参数：0.90f 阻尼比赋予进入 item 时轻柔停靠；0.027f 定值偏转倍率
+    val dockingDampingRatio: Float = 0.90f,
+    val dockingStiffness: Float = 550f,
+    val dockingInertiaFactor: Float = 0.027f,
+
+    // 水滴按下变大速度与弹性：1470f 刚度瞬时爆发成型张开，0.45f 阻尼比呈现水珠饱满微弹
+    val growDampingRatio: Float = 0.45f,
+    val growStiffness: Float = 1470f,
+
+    // 水滴吸附变小速度与弹性：150f 刚度柔润收缩，0.55f 阻尼比带来充分的果冻回弹缩小质感
+    val shrinkDampingRatio: Float = 0.55f,
+    val shrinkStiffness: Float = 150f,
+
+    // 水滴果冻回弹弹性程度：控制水珠松开后从当前尺寸收拢回到 inactive 静态所需的时间与过程中的物理弹性
+    val dropletElasticity: Float = 1.0f,
+
+    // 吸附 item 时开始变小的距离阈值 (以 Tab 槽位跨度归一化单位计)
+    val dockingShrinkThreshold: Float = 0.20f,
+
+    // 底盘按下放大时长覆盖。null 保留原有 grow spring，避免改变默认动效。
+    val platterActivationDurationMillis: Int? = null
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | 트랙 끝을 넘는 최대 거리
+<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | 경계를 넘을 때 저항
+<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | 경계 반동 크기
+<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | 경계 완충 거리
+<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | 초과 정착 스프링강성
+<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | 초과 정착
+<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | 유리판 활성 배율 가로
+<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | 유리판 활성 배율 세로
+<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 항목 활성 배율
+<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | 활성 항목 배율
+<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | 표시기 활성 배율
+<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | 속도에 따른 가로 변형 계수
+<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | 속도에 따른 세로 변형 계수
+<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | 애니메이션 최대 속도
+<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | 드래그 종료 임계값
+<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | 드래그
+<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | 드래그 스프링강성
+<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | 정착
+<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | 정착 스프링강성
+<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | 정착 관성 계수
+<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | 확대
+<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | 확대 스프링강성
+<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | 축소
+<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | 축소 스프링강성
+<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | 물방울 탄성
+<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | 정착 시 수축 시작 임계값
+<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | 컨테이너 활성화 시간(밀리초)
+
+### LiquidTabBarPhysics.platterActiveScale
+
+[LiquidTabBarDefaults.kt:125](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBarDefaults.kt#L125)
+
+```kotlin
+val platterActiveScale: Float
+```

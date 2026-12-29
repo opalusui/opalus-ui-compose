@@ -79,23 +79,23 @@ fun LiquidMenu(
 ---|---|---|---
 <code>expanded</code> | <code>Boolean</code> | 必須 | 展開状態
 <code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | 展開状態の変更
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必須 | 表示順の項目一覧
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必須 | 表示順の項目一覧
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>header</code> | <code>String?</code> | <code>null</code> | ヘッダーの内容
 <code>menuWidth</code> | <code>Dp</code> | <code>240.dp</code> | メニュー 幅
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | メニュー項目の順序
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | メニューを閉じるタイミング
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | メニュー項目の順序
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | メニューを閉じるタイミング
 <code>primaryAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 直接押した際の動作
-<code>triggerStyle</code> | <code>LiquidButtonStyle</code> | <code>LiquidButtonStyle.Glass</code> | 起動ボタンのスタイル
-<code>triggerSize</code> | <code>LiquidButtonSize</code> | <code>LiquidButtonSize.Medium</code> | 起動ボタンのサイズ
-<code>triggerRole</code> | <code>LiquidButtonRole</code> | <code>LiquidButtonRole.Default</code> | 起動ボタンの役割
+<code>triggerStyle</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleglass">LiquidButtonStyle.Glass</a></code> | 起動ボタンのスタイル
+<code>triggerSize</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | 起動ボタンのサイズ
+<code>triggerRole</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | 起動ボタンの役割
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 起動元から変形して開く
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | 表示位置の基準点
+<code>anchor</code> | <code><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.TopStart</a></code> | 表示位置の基準点
 <code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 基準点からのポップアップのずれ
 <code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空きが足りない場合に反対側へ表示します。
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
 <code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必須 | ポップアップを開く要素
 
 ### LiquidMenu オーバーロード
@@ -125,15 +125,15 @@ fun LiquidMenu(
 ---|---|---|---
 <code>expanded</code> | <code>Boolean</code> | 必須 | 展開状態
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必須 | 表示順の項目一覧
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必須 | 表示順の項目一覧
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>header</code> | <code>String?</code> | <code>null</code> | ヘッダーの内容
 <code>width</code> | <code>Dp</code> | <code>240.dp</code> | 幅
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | メニュー項目の順序
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | メニューを閉じるタイミング
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>anchor</code> | <code>LiquidMenuAnchor</code> | <code>LiquidMenuAnchor.TopStart</code> | 表示位置の基準点
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | メニュー項目の順序
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | メニューを閉じるタイミング
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>anchor</code> | <code><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.TopStart</a></code> | 表示位置の基準点
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
 
 ### LiquidMenuContent
 
@@ -156,10 +156,10 @@ fun LiquidMenuContent(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;LiquidMenuItem&gt;</code> | 必須 | 表示順の項目一覧
+<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必須 | 表示順の項目一覧
 <code>header</code> | <code>String?</code> | <code>null</code> | ヘッダーの内容
-<code>menuOrder</code> | <code>LiquidMenuOrder</code> | <code>LiquidMenuOrder.Automatic</code> | メニュー項目の順序
-<code>dismissBehavior</code> | <code>LiquidMenuActionDismissBehavior</code> | <code>LiquidMenuActionDismissBehavior.Automatic</code> | メニューを閉じるタイミング
+<code>menuOrder</code> | <code><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code><a href="#liquidmenuorderautomatic">LiquidMenuOrder.Automatic</a></code> | メニュー項目の順序
+<code>dismissBehavior</code> | <code><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.Automatic</a></code> | メニューを閉じるタイミング
 <code>interactive</code> | <code>Boolean</code> | <code>true</code> | 操作への反応の有無
 <code>flowProgress</code> | <code>Float</code> | <code>1f</code> | メニューの遷移進捗
 <code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
@@ -197,7 +197,7 @@ data class LiquidMenuItem(
 <code>destructive</code> | <code>Boolean</code> | <code>false</code> | 破壊的な操作かどうか
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
 <code>sectionHeader</code> | <code>String?</code> | <code>null</code> | グループの見出し
-<code>subItems</code> | <code>List&lt;LiquidMenuItem&gt;</code> | <code>emptyList()</code> | サブメニュー項目
+<code>subItems</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code>emptyList()</code> | サブメニュー項目
 <code>dismissOnClick</code> | <code>Boolean?</code> | <code>null</code> | 押した後に閉じるか
 <code>onClick</code> | <code>() -&gt; Unit</code> | <code>{}</code> | クリック
 
@@ -351,4 +351,211 @@ Automatic,
 
 ```kotlin
 Disabled
+```
+
+## 関連型・デフォルト設定
+
+### LiquidButtonStyle
+
+<p>LiquidButtonStyle：関連パラメータ型・設定。</p>
+
+[LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
+
+```kotlin
+enum class LiquidButtonStyle
+```
+
+### LiquidButtonStyle.Glass
+
+[LiquidButton.kt:98](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L98)
+
+```kotlin
+Glass,
+```
+
+### LiquidButtonStyle.GlassProminent
+
+[LiquidButton.kt:99](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L99)
+
+```kotlin
+GlassProminent,
+```
+
+### LiquidButtonStyle.Secondary
+
+[LiquidButton.kt:100](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L100)
+
+```kotlin
+Secondary,
+```
+
+### LiquidButtonStyle.Solid
+
+[LiquidButton.kt:101](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L101)
+
+```kotlin
+Solid,
+```
+
+### LiquidButtonStyle.Clear
+
+[LiquidButton.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L102)
+
+```kotlin
+Clear,
+```
+
+### LiquidButtonStyle.Tinted
+
+[LiquidButton.kt:103](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L103)
+
+```kotlin
+Tinted,
+```
+
+### LiquidButtonStyle.Plain
+
+[LiquidButton.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L104)
+
+```kotlin
+Plain
+```
+
+### LiquidButtonSize
+
+<p>LiquidButtonSize：関連パラメータ型・設定。</p>
+
+[LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
+
+```kotlin
+enum class LiquidButtonSize
+```
+
+### LiquidButtonSize.Mini
+
+[LiquidButton.kt:128](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L128)
+
+```kotlin
+Mini,
+```
+
+### LiquidButtonSize.Small
+
+[LiquidButton.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L129)
+
+```kotlin
+Small,
+```
+
+### LiquidButtonSize.Medium
+
+[LiquidButton.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L130)
+
+```kotlin
+Medium,
+```
+
+### LiquidButtonSize.Large
+
+[LiquidButton.kt:131](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L131)
+
+```kotlin
+Large,
+```
+
+### LiquidButtonSize.ExtraLarge
+
+[LiquidButton.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L132)
+
+```kotlin
+ExtraLarge
+```
+
+### LiquidButtonRole
+
+<p>LiquidButtonRole：関連パラメータ型・設定。</p>
+
+[LiquidButton.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L106)
+
+```kotlin
+enum class LiquidButtonRole
+```
+
+### LiquidButtonRole.Default
+
+<p>LiquidButtonRole.Default：関連パラメータ型・設定。</p>
+
+[LiquidButton.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L111)
+
+```kotlin
+Default,
+```
+
+### LiquidButtonRole.Destructive
+
+<p>LiquidButtonRole.Destructive：関連パラメータ型・設定。</p>
+
+[LiquidButton.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L114)
+
+```kotlin
+Destructive,
+```
+
+### LiquidButtonRole.Cancel
+
+<p>LiquidButtonRole.Cancel：関連パラメータ型・設定。</p>
+
+[LiquidButton.kt:117](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L117)
+
+```kotlin
+Cancel,
+```
+
+### LiquidButtonRole.Confirm
+
+<p>LiquidButtonRole.Confirm：関連パラメータ型・設定。</p>
+
+[LiquidButton.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L120)
+
+```kotlin
+Confirm
+```
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```

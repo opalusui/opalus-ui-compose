@@ -64,10 +64,193 @@ fun LiquidChip(
 <code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>surfaceStyle</code> | <code>LiquidGlassStyle?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
 <code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面の形状
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | ガラス効果で参照する背景。
-<code>physics</code> | <code>LiquidButtonPhysics</code> | <code>LiquidButtonDefaults.physics(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | 動きとばねの設定
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code>physics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.physics</a>(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | 動きとばねの設定
 <code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 先頭のコンテンツ
 <code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 末尾のコンテンツ
 <code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | 必須 | コントロールに添えるラベル。
+
+## 関連型・デフォルト設定
+
+### LiquidGlassStyle
+
+<p>LiquidGlassStyle：関連パラメータ型・設定。</p>
+
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+
+```kotlin
+@Immutable
+data class LiquidGlassStyle(
+    val variant: LiquidGlassVariant,
+    val surfaceColor: Color,
+    val tint: Color = Color.Unspecified,
+    val borderColor: Color = Color.Transparent,
+    val optics: LiquidGlassOptics = LiquidGlassOptics(),
+    val interactive: Boolean = false,
+    val dimmingScrim: Boolean = false,
+    val solidFallbackColor: Color = Color.Unspecified
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
+<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
+<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
+<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
+<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
+<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
+```
+
+### LiquidButtonPhysics
+
+[LiquidButton.kt:191](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L191)
+
+```kotlin
+@Immutable
+data class LiquidButtonPhysics(
+    val pressedScale: Float = 1.032f,
+    val pressDampingRatio: Float = 0.44f,
+    val pressStiffness: Float = 500f,
+    val highlightSheenAlpha: Float = 0.32f,
+    val releaseDampingRatio: Float = 0.58f,
+    val releaseStiffness: Float = 260f,
+    val maxPullOffsetDp: Float = 1.8f,
+    val maxStretchRatio: Float = 0.045f,
+    val dragDeformationEnabled: Boolean = true,
+    val deformationFactor: Float = 1f,
+    val glowFactor: Float = 1f
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | 押した時の 拡大率
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | 按下時の
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | 按下時の ばね定数
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | ハイライト 光沢 不透明度
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | 解放時の
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | 解放時の ばね定数
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | 最大ドラッグ距離（dp）
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | 最大伸長率
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | ドラッグによる変形を許可
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 変形 係数
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 発光 係数
+
+### LiquidButtonDefaults
+
+[LiquidButton.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L206)
+
+```kotlin
+object LiquidButtonDefaults
+```
+
+### LiquidButtonDefaults.colors
+
+[LiquidButton.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L209)
+
+```kotlin
+@Composable
+    fun colors(
+        isDark: Boolean = LiquidTheme.isDark,
+        accentColor: Color = LocalLiquidColorScheme.current.accent,
+        glassSurface: Color = LocalLiquidColorScheme.current.glassSurface,
+        prominentSurface: Color = accentColor.copy(alpha = 0.98f),
+        secondarySurface: Color = if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D),
+        clearSurface: Color = LocalLiquidColorScheme.current.glassClearSurface,
+        tintedSurface: Color = if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f),
+        borderColor: Color = LocalLiquidColorScheme.current.glassBorder,
+        prominentBorderColor: Color = Color.White.copy(alpha = 0.14f),
+        contentColor: Color = LocalLiquidColorScheme.current.onGlass,
+        prominentContentColor: Color = if (accentColor.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White,
+        tintedContentColor: Color = if (!isDark) {
+            if (accentColor.luminance() > 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor
+        } else {
+            if (accentColor.luminance() < 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)
+        }
+    ): LiquidButtonColors
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code><a href="../liquid-button/#liquidthemeisdark">LiquidTheme.isDark</a></code> | ダークテーマの使用
+<code>accentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | アクセント 色
+<code>glassSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | ガラス 表面
+<code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | 強調ボタン 表面
+<code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | 補助ボタン 表面
+<code>clearSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassClearSurface</code> | 透明 表面
+<code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | 着色ボタン 表面
+<code>borderColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | 枠線 色
+<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | 強調ボタン 枠線 色
+<code>contentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | コンテンツ 色
+<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | 強調ボタン コンテンツ 色
+<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | 着色ボタン コンテンツ 色
+
+### LiquidButtonDefaults.dimensions
+
+[LiquidButton.kt:240](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L240)
+
+```kotlin
+fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDimensions
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>size</code> | <code><a href="../liquid-button/#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="../liquid-button/#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | コントロールのサイズ
+
+### LiquidButtonDefaults.optics
+
+[LiquidButton.kt:274](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L274)
+
+```kotlin
+fun optics(isDark: Boolean = false): LiquidGlassOptics
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
+
+### LiquidButtonDefaults.physics
+
+[LiquidButton.kt:287](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L287)
+
+```kotlin
+fun physics(
+        pressedScale: Float = 1.032f,
+        pressDampingRatio: Float = 0.44f,
+        pressStiffness: Float = 500f,
+        highlightSheenAlpha: Float = 0.32f,
+        releaseDampingRatio: Float = 0.58f,
+        releaseStiffness: Float = 260f,
+        maxPullOffsetDp: Float = 1.8f,
+        maxStretchRatio: Float = 0.045f,
+        dragDeformationEnabled: Boolean = true,
+        deformationFactor: Float = 1f,
+        glowFactor: Float = 1f
+    ): LiquidButtonPhysics
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | 押した時の 拡大率
+<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | 按下時の
+<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | 按下時の ばね定数
+<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | ハイライト 光沢 不透明度
+<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | 解放時の
+<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | 解放時の ばね定数
+<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | 最大ドラッグ距離（dp）
+<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | 最大伸長率
+<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | ドラッグによる変形を許可
+<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 変形 係数
+<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 発光 係数

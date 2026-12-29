@@ -3,15 +3,9 @@ package io.github.opalusui.opalus.ui.liquid.foundation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import platform.UIKit.UIImpactFeedbackGenerator
-import platform.UIKit.UIImpactFeedbackStyleHeavy
-import platform.UIKit.UIImpactFeedbackStyleLight
-import platform.UIKit.UIImpactFeedbackStyleMedium
-import platform.UIKit.UIImpactFeedbackStyleRigid
-import platform.UIKit.UIImpactFeedbackStyleSoft
+import platform.UIKit.UIImpactFeedbackStyle
 import platform.UIKit.UINotificationFeedbackGenerator
-import platform.UIKit.UINotificationFeedbackTypeError
-import platform.UIKit.UINotificationFeedbackTypeSuccess
-import platform.UIKit.UINotificationFeedbackTypeWarning
+import platform.UIKit.UINotificationFeedbackType
 import platform.UIKit.UISelectionFeedbackGenerator
 
 private class IosLiquidPlatformHapticsEngine : LiquidPlatformHapticsEngine {
@@ -22,19 +16,19 @@ private class IosLiquidPlatformHapticsEngine : LiquidPlatformHapticsEngine {
         UINotificationFeedbackGenerator()
     }
     private val impactLight by lazy(LazyThreadSafetyMode.NONE) {
-        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyleLight)
+        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyle.UIImpactFeedbackStyleLight)
     }
     private val impactMedium by lazy(LazyThreadSafetyMode.NONE) {
-        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyleMedium)
+        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyle.UIImpactFeedbackStyleMedium)
     }
     private val impactHeavy by lazy(LazyThreadSafetyMode.NONE) {
-        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyleHeavy)
+        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyle.UIImpactFeedbackStyleHeavy)
     }
     private val impactRigid by lazy(LazyThreadSafetyMode.NONE) {
-        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyleRigid)
+        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyle.UIImpactFeedbackStyleRigid)
     }
     private val impactSoft by lazy(LazyThreadSafetyMode.NONE) {
-        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyleSoft)
+        UIImpactFeedbackGenerator(style = UIImpactFeedbackStyle.UIImpactFeedbackStyleSoft)
     }
 
     override fun prepare(effect: LiquidHapticEffect) {
@@ -63,11 +57,11 @@ private class IosLiquidPlatformHapticsEngine : LiquidPlatformHapticsEngine {
             LiquidHapticEffect.Alignment,
             LiquidHapticEffect.LevelChange -> selection.selectionChanged()
             LiquidHapticEffect.Success ->
-                notification.notificationOccurred(UINotificationFeedbackTypeSuccess)
+                notification.notificationOccurred(UINotificationFeedbackType.UINotificationFeedbackTypeSuccess)
             LiquidHapticEffect.Warning ->
-                notification.notificationOccurred(UINotificationFeedbackTypeWarning)
+                notification.notificationOccurred(UINotificationFeedbackType.UINotificationFeedbackTypeWarning)
             LiquidHapticEffect.Error ->
-                notification.notificationOccurred(UINotificationFeedbackTypeError)
+                notification.notificationOccurred(UINotificationFeedbackType.UINotificationFeedbackTypeError)
             LiquidHapticEffect.Increase -> impactLight.impactOccurredWithIntensity(0.70)
             LiquidHapticEffect.Decrease -> impactSoft.impactOccurredWithIntensity(0.60)
             LiquidHapticEffect.Start -> impactLight.impactOccurredWithIntensity(0.65)

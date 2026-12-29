@@ -73,7 +73,7 @@ fun LiquidTextField(
 <code>placeholder</code> | <code>String</code> | <code>""</code> | 입력값이 없을 때 표시할 힌트
 <code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
 <code>errorText</code> | <code>String?</code> | <code>null</code> | 입력 오류 메시지
-<code>style</code> | <code>LiquidTextFieldStyle</code> | <code>LiquidTextFieldStyle.Capsule</code> | 표시 스타일을 선택합니다.
+<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 표시 스타일을 선택합니다.
 <code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
 <code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 편집 없이 읽기만 허용
 <code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 한 줄 입력만 허용
@@ -87,7 +87,7 @@ fun LiquidTextField(
 <code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
 <code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 최소 높이
 <code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>backdrop</code> | <code>Backdrop</code> | <code>LocalLiquidBackdrop.current</code> | 유리 효과에 사용할 배경입니다.
+<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidTextFieldStyle
 
@@ -137,4 +137,14 @@ Clear,
 
 ```kotlin
 Solid
+```
+
+## 관련 타입 및 기본값
+
+### LocalLiquidBackdrop
+
+[LiquidTheme.kt:177](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L177)
+
+```kotlin
+val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 ```
