@@ -97,11 +97,15 @@ for(const [i,lang] of ['','zh','ja','ko'].entries()) {
     page=page.trimEnd()+'\n';
     if(old!==page)writeFileSync(target,page);
   }
-  for(const dir of ['components','api'])for(const name of readdirSync(resolve(root,dir))){
-    const f=resolve(root,dir,name);
-    if(!generated.has(f)&&name.endsWith('.md')){
-      const old=readFileSync(f,'utf8');
-      if(old.includes(marker)&&old.split(marker)[0].trim().match(/^---\ntitle: [\w.]+\n---$/)) unlinkSync(f);
+  for(const dir of ['components','api']){
+    const dirPath=resolve(root,dir);
+    if(!existsSync(dirPath)) continue;
+    for(const name of readdirSync(dirPath)){
+      const f=resolve(dirPath,name);
+      if(!generated.has(f)&&name.endsWith('.md')){
+        const old=readFileSync(f,'utf8');
+        if(old.includes(marker)&&old.split(marker)[0].trim().match(/^---\ntitle: [\w.()（）]+\n---$/)) unlinkSync(f);
+      }
     }
   }
 }
