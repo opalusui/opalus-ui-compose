@@ -2,16 +2,27 @@
 title: 리퀴드 글래스 버튼 (LiquidButton)
 ---
 
-버튼을 누르면 횟수가 증가합니다.
+`LiquidButton`은 SwiftUI `Button`에 대응하는 핵심 동작 버튼입니다. `Solid`를 포함한 7가지 스타일, 탄성 누름/드래그 물리 및 임의 RGB `tint` 자동 명암 대비를 지원합니다.
 
-<div class="compose-demo" style="height: 260px"><iframe src="../../../compose/index.html?id=button&amp;lang=ko" title="LiquidButton" loading="lazy"></iframe></div>
+## 주요 특징
+
+- 불투명 `Solid` 포함 7가지 스타일과 `Confirm` / `Cancel` / `Destructive` 역할.
+- `repeatBehavior`로 길게 눌러 반복 실행(450ms 대기, 110ms 간격).
+- `AppleNative`에서는 위험 버튼만 `Warning` 햅틱, 일반 버튼은 `Expressive` 또는 `withOverrides`로 활성화.
+
+## 데모
+
+<div class="compose-demo" style="height: 340px"><iframe src="../../../compose/index.html?id=button&amp;lang=ko" title="LiquidButton" loading="lazy"></iframe></div>
 
 ## 사용법
 
 ```kotlin
 var count by remember { mutableIntStateOf(0) }
-LiquidButton(onClick = { count++ }) {
-    Text("$count 회 클릭")
+LiquidButton(
+    onClick = { count++ },
+    style = LiquidButtonStyle.GlassProminent
+) {
+    Text("Pressed $count times")
 }
 ```
 
@@ -25,7 +36,7 @@ LiquidButton(onClick = { count++ }) {
 
 ### LiquidButton
 
-<p>리퀴드 글래스 버튼 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
+<p><code>LiquidButton</code>은 SwiftUI <code>Button</code>에 대응하는 핵심 동작 버튼입니다. <code>Solid</code>를 포함한 7가지 스타일, 탄성 누름/드래그 물리 및 임의 RGB <code>tint</code> 자동 명암 대비를 지원합니다.</p>
 
 [LiquidButton.kt:920](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L920)
 

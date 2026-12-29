@@ -2,16 +2,27 @@
 title: リキッドガラスボタン (LiquidButton)
 ---
 
-ボタンを押すとカウントが増えます。
+`LiquidButton` は SwiftUI `Button` に準拠したコアアクションボタンです。`Solid` を含む 7 種のスタイル、押下時の膨張と弾性ドラッグ、任意の RGB `tint` に応じた自動コントラスト調整を備えます。
 
-<div class="compose-demo" style="height: 260px"><iframe src="../../../compose/index.html?id=button&amp;lang=ja" title="LiquidButton" loading="lazy"></iframe></div>
+## 主な特長
+
+- 不透明 `Solid` を含む 7 スタイルと `Confirm` / `Cancel` / `Destructive` ロール。
+- `repeatBehavior` による長押しリピート（450ms 遅延、110ms 間隔）。
+- `AppleNative` では破壊的ロールのみ `Warning`、通常は `Expressive` や `withOverrides` で有効化。
+
+## デモ
+
+<div class="compose-demo" style="height: 340px"><iframe src="../../../compose/index.html?id=button&amp;lang=ja" title="LiquidButton" loading="lazy"></iframe></div>
 
 ## 使い方
 
 ```kotlin
 var count by remember { mutableIntStateOf(0) }
-LiquidButton(onClick = { count++ }) {
-    Text("$count 回押しました")
+LiquidButton(
+    onClick = { count++ },
+    style = LiquidButtonStyle.GlassProminent
+) {
+    Text("Pressed $count times")
 }
 ```
 
@@ -25,7 +36,7 @@ LiquidButton(onClick = { count++ }) {
 
 ### LiquidButton
 
-<p>リキッドガラスボタン コンポーネント API：設定と操作方法を説明します。</p>
+<p><code>LiquidButton</code> は SwiftUI <code>Button</code> に準拠したコアアクションボタンです。<code>Solid</code> を含む 7 種のスタイル、押下時の膨張と弾性ドラッグ、任意の RGB <code>tint</code> に応じた自動コントラスト調整を備えます。</p>
 
 [LiquidButton.kt:920](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L920)
 

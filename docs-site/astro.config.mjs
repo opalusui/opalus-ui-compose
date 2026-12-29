@@ -9,6 +9,11 @@ export default defineConfig({
   integrations: [starlight({
     title: 'Opalus UI Compose',
     description: 'Compose Multiplatform Liquid UI documentation with live examples.',
+    head: [
+      { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
+      { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },
+      { tag: 'link', attrs: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=Noto+Sans+SC:wght@400..700&display=swap' } },
+    ],
     defaultLocale: 'root',
     locales: {
       root: { label: 'English', lang: 'en' },
@@ -19,7 +24,21 @@ export default defineConfig({
     customCss: ['./src/styles/custom.css'],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/opalusui/opalus-ui-compose' }],
     sidebar: [
-      { label: 'Getting started', translations: { 'zh-CN': '开始使用', ja: 'はじめに', ko: '시작하기' }, items: ['index', 'architecture', 'build'] },
+      {
+        label: 'Getting started',
+        translations: { 'zh-CN': '开始使用', ja: 'はじめに', ko: '시작하기' },
+        items: ['index', 'installation', 'architecture', 'build'],
+      },
+      {
+        label: 'Core systems',
+        translations: { 'zh-CN': '核心系统', ja: 'コアシステム', ko: '핵심 시스템' },
+        items: [
+          'guides/liquid-glass',
+          'guides/haptics',
+          'guides/layout-effects',
+          'guides/surface-dialogs',
+        ],
+      },
       ...sidebar,
       { label: 'API', autogenerate: { directory: 'api' }, collapsed: true },
     ],

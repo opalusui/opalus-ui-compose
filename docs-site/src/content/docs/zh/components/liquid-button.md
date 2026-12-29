@@ -2,16 +2,27 @@
 title: 流体玻璃按钮 (LiquidButton)
 ---
 
-点击按钮增加计数。
+`LiquidButton` 是对齐 SwiftUI `Button` 与 `.buttonStyle(.glass / .glassProminent)` 的核心操作按钮，内置 `Glass`、`GlassProminent`、`Secondary`、`Solid`、`Clear`、`Tinted`、`Plain` 7 种材质，具备按压微膨胀、拖拽回弹与任意 RGB 主题色的亮度自适应前景色。
 
-<div class="compose-demo" style="height: 260px"><iframe src="../../../compose/index.html?id=button&amp;lang=zh" title="LiquidButton" loading="lazy"></iframe></div>
+## 核心特性
 
-## 用法
+- 支持包含不透明 `Solid` 在内的 7 种材质与 `Confirm` / `Cancel` / `Destructive` 语义角色。
+- 通过 `repeatBehavior` 支持长按连发（延迟 450ms，间隔 110ms）。
+- `AppleNative` 下仅危险按钮触发 `Warning` 马达；切到 `Expressive` 或 `withOverrides` 可开启轻触感。
+
+## 交互演示
+
+<div class="compose-demo" style="height: 340px"><iframe src="../../../compose/index.html?id=button&amp;lang=zh" title="LiquidButton" loading="lazy"></iframe></div>
+
+## 用法示例
 
 ```kotlin
 var count by remember { mutableIntStateOf(0) }
-LiquidButton(onClick = { count++ }) {
-    Text("点击了 $count 次")
+LiquidButton(
+    onClick = { count++ },
+    style = LiquidButtonStyle.GlassProminent
+) {
+    Text("Pressed $count times")
 }
 ```
 
@@ -25,7 +36,7 @@ LiquidButton(onClick = { count++ }) {
 
 ### LiquidButton
 
-<p>流体玻璃按钮组件 API：说明组件配置与交互行为。</p>
+<p><code>LiquidButton</code> 是对齐 SwiftUI <code>Button</code> 与 <code>.buttonStyle(.glass / .glassProminent)</code> 的核心操作按钮，内置 <code>Glass</code>、<code>GlassProminent</code>、<code>Secondary</code>、<code>Solid</code>、<code>Clear</code>、<code>Tinted</code>、<code>Plain</code> 7 种材质，具备按压微膨胀、拖拽回弹与任意 RGB 主题色的亮度自适应前景色。</p>
 
 [LiquidButton.kt:920](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L920)
 

@@ -289,6 +289,9 @@ const descriptions = {
   onThresholdCrossed: 'Reports crossing the switching threshold.',
   dragThresholdPx: 'Drag distance in pixels required to trigger a change.',
   overhangLimit: 'Limits movement beyond the track.',
+  animateCorners: 'Animates corner radius separately during morph transitions.',
+  prewarmShaders: 'Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.',
+  hapticsPolicy: 'Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.',
 };
 
 const localized = {
@@ -308,6 +311,9 @@ const localized = {
   alignment: '相对锚点的对齐方式|基準点に対する配置|기준점에 대한 정렬 방식',
   allowRevealToggle: '是否允许切换明文显示|文字の表示と非表示の切替を許可|입력 내용 표시 전환 허용 여부',
   alpha: '不透明度|不透明度|불투명도',
+  animateCorners: '形变过程中是否独立过渡圆角|変形中に角丸を個別に補間するか|변형 중 모서리 반경을 개별 보간할지 여부',
+  hapticsPolicy: '原生触觉马达策略配置|ネイティブ触覚ポリシー設定|네이티브 햅틱 정책 설정',
+  prewarmShaders: '是否自动执行零占位着色器预热|ゼロ占用のシェーダー事前準備を自動実行するか|제로 점유 셰이더 예열 자동 실행 여부',
   anchor: '弹层定位锚点|表示位置の基準点|팝업 위치 기준점',
   animationScope: '运行动画的协程作用域|アニメーション用コルーチンスコープ|애니메이션 코루틴 범위',
   autoDismissMillis: '自动关闭前的等待时间（毫秒）|自動で閉じるまでの時間（ミリ秒）|자동 닫기 전 대기 시간(밀리초)',

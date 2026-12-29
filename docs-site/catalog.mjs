@@ -1,8 +1,19 @@
 // Each entry names a SwiftUI counterpart, its Opalus implementation and the APIs owned by that page.
 export const slug = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+const sectionSlugs = [
+  'buttons-and-actions',
+  'text-and-search',
+  'selection-and-input',
+  'navigation-and-toolbars',
+  'lists-and-containers',
+  'indicators',
+  'presentations',
+  'glass-effects',
+];
 export const sections = [
   ['Buttons and actions|按钮与操作|ボタンと操作|버튼 및 동작', [
     ['Button','Button','IconButton ButtonStyle ButtonRole ButtonSize ButtonRepeatBehavior ButtonBorderShape ButtonColors ButtonDimensions ButtonPhysics ButtonDefaults'],
+    ['extension','IconButton'],
     ['EditButton','EditButton'], ['PasteButton','PasteButton'], ['Link','Link'], ['ShareLink','ShareLink'],
     ['ControlGroup','ControlGroup','ControlGroupScope ControlGroupDimensions ControlGroupDefaults'],
     ['Menu','Menu','MenuContent MenuItem MenuOrder MenuAnchor MenuActionDismissBehavior'],
@@ -17,21 +28,30 @@ export const sections = [
     ['Slider','Slider','SliderColors SliderDimensions SliderOptics SliderPhysics SliderDefaults'],
     ['Stepper','Stepper','StepperColors StepperDimensions StepperPhysics StepperDefaults'],
     ['Picker','Picker','PickerStyle SegmentedControl SegmentedControlColors SegmentedControlDimensions SegmentedControlOptics SegmentedControlShapes SegmentedControlDefaults'],
+    ['extension','SegmentedControl'],
+    ['extension','Chip'],
     ['DatePicker','DatePicker','LocalDate LocalTime DatePickerStyle DatePickerComponents'],
     ['ColorPicker','ColorPicker','ColorPresets'],
   ]],
   ['Navigation and toolbars|导航与工具栏|ナビゲーションとツールバー|탐색 및 도구 막대', [
     ['TabView','TabBar','TabItem TabBarItem TabBarBottomAccessory TabSearchOrb PageControl TabBarState rememberLiquidTabBarState TabBarEvents BoundaryEdge TabBarShapes TabBarColors TabBarDimensions TabBarOptics TabBarPhysics TabBarDefaults LocalLiquidTabBarItemScale'],
+    ['extension','TabSearchOrb'],
     ['NavigationSplitView','NavigationSplitView','Sidebar SidebarItem'],
+    ['extension','NavigationBar'],
     ['.toolbar','FloatingToolbar','NavigationBar NavigationTitleMode ToolbarItem'],
   ]],
   ['Lists and containers|列表与容器|リストとコンテナ|목록 및 컨테이너', [
-    ['List','List','ListRow SwipeActionsRow SwipeAction Badge'], ['Table','Table','TableColumn'],
+    ['List','List','ListRow SwipeActionsRow SwipeAction Badge'],
+    ['extension','SwipeActionsRow'],
+    ['Table','Table','TableColumn'],
     ['DisclosureGroup','DisclosureGroup'], ['GroupBox','GroupBox'], ['LabeledContent','LabeledContent'],
     ['ContentUnavailableView','ContentUnavailableView'],
   ]],
   ['Indicators|状态指示|インジケータ|상태 표시', [
     ['ProgressView','ProgressView','ProgressStyle ProgressColors ProgressDefaults'], ['Gauge','Gauge','GaugeStyle'],
+    ['extension','Badge'],
+    ['extension','PageControl'],
+    ['extension','PullToRefreshIndicator'],
   ]],
   ['Presentations|弹窗与面板|プレゼンテーション|대화상자 및 패널', [
     ['.alert','Alert','AlertAction SurfaceController.showLiquidAlert'],
@@ -39,17 +59,12 @@ export const sections = [
     ['.sheet','Sheet','SheetDetent SurfaceController.showLiquidSheet'],
     ['.popover','Popover','PopoverEdge PopoverAnchorState Modifier.liquidPopoverAnchor rememberLiquidPopoverAnchor SurfaceController.showLiquidPopover'],
     ['.inspector','Inspector'],
+    ['extension','Toast'],
+    ['extension','TipView'],
   ]],
   ['Glass effects|玻璃效果|ガラス効果|유리 효과', [
     ['.glassEffect','GlassSurface','Modifier.liquidGlass GlassStyle GlassVariant GlassOptics GlassDefaults'],
     ['GlassEffectContainer','MetaballContainer','Modifier.liquidMetaball Modifier.liquidMetaballHost MetaballGroupState rememberLiquidMetaballGroupState MetaballColors MetaballDefaultUnion MetaballDefaults MetaballEvents MetaballOptics MetaballPhysics'],
-  ]],
-  ['Opalus extensions|Opalus 扩展组件|Opalus 拡張コンポーネント|Opalus 확장 컴포넌트', [
-    ['extension','Badge'], ['extension','Chip'], ['extension','IconButton'],
-    ['extension','NavigationBar'], ['extension','SegmentedControl'],
-    ['extension','PageControl'], ['extension','PullToRefreshIndicator'],
-    ['extension','SwipeActionsRow'], ['extension','Toast'], ['extension','TipView'],
-    ['extension','TabSearchOrb'],
   ]],
 ];
 export const catalog = sections.flatMap(([,entries]) => entries.map(([swift,name,parts]) => ({
@@ -104,20 +119,42 @@ export const componentLabels = {
   LiquidTipView: ['提示卡片', 'ヒントビュー', '팁 보기'],
   LiquidTabSearchOrb: ['标签搜索球', 'タブ検索オーブ', '탭 검색 오브'],
 };
-export const sidebar = sections.map(([labels,entries]) => {
-  const [label,zh,ja,ko] = labels.split('|');
+export const sectionMeta = sections.map(([labels, entries], index) => ({
+  slug: sectionSlugs[index],
+  labels: labels.split('|'),
+  entries: entries.map(([swift, name]) => ({
+    swift,
+    extension: swift === 'extension',
+    key: 'Liquid' + name,
+    slug: slug('Liquid' + name),
+  })),
+}));
+const extensionBadge = {
+  text: { en: 'Ext', 'zh-CN': '扩展', ja: '拡張', ko: '확장' },
+  variant: 'note',
+  class: 'opalus-ext-badge',
+};
+export const sidebar = sectionMeta.map((section) => {
+  const [label, zh, ja, ko] = section.labels;
   return {
     label,
-    translations:{'zh-CN':zh,ja,ko},
-    items:entries.map(([,name])=>{
-      const key='Liquid'+name;
-      const [cn, jp, kr] = componentLabels[key];
-      if (!cn || !jp || !kr) throw Error(`Missing sidebar translation: ${key}`);
-      return {
-        label: key,
-        translations: { 'zh-CN': `${key}（${cn}）`, ja: `${key}（${jp}）`, ko: `${key} (${kr})` },
-        link: 'components/'+slug(key),
-      };
-    }),
+    translations: { 'zh-CN': zh, ja, ko },
+    items: [
+      {
+        label: 'Overview',
+        translations: { 'zh-CN': '总览', ja: '概要', ko: '개요' },
+        link: 'components/' + section.slug,
+      },
+      ...section.entries.map(({ key, extension }) => {
+        const [cn, jp, kr] = componentLabels[key];
+        if (!cn || !jp || !kr) throw Error(`Missing sidebar translation: ${key}`);
+        return {
+          label: key,
+          translations: { 'zh-CN': `${key}（${cn}）`, ja: `${key}（${jp}）`, ko: `${key} (${kr})` },
+          link: 'components/' + slug(key),
+          ...(extension ? { badge: extensionBadge } : {}),
+        };
+      }),
+    ],
   };
 });
