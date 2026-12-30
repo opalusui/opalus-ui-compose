@@ -9,6 +9,14 @@ export default defineConfig({
   integrations: [starlight({
     title: 'Opalus UI Compose',
     description: 'Compose Multiplatform Liquid UI documentation with live examples.',
+    favicon: '/favicon.svg',
+    logo: {
+      src: './src/assets/compose-cube.svg',
+      alt: 'Opalus UI Compose',
+    },
+    components: {
+      SocialIcons: './src/components/SocialIcons.astro',
+    },
     head: [
       { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
       { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true } },

@@ -1,4 +1,4 @@
-# Opalus UI Compose
+# <img src="assets/compose-cube.svg" width="32" height="32" alt="Compose Multiplatform" align="absmiddle" /> Opalus UI Compose
 ## Description
 Opalus UI Compose is the Compose Multiplatform version of Opalus UI in React.  
 We prepared the following components to provide a better experience for your project:
