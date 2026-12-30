@@ -37,7 +37,7 @@ LiquidDisclosureGroup(
 
 ### LiquidDisclosureGroup
 
-<p><code>LiquidDisclosureGroup</code> は SwiftUI <code>DisclosureGroup</code> 準拠で、シェブロン回転とコンテンツ開閉を滑らかにアニメートし <code>Selection</code> 触覚を発火します。</p>
+<p><code class="notranslate" translate="no">LiquidDisclosureGroup</code> は SwiftUI <code class="notranslate" translate="no">DisclosureGroup</code> 準拠で、シェブロン回転とコンテンツ開閉を滑らかにアニメートし <code class="notranslate" translate="no">Selection</code> 触覚を発火します。</p>
 
 [LiquidContainers.kt:260](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidContainers.kt#L260)
 
@@ -58,15 +58,15 @@ fun LiquidDisclosureGroup(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | タイトル
-<code>expanded</code> | <code>Boolean</code> | 必須 | 展開状態
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | 展開状態の変更
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 先頭のコンテンツ
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a></code> | <code><a href="#liquidglassdefaultssolid">LiquidGlassDefaults.solid</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | 展開状態
+<code class="notranslate" translate="no">onExpandedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必須 | 展開状態の変更
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | サブタイトル
+<code class="notranslate" translate="no">leading</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 先頭のコンテンツ
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidglassdefaultssolid">LiquidGlassDefaults.<wbr>solid</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ## 関連型・デフォルト設定
 
@@ -92,14 +92,14 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
 
 ### LiquidGlassDefaults
 
@@ -140,13 +140,13 @@ fun regular(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 10.dp, refractionHeight = 12.dp, refractionAmount = 10.dp, highlightAlpha = if (!isDark) 0.52f else 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.07f else 0.22f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | ガラスの光学効果
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.28f) else Color.White.copy(alpha = 0.13f)</code> | 表面 色
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 枠線 色
-<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFFF2F2F7).copy(alpha = 0.98f) else Color(0xFF2C2C2E).copy(alpha = 0.98f)</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;blurRadius = 10.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionHeight = 12.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionAmount = 10.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;highlightAlpha = if (!isDark) 0.52f else 0.30f,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowRadius = 10.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowOffsetY = 2.5.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowAlpha = if (!isDark) 0.07f else 0.22f,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowRadius = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowAlpha = 0f,<br>&nbsp;&nbsp;&nbsp;&nbsp;borderWidth = 0.5.dp<br>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>28f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>13f)</code> | 表面 色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>24f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 枠線 色
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFFF2F2F7).<wbr>copy(<wbr>alpha = 0.<wbr>98f) else Color(<wbr>0xFF2C2C2E).<wbr>copy(<wbr>alpha = 0.<wbr>98f)</code> | ガラス効果の代替色
 
 ### LiquidGlassDefaults.clear
 
@@ -182,14 +182,14 @@ fun clear(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 4.dp, refractionHeight = 14.dp, refractionAmount = 14.dp, highlightAlpha = if (!isDark) 0.44f else 0.36f, shadowRadius = 8.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.18f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | ガラスの光学効果
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.08f)</code> | 表面 色
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.20f) else Color.White.copy(alpha = 0.14f)</code> | 枠線 色
-<code>solidFallbackColor</code> | <code>Color</code> | <code>when { dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f) !isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f) else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f) }</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;blurRadius = 4.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionHeight = 14.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionAmount = 14.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;highlightAlpha = if (!isDark) 0.44f else 0.36f,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowRadius = 8.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowOffsetY = 2.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowAlpha = if (!isDark) 0.06f else 0.18f,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowRadius = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowAlpha = 0f,<br>&nbsp;&nbsp;&nbsp;&nbsp;borderWidth = 0.5.dp<br>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>10f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>08f)</code> | 表面 色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>20f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 枠線 色
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate opalus-code-multiline" translate="no">when {<br>&nbsp;&nbsp;&nbsp;&nbsp;dimmingScrim -&gt; Color(0xFF1C1C1E).copy(alpha = 0.98f)<br>&nbsp;&nbsp;&nbsp;&nbsp;!isDark -&gt; Color(0xFFE5E5EA).copy(alpha = 0.98f)<br>&nbsp;&nbsp;&nbsp;&nbsp;else -&gt; Color(0xFF3A3A3C).copy(alpha = 0.96f)<br>}</code> | ガラス効果の代替色
 
 ### LiquidGlassDefaults.prominent
 
@@ -220,13 +220,13 @@ fun prominent(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
-<code>accentColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF0088FF) else Color(0xFF0A84FF)</code> | アクセント 色
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 8.dp, refractionHeight = 10.dp, refractionAmount = 8.dp, highlightAlpha = 0.30f, shadowRadius = 10.dp, shadowOffsetY = 2.5.dp, shadowAlpha = if (!isDark) 0.12f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | ガラスの光学効果
-<code>surfaceColor</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.96f)</code> | 表面 色
-<code>borderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.16f)</code> | 枠線 色
-<code>solidFallbackColor</code> | <code>Color</code> | <code>surfaceColor.copy(alpha = 0.98f)</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">accentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF0088FF) else Color(<wbr>0xFF0A84FF)</code> | アクセント 色
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;blurRadius = 8.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionHeight = 10.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionAmount = 8.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;highlightAlpha = 0.30f,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowRadius = 10.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowOffsetY = 2.5.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowAlpha = if (!isDark) 0.12f else 0.24f,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowRadius = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowAlpha = 0f,<br>&nbsp;&nbsp;&nbsp;&nbsp;borderWidth = 0.5.dp<br>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>96f)</code> | 表面 色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>16f)</code> | 枠線 色
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">surfaceColor.<wbr>copy(<wbr>alpha = 0.<wbr>98f)</code> | ガラス効果の代替色
 
 ### LiquidGlassDefaults.frosted
 
@@ -259,13 +259,13 @@ fun frosted(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 20.dp, refractionHeight = 18.dp, refractionAmount = 20.dp, depthEffect = true, chromaticAberration = true, highlightAlpha = if (!isDark) 0.56f else 0.36f, shadowRadius = 24.dp, shadowOffsetY = 8.dp, shadowAlpha = if (!isDark) 0.14f else 0.34f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | ガラスの光学効果
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.46f) else Color(0xFF1C1C1E).copy(alpha = 0.44f)</code> | 表面 色
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.30f) else Color.White.copy(alpha = 0.16f)</code> | 枠線 色
-<code>solidFallbackColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;blurRadius = 20.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionHeight = 18.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionAmount = 20.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;depthEffect = true,<br>&nbsp;&nbsp;&nbsp;&nbsp;chromaticAberration = true,<br>&nbsp;&nbsp;&nbsp;&nbsp;highlightAlpha = if (!isDark) 0.56f else 0.36f,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowRadius = 24.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowOffsetY = 8.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowAlpha = if (!isDark) 0.14f else 0.34f,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowRadius = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowAlpha = 0f,<br>&nbsp;&nbsp;&nbsp;&nbsp;borderWidth = 0.5.dp<br>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>46f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>44f)</code> | 表面 色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>30f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>16f)</code> | 枠線 色
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White else Color(<wbr>0xFF1C1C1E)</code> | ガラス効果の代替色
 
 ### LiquidGlassDefaults.solid
 
@@ -298,10 +298,10 @@ fun solid(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White else Color(0xFF1C1C1E)</code> | 表面 色
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.10f)</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>( blurRadius = 0.dp, refractionHeight = 0.dp, refractionAmount = 0.dp, depthEffect = false, chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f, shadowRadius = 10.dp, shadowOffsetY = 2.dp, shadowAlpha = if (!isDark) 0.06f else 0.24f, innerShadowRadius = 0.dp, innerShadowAlpha = 0f, borderWidth = 0.5.dp )</code> | ガラスの光学効果
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White else Color(<wbr>0xFF1C1C1E)</code> | 表面 色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>06f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>10f)</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;blurRadius = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionHeight = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;refractionAmount = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;depthEffect = false,<br>&nbsp;&nbsp;&nbsp;&nbsp;chromaticAberration = false,<br>&nbsp;&nbsp;&nbsp;&nbsp;adaptiveLuminance = false,<br>&nbsp;&nbsp;&nbsp;&nbsp;highlightAlpha = 0f,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowRadius = 10.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowOffsetY = 2.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;shadowAlpha = if (!isDark) 0.06f else 0.24f,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowRadius = 0.dp,<br>&nbsp;&nbsp;&nbsp;&nbsp;innerShadowAlpha = 0f,<br>&nbsp;&nbsp;&nbsp;&nbsp;borderWidth = 0.5.dp<br>)</code> | ガラスの光学効果
 
 ### LiquidGlassDefaults.identity
 
@@ -403,18 +403,18 @@ fun LiquidTheme(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | ダークテーマの使用
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | テーマの配色
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | アクセシビリティ設定
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 既定のコントロールサイズ
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 既定のフォントファミリー
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | ガラス光学パラメータ上書き
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触覚フィードバックコールバック
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | ネイティブ触覚ポリシー設定
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | ダークテーマの使用
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | テーマの配色
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | アクセシビリティ設定
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 既定のコントロールサイズ
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 既定のフォントファミリー
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | ガラス光学パラメータ上書き
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触覚フィードバックコールバック
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | ネイティブ触覚ポリシー設定
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ### LocalLiquidBackdrop
 

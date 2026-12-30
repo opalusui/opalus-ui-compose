@@ -39,7 +39,7 @@ LiquidSwipeActionsRow(
 
 ### LiquidSwipeActionsRow
 
-<p><code>LiquidSwipeActionsRow</code> mirrors SwiftUI <code>.swipeActions</code>, revealing tinted capsule buttons when dragged horizontally. It calls <code>prepare()</code> on drag start, fires <code>Impact(Light, 0.75f)</code> when crossing the 42% reveal threshold, and triggers <code>Impact(Medium)</code> on invocation.</p>
+<p><code class="notranslate" translate="no">LiquidSwipeActionsRow</code> mirrors SwiftUI <code class="notranslate" translate="no">.swipeActions</code>, revealing tinted capsule buttons when dragged horizontally. It calls <code class="notranslate" translate="no">prepare()</code> on drag start, fires <code class="notranslate" translate="no">Impact(Light, 0.75f)</code> when crossing the 42% reveal threshold, and triggers <code class="notranslate" translate="no">Impact(Medium)</code> on invocation.</p>
 
 [LiquidDataAndInspector.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L79)
 
@@ -56,15 +56,15 @@ fun LiquidSwipeActionsRow(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>leadingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | Actions revealed at the start of the row.
-<code>trailingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | Actions revealed at the end of the row.
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | Sets actionWidth.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">leadingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Actions revealed at the start of the row.
+<code class="notranslate" translate="no">trailingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Actions revealed at the end of the row.
+<code class="notranslate" translate="no">actionWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">72.<wbr>dp</code> | Sets actionWidth.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSwipeAction
 
-<p>Action pill descriptor for [LiquidSwipeActionsRow], aligned with SwiftUI <code>.swipeActions</code>.</p>
+<p>Action pill descriptor for [LiquidSwipeActionsRow], aligned with SwiftUI <code class="notranslate" translate="no">.swipeActions</code>.</p>
 
 [LiquidDataAndInspector.kt:68](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L68)
 
@@ -80,7 +80,7 @@ data class LiquidSwipeAction(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>title</code> | <code>String</code> | Required | Main heading or item caption.
-<code>tint</code> | <code>Color</code> | Required | Accent color applied to the control.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | Required | Main heading or item caption.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | Required | Accent color applied to the control.
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Icon displayed with the content.
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Runs when the user activates the item.

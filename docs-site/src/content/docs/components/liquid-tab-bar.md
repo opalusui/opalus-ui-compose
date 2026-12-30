@@ -37,7 +37,7 @@ LiquidTabBar(
 
 ### LiquidTabBar
 
-<p><code>LiquidTabBar</code> mirrors SwiftUI <code>TabView</code> with a suspended glass platter and a moving 3D convex droplet lens. It uses triple-backdrop optical sampling and <code>ClipOp.Difference</code> cutout to eliminate label ghosting across all three quality tiers (<code>Liquid</code>, <code>Frosted</code>, <code>Solid</code>).</p>
+<p><code class="notranslate" translate="no">LiquidTabBar</code> mirrors SwiftUI <code class="notranslate" translate="no">TabView</code> with a suspended glass platter and a moving 3D convex droplet lens. It uses triple-backdrop optical sampling and <code class="notranslate" translate="no">ClipOp.Difference</code> cutout to eliminate label ghosting across all three quality tiers (<code class="notranslate" translate="no">Liquid</code>, <code class="notranslate" translate="no">Frosted</code>, <code class="notranslate" translate="no">Solid</code>).</p>
 
 [LiquidTabBar.kt:57](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L57)
 
@@ -71,30 +71,30 @@ fun <T> LiquidTabBar(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | Required | Entries displayed in order.
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
-<code>onTabSelected</code> | <code>(index: Int, item: T) -&gt; Unit</code> | Required | Receives the chosen tab index.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>solidSurface</code> | <code>Boolean</code> | <code>false</code> | Controls use of a solid container fill.
-<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Controls motion and spring behavior.
-<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Handlers for merge and separation events.
-<code>shapes</code> | <code><a href="#liquidtabbarshapes">LiquidTabBarShapes</a></code> | <code><a href="#liquidtabbardefaultsshapes">LiquidTabBarDefaults.shapes</a>()</code> | Defines the outlines of the container and indicator.
-<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
-<code>inactiveItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | Required | Renders a tab in its resting state.
-<code>activeItem</code> | <code>@Composable (index: Int, item: T) -&gt; Unit</code> | <code>inactiveItem</code> | Renders an active tab.
-<code>barShape</code> | <code>Shape</code> | <code>shapes.barShape</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>if (barShape != shapes.barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape</code> | Indicator outline during interaction.
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | Required | Entries displayed in order.
+<code class="notranslate" translate="no">selectedTabIndex</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Int</code> | Required | Index of the active tab.
+<code class="notranslate" translate="no">onTabSelected</code> | <code class="notranslate" translate="no">(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | Required | Receives the chosen tab index.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no">solidSurface</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Controls use of a solid container fill.
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent<br>)</code> | Sets the palette for the different visual states.
+<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.<wbr>dimensions</a>(<wbr>)</code> | Sets sizes, spacing and padding.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.<wbr>physics</a>(<wbr>)</code> | Controls motion and spring behavior.
+<code class="notranslate" translate="no">events</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.<wbr>events</a>(<wbr>)</code> | Handlers for merge and separation events.
+<code class="notranslate" translate="no">shapes</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarshapes">LiquidTabBarShapes</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsshapes">LiquidTabBarDefaults.<wbr>shapes</a>(<wbr>)</code> | Defines the outlines of the container and indicator.
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code class="notranslate" translate="no"><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(<wbr>selectedTabIndex, <wbr>items.<wbr>size, <wbr>physics, <wbr>events)</code> | Holds state across recompositions.
+<code class="notranslate" translate="no">inactiveItem</code> | <code class="notranslate" translate="no">@Composable (<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | Required | Renders a tab in its resting state.
+<code class="notranslate" translate="no">activeItem</code> | <code class="notranslate" translate="no">@Composable (<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">inactiveItem</code> | Renders an active tab.
+<code class="notranslate" translate="no">barShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">shapes.<wbr>barShape</code> | Outline of the tab bar.
+<code class="notranslate" translate="no">indicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Outline of the selection indicator.
+<code class="notranslate" translate="no">inactiveIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">if (<wbr>barShape != shapes.<wbr>barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.<wbr>inactiveIndicatorShape</code> | Indicator outline at rest.
+<code class="notranslate" translate="no">activeIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">if (<wbr>barShape != shapes.<wbr>barShape &#124;&#124; indicatorShape !is Capsule) indicatorShape else shapes.<wbr>activeIndicatorShape</code> | Indicator outline during interaction.
 
 ### LiquidTabBar overload
 
-<p><code>LiquidTabBar</code> mirrors SwiftUI <code>TabView</code> with a suspended glass platter and a moving 3D convex droplet lens. It uses triple-backdrop optical sampling and <code>ClipOp.Difference</code> cutout to eliminate label ghosting across all three quality tiers (<code>Liquid</code>, <code>Frosted</code>, <code>Solid</code>).</p>
+<p><code class="notranslate" translate="no">LiquidTabBar</code> mirrors SwiftUI <code class="notranslate" translate="no">TabView</code> with a suspended glass platter and a moving 3D convex droplet lens. It uses triple-backdrop optical sampling and <code class="notranslate" translate="no">ClipOp.Difference</code> cutout to eliminate label ghosting across all three quality tiers (<code class="notranslate" translate="no">Liquid</code>, <code class="notranslate" translate="no">Frosted</code>, <code class="notranslate" translate="no">Solid</code>).</p>
 
 [LiquidTabBar.kt:337](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidTabBar.kt#L337)
 
@@ -123,21 +123,21 @@ fun LiquidTabBar(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>items</code> | <code>List&lt;<a href="#liquidtabbaritem">LiquidTabBarItem</a>&gt;</code> | Required | Entries displayed in order.
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
-<code>onTabSelected</code> | <code>(index: Int) -&gt; Unit</code> | Required | Receives the chosen tab index.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>colors</code> | <code><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>( isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.dimensions</a>()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Controls motion and spring behavior.
-<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Handlers for merge and separation events.
-<code>state</code> | <code><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(selectedTabIndex, items.size, physics, events)</code> | Holds state across recompositions.
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidtabbaritem">LiquidTabBarItem</a>&gt;</code> | Required | Entries displayed in order.
+<code class="notranslate" translate="no">selectedTabIndex</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Int</code> | Required | Index of the active tab.
+<code class="notranslate" translate="no">onTabSelected</code> | <code class="notranslate" translate="no">(<wbr>index: Int) -&gt; <wbr>Unit</code> | Required | Receives the chosen tab index.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent<br>)</code> | Sets the palette for the different visual states.
+<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.<wbr>dimensions</a>(<wbr>)</code> | Sets sizes, spacing and padding.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.<wbr>physics</a>(<wbr>)</code> | Controls motion and spring behavior.
+<code class="notranslate" translate="no">events</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.<wbr>events</a>(<wbr>)</code> | Handlers for merge and separation events.
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarstate">LiquidTabBarState</a></code> | <code class="notranslate" translate="no"><a href="#rememberliquidtabbarstate">rememberLiquidTabBarState</a>(<wbr>selectedTabIndex, <wbr>items.<wbr>size, <wbr>physics, <wbr>events)</code> | Holds state across recompositions.
+<code class="notranslate" translate="no">barShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Outline of the tab bar.
+<code class="notranslate" translate="no">indicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Outline of the selection indicator.
+<code class="notranslate" translate="no">inactiveIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">indicatorShape</code> | Indicator outline at rest.
+<code class="notranslate" translate="no">activeIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">indicatorShape</code> | Indicator outline during interaction.
 
 ### LiquidTabItem
 
@@ -157,10 +157,10 @@ fun LiquidTabItem(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>icon</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Icon displayed with the content.
-<code>label</code> | <code>@Composable () -&gt; Unit</code> | <code>{}</code> | Labeldisplayedalongsidethecontrol.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>spacing</code> | <code>Dp</code> | <code>2.dp</code> | Gap between adjacent elements.
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Icon displayed with the content.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">spacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | Gap between adjacent elements.
 
 ### LiquidTabBarItem
 
@@ -178,12 +178,12 @@ data class LiquidTabBarItem(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>inactive</code> | <code>@Composable () -&gt; Unit</code> | Required | Content or appearance at rest.
-<code>active</code> | <code>@Composable () -&gt; Unit</code> | <code>inactive</code> | Content or appearance during interaction.
+<code class="notranslate" translate="no">inactive</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Content or appearance at rest.
+<code class="notranslate" translate="no">active</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">inactive</code> | Content or appearance during interaction.
 
 ### LiquidTabBarBottomAccessory
 
-<p>Floating capsule accessory bar aligned with SwiftUI iOS 26 <code>.tabViewBottomAccessory</code> (e.g. Apple Music mini-player floating directly above [io.github.opalusui.opalus.ui.liquid.LiquidTabBar]). Reuses [LiquidGlassSurface].</p>
+<p>Floating capsule accessory bar aligned with SwiftUI iOS 26 <code class="notranslate" translate="no">.tabViewBottomAccessory</code> (e.g. Apple Music mini-player floating directly above [io.github.opalusui.opalus.ui.liquid.LiquidTabBar]). Reuses [LiquidGlassSurface].</p>
 
 [LiquidTabBarExtensions.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L71)
 
@@ -203,14 +203,14 @@ fun LiquidTabBarBottomAccessory(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>title</code> | <code>String</code> | Required | Main heading or item caption.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>leading</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content at the start of the row.
-<code>trailing</code> | <code>(@Composable RowScope.() -&gt; Unit)?</code> | <code>null</code> | Content at the end of the row.
-<code>onClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the user activates the item.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | Required | Main heading or item caption.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Secondary text beneath the title.
+<code class="notranslate" translate="no">leading</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content at the start of the row.
+<code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable RowScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content at the end of the row.
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Runs when the user activates the item.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
 
 ### LiquidTabBarState
 
@@ -231,11 +231,11 @@ class LiquidTabBarState(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
-<code>initialIndex</code> | <code>Int</code> | Required | Tab selected on initialization.
-<code>tabsCount</code> | <code>Int</code> | Required | Number of tabs available.
-<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Sets initialPhysics.
-<code>initialEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Event handlers registered when state is created.
+<code class="notranslate" translate="no">animationScope</code> | <code class="notranslate" translate="no">CoroutineScope</code> | Required | Coroutine scope for running animations.
+<code class="notranslate" translate="no">initialIndex</code> | <code class="notranslate" translate="no">Int</code> | Required | Tab selected on initialization.
+<code class="notranslate" translate="no">tabsCount</code> | <code class="notranslate" translate="no">Int</code> | Required | Number of tabs available.
+<code class="notranslate" translate="no">initialPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.<wbr>physics</a>(<wbr>)</code> | Sets initialPhysics.
+<code class="notranslate" translate="no">initialEvents</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.<wbr>events</a>(<wbr>)</code> | Event handlers registered when state is created.
 
 ### LiquidTabBarState.currentIndex
 
@@ -297,7 +297,7 @@ fun updatePhysics(newPhysics: LiquidTabBarPhysics)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>newPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | Required | Replaces the motion settings.
+<code class="notranslate" translate="no">newPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | Required | Replaces the motion settings.
 
 ### LiquidTabBarState.updateEvents
 
@@ -309,7 +309,7 @@ fun updateEvents(newEvents: LiquidTabBarEvents)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>newEvents</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | Required | Replaces the event handlers.
+<code class="notranslate" translate="no">newEvents</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | Required | Replaces the event handlers.
 
 ### LiquidTabBarState.prewarm
 
@@ -331,9 +331,9 @@ fun updateOverhangBounds(tabWidth: Float, maxOverhangPx: Float, overhangCushionP
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
-<code>maxOverhangPx</code> | <code>Float</code> | Required | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code class="notranslate" translate="no">tabWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets tabWidth.
+<code class="notranslate" translate="no">maxOverhangPx</code> | <code class="notranslate" translate="no">Float</code> | Required | Maximum travel past an edge in pixels.
+<code class="notranslate" translate="no">overhangCushionPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | Edge cushioning distance in pixels.
 
 ### LiquidTabBarState.animatedValue
 
@@ -417,11 +417,11 @@ fun computeRawTarget(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
-<code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
+<code class="notranslate" translate="no">x</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal coordinate used for tab hit testing.
+<code class="notranslate" translate="no">totalWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets totalWidth.
+<code class="notranslate" translate="no">tabWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets tabWidth.
+<code class="notranslate" translate="no">padHorizontalPx</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal inset in pixels.
+<code class="notranslate" translate="no">isLtr</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Uses left-to-right tab order.
 
 ### LiquidTabBarState.computeTargetFromPointer
 
@@ -442,12 +442,12 @@ fun computeTargetFromPointer(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
-<code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
+<code class="notranslate" translate="no">x</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal coordinate used for tab hit testing.
+<code class="notranslate" translate="no">totalWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets totalWidth.
+<code class="notranslate" translate="no">tabWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets tabWidth.
+<code class="notranslate" translate="no">padHorizontalPx</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal inset in pixels.
+<code class="notranslate" translate="no">isLtr</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Uses left-to-right tab order.
+<code class="notranslate" translate="no">maxOverhangPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">tabWidth * 0.<wbr>38f</code> | Maximum travel past an edge in pixels.
 
 ### LiquidTabBarState.computeSlotFromPointer
 
@@ -467,11 +467,11 @@ fun computeSlotFromPointer(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
-<code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
+<code class="notranslate" translate="no">x</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal coordinate used for tab hit testing.
+<code class="notranslate" translate="no">totalWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets totalWidth.
+<code class="notranslate" translate="no">tabWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets tabWidth.
+<code class="notranslate" translate="no">padHorizontalPx</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal inset in pixels.
+<code class="notranslate" translate="no">isLtr</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Uses left-to-right tab order.
 
 ### LiquidTabBarState.onPointerDown
 
@@ -493,13 +493,13 @@ fun onPointerDown(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
-<code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code class="notranslate" translate="no">x</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal coordinate used for tab hit testing.
+<code class="notranslate" translate="no">totalWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets totalWidth.
+<code class="notranslate" translate="no">tabWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets tabWidth.
+<code class="notranslate" translate="no">padHorizontalPx</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal inset in pixels.
+<code class="notranslate" translate="no">isLtr</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Uses left-to-right tab order.
+<code class="notranslate" translate="no">maxOverhangPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">tabWidth * 0.<wbr>38f</code> | Maximum travel past an edge in pixels.
+<code class="notranslate" translate="no">overhangCushionPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | Edge cushioning distance in pixels.
 
 ### LiquidTabBarState.onPointerMove
 
@@ -521,13 +521,13 @@ fun onPointerMove(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>x</code> | <code>Float</code> | Required | Horizontal coordinate used for tab hit testing.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
-<code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
-<code>maxOverhangPx</code> | <code>Float</code> | <code>tabWidth * 0.38f</code> | Maximum travel past an edge in pixels.
-<code>overhangCushionPx</code> | <code>Float</code> | <code>0f</code> | Edge cushioning distance in pixels.
+<code class="notranslate" translate="no">x</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal coordinate used for tab hit testing.
+<code class="notranslate" translate="no">totalWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets totalWidth.
+<code class="notranslate" translate="no">tabWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets tabWidth.
+<code class="notranslate" translate="no">padHorizontalPx</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal inset in pixels.
+<code class="notranslate" translate="no">isLtr</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Uses left-to-right tab order.
+<code class="notranslate" translate="no">maxOverhangPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">tabWidth * 0.<wbr>38f</code> | Maximum travel past an edge in pixels.
+<code class="notranslate" translate="no">overhangCushionPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | Edge cushioning distance in pixels.
 
 ### LiquidTabBarState.onPointerUp
 
@@ -548,12 +548,12 @@ fun onPointerUp(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>lastX</code> | <code>Float</code> | Required | Previous horizontal pointer position.
-<code>totalWidth</code> | <code>Float</code> | Required | Sets totalWidth.
-<code>tabWidth</code> | <code>Float</code> | Required | Sets tabWidth.
-<code>padHorizontalPx</code> | <code>Float</code> | Required | Horizontal inset in pixels.
-<code>isLtr</code> | <code>Boolean</code> | Required | Uses left-to-right tab order.
-<code>onTabSelected</code> | <code>(Int) -&gt; Unit</code> | Required | Receives the chosen tab index.
+<code class="notranslate" translate="no">lastX</code> | <code class="notranslate" translate="no">Float</code> | Required | Previous horizontal pointer position.
+<code class="notranslate" translate="no">totalWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets totalWidth.
+<code class="notranslate" translate="no">tabWidth</code> | <code class="notranslate" translate="no">Float</code> | Required | Sets tabWidth.
+<code class="notranslate" translate="no">padHorizontalPx</code> | <code class="notranslate" translate="no">Float</code> | Required | Horizontal inset in pixels.
+<code class="notranslate" translate="no">isLtr</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Uses left-to-right tab order.
+<code class="notranslate" translate="no">onTabSelected</code> | <code class="notranslate" translate="no">(<wbr>Int) -&gt; <wbr>Unit</code> | Required | Receives the chosen tab index.
 
 ### LiquidTabBarState.animateToTab
 
@@ -567,7 +567,7 @@ fun animateToTab(index: Int)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>index</code> | <code>Int</code> | Required | Position of the target tab.
+<code class="notranslate" translate="no">index</code> | <code class="notranslate" translate="no">Int</code> | Required | Position of the target tab.
 
 ### rememberLiquidTabBarState
 
@@ -587,10 +587,10 @@ fun rememberLiquidTabBarState(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>selectedTabIndex</code> | <code>() -&gt; Int</code> | Required | Index of the active tab.
-<code>tabsCount</code> | <code>Int</code> | Required | Number of tabs available.
-<code>physics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Controls motion and spring behavior.
-<code>events</code> | <code><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.events</a>()</code> | Handlers for merge and separation events.
+<code class="notranslate" translate="no">selectedTabIndex</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Int</code> | Required | Index of the active tab.
+<code class="notranslate" translate="no">tabsCount</code> | <code class="notranslate" translate="no">Int</code> | Required | Number of tabs available.
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.<wbr>physics</a>(<wbr>)</code> | Controls motion and spring behavior.
+<code class="notranslate" translate="no">events</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarevents">LiquidTabBarEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsevents">LiquidTabBarDefaults.<wbr>events</a>(<wbr>)</code> | Handlers for merge and separation events.
 
 ### LiquidTabBarEvents
 
@@ -665,15 +665,15 @@ data class LiquidTabBarEvents(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>onDropletActivated</code> | <code>((index: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标按下瞬间，水滴从静态膨胀并进入激活态时触发 @param index 按下时所在的初始 Tab 槽位索引
-<code>onDropletDeactivated</code> | <code>((finalIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 手指或光标抬起松开时触发，水滴退出拖拽状态并开始收拢 @param finalIndex 最终决策选中的目标 Tab 槽位索引
-<code>onTabCrossed</code> | <code>((fromIndex: Int, toIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴几何中心在拖拽穿行过程中，跨过相邻两个槽位的中线分界时触发 适合在此处触发系统的轻微触感振动 (Tick / Haptic) 或音效 @param fromIndex 离开的槽位索引 @param toIndex 进入的槽位索引
-<code>onSlotHovered</code> | <code>((slotIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 拖拽中途水滴当前悬停对齐的潜在落点槽位发生改变时触发 @param slotIndex 当前光标若松开将会落入的槽位索引
-<code>onBoundaryReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End)
-<code>onMaxOverhangReached</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; Unit)?</code> | <code>null</code> | 水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘
-<code>onBoundaryPull</code> | <code>((edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>, pullRatio: Float) -&gt; Unit)?</code> | <code>null</code> | 水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f)
-<code>onDockingStarted</code> | <code>((targetIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 松手后水滴确定目标并启动平滑飞行吸附弹簧动画时触发 @param targetIndex 目标槽位索引
-<code>onDockingSettled</code> | <code>((settledIndex: Int) -&gt; Unit)?</code> | <code>null</code> | 水滴完成定值冲量偏转、欠阻尼果冻回弹并完全恢复静止（物理速度衰减归零）时触发 标志着一次完整交互生命周期的结束 @param settledIndex 最终归正停靠的槽位索引
+<code class="notranslate" translate="no">onDropletActivated</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>index: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 手指或光标按下瞬间，水滴从静态膨胀并进入激活态时触发 @param index 按下时所在的初始 Tab 槽位索引
+<code class="notranslate" translate="no">onDropletDeactivated</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>finalIndex: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 手指或光标抬起松开时触发，水滴退出拖拽状态并开始收拢 @param finalIndex 最终决策选中的目标 Tab 槽位索引
+<code class="notranslate" translate="no">onTabCrossed</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>fromIndex: Int, <wbr>toIndex: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 水滴几何中心在拖拽穿行过程中，跨过相邻两个槽位的中线分界时触发 适合在此处触发系统的轻微触感振动 (Tick / Haptic) 或音效 @param fromIndex 离开的槽位索引 @param toIndex 进入的槽位索引
+<code class="notranslate" translate="no">onSlotHovered</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>slotIndex: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 拖拽中途水滴当前悬停对齐的潜在落点槽位发生改变时触发 @param slotIndex 当前光标若松开将会落入的槽位索引
+<code class="notranslate" translate="no">onBoundaryReached</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 水滴拖拽拉出最左侧或最右侧槽位边缘，刚进入超界弹性区时触发一次 @param edge 触碰的是起点边角 (Start) 还是终点边角 (End)
+<code class="notranslate" translate="no">onMaxOverhangReached</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 水滴向外拉伸达到物理允许的最大极限位移 (maxOverhang 达到 95%+) 时触发 模拟流体拉满时的强阻尼边界碰撞 @param edge 达到极限的外侧边缘
+<code class="notranslate" translate="no">onBoundaryPull</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>edge: <a href="#liquidboundaryedge">LiquidBoundaryEdge</a>, <wbr>pullRatio: Float) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 水滴在容器外部被拉伸时的连续形变进度流 (0.0f 表示刚出界，1.0f 表示拉满极限) 可供业务层联动外层容器做弹性拉伸或动效 @param edge 当前拉出的一侧边缘 @param pullRatio 归一化的拉伸阻尼深度 (0.0f ~ 1.0f)
+<code class="notranslate" translate="no">onDockingStarted</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>targetIndex: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 松手后水滴确定目标并启动平滑飞行吸附弹簧动画时触发 @param targetIndex 目标槽位索引
+<code class="notranslate" translate="no">onDockingSettled</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>settledIndex: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 水滴完成定值冲量偏转、欠阻尼果冻回弹并完全恢复静止（物理速度衰减归零）时触发 标志着一次完整交互生命周期的结束 @param settledIndex 最终归正停靠的槽位索引
 
 ### LiquidBoundaryEdge
 
@@ -722,9 +722,9 @@ data class LiquidTabBarShapes(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Indicator outline during interaction.
+<code class="notranslate" translate="no">barShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Outline of the tab bar.
+<code class="notranslate" translate="no">inactiveIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Indicator outline at rest.
+<code class="notranslate" translate="no">activeIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Indicator outline during interaction.
 
 ### LiquidTabBarColors
 
@@ -747,13 +747,13 @@ data class LiquidTabBarColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>platterColor</code> | <code>Color</code> | Required | Sets platterColor.
-<code>platterBorderColor</code> | <code>Color</code> | Required | Sets platterBorderColor.
-<code>indicatorIdleColor</code> | <code>Color</code> | Required | Sets indicatorIdleColor.
-<code>indicatorActiveTint</code> | <code>Color</code> | Required | Sets indicatorActiveTint.
-<code>indicatorBorderColor</code> | <code>Color</code> | Required | Sets indicatorBorderColor.
-<code>activeItemColor</code> | <code>Color</code> | Required | Sets activeItemColor.
-<code>inactiveItemColor</code> | <code>Color</code> | Required | Sets inactiveItemColor.
+<code class="notranslate" translate="no">platterColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets platterColor.
+<code class="notranslate" translate="no">platterBorderColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets platterBorderColor.
+<code class="notranslate" translate="no">indicatorIdleColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets indicatorIdleColor.
+<code class="notranslate" translate="no">indicatorActiveTint</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets indicatorActiveTint.
+<code class="notranslate" translate="no">indicatorBorderColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets indicatorBorderColor.
+<code class="notranslate" translate="no">activeItemColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets activeItemColor.
+<code class="notranslate" translate="no">inactiveItemColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets inactiveItemColor.
 
 ### LiquidTabBarDimensions
 
@@ -777,14 +777,14 @@ data class LiquidTabBarDimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets containerHeight.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets platterHeight.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets indicatorIdleHeight.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets indicatorActiveHeightScale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets indicatorActiveWidthScale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets horizontalPadding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets borderWidth.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets indicatorBorderWidth.
+<code class="notranslate" translate="no">containerHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">84.<wbr>dp</code> | Sets containerHeight.
+<code class="notranslate" translate="no">platterHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">58.<wbr>dp</code> | Sets platterHeight.
+<code class="notranslate" translate="no">indicatorIdleHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">50.<wbr>dp</code> | Sets indicatorIdleHeight.
+<code class="notranslate" translate="no">indicatorActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>44f</code> | Sets indicatorActiveHeightScale.
+<code class="notranslate" translate="no">indicatorActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | Sets indicatorActiveWidthScale.
+<code class="notranslate" translate="no">horizontalPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | Sets horizontalPadding.
+<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>6.<wbr>dp</code> | Sets borderWidth.
+<code class="notranslate" translate="no">indicatorBorderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>4.<wbr>dp</code> | Sets indicatorBorderWidth.
 
 ### LiquidTabBarDimensions.indicatorActiveHeight
 
@@ -826,21 +826,21 @@ data class LiquidTabBarOptics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets platterRefractionHeight.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets platterRefractionAmount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>0.24f</code> | Sets platterHighlightAlpha.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorRefractionHeightMin.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets indicatorRefractionHeightMax.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets indicatorRefractionAmount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>0.20f</code> | Sets indicatorHighlightAlpha.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorShadowRadius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>0.45f</code> | Sets indicatorShadowAlpha.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets indicatorInnerShadowRadius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets indicatorInnerShadowAlpha.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code class="notranslate" translate="no">platterBlur</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>dp</code> | Controls blur behind the glass container.
+<code class="notranslate" translate="no">platterRefractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | Sets platterRefractionHeight.
+<code class="notranslate" translate="no">platterRefractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | Sets platterRefractionAmount.
+<code class="notranslate" translate="no">platterHighlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>24f</code> | Sets platterHighlightAlpha.
+<code class="notranslate" translate="no">indicatorRefractionHeightMin</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">8.<wbr>dp</code> | Sets indicatorRefractionHeightMin.
+<code class="notranslate" translate="no">indicatorRefractionHeightMax</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">22.<wbr>dp</code> | Sets indicatorRefractionHeightMax.
+<code class="notranslate" translate="no">indicatorRefractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">16.<wbr>dp</code> | Sets indicatorRefractionAmount.
+<code class="notranslate" translate="no">indicatorHighlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>20f</code> | Sets indicatorHighlightAlpha.
+<code class="notranslate" translate="no">indicatorShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">8.<wbr>dp</code> | Sets indicatorShadowRadius.
+<code class="notranslate" translate="no">indicatorShadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | Moves the indicator shadow vertically.
+<code class="notranslate" translate="no">indicatorShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | Sets indicatorShadowAlpha.
+<code class="notranslate" translate="no">indicatorInnerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | Sets indicatorInnerShadowRadius.
+<code class="notranslate" translate="no">indicatorInnerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>28f</code> | Sets indicatorInnerShadowAlpha.
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Controls color separation at refracted edges.
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Adapts brightness to the sampled background.
 
 ### LiquidTabBarPhysics
 
@@ -897,33 +897,33 @@ data class LiquidTabBarPhysics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Sets overhangSettlingStiffness.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Sets overhangSettlingDampingRatio.
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets itemActiveScale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets activeItemScale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets indicatorActiveScale.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Sets dragDampingRatio.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Sets dragStiffness.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Sets dockingDampingRatio.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Sets dockingStiffness.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Sets growDampingRatio.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Sets growStiffness.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Sets shrinkDampingRatio.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Sets shrinkStiffness.
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
+<code class="notranslate" translate="no">maxOverhang</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | Limits travel beyond the track ends.
+<code class="notranslate" translate="no">overhangResistance</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | Resistance to dragging beyond an edge.
+<code class="notranslate" translate="no">overhangBounceAmplitude</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>90f</code> | Size of the rebound at an edge.
+<code class="notranslate" translate="no">overhangCushion</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | Distance over which edge resistance applies.
+<code class="notranslate" translate="no">overhangSettlingStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">85f</code> | Sets overhangSettlingStiffness.
+<code class="notranslate" translate="no">overhangSettlingDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>60f</code> | Sets overhangSettlingDampingRatio.
+<code class="notranslate" translate="no">platterActiveScaleX</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>03f</code> | Scales the active container horizontally.
+<code class="notranslate" translate="no">platterActiveScaleY</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>03f</code> | Scales the active container vertically.
+<code class="notranslate" translate="no">itemActiveScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>05f</code> | Sets itemActiveScale.
+<code class="notranslate" translate="no">activeItemScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>15f</code> | Sets activeItemScale.
+<code class="notranslate" translate="no">indicatorActiveScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>05f</code> | Sets indicatorActiveScale.
+<code class="notranslate" translate="no">velocityHorizontalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>65f</code> | Scales horizontal deformation with velocity.
+<code class="notranslate" translate="no">velocityVerticalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>098f</code> | Scales vertical deformation with velocity.
+<code class="notranslate" translate="no">maxVelocityCoerce</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | Caps velocity used by the animation.
+<code class="notranslate" translate="no">dragVisibilityThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>001f</code> | Tolerance for ending drag animation.
+<code class="notranslate" translate="no">dragDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>70f</code> | Sets dragDampingRatio.
+<code class="notranslate" translate="no">dragStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">205f</code> | Sets dragStiffness.
+<code class="notranslate" translate="no">dockingDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>90f</code> | Sets dockingDampingRatio.
+<code class="notranslate" translate="no">dockingStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">550f</code> | Sets dockingStiffness.
+<code class="notranslate" translate="no">dockingInertiaFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>027f</code> | Controls how momentum affects settling.
+<code class="notranslate" translate="no">growDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | Sets growDampingRatio.
+<code class="notranslate" translate="no">growStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1470f</code> | Sets growStiffness.
+<code class="notranslate" translate="no">shrinkDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>55f</code> | Sets shrinkDampingRatio.
+<code class="notranslate" translate="no">shrinkStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">150f</code> | Sets shrinkStiffness.
+<code class="notranslate" translate="no">dropletElasticity</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | Controls how readily the moving indicator stretches.
+<code class="notranslate" translate="no">dockingShrinkThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>20f</code> | Point where the indicator starts shrinking as it settles.
+<code class="notranslate" translate="no">platterActivationDurationMillis</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | Duration of container activation in milliseconds.
 
 ### LiquidTabBarPhysics.platterActiveScale
 
@@ -964,14 +964,14 @@ fun colors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>platterColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.62f) else Color(0xFF1C1C1E).copy(alpha = 0.37f)</code> | Sets platterColor.
-<code>platterBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)</code> | Sets platterBorderColor.
-<code>indicatorIdleColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.08f)</code> | Sets indicatorIdleColor.
-<code>indicatorActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets indicatorActiveTint.
-<code>indicatorBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.08f)</code> | Sets indicatorBorderColor.
-<code>activeItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF007AFF) else Color(0xFF0A84FF)</code> | Sets activeItemColor.
-<code>inactiveItemColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xCC000000) else Color(0x99FFFFFF)</code> | Sets inactiveItemColor.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">platterColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>62f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>37f)</code> | Sets platterColor.
+<code class="notranslate" translate="no">platterBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>08f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>12f)</code> | Sets platterBorderColor.
+<code class="notranslate" translate="no">indicatorIdleColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>07f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>08f)</code> | Sets indicatorIdleColor.
+<code class="notranslate" translate="no">indicatorActiveTint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>02f)</code> | Sets indicatorActiveTint.
+<code class="notranslate" translate="no">indicatorBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>55f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>08f)</code> | Sets indicatorBorderColor.
+<code class="notranslate" translate="no">activeItemColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF007AFF) else Color(<wbr>0xFF0A84FF)</code> | Sets activeItemColor.
+<code class="notranslate" translate="no">inactiveItemColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xCC000000) else Color(<wbr>0x99FFFFFF)</code> | Sets inactiveItemColor.
 
 ### LiquidTabBarDefaults.dimensions
 
@@ -994,14 +994,14 @@ fun dimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>containerHeight</code> | <code>Dp</code> | <code>84.dp</code> | Sets containerHeight.
-<code>platterHeight</code> | <code>Dp</code> | <code>58.dp</code> | Sets platterHeight.
-<code>indicatorIdleHeight</code> | <code>Dp</code> | <code>50.dp</code> | Sets indicatorIdleHeight.
-<code>indicatorActiveHeightScale</code> | <code>Float</code> | <code>1.44f</code> | Sets indicatorActiveHeightScale.
-<code>indicatorActiveWidthScale</code> | <code>Float</code> | <code>1.0f</code> | Sets indicatorActiveWidthScale.
-<code>horizontalPadding</code> | <code>Dp</code> | <code>4.dp</code> | Sets horizontalPadding.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.6.dp</code> | Sets borderWidth.
-<code>indicatorBorderWidth</code> | <code>Dp</code> | <code>0.4.dp</code> | Sets indicatorBorderWidth.
+<code class="notranslate" translate="no">containerHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">84.<wbr>dp</code> | Sets containerHeight.
+<code class="notranslate" translate="no">platterHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">58.<wbr>dp</code> | Sets platterHeight.
+<code class="notranslate" translate="no">indicatorIdleHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">50.<wbr>dp</code> | Sets indicatorIdleHeight.
+<code class="notranslate" translate="no">indicatorActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>44f</code> | Sets indicatorActiveHeightScale.
+<code class="notranslate" translate="no">indicatorActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | Sets indicatorActiveWidthScale.
+<code class="notranslate" translate="no">horizontalPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | Sets horizontalPadding.
+<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>6.<wbr>dp</code> | Sets borderWidth.
+<code class="notranslate" translate="no">indicatorBorderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>4.<wbr>dp</code> | Sets indicatorBorderWidth.
 
 ### LiquidTabBarDefaults.optics
 
@@ -1032,22 +1032,22 @@ fun optics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>platterBlur</code> | <code>Dp</code> | <code>1.dp</code> | Controls blur behind the glass container.
-<code>platterRefractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Sets platterRefractionHeight.
-<code>platterRefractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Sets platterRefractionAmount.
-<code>platterHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.24f else 0.40f</code> | Sets platterHighlightAlpha.
-<code>indicatorRefractionHeightMin</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorRefractionHeightMin.
-<code>indicatorRefractionHeightMax</code> | <code>Dp</code> | <code>22.dp</code> | Sets indicatorRefractionHeightMax.
-<code>indicatorRefractionAmount</code> | <code>Dp</code> | <code>16.dp</code> | Sets indicatorRefractionAmount.
-<code>indicatorHighlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.16f else 0.10f</code> | Sets indicatorHighlightAlpha.
-<code>indicatorShadowRadius</code> | <code>Dp</code> | <code>8.dp</code> | Sets indicatorShadowRadius.
-<code>indicatorShadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | Moves the indicator shadow vertically.
-<code>indicatorShadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.45f else 0.55f</code> | Sets indicatorShadowAlpha.
-<code>indicatorInnerShadowRadius</code> | <code>Dp</code> | <code>4.dp</code> | Sets indicatorInnerShadowRadius.
-<code>indicatorInnerShadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets indicatorInnerShadowAlpha.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">platterBlur</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>dp</code> | Controls blur behind the glass container.
+<code class="notranslate" translate="no">platterRefractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | Sets platterRefractionHeight.
+<code class="notranslate" translate="no">platterRefractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | Sets platterRefractionAmount.
+<code class="notranslate" translate="no">platterHighlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>24f else 0.<wbr>40f</code> | Sets platterHighlightAlpha.
+<code class="notranslate" translate="no">indicatorRefractionHeightMin</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">8.<wbr>dp</code> | Sets indicatorRefractionHeightMin.
+<code class="notranslate" translate="no">indicatorRefractionHeightMax</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">22.<wbr>dp</code> | Sets indicatorRefractionHeightMax.
+<code class="notranslate" translate="no">indicatorRefractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">16.<wbr>dp</code> | Sets indicatorRefractionAmount.
+<code class="notranslate" translate="no">indicatorHighlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>16f else 0.<wbr>10f</code> | Sets indicatorHighlightAlpha.
+<code class="notranslate" translate="no">indicatorShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">8.<wbr>dp</code> | Sets indicatorShadowRadius.
+<code class="notranslate" translate="no">indicatorShadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | Moves the indicator shadow vertically.
+<code class="notranslate" translate="no">indicatorShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>45f else 0.<wbr>55f</code> | Sets indicatorShadowAlpha.
+<code class="notranslate" translate="no">indicatorInnerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | Sets indicatorInnerShadowRadius.
+<code class="notranslate" translate="no">indicatorInnerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>28f</code> | Sets indicatorInnerShadowAlpha.
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Controls color separation at refracted edges.
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Adapts brightness to the sampled background.
 
 ### LiquidTabBarDefaults.physics
 
@@ -1089,33 +1089,33 @@ fun physics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>maxOverhang</code> | <code>Dp</code> | <code>14.dp</code> | Limits travel beyond the track ends.
-<code>overhangResistance</code> | <code>Float</code> | <code>1.8f</code> | Resistance to dragging beyond an edge.
-<code>overhangBounceAmplitude</code> | <code>Float</code> | <code>1.90f</code> | Size of the rebound at an edge.
-<code>overhangCushion</code> | <code>Dp</code> | <code>4.dp</code> | Distance over which edge resistance applies.
-<code>overhangSettlingStiffness</code> | <code>Float</code> | <code>85f</code> | Sets overhangSettlingStiffness.
-<code>overhangSettlingDampingRatio</code> | <code>Float</code> | <code>0.60f</code> | Sets overhangSettlingDampingRatio.
-<code>platterActiveScaleX</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container horizontally.
-<code>platterActiveScaleY</code> | <code>Float</code> | <code>1.03f</code> | Scales the active container vertically.
-<code>itemActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets itemActiveScale.
-<code>activeItemScale</code> | <code>Float</code> | <code>1.15f</code> | Sets activeItemScale.
-<code>indicatorActiveScale</code> | <code>Float</code> | <code>1.05f</code> | Sets indicatorActiveScale.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.65f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.098f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityCoerce</code> | <code>Float</code> | <code>0.16f</code> | Caps velocity used by the animation.
-<code>dragVisibilityThreshold</code> | <code>Float</code> | <code>0.001f</code> | Tolerance for ending drag animation.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.70f</code> | Sets dragDampingRatio.
-<code>dragStiffness</code> | <code>Float</code> | <code>205f</code> | Sets dragStiffness.
-<code>dockingDampingRatio</code> | <code>Float</code> | <code>0.90f</code> | Sets dockingDampingRatio.
-<code>dockingStiffness</code> | <code>Float</code> | <code>550f</code> | Sets dockingStiffness.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>0.027f</code> | Controls how momentum affects settling.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.45f</code> | Sets growDampingRatio.
-<code>growStiffness</code> | <code>Float</code> | <code>1470f</code> | Sets growStiffness.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.55f</code> | Sets shrinkDampingRatio.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>150f</code> | Sets shrinkStiffness.
-<code>dropletElasticity</code> | <code>Float</code> | <code>1.0f</code> | Controls how readily the moving indicator stretches.
-<code>dockingShrinkThreshold</code> | <code>Float</code> | <code>0.20f</code> | Point where the indicator starts shrinking as it settles.
-<code>platterActivationDurationMillis</code> | <code>Int?</code> | <code>null</code> | Duration of container activation in milliseconds.
+<code class="notranslate" translate="no">maxOverhang</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | Limits travel beyond the track ends.
+<code class="notranslate" translate="no">overhangResistance</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | Resistance to dragging beyond an edge.
+<code class="notranslate" translate="no">overhangBounceAmplitude</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>90f</code> | Size of the rebound at an edge.
+<code class="notranslate" translate="no">overhangCushion</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | Distance over which edge resistance applies.
+<code class="notranslate" translate="no">overhangSettlingStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">85f</code> | Sets overhangSettlingStiffness.
+<code class="notranslate" translate="no">overhangSettlingDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>60f</code> | Sets overhangSettlingDampingRatio.
+<code class="notranslate" translate="no">platterActiveScaleX</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>03f</code> | Scales the active container horizontally.
+<code class="notranslate" translate="no">platterActiveScaleY</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>03f</code> | Scales the active container vertically.
+<code class="notranslate" translate="no">itemActiveScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>05f</code> | Sets itemActiveScale.
+<code class="notranslate" translate="no">activeItemScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>15f</code> | Sets activeItemScale.
+<code class="notranslate" translate="no">indicatorActiveScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>05f</code> | Sets indicatorActiveScale.
+<code class="notranslate" translate="no">velocityHorizontalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>65f</code> | Scales horizontal deformation with velocity.
+<code class="notranslate" translate="no">velocityVerticalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>098f</code> | Scales vertical deformation with velocity.
+<code class="notranslate" translate="no">maxVelocityCoerce</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | Caps velocity used by the animation.
+<code class="notranslate" translate="no">dragVisibilityThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>001f</code> | Tolerance for ending drag animation.
+<code class="notranslate" translate="no">dragDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>70f</code> | Sets dragDampingRatio.
+<code class="notranslate" translate="no">dragStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">205f</code> | Sets dragStiffness.
+<code class="notranslate" translate="no">dockingDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>90f</code> | Sets dockingDampingRatio.
+<code class="notranslate" translate="no">dockingStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">550f</code> | Sets dockingStiffness.
+<code class="notranslate" translate="no">dockingInertiaFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>027f</code> | Controls how momentum affects settling.
+<code class="notranslate" translate="no">growDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | Sets growDampingRatio.
+<code class="notranslate" translate="no">growStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1470f</code> | Sets growStiffness.
+<code class="notranslate" translate="no">shrinkDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>55f</code> | Sets shrinkDampingRatio.
+<code class="notranslate" translate="no">shrinkStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">150f</code> | Sets shrinkStiffness.
+<code class="notranslate" translate="no">dropletElasticity</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | Controls how readily the moving indicator stretches.
+<code class="notranslate" translate="no">dockingShrinkThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>20f</code> | Point where the indicator starts shrinking as it settles.
+<code class="notranslate" translate="no">platterActivationDurationMillis</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | Duration of container activation in milliseconds.
 
 ### LiquidTabBarDefaults.shapes
 
@@ -1134,10 +1134,10 @@ fun shapes(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>barShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the tab bar.
-<code>indicatorShape</code> | <code>Shape</code> | <code>Capsule()</code> | Outline of the selection indicator.
-<code>inactiveIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline at rest.
-<code>activeIndicatorShape</code> | <code>Shape</code> | <code>indicatorShape</code> | Indicator outline during interaction.
+<code class="notranslate" translate="no">barShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Outline of the tab bar.
+<code class="notranslate" translate="no">indicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Outline of the selection indicator.
+<code class="notranslate" translate="no">inactiveIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">indicatorShape</code> | Indicator outline at rest.
+<code class="notranslate" translate="no">activeIndicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">indicatorShape</code> | Indicator outline during interaction.
 
 ### LiquidTabBarDefaults.events
 
@@ -1259,22 +1259,22 @@ fun LiquidTheme(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | Selects defaults for dark or light surfaces.
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | Palette used to resolve theme colors.
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | Accessibility settings used when rendering the surface.
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | Default control size token applied to descendant components.
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | Default font family for descendant Liquid components.
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | Global override for glass refraction, blur, and rim optics.
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | Callback invoked when a component emits sensory feedback.
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | Palette used to resolve theme colors.
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | Accessibility settings used when rendering the surface.
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | Default control size token applied to descendant components.
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | Default font family for descendant Liquid components.
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | Global override for glass refraction, blur, and rim optics.
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | Callback invoked when a component emits sensory feedback.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -1294,14 +1294,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### DampedDragAnimation
 
@@ -1328,20 +1328,20 @@ class DampedDragAnimation(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
-<code>initialValue</code> | <code>Float</code> | Required | Initial drag animation value.
-<code>initialValueRange</code> | <code>ClosedRange&lt;Float&gt;</code> | Required | Initial allowed range for the animated value.
-<code>visibilityThreshold</code> | <code>Float</code> | Required | Minimum change threshold before settling completes.
-<code>initialScale</code> | <code>Float</code> | Required | Resting scale applied to the animated indicator.
-<code>pressedScale</code> | <code>Float</code> | <code>1.03f</code> | Sets pressedScale.
-<code>pressedScaleX</code> | <code>Float</code> | <code>pressedScale</code> | Horizontal scale applied while pressed.
-<code>pressedScaleY</code> | <code>Float</code> | <code>pressedScale</code> | Vertical scale applied while pressed.
-<code>tabsCount</code> | <code>Int</code> | <code>1</code> | Number of tabs available.
-<code>initialPhysics</code> | <code><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.physics</a>()</code> | Sets initialPhysics.
-<code>onDragStarted</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(position: Offset) -&gt; Unit</code> | <code>{}</code> | Callback invoked when a drag gesture starts.
-<code>onDragStopped</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.() -&gt; Unit</code> | <code>{}</code> | Callback invoked when a drag gesture ends.
-<code>onDrag</code> | <code><a href="#dampeddraganimation">DampedDragAnimation</a>.(size: IntSize, dragAmount: Offset) -&gt; Unit</code> | <code>{ _, _ -&gt; }</code> | Callback invoked on each drag movement update.
-<code>onAnimationSettled</code> | <code>(Int) -&gt; Unit</code> | <code>{}</code> | Callback invoked when the spring animation settles.
+<code class="notranslate" translate="no">animationScope</code> | <code class="notranslate" translate="no">CoroutineScope</code> | Required | Coroutine scope for running animations.
+<code class="notranslate" translate="no">initialValue</code> | <code class="notranslate" translate="no">Float</code> | Required | Initial drag animation value.
+<code class="notranslate" translate="no">initialValueRange</code> | <code class="notranslate" translate="no">ClosedRange&lt;Float&gt;</code> | Required | Initial allowed range for the animated value.
+<code class="notranslate" translate="no">visibilityThreshold</code> | <code class="notranslate" translate="no">Float</code> | Required | Minimum change threshold before settling completes.
+<code class="notranslate" translate="no">initialScale</code> | <code class="notranslate" translate="no">Float</code> | Required | Resting scale applied to the animated indicator.
+<code class="notranslate" translate="no">pressedScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>03f</code> | Sets pressedScale.
+<code class="notranslate" translate="no">pressedScaleX</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">pressedScale</code> | Horizontal scale applied while pressed.
+<code class="notranslate" translate="no">pressedScaleY</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">pressedScale</code> | Vertical scale applied while pressed.
+<code class="notranslate" translate="no">tabsCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">1</code> | Number of tabs available.
+<code class="notranslate" translate="no">initialPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsphysics">LiquidTabBarDefaults.<wbr>physics</a>(<wbr>)</code> | Sets initialPhysics.
+<code class="notranslate" translate="no">onDragStarted</code> | <code class="notranslate" translate="no"><a href="#dampeddraganimation">DampedDragAnimation</a>.<wbr>(<wbr>position: Offset) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Callback invoked when a drag gesture starts.
+<code class="notranslate" translate="no">onDragStopped</code> | <code class="notranslate" translate="no"><a href="#dampeddraganimation">DampedDragAnimation</a>.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Callback invoked when a drag gesture ends.
+<code class="notranslate" translate="no">onDrag</code> | <code class="notranslate" translate="no"><a href="#dampeddraganimation">DampedDragAnimation</a>.<wbr>(<wbr>size: IntSize, <wbr>dragAmount: Offset) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ _, <wbr>_ -&gt; <wbr>}</code> | Callback invoked on each drag movement update.
+<code class="notranslate" translate="no">onAnimationSettled</code> | <code class="notranslate" translate="no">(<wbr>Int) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Callback invoked when the spring animation settles.
 
 ### DampedDragAnimation.valueRange
 
@@ -1473,7 +1473,7 @@ fun updateValue(value: Float)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>value</code> | <code>Float</code> | Required | Current value displayed by the control.
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">Float</code> | Required | Current value displayed by the control.
 
 ### DampedDragAnimation.animateToValue
 
@@ -1485,4 +1485,4 @@ fun animateToValue(value: Float)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>value</code> | <code>Float</code> | Required | Current value displayed by the control.
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">Float</code> | Required | Current value displayed by the control.

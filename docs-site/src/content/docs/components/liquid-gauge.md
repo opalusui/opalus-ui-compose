@@ -35,7 +35,7 @@ LiquidGauge(
 
 ### LiquidGauge
 
-<p><code>LiquidGauge</code> mirrors SwiftUI <code>Gauge</code> with <code>LinearCapacity</code>, <code>AccessoryCircular</code>, and <code>AccessoryCircularCapacity</code> styles. Spring overshoot is strictly clamped inside <code>0%..100%</code> so arcs never spill past their visual track bounds.</p>
+<p><code class="notranslate" translate="no">LiquidGauge</code> mirrors SwiftUI <code class="notranslate" translate="no">Gauge</code> with <code class="notranslate" translate="no">LinearCapacity</code>, <code class="notranslate" translate="no">AccessoryCircular</code>, and <code class="notranslate" translate="no">AccessoryCircularCapacity</code> styles. Spring overshoot is strictly clamped inside <code class="notranslate" translate="no">0%..100%</code> so arcs never spill past their visual track bounds.</p>
 
 [LiquidGauge.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L60)
 
@@ -62,25 +62,25 @@ fun LiquidGauge(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>value</code> | <code>Float</code> | Required | Current value displayed by the control.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | Defines the lower and upper bounds of the value.
-<code>style</code> | <code><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.AccessoryCircular</a></code> | Selectshowthecontrolispresented.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | Ordered color stops for the gradient.
-<code>size</code> | <code>Dp</code> | <code>68.dp</code> | Selects the size of the control.
-<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | Sets strokeWidth.
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | Wraps the control in a glass container.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the lower end of the scale.
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labels the upper end of the scale.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">Float</code> | Required | Current value displayed by the control.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">valueRange</code> | <code class="notranslate" translate="no">ClosedFloatingPointRange&lt;Float&gt;</code> | <code class="notranslate" translate="no">0f.<wbr>.<wbr>1f</code> | Defines the lower and upper bounds of the value.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.<wbr>AccessoryCircular</a></code> | Selectshowthecontrolispresented.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">gradientColors</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Ordered color stops for the gradient.
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">68.<wbr>dp</code> | Selects the size of the control.
+<code class="notranslate" translate="no">strokeWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">7.<wbr>dp</code> | Sets strokeWidth.
+<code class="notranslate" translate="no">inGlassPlatter</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Wraps the control in a glass container.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">currentValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Displays the current reading.
+<code class="notranslate" translate="no">minimumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Labels the lower end of the scale.
+<code class="notranslate" translate="no">maximumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Labels the upper end of the scale.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidGaugeStyle
 
-<p>Visual gauge styles aligned with SwiftUI <code>GaugeStyle</code>.</p>
+<p>Visual gauge styles aligned with SwiftUI <code class="notranslate" translate="no">GaugeStyle</code>.</p>
 
 [LiquidGauge.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L46)
 
@@ -90,7 +90,7 @@ enum class LiquidGaugeStyle
 
 ### LiquidGaugeStyle.LinearCapacity
 
-<p>Horizontal capacity bar with optional min/max/current labels (<code>.linearCapacity</code>).</p>
+<p>Horizontal capacity bar with optional min/max/current labels (<code class="notranslate" translate="no">.linearCapacity</code>).</p>
 
 [LiquidGauge.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L51)
 
@@ -100,7 +100,7 @@ LinearCapacity,
 
 ### LiquidGaugeStyle.AccessoryCircular
 
-<p>Open 270° circular dial with glowing indicator dot (<code>.accessoryCircular</code>).</p>
+<p>Open 270° circular dial with glowing indicator dot (<code class="notranslate" translate="no">.accessoryCircular</code>).</p>
 
 [LiquidGauge.kt:54](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L54)
 
@@ -110,7 +110,7 @@ AccessoryCircular,
 
 ### LiquidGaugeStyle.AccessoryCircularCapacity
 
-<p>Closed 360° capacity ring with centered current value label (<code>.accessoryCircularCapacity</code>).</p>
+<p>Closed 360° capacity ring with centered current value label (<code class="notranslate" translate="no">.accessoryCircularCapacity</code>).</p>
 
 [LiquidGauge.kt:57](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L57)
 
@@ -122,7 +122,7 @@ AccessoryCircularCapacity
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -142,14 +142,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LocalLiquidBackdrop
 

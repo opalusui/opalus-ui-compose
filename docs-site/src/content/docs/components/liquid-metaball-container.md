@@ -44,7 +44,7 @@ LiquidMetaballContainer(state = groupState) {
 
 ### LiquidMetaballContainer
 
-<p><code>LiquidMetaballContainer</code> mirrors SwiftUI <code>GlassEffectContainer</code>, merging nearby glass shapes via an order-independent GPU SDF smooth-union shader (<code>SkSL</code>/<code>AGSL</code>) with anti-bloat normal gating. Tag child surfaces with <code>Modifier.liquidMetaball(state, key, unionId)</code> to participate.</p>
+<p><code class="notranslate" translate="no">LiquidMetaballContainer</code> mirrors SwiftUI <code class="notranslate" translate="no">GlassEffectContainer</code>, merging nearby glass shapes via an order-independent GPU SDF smooth-union shader (<code class="notranslate" translate="no">SkSL</code>/<code class="notranslate" translate="no">AGSL</code>) with anti-bloat normal gating. Tag child surfaces with <code class="notranslate" translate="no">Modifier.liquidMetaball(state, key, unionId)</code> to participate.</p>
 
 [LiquidMetaballModifiers.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L93)
 
@@ -61,15 +61,15 @@ fun LiquidMetaballContainer(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Providesthebackgroundsampledforglasseffects.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | Positions content inside the container.
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">contentAlignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>TopStart</code> | Positions content inside the container.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable BoxScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ### liquidMetaball
 
-<p>将任意 Compose 组件注册到指定的流体融球组 [state] 中。 同属于同一 [state] 且具有相同 [unionId] 的组件，在距离接近时会自动产生水滴融合与液桥折射效果； 不同 [unionId] 的组件在同一宿主下各自独立绘制，互不粘连。 同样支持直接挂载在 [LiquidTabBar] 的 <code>modifier</code> 上：内部会自动将几何注册权移交给 [LiquidTabBarPlatter] 的真实底盘边界，并保持顶部滑块的三重光学折射。</p>
+<p>将任意 Compose 组件注册到指定的流体融球组 [state] 中。 同属于同一 [state] 且具有相同 [unionId] 的组件，在距离接近时会自动产生水滴融合与液桥折射效果； 不同 [unionId] 的组件在同一宿主下各自独立绘制，互不粘连。 同样支持直接挂载在 [LiquidTabBar] 的 <code class="notranslate" translate="no">modifier</code> 上：内部会自动将几何注册权移交给 [LiquidTabBarPlatter] 的真实底盘边界，并保持顶部滑块的三重光学折射。</p>
 
 [LiquidMetaballModifiers.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L114)
 
@@ -91,21 +91,21 @@ fun Modifier.liquidMetaball(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
-<code>key</code> | <code>Any?</code> | <code>null</code> | Stable identifier for a shape.
-<code>unionId</code> | <code>Any</code> | <code><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | Groups shapes that can merge.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>tint</code> | <code>Color?</code> | <code>null</code> | Accent color applied to the control.
-<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | Adjusts the smoothness of the bridge between shapes.
-<code>zIndex</code> | <code>Float</code> | <code>0f</code> | Sets drawing order for overlapping shapes.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | Shifts the element from its layout position.
-<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Resizes the rendered shape.
-<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | Sets opacity from transparent to opaque.
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
+<code class="notranslate" translate="no">key</code> | <code class="notranslate" translate="no">Any?</code> | <code class="notranslate" translate="no">null</code> | Stable identifier for a shape.
+<code class="notranslate" translate="no">unionId</code> | <code class="notranslate" translate="no">Any</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | Groups shapes that can merge.
+<code class="notranslate" translate="no">shape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Defines the outline of the surface.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color?</code> | <code class="notranslate" translate="no">null</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">smoothnessScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | Adjusts the smoothness of the bridge between shapes.
+<code class="notranslate" translate="no">zIndex</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | Sets drawing order for overlapping shapes.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no">offset</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Offset)?</code> | <code class="notranslate" translate="no">null</code> | Shifts the element from its layout position.
+<code class="notranslate" translate="no">scale</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | Resizes the rendered shape.
+<code class="notranslate" translate="no">alpha</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | Sets opacity from transparent to opaque.
 
 ### liquidMetaballHost
 
-<p>在公共父容器上挂载流体融球宿主管线 [Modifier.liquidMetaballHost]。 所有通过 [Modifier.liquidMetaball] 挂载到同一 [state]（且拥有相同 <code>unionId</code>）的子组件， 当彼此边缘距离接近或小于 <code>state.spacing</code> 时，将在此宿主层的同一光学玻璃渲染管线中 自动拉出液桥并平滑融合为一体。</p>
+<p>在公共父容器上挂载流体融球宿主管线 [Modifier.liquidMetaballHost]。 所有通过 [Modifier.liquidMetaball] 挂载到同一 [state]（且拥有相同 <code class="notranslate" translate="no">unionId</code>）的子组件， 当彼此边缘距离接近或小于 <code class="notranslate" translate="no">state.spacing</code> 时，将在此宿主层的同一光学玻璃渲染管线中 自动拉出液桥并平滑融合为一体。</p>
 
 [LiquidMetaballModifiers.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L75)
 
@@ -118,8 +118,8 @@ fun Modifier.liquidMetaballHost(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidMetaballGroupState
 
@@ -141,12 +141,12 @@ class LiquidMetaballGroupState(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | Required | Coroutine scope for running animations.
-<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | Sets initialSpacing.
-<code>initialColors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | Sets initialColors.
-<code>initialOptics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | Sets initialOptics.
-<code>initialPhysics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | Sets initialPhysics.
-<code>initialEvents</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | Event handlers registered when state is created.
+<code class="notranslate" translate="no">animationScope</code> | <code class="notranslate" translate="no">CoroutineScope</code> | Required | Coroutine scope for running animations.
+<code class="notranslate" translate="no">initialSpacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | Sets initialSpacing.
+<code class="notranslate" translate="no">initialColors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | Sets initialColors.
+<code class="notranslate" translate="no">initialOptics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | Sets initialOptics.
+<code class="notranslate" translate="no">initialPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | Sets initialPhysics.
+<code class="notranslate" translate="no">initialEvents</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | Event handlers registered when state is created.
 
 ### LiquidMetaballGroupState.spacing
 
@@ -206,7 +206,7 @@ val clusterCount: Int
 
 ### LiquidMetaballGroupState.mergeProgress
 
-<p>查询组内任意两个已注册组件当前的融合进度 [0f..1f]。 - <code>0f</code> 表示边缘间距大于等于融球触发半径 (<code>spacing</code>)，完全分离； - <code>1f</code> 表示两者边缘已经接触或重叠，处于完整融合态。</p>
+<p>查询组内任意两个已注册组件当前的融合进度 [0f..1f]。 - <code class="notranslate" translate="no">0f</code> 表示边缘间距大于等于融球触发半径 (<code class="notranslate" translate="no">spacing</code>)，完全分离； - <code class="notranslate" translate="no">1f</code> 表示两者边缘已经接触或重叠，处于完整融合态。</p>
 
 [LiquidMetaballGroupState.kt:238](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L238)
 
@@ -216,8 +216,8 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | Required | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | Required | Identifies the second shape in the pair.
+<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | Required | Identifies the first shape in the pair.
+<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | Required | Identifies the second shape in the pair.
 
 ### LiquidMetaballGroupState.isMerged
 
@@ -231,8 +231,8 @@ fun isMerged(keyA: Any, keyB: Any): Boolean
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | Required | Identifies the first shape in the pair.
-<code>keyB</code> | <code>Any</code> | Required | Identifies the second shape in the pair.
+<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | Required | Identifies the first shape in the pair.
+<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | Required | Identifies the second shape in the pair.
 
 ### LiquidMetaballGroupState.prewarm
 
@@ -263,11 +263,11 @@ fun rememberLiquidMetaballGroupState(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | Gap between adjacent elements.
-<code>colors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | Sets the palette for the different visual states.
-<code>optics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | Controls motion and spring behavior.
-<code>events</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | Handlers for merge and separation events.
+<code class="notranslate" translate="no">spacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | Gap between adjacent elements.
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | Sets the palette for the different visual states.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | Controls motion and spring behavior.
+<code class="notranslate" translate="no">events</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | Handlers for merge and separation events.
 
 ### LiquidMetaballColors
 
@@ -288,11 +288,11 @@ data class LiquidMetaballColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>borderColor</code> | <code>Color</code> | Required | Sets borderColor.
-<code>highlightColor</code> | <code>Color</code> | Required | Sets highlightColor.
-<code>shadowColor</code> | <code>Color</code> | Required | Sets shadowColor.
-<code>innerShadowColor</code> | <code>Color</code> | Required | Sets innerShadowColor.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets borderColor.
+<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets highlightColor.
+<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets shadowColor.
+<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets innerShadowColor.
 
 ### LiquidMetaballDefaultUnion
 
@@ -331,12 +331,12 @@ fun colors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | Sets surfaceColor.
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | Sets borderColor.
-<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | Sets highlightColor.
-<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets shadowColor.
-<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | Sets innerShadowColor.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>36f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>40f)</code> | Sets surfaceColor.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>24f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | Sets borderColor.
+<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White</code> | Sets highlightColor.
+<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | Sets shadowColor.
+<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | Sets innerShadowColor.
 
 ### LiquidMetaballDefaults.optics
 
@@ -367,24 +367,24 @@ fun optics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
-<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets chromaticAberrationAmount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | Sets highlightAlpha.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | Sets highlightWidth.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | Sets borderWidth.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets shadowRadius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | Sets shadowAlpha.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | Sets innerShadowRadius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | Sets innerShadowAlpha.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | Controls how strongly the background is blurred.
+<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | Depth of the refracting edge of the glass.
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | Controls how far the glass distorts the sampled background.
+<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | Controls the appearance of depth.
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Controls color separation at refracted edges.
+<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | Sets chromaticAberrationAmount.
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>34f else 0.<wbr>30f</code> | Sets highlightAlpha.
+<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | Direction of the highlight in degrees.
+<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | Controls how quickly the highlight fades.
+<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>0.<wbr>dp</code> | Sets highlightWidth.
+<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | Sets borderWidth.
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | Sets shadowRadius.
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | Shifts the shadow vertically.
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>12f else 0.<wbr>30f</code> | Sets shadowAlpha.
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>dp</code> | Sets innerShadowRadius.
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | Sets innerShadowAlpha.
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Adapts brightness to the sampled background.
 
 ### LiquidMetaballDefaults.physics
 
@@ -402,11 +402,11 @@ fun physics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | Controls the connection between nearby shapes.
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | Reduces deformation as shapes overlap.
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | Threshold for reporting a merge.
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | Controls stretching in response to speed.
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | Caps stretching caused by motion.
+<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | Controls the connection between nearby shapes.
+<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | Reduces deformation as shapes overlap.
+<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | Threshold for reporting a merge.
+<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | Controls stretching in response to speed.
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | Caps stretching caused by motion.
 
 ### LiquidMetaballDefaults.events
 
@@ -432,8 +432,8 @@ data class LiquidMetaballEvents(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes merge.
-<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | Reports when two shapes separate.
+<code class="notranslate" translate="no">onMerged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Reports when two shapes merge.
+<code class="notranslate" translate="no">onSeparated</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Reports when two shapes separate.
 
 ### LiquidMetaballOptics
 
@@ -466,23 +466,23 @@ data class LiquidMetaballOptics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | Controls how strongly the background is blurred.
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | Depth of the refracting edge of the glass.
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | Controls how far the glass distorts the sampled background.
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | Controls the appearance of depth.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | Controls color separation at refracted edges.
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | Sets chromaticAberrationAmount.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | Sets highlightAlpha.
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | Direction of the highlight in degrees.
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | Controls how quickly the highlight fades.
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | Sets highlightWidth.
-<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | Sets borderWidth.
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | Sets shadowRadius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | Sets shadowAlpha.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | Sets innerShadowRadius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | Sets innerShadowAlpha.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | Controls how strongly the background is blurred.
+<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | Depth of the refracting edge of the glass.
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | Controls how far the glass distorts the sampled background.
+<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | Controls the appearance of depth.
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Controls color separation at refracted edges.
+<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | Sets chromaticAberrationAmount.
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>36f</code> | Sets highlightAlpha.
+<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | Direction of the highlight in degrees.
+<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | Controls how quickly the highlight fades.
+<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>6.<wbr>dp</code> | Sets highlightWidth.
+<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>75.<wbr>dp</code> | Sets borderWidth.
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | Sets shadowRadius.
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | Shifts the shadow vertically.
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>28f</code> | Sets shadowAlpha.
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">5.<wbr>dp</code> | Sets innerShadowRadius.
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>18f</code> | Sets innerShadowAlpha.
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Adapts brightness to the sampled background.
 
 ### LiquidMetaballPhysics
 
@@ -525,8 +525,8 @@ data class LiquidMetaballPhysics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | 液桥饱满度系数：相对于组 `spacing` 的平滑半径缩放倍率。 值越大液桥越宽润饱满，默认 0.72f 在 `gap &lt;= spacing` 时刚好自然吸合。
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重叠抗膨胀阻尼 [0f..1f]： 1.0f 表示通过表面法线夹角门控完全抑制重叠/嵌套时的多余鼓包，只保留凹角与液桥融合； 0.0f 表示纯体积叠加融合。
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 融合/分离事件触发阈值（基于归一化 `mergeProgress` 0f..1f）。
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 运动速度引起的液滴微拉伸系数（0f 关闭，建议 0.08f ~ 0.18f）。
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 速度形变最大拉伸比例上限。
+<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | 液桥饱满度系数：相对于组 `spacing` 的平滑半径缩放倍率。 值越大液桥越宽润饱满，默认 0.72f 在 `gap &lt;= spacing` 时刚好自然吸合。
+<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | 重叠抗膨胀阻尼 [0f..1f]： 1.0f 表示通过表面法线夹角门控完全抑制重叠/嵌套时的多余鼓包，只保留凹角与液桥融合； 0.0f 表示纯体积叠加融合。
+<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 融合/分离事件触发阈值（基于归一化 `mergeProgress` 0f..1f）。
+<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 运动速度引起的液滴微拉伸系数（0f 关闭，建议 0.08f ~ 0.18f）。
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | 速度形变最大拉伸比例上限。

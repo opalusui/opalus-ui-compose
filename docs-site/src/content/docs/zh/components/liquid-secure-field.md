@@ -21,7 +21,15 @@ var password by remember { mutableStateOf("") }
 LiquidSecureField(
     value = password,
     onValueChange = { password = it },
-    placeholder = "Password"
+    placeholder = "Password",
+    revealToggle = { revealed, onToggle ->
+        IconButton(onClick = onToggle) {
+            Icon(
+                imageVector = if (revealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = if (revealed) "Hide password" else "Show password"
+            )
+        }
+    }
 )
 ```
 
@@ -35,7 +43,7 @@ LiquidSecureField(
 
 ### LiquidSecureField
 
-<p><code>LiquidSecureField</code> 对齐 SwiftUI <code>SecureField</code>，底层采用 Compose 1.13 <code>BasicSecureTextField</code> 实现安全掩码输入，内置可选的 <code>Show / Hide</code> 明文切换按钮与完整流体玻璃外观。</p>
+<p><code class="notranslate" translate="no">LiquidSecureField</code> 对齐 SwiftUI <code class="notranslate" translate="no">SecureField</code>，底层采用 Compose 1.13 <code class="notranslate" translate="no">BasicSecureTextField</code> 实现安全掩码输入，内置可选的 <code class="notranslate" translate="no">Show / Hide</code> 明文切换按钮与完整流体玻璃外观。</p>
 
 [LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
@@ -54,25 +62,29 @@ fun LiquidSecureField(
     onSubmit: ((String) -> Unit)? = null,
     onFocusChanged: ((Boolean) -> Unit)? = null,
     tint: Color = Color.Unspecified,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    revealToggle: (@Composable (revealed: Boolean, onToggle: () -> Unit) -> Unit)? = null
 )
 ```
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必填 | 当前显示的值
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 接收修改后的值
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | 输入为空时显示的提示
-<code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
-<code>errorText</code> | <code>String?</code> | <code>null</code> | 输入错误提示
-<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 选择控件的展示样式。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
-<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | 是否允许切换明文显示
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 提交搜索
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 焦点变化
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 必填 | 当前显示的值
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必填 | 接收修改后的值
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Password"</code> | 输入为空时显示的提示
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 控件旁显示的标签。
+<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 输入错误提示
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
+<code class="notranslate" translate="no">allowRevealToggle</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许切换明文显示
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 提交搜索
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 焦点变化
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文本前的图标
+<code class="notranslate" translate="no">revealToggle</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 自定义明文切换按钮或图标（替换默认 Show/Hide）
 
 ## 附属类型与默认配置
 

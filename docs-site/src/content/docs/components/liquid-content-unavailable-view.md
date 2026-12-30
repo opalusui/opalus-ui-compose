@@ -33,7 +33,7 @@ LiquidContentUnavailableView(
 
 ### LiquidContentUnavailableView
 
-<p><code>LiquidContentUnavailableView</code> mirrors SwiftUI <code>ContentUnavailableView</code> (iOS 17+), presenting a centered icon, bold headline, descriptive message, and optional action button inside a calm glass or transparent layout.</p>
+<p><code class="notranslate" translate="no">LiquidContentUnavailableView</code> mirrors SwiftUI <code class="notranslate" translate="no">ContentUnavailableView</code> (iOS 17+), presenting a centered icon, bold headline, descriptive message, and optional action button inside a calm glass or transparent layout.</p>
 
 [LiquidStructureContainers.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L48)
 
@@ -53,14 +53,14 @@ fun LiquidContentUnavailableView(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>title</code> | <code>String</code> | Required | Main heading or item caption.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>description</code> | <code>String?</code> | <code>null</code> | Supporting explanation below the title.
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon displayed with the content.
-<code>actionTitle</code> | <code>String?</code> | <code>null</code> | Caption of the optional action.
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | Runs when the action is activated.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | Required | Main heading or item caption.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">description</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Supporting explanation below the title.
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Icon displayed with the content.
+<code class="notranslate" translate="no">actionTitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Caption of the optional action.
+<code class="notranslate" translate="no">onAction</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Runs when the action is activated.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
 
 ## Related types & defaults
 
@@ -74,7 +74,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -94,11 +94,11 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.

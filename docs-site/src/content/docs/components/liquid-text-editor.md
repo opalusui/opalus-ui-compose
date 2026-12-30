@@ -36,7 +36,7 @@ LiquidTextEditor(
 
 ### LiquidTextEditor
 
-<p><code>LiquidTextEditor</code> mirrors SwiftUI <code>TextEditor</code>, providing a scrollable rounded Liquid Glass surface for longer prose with placeholder text, focus ring transitions, and an optional live <code>characterLimit</code> counter.</p>
+<p><code class="notranslate" translate="no">LiquidTextEditor</code> mirrors SwiftUI <code class="notranslate" translate="no">TextEditor</code>, providing a scrollable rounded Liquid Glass surface for longer prose with placeholder text, focus ring transitions, and an optional live <code class="notranslate" translate="no">characterLimit</code> counter.</p>
 
 [LiquidTextEditor.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextEditor.kt#L46)
 
@@ -62,20 +62,20 @@ fun LiquidTextEditor(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>value</code> | <code>String</code> | Required | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives the proposed new value.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
-<code>label</code> | <code>String?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
-<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | Sets minHeight.
-<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | Sets maxHeight.
-<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | Controls how rounded the corners are.
-<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | Maximum input length.
-<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | Typography for the editable text.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | Required | Current value displayed by the control.
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | Required | Receives the proposed new value.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">""</code> | Hint displayed when the input is empty.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no">readOnly</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Allows viewing without editing.
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">112.<wbr>dp</code> | Sets minHeight.
+<code class="notranslate" translate="no">maxHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">240.<wbr>dp</code> | Sets maxHeight.
+<code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">20.<wbr>dp</code> | Controls how rounded the corners are.
+<code class="notranslate" translate="no">characterLimit</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | Maximum input length.
+<code class="notranslate" translate="no">textStyle</code> | <code class="notranslate" translate="no">TextStyle</code> | <code class="notranslate" translate="no">LocalTextStyle.<wbr>current.<wbr>copy(<wbr>fontSize = 15.<wbr>sp, <wbr>lineHeight = 22.<wbr>sp)</code> | Typography for the editable text.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
 
 ## Related types & defaults
 
@@ -89,7 +89,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -109,11 +109,11 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.

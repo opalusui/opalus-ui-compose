@@ -33,7 +33,7 @@ LiquidShareLink(
 
 ### LiquidShareLink
 
-<p><code>LiquidShareLink</code> mirrors SwiftUI <code>ShareLink</code> with an integrated share glyph and <code>Glass</code> capsule styling. Connect <code>onShare</code> to your platform share sheet, clipboard export, or custom dialog.</p>
+<p><code class="notranslate" translate="no">LiquidShareLink</code> mirrors SwiftUI <code class="notranslate" translate="no">ShareLink</code> with an integrated share glyph and <code class="notranslate" translate="no">Glass</code> capsule styling. Connect <code class="notranslate" translate="no">onShare</code> to your platform share sheet, clipboard export, or custom dialog.</p>
 
 [LiquidSemanticButtons.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L47)
 
@@ -51,18 +51,18 @@ fun LiquidShareLink(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>label</code> | <code>String</code> | <code>"Share"</code> | Labeldisplayedalongsidethecontrol.
-<code>onShare</code> | <code>() -&gt; Unit</code> | Required | Handles the request to share content.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleglass">LiquidButtonStyle.Glass</a></code> | Selectshowthecontrolispresented.
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Share"</code> | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">onShare</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles the request to share content.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleglass">LiquidButtonStyle.<wbr>Glass</a></code> | Selectshowthecontrolispresented.
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | Selects the size of the control.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
 
 ## Related types & defaults
 
 ### LiquidButtonStyle
 
-<p>Button visual hierarchy aligned with SwiftUI <code>.buttonStyle(.glass / .glassProminent)</code>.</p>
+<p>Button visual hierarchy aligned with SwiftUI <code class="notranslate" translate="no">.buttonStyle(.glass / .glassProminent)</code>.</p>
 
 [LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
 
@@ -128,7 +128,7 @@ Plain
 
 ### LiquidButtonSize
 
-<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code>.controlSize(_:)</code>.</p>
+<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code class="notranslate" translate="no">.controlSize(_:)</code>.</p>
 
 [LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
 

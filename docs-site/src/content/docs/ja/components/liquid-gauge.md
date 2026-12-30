@@ -35,7 +35,7 @@ LiquidGauge(
 
 ### LiquidGauge
 
-<p><code>LiquidGauge</code> は SwiftUI <code>Gauge</code> 準拠で 3 スタイルとマルチストップグラデーションに対応。スプリングのオーバーシュートは <code>0%..100%</code> 内に厳密クランプされます。</p>
+<p><code class="notranslate" translate="no">LiquidGauge</code> は SwiftUI <code class="notranslate" translate="no">Gauge</code> 準拠で 3 スタイルとマルチストップグラデーションに対応。スプリングのオーバーシュートは <code class="notranslate" translate="no">0%..100%</code> 内に厳密クランプされます。</p>
 
 [LiquidGauge.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L60)
 
@@ -62,21 +62,21 @@ fun LiquidGauge(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>Float</code> | 必須 | 現在の表示値
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | 値の許容範囲
-<code>style</code> | <code><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.AccessoryCircular</a></code> | 表示スタイルを選びます。
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | 順番に並べたグラデーション色
-<code>size</code> | <code>Dp</code> | <code>68.dp</code> | コントロールのサイズ
-<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | 線 幅
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | ガラス容器で囲むか
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 現在値のラベル
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 最小値のラベル
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 最大値のラベル
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">Float</code> | 必須 | 現在の表示値
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">valueRange</code> | <code class="notranslate" translate="no">ClosedFloatingPointRange&lt;Float&gt;</code> | <code class="notranslate" translate="no">0f.<wbr>.<wbr>1f</code> | 値の許容範囲
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.<wbr>AccessoryCircular</a></code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">gradientColors</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 順番に並べたグラデーション色
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">68.<wbr>dp</code> | コントロールのサイズ
+<code class="notranslate" translate="no">strokeWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">7.<wbr>dp</code> | 線 幅
+<code class="notranslate" translate="no">inGlassPlatter</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ガラス容器で囲むか
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | コントロールに添えるラベル。
+<code class="notranslate" translate="no">currentValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 現在値のラベル
+<code class="notranslate" translate="no">minimumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 最小値のラベル
+<code class="notranslate" translate="no">maximumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 最大値のラベル
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 
 ### LiquidGaugeStyle
 
@@ -142,14 +142,14 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
 
 ### LocalLiquidBackdrop
 

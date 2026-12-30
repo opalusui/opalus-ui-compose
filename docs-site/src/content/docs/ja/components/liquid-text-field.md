@@ -67,27 +67,27 @@ fun LiquidTextField(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必須 | 現在の表示値
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 変更後の値を受け取ります
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>""</code> | 空欄時のヒント
-<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>errorText</code> | <code>String?</code> | <code>null</code> | 入力エラーの説明
-<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 表示スタイルを選びます。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 編集を禁止して表示のみ許可
-<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 一行のみ入力可能
-<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | 最大表示行数
-<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | クリアボタンの表示
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文字の前のアイコン
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文字の後のアイコン
-<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | 元の値を変えず表示だけ整形
-<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | キーボードの種類と操作キー
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 検索送信
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 最小 高さ
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 必須 | 現在の表示値
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必須 | 変更後の値を受け取ります
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">""</code> | 空欄時のヒント
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | コントロールに添えるラベル。
+<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 入力エラーの説明
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">readOnly</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 編集を禁止して表示のみ許可
+<code class="notranslate" translate="no">singleLine</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 一行のみ入力可能
+<code class="notranslate" translate="no">maxLines</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">if (<wbr>singleLine) 1 else 5</code> | 最大表示行数
+<code class="notranslate" translate="no">showClearButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | クリアボタンの表示
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文字の前のアイコン
+<code class="notranslate" translate="no">trailingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文字の後のアイコン
+<code class="notranslate" translate="no">outputTransformation</code> | <code class="notranslate" translate="no">OutputTransformation?</code> | <code class="notranslate" translate="no">null</code> | 元の値を変えず表示だけ整形
+<code class="notranslate" translate="no">keyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions(<wbr>imeAction = ImeAction.<wbr>Done)</code> | キーボードの種類と操作キー
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 検索送信
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | フォーカス変更
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | 最小 高さ
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 
 ### LiquidTextFieldStyle
 

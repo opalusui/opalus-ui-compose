@@ -35,7 +35,7 @@ LiquidStepper(
 
 ### LiquidStepper
 
-<p><code>LiquidStepper</code> 对齐 SwiftUI <code>Stepper</code>，在单颗玻璃胶囊内集成 <code>−</code> / <code>+</code> 按钮，支持 <code>valueRange</code>、自定义 <code>step</code>、循环 <code>wraps</code> 与长按连发。增减触发 <code>Increase</code> / <code>Decrease</code> 触感，触达上下界触发 <code>Warning</code>。</p>
+<p><code class="notranslate" translate="no">LiquidStepper</code> 对齐 SwiftUI <code class="notranslate" translate="no">Stepper</code>，在单颗玻璃胶囊内集成 <code class="notranslate" translate="no">−</code> / <code class="notranslate" translate="no">+</code> 按钮，支持 <code class="notranslate" translate="no">valueRange</code>、自定义 <code class="notranslate" translate="no">step</code>、循环 <code class="notranslate" translate="no">wraps</code> 与长按连发。增减触发 <code class="notranslate" translate="no">Increase</code> / <code class="notranslate" translate="no">Decrease</code> 触感，触达上下界触发 <code class="notranslate" translate="no">Warning</code>。</p>
 
 [LiquidStepper.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStepper.kt#L149)
 
@@ -65,24 +65,24 @@ fun LiquidStepper(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>value</code> | <code>Int</code> | 必填 | 当前显示的值
-<code>onValueChange</code> | <code>(Int) -&gt; Unit</code> | 必填 | 接收修改后的值
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>valueRange</code> | <code>IntRange</code> | <code>Int.MIN_VALUE..Int.MAX_VALUE</code> | 允许的取值范围
-<code>step</code> | <code>Int</code> | <code>1</code> | 每次增减的数值
-<code>wraps</code> | <code>Boolean</code> | <code>false</code> | 到达边界时是否循环
-<code>autoRepeat</code> | <code>Boolean</code> | <code>true</code> | 长按时自动重复
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
-<code>onIncrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 增加数值
-<code>onDecrement</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 减少数值
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 编辑状态变化
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面形状
-<code>colors</code> | <code><a href="#liquidsteppercolors">LiquidStepperColors</a></code> | <code><a href="#liquidstepperdefaultscolors">LiquidStepperDefaults.colors</a>()</code> | 各状态的配色
-<code>dimensions</code> | <code><a href="#liquidstepperdimensions">LiquidStepperDimensions</a></code> | <code><a href="#liquidstepperdefaultsdimensions">LiquidStepperDefaults.dimensions</a>()</code> | 尺寸和间距配置
-<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidstepperdefaultsoptics">LiquidStepperDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 玻璃光学效果
-<code>physics</code> | <code><a href="#liquidstepperphysics">LiquidStepperPhysics</a></code> | <code><a href="#liquidstepperdefaultsphysics">LiquidStepperDefaults.physics</a>()</code> | 动画和弹簧参数
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 当前显示的值
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>Int) -&gt; <wbr>Unit</code> | 必填 | 接收修改后的值
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">valueRange</code> | <code class="notranslate" translate="no">IntRange</code> | <code class="notranslate" translate="no">Int.<wbr>MIN_VALUE.<wbr>.<wbr>Int.<wbr>MAX_VALUE</code> | 允许的取值范围
+<code class="notranslate" translate="no">step</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">1</code> | 每次增减的数值
+<code class="notranslate" translate="no">wraps</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 到达边界时是否循环
+<code class="notranslate" translate="no">autoRepeat</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 长按时自动重复
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
+<code class="notranslate" translate="no">onIncrement</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 增加数值
+<code class="notranslate" translate="no">onDecrement</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 减少数值
+<code class="notranslate" translate="no">onEditingChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 编辑状态变化
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">shape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | 表面形状
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidsteppercolors">LiquidStepperColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidstepperdefaultscolors">LiquidStepperDefaults.<wbr>colors</a>(<wbr>)</code> | 各状态的配色
+<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidstepperdimensions">LiquidStepperDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidstepperdefaultsdimensions">LiquidStepperDefaults.<wbr>dimensions</a>(<wbr>)</code> | 尺寸和间距配置
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidstepperdefaultsoptics">LiquidStepperDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidstepperphysics">LiquidStepperPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidstepperdefaultsphysics">LiquidStepperDefaults.<wbr>physics</a>(<wbr>)</code> | 动画和弹簧参数
 
 ### LiquidStepperColors
 
@@ -100,10 +100,10 @@ data class LiquidStepperColors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>borderColor</code> | <code>Color</code> | 必填 | 边框颜色
-<code>contentColor</code> | <code>Color</code> | 必填 | 内容颜色
-<code>dividerColor</code> | <code>Color</code> | 必填 | 分隔线颜色
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 边框颜色
+<code class="notranslate" translate="no">contentColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 内容颜色
+<code class="notranslate" translate="no">dividerColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 分隔线颜色
 
 ### LiquidStepperDimensions
 
@@ -123,12 +123,12 @@ data class LiquidStepperDimensions(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>94.dp</code> | 宽度
-<code>height</code> | <code>Dp</code> | <code>32.dp</code> | 高度
-<code>dividerHeight</code> | <code>Dp</code> | <code>16.dp</code> | 分隔线高度
-<code>dividerThickness</code> | <code>Dp</code> | <code>0.75.dp</code> | 分隔线粗细
-<code>iconSize</code> | <code>Dp</code> | <code>13.dp</code> | 图标尺寸
-<code>iconStrokeWidth</code> | <code>Dp</code> | <code>1.9.dp</code> | 图标描边宽度
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">94.<wbr>dp</code> | 宽度
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">32.<wbr>dp</code> | 高度
+<code class="notranslate" translate="no">dividerHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">16.<wbr>dp</code> | 分隔线高度
+<code class="notranslate" translate="no">dividerThickness</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>75.<wbr>dp</code> | 分隔线粗细
+<code class="notranslate" translate="no">iconSize</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">13.<wbr>dp</code> | 图标尺寸
+<code class="notranslate" translate="no">iconStrokeWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>9.<wbr>dp</code> | 图标描边宽度
 
 ### LiquidStepperPhysics
 
@@ -154,11 +154,11 @@ data class LiquidStepperPhysics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>initialRepeatDelayMs</code> | <code>Long</code> | <code>450L</code> | 开始重复前的延迟（毫秒）
-<code>repeatIntervalMs</code> | <code>Long</code> | <code>110L</code> | 重复间隔（毫秒）
-<code>fastRepeatIntervalMs</code> | <code>Long</code> | <code>65L</code> | 加速后的重复间隔（毫秒）
-<code>fastRepeatThreshold</code> | <code>Int</code> | <code>8</code> | 开始加速重复的阈值
-<code>buttonPhysics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a>( pressedScale = 1.032f, pressDampingRatio = 0.48f, pressStiffness = 620f, highlightSheenAlpha = 0.30f, maxPullOffsetDp = 1.0f, maxStretchRatio = 0.035f )</code> | 按钮动画参数
+<code class="notranslate" translate="no">initialRepeatDelayMs</code> | <code class="notranslate" translate="no">Long</code> | <code class="notranslate" translate="no">450L</code> | 开始重复前的延迟（毫秒）
+<code class="notranslate" translate="no">repeatIntervalMs</code> | <code class="notranslate" translate="no">Long</code> | <code class="notranslate" translate="no">110L</code> | 重复间隔（毫秒）
+<code class="notranslate" translate="no">fastRepeatIntervalMs</code> | <code class="notranslate" translate="no">Long</code> | <code class="notranslate" translate="no">65L</code> | 加速后的重复间隔（毫秒）
+<code class="notranslate" translate="no">fastRepeatThreshold</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">8</code> | 开始加速重复的阈值
+<code class="notranslate" translate="no">buttonPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidbuttonphysics">LiquidButtonPhysics</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;pressedScale = 1.032f,<br>&nbsp;&nbsp;&nbsp;&nbsp;pressDampingRatio = 0.48f,<br>&nbsp;&nbsp;&nbsp;&nbsp;pressStiffness = 620f,<br>&nbsp;&nbsp;&nbsp;&nbsp;highlightSheenAlpha = 0.30f,<br>&nbsp;&nbsp;&nbsp;&nbsp;maxPullOffsetDp = 1.0f,<br>&nbsp;&nbsp;&nbsp;&nbsp;maxStretchRatio = 0.035f<br>)</code> | 按钮动画参数
 
 ### LiquidStepperDefaults
 
@@ -185,11 +185,11 @@ object LiquidStepperDefaults
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | 是否使用深色主题
-<code>surfaceColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | 表面颜色
-<code>borderColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | 边框颜色
-<code>contentColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | 内容颜色
-<code>dividerColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.18f)</code> | 分隔线颜色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | 是否使用深色主题
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassSurface</code> | 表面颜色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassBorder</code> | 边框颜色
+<code class="notranslate" translate="no">contentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>onGlass</code> | 内容颜色
+<code class="notranslate" translate="no">dividerColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>14f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>18f)</code> | 分隔线颜色
 
 ### LiquidStepperDefaults.dimensions
 
@@ -209,7 +209,7 @@ fun optics(isDark: Boolean = false): LiquidGlassOptics
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否使用深色主题
 
 ### LiquidStepperDefaults.physics
 
@@ -243,14 +243,14 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
-<code>optics</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
 
 ### LocalLiquidBackdrop
 
@@ -289,20 +289,20 @@ data class LiquidGlassOptics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>10.dp</code> | 模糊半径
-<code>refractionHeight</code> | <code>Dp</code> | <code>12.dp</code> | 折射高度
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 折射强度
-<code>depthEffect</code> | <code>Boolean</code> | <code>true</code> | 玻璃的纵深效果
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 边缘色散效果
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 根据背景调整亮度
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.52f</code> | 高光不透明度
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 阴影半径
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>2.5.dp</code> | 阴影纵向
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.08f</code> | 阴影不透明度
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 内部阴影半径
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 内部阴影不透明度
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 边框宽度
-<code>surfaceAlpha</code> | <code>Float</code> | <code>Float.NaN</code> | 表面不透明度
+<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 模糊半径
+<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">12.<wbr>dp</code> | 折射高度
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 折射强度
+<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 玻璃的纵深效果
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 边缘色散效果
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 根据背景调整亮度
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>52f</code> | 高光不透明度
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 阴影半径
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | 阴影纵向
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>08f</code> | 阴影不透明度
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>dp</code> | 内部阴影半径
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 内部阴影不透明度
+<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | 边框宽度
+<code class="notranslate" translate="no">surfaceAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">Float.<wbr>NaN</code> | 表面不透明度
 
 ### LiquidTheme
 
@@ -396,18 +396,18 @@ fun LiquidTheme(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 是否使用深色主题
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 主题配色方案
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 辅助功能设置
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 默认控件尺寸
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 默认字体族
-<code>glassOpticsOverride</code> | <code><a href="#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 全局玻璃光学参数覆盖
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触感反馈回调
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 渲染质量预设（流体/磨砂/纯色）
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 是否自动执行零占位着色器预热
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 原生触觉马达策略配置
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | 是否使用深色主题
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | 主题配色方案
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | 辅助功能设置
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 默认控件尺寸
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 默认字体族
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | 全局玻璃光学参数覆盖
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触感反馈回调
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 渲染质量预设（流体/磨砂/纯色）
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否自动执行零占位着色器预热
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | 原生触觉马达策略配置
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必填 | 组件内部显示的内容
 
 ### LiquidButtonPhysics
 
@@ -432,17 +432,17 @@ data class LiquidButtonPhysics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | 按下时的缩放比例
-<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | 按下
-<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | 按下弹簧刚度
-<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | 高光光泽不透明度
-<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | 松开
-<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | 松开弹簧刚度
-<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | 最大拖动偏移量（dp）
-<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | 最大拉伸比例
-<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许拖动形变
-<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | 形变系数
-<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | 发光系数
+<code class="notranslate" translate="no">pressedScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>032f</code> | 按下时的缩放比例
+<code class="notranslate" translate="no">pressDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>44f</code> | 按下
+<code class="notranslate" translate="no">pressStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">500f</code> | 按下弹簧刚度
+<code class="notranslate" translate="no">highlightSheenAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>32f</code> | 高光光泽不透明度
+<code class="notranslate" translate="no">releaseDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | 松开
+<code class="notranslate" translate="no">releaseStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">260f</code> | 松开弹簧刚度
+<code class="notranslate" translate="no">maxPullOffsetDp</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | 最大拖动偏移量（dp）
+<code class="notranslate" translate="no">maxStretchRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>045f</code> | 最大拉伸比例
+<code class="notranslate" translate="no">dragDeformationEnabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许拖动形变
+<code class="notranslate" translate="no">deformationFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 形变系数
+<code class="notranslate" translate="no">glowFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 发光系数
 
 ### LocalLiquidColorScheme
 

@@ -34,7 +34,7 @@ LiquidToggle(
 
 ### LiquidToggle
 
-<p><code>LiquidToggle</code> mirrors iOS 26/27 <code>64×28.dp</code> wide capsule switches. Pressing or dragging lifts the thumb into a translucent refractive glass droplet with 4-substep spring inertia, discrete threshold track coloring, and native <code>AppleNative</code> Taptic feedback (<code>TOGGLE_ON/OFF</code> on Android 34+).</p>
+<p><code class="notranslate" translate="no">LiquidToggle</code> mirrors iOS 26/27 <code class="notranslate" translate="no">64×28.dp</code> wide capsule switches. Pressing or dragging lifts the thumb into a translucent refractive glass droplet with 4-substep spring inertia, discrete threshold track coloring, and native <code class="notranslate" translate="no">AppleNative</code> Taptic feedback (<code class="notranslate" translate="no">TOGGLE_ON/OFF</code> on Android 34+).</p>
 
 [LiquidToggle.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L193)
 
@@ -60,18 +60,18 @@ fun LiquidToggle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>checked</code> | <code>Boolean</code> | Required | Current on or off state.
-<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | Required | Receives the requested toggle state.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports when editing begins or ends.
-<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports crossing the switching threshold.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>colors</code> | <code><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>( checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success )</code> | Sets the palette for the different visual states.
-<code>dimensions</code> | <code><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.dimensions</a>()</code> | Sets sizes, spacing and padding.
-<code>optics</code> | <code><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | Configures glass rendering and lighting.
-<code>physics</code> | <code><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.physics</a>()</code> | Controls motion and spring behavior.
+<code class="notranslate" translate="no">checked</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Current on or off state.
+<code class="notranslate" translate="no">onCheckedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | Required | Receives the requested toggle state.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">onEditingChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Reports when editing begins or ends.
+<code class="notranslate" translate="no">onThresholdCrossed</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Reports crossing the switching threshold.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success<br>)</code> | Sets the palette for the different visual states.
+<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.<wbr>dimensions</a>(<wbr>)</code> | Sets sizes, spacing and padding.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.<wbr>physics</a>(<wbr>)</code> | Controls motion and spring behavior.
 
 ### LiquidToggleColors
 
@@ -91,16 +91,16 @@ data class LiquidToggleColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>checkedTrackColor</code> | <code>Color</code> | Required | Sets checkedTrackColor.
-<code>uncheckedTrackColor</code> | <code>Color</code> | Required | Sets uncheckedTrackColor.
-<code>trackBorderColor</code> | <code>Color</code> | Required | Sets trackBorderColor.
-<code>thumbColor</code> | <code>Color</code> | Required | Sets thumbColor.
-<code>thumbActiveTint</code> | <code>Color</code> | Required | Sets thumbActiveTint.
-<code>thumbBorderColor</code> | <code>Color</code> | Required | Sets thumbBorderColor.
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets checkedTrackColor.
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets uncheckedTrackColor.
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets trackBorderColor.
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets thumbColor.
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets thumbActiveTint.
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets thumbBorderColor.
 
 ### LiquidToggleDimensions
 
-<p>Dimensions matching Apple iOS 26/27 HIG switch proportions: sleek <code>64×28.dp</code> capsule track (<code>~2.29:1</code>) with elongated horizontal pill thumb <code>38×24.dp</code> (<code>~1.58:1</code>).</p>
+<p>Dimensions matching Apple iOS 26/27 HIG switch proportions: sleek <code class="notranslate" translate="no">64×28.dp</code> capsule track (<code class="notranslate" translate="no">~2.29:1</code>) with elongated horizontal pill thumb <code class="notranslate" translate="no">38×24.dp</code> (<code class="notranslate" translate="no">~1.58:1</code>).</p>
 
 [LiquidToggle.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L95)
 
@@ -118,12 +118,12 @@ data class LiquidToggleDimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | Sets width.
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | Sets height.
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | Sets thumbPadding.
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets thumbIdleWidth.
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets thumbActiveWidthScale.
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | Sets thumbActiveHeightScale.
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | Sets width.
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | Sets height.
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | Sets thumbPadding.
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | Sets thumbIdleWidth.
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | Sets thumbActiveWidthScale.
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | Sets thumbActiveHeightScale.
 
 ### LiquidToggleOptics
 
@@ -148,17 +148,17 @@ data class LiquidToggleOptics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code> | Sets refractionHeightMin.
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code> | Sets refractionHeightMax.
-<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code> | Controls how far the glass distorts the sampled background.
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | Sets highlightAlpha.
-<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code> | Sets shadowRadius.
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | Shifts the shadow vertically.
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code> | Sets shadowAlpha.
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code> | Sets innerShadowRadius.
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code> | Sets innerShadowAlpha.
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | Controls color separation at refracted edges.
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | Adapts brightness to the sampled background.
+<code class="notranslate" translate="no">refractionHeightMin</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | Sets refractionHeightMin.
+<code class="notranslate" translate="no">refractionHeightMax</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">9.<wbr>dp</code> | Sets refractionHeightMax.
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>2.<wbr>dp</code> | Controls how far the glass distorts the sampled background.
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | Sets highlightAlpha.
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>5.<wbr>dp</code> | Sets shadowRadius.
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>5.<wbr>dp</code> | Shifts the shadow vertically.
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | Sets shadowAlpha.
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | Sets innerShadowRadius.
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | Sets innerShadowAlpha.
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Controls color separation at refracted edges.
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Adapts brightness to the sampled background.
 
 ### LiquidTogglePhysics
 
@@ -186,20 +186,20 @@ data class LiquidTogglePhysics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code> | Drag distance in pixels required to trigger a change.
-<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Sets slideDampingRatio.
-<code>slideStiffness</code> | <code>Float</code> | <code>200f</code> | Sets slideStiffness.
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Sets growDampingRatio.
-<code>growStiffness</code> | <code>Float</code> | <code>1350f</code> | Sets growStiffness.
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | Sets shrinkDampingRatio.
-<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code> | Sets shrinkStiffness.
-<code>dragStiffness</code> | <code>Float</code> | <code>88f</code> | Sets dragStiffness.
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code> | Sets dragDampingRatio.
-<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code> | Limits movement beyond the track.
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code> | Controls how momentum affects settling.
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code> | Scales horizontal deformation with velocity.
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | Scales vertical deformation with velocity.
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code> | Caps stretching caused by motion.
+<code class="notranslate" translate="no">dragThresholdPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">6f</code> | Drag distance in pixels required to trigger a change.
+<code class="notranslate" translate="no">slideDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | Sets slideDampingRatio.
+<code class="notranslate" translate="no">slideStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">200f</code> | Sets slideStiffness.
+<code class="notranslate" translate="no">growDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | Sets growDampingRatio.
+<code class="notranslate" translate="no">growStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1350f</code> | Sets growStiffness.
+<code class="notranslate" translate="no">shrinkDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | Sets shrinkDampingRatio.
+<code class="notranslate" translate="no">shrinkStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">110f</code> | Sets shrinkStiffness.
+<code class="notranslate" translate="no">dragStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">88f</code> | Sets dragStiffness.
+<code class="notranslate" translate="no">dragDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>50f</code> | Sets dragDampingRatio.
+<code class="notranslate" translate="no">overhangLimit</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | Limits movement beyond the track.
+<code class="notranslate" translate="no">dockingInertiaFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>65f</code> | Controls how momentum affects settling.
+<code class="notranslate" translate="no">velocityHorizontalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>14f</code> | Scales horizontal deformation with velocity.
+<code class="notranslate" translate="no">velocityVerticalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>30f</code> | Scales vertical deformation with velocity.
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | Caps stretching caused by motion.
 
 ### LiquidToggleDefaults
 
@@ -228,13 +228,13 @@ object LiquidToggleDefaults
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | Selects defaults for dark or light surfaces.
-<code>checkedTrackColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success</code> | Sets checkedTrackColor.
-<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | Sets uncheckedTrackColor.
-<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | Sets trackBorderColor.
-<code>thumbColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.controlThumb</code> | Sets thumbColor.
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | Sets thumbActiveTint.
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | Sets thumbBorderColor.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>success</code> | Sets checkedTrackColor.
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>16f) else Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>36f)</code> | Sets uncheckedTrackColor.
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>04f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>08f)</code> | Sets trackBorderColor.
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>controlThumb</code> | Sets thumbColor.
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>02f)</code> | Sets thumbActiveTint.
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = if (<wbr>!isDark) 0.<wbr>82f else 0.<wbr>44f)</code> | Sets thumbBorderColor.
 
 ### LiquidToggleDefaults.dimensions
 
@@ -253,12 +253,12 @@ fun dimensions(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | Sets width.
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | Sets height.
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | Sets thumbPadding.
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | Sets thumbIdleWidth.
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | Sets thumbActiveWidthScale.
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | Sets thumbActiveHeightScale.
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | Sets width.
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | Sets height.
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | Sets thumbPadding.
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | Sets thumbIdleWidth.
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | Sets thumbActiveWidthScale.
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | Sets thumbActiveHeightScale.
 
 ### LiquidToggleDefaults.optics
 
@@ -270,7 +270,7 @@ fun optics(isDark: Boolean = false): LiquidToggleOptics
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidToggleDefaults.physics
 
@@ -390,15 +390,15 @@ fun LiquidTheme(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | Selects defaults for dark or light surfaces.
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | Palette used to resolve theme colors.
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | Accessibility settings used when rendering the surface.
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | Default control size token applied to descendant components.
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | Default font family for descendant Liquid components.
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | Global override for glass refraction, blur, and rim optics.
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | Callback invoked when a component emits sensory feedback.
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | Palette used to resolve theme colors.
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | Accessibility settings used when rendering the surface.
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | Default control size token applied to descendant components.
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | Default font family for descendant Liquid components.
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | Global override for glass refraction, blur, and rim optics.
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | Callback invoked when a component emits sensory feedback.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.

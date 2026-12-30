@@ -37,7 +37,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 
 ### LiquidBadge
 
-<p><code>LiquidBadge</code>는 SwiftUI <code>.badge(...)</code>에 대응하며 점, <code>99+</code> 카운트, 짧은 텍스트를 표시하고 배경 밝기에 따라 글자색을 자동 선택합니다.</p>
+<p><code class="notranslate" translate="no">LiquidBadge</code>는 SwiftUI <code class="notranslate" translate="no">.badge(...)</code>에 대응하며 점, <code class="notranslate" translate="no">99+</code> 카운트, 짧은 텍스트를 표시하고 배경 밝기에 따라 글자색을 자동 선택합니다.</p>
 
 [LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
@@ -54,11 +54,11 @@ fun LiquidBadge(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code> | 배지에 표시할 수
-<code>text</code> | <code>String?</code> | <code>null</code> | 표시할 텍스트
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>maxCount</code> | <code>Int</code> | <code>99</code> | 배지 표시 상한
-<code>tint</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive</code> | 강조 색상
+<code class="notranslate" translate="no">count</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | 배지에 표시할 수
+<code class="notranslate" translate="no">text</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 표시할 텍스트
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">maxCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">99</code> | 배지 표시 상한
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | 강조 색상
 
 ## 관련 타입 및 기본값
 

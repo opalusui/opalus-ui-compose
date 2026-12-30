@@ -38,7 +38,7 @@ LiquidTipView(
 
 ### LiquidTipView
 
-<p><code>LiquidTipView</code> 对齐 SwiftUI TipKit <code>TipView</code>，新增 <strong><code>visible: Boolean = true</code></strong> 参数，内置与 iOS TipKit 一致的淡入淡出 + 顶部锚点 <code>0.94f</code> 缩放 + 垂直展开/收起动画，并支持可选操作按钮与右上角关闭圆球。</p>
+<p><code class="notranslate" translate="no">LiquidTipView</code> 对齐 SwiftUI TipKit <code class="notranslate" translate="no">TipView</code>，新增 <strong><code class="notranslate" translate="no">visible: Boolean = true</code></strong> 参数，内置与 iOS TipKit 一致的淡入淡出 + 顶部锚点 <code class="notranslate" translate="no">0.94f</code> 缩放 + 垂直展开/收起动画，并支持可选操作按钮与右上角关闭圆球。</p>
 
 [LiquidFeedbackExtras.kt:58](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L58)
 
@@ -60,16 +60,16 @@ fun LiquidTipView(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | 主标题
-<code>message</code> | <code>String</code> | 必填 | 提示消息
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>visible</code> | <code>Boolean</code> | <code>true</code> | 是否显示组件
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标
-<code>onDismiss</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 关闭
-<code>actionTitle</code> | <code>String?</code> | <code>null</code> | 操作按钮文字
-<code>onAction</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 操作触发
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必填 | 主标题
+<code class="notranslate" translate="no">message</code> | <code class="notranslate" translate="no">String</code> | 必填 | 提示消息
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">visible</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否显示组件
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 显示的图标
+<code class="notranslate" translate="no">onDismiss</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 关闭
+<code class="notranslate" translate="no">actionTitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 操作按钮文字
+<code class="notranslate" translate="no">onAction</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 操作触发
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
 
 ## 附属类型与默认配置
 
@@ -103,11 +103,11 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色

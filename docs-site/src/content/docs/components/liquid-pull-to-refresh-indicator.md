@@ -35,7 +35,7 @@ LiquidPullToRefreshIndicator(
 
 ### LiquidPullToRefreshIndicator
 
-<p><code>LiquidPullToRefreshIndicator</code> renders a stretchy glass droplet that rotates its arrow as <code>pullProgress</code> grows and switches to a circular spinner while <code>isRefreshing = true</code>. Crossing <code>pullProgress &gt;= 1f</code> automatically fires a crisp <code>Light</code> (<code>0.85f</code>) haptic once.</p>
+<p><code class="notranslate" translate="no">LiquidPullToRefreshIndicator</code> renders a stretchy glass droplet that rotates its arrow as <code class="notranslate" translate="no">pullProgress</code> grows and switches to a circular spinner while <code class="notranslate" translate="no">isRefreshing = true</code>. Crossing <code class="notranslate" translate="no">pullProgress &gt;= 1f</code> automatically fires a crisp <code class="notranslate" translate="no">Light</code> (<code class="notranslate" translate="no">0.85f</code>) haptic once.</p>
 
 [LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
@@ -51,10 +51,10 @@ fun LiquidPullToRefreshIndicator(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>pullProgress</code> | <code>Float</code> | Required | How far the user has pulled toward refresh.
-<code>isRefreshing</code> | <code>Boolean</code> | Required | Shows the refresh animation while work is in progress.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">pullProgress</code> | <code class="notranslate" translate="no">Float</code> | Required | How far the user has pulled toward refresh.
+<code class="notranslate" translate="no">isRefreshing</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Shows the refresh animation while work is in progress.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
 
 ## Related types & defaults
 

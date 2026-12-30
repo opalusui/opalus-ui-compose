@@ -45,9 +45,9 @@ scope.launch {
 
 ### LiquidConfirmationDialog
 
-<p><code>LiquidConfirmationDialog</code> は SwiftUI <code>.confirmationDialog</code> 準拠で、アクショングループと分離されたキャンセルカプセルを備えます。<code>showLiquidConfirmationDialog</code> にも対応。</p>
+<p><code class="notranslate" translate="no">LiquidConfirmationDialog</code> は SwiftUI <code class="notranslate" translate="no">.confirmationDialog</code> 準拠で、アクショングループと分離されたキャンセルカプセルを備えます。<code class="notranslate" translate="no">showLiquidConfirmationDialog</code> にも対応。</p>
 
-[LiquidOverlays.kt:519](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L519)
+[LiquidOverlays.kt:527](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L527)
 
 ```kotlin
 @Composable
@@ -66,21 +66,21 @@ fun LiquidConfirmationDialog(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必須 | 表示の有無
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
-<code>title</code> | <code>String</code> | 必須 | タイトル
-<code>actions</code> | <code>List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | 必須 | 利用可能な操作
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>message</code> | <code>String?</code> | <code>null</code> | メッセージ
-<code>cancelTitle</code> | <code>String?</code> | <code>"Cancel"</code> | キャンセルボタンの文言
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">visible</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | 表示の有無
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | 終了要求
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no">actions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | 必須 | 利用可能な操作
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">message</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | メッセージ
+<code class="notranslate" translate="no">cancelTitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">"Cancel"</code> | キャンセルボタンの文言
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 
 ### LiquidAlertAction
 
 <p>確認ダイアログ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
+[LiquidOverlays.kt:256](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L256)
 
 ```kotlin
 @Immutable
@@ -94,16 +94,16 @@ data class LiquidAlertAction(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | タイトル
-<code>role</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | 操作の役割
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 主な操作を強調するか
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必須 | クリック
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no">role</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | 操作の役割
+<code class="notranslate" translate="no">prominent</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 主な操作を強調するか
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | クリック
 
 ### showLiquidConfirmationDialog
 
 <p>確認ダイアログ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:796](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L796)
+[LiquidOverlays.kt:808](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L808)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidConfirmationDialog(
@@ -119,13 +119,13 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | タイトル
-<code>actions</code> | <code>List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | 必須 | 利用可能な操作
-<code>message</code> | <code>String?</code> | <code>null</code> | メッセージ
-<code>cancelTitle</code> | <code>String</code> | <code>"Cancel"</code> | キャンセルボタンの文言
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | ダークテーマの使用
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no">actions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | 必須 | 利用可能な操作
+<code class="notranslate" translate="no">message</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | メッセージ
+<code class="notranslate" translate="no">cancelTitle</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Cancel"</code> | キャンセルボタンの文言
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | ダークテーマの使用
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
 
 ## 関連型・デフォルト設定
 
@@ -151,14 +151,14 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
 
 ### LocalLiquidBackdrop
 
@@ -244,7 +244,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.removeSurface
 
@@ -256,7 +256,7 @@ suspend fun removeSurface(id: String)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.hideAll
 
@@ -276,4 +276,4 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義

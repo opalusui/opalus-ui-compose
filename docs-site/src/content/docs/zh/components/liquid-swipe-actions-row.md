@@ -39,7 +39,7 @@ LiquidSwipeActionsRow(
 
 ### LiquidSwipeActionsRow
 
-<p><code>LiquidSwipeActionsRow</code> 对齐 SwiftUI <code>.swipeActions</code>，水平拖拽可滑出彩色操作胶囊。起拖时自动调用 <code>prepare()</code>，跨过 42% 展开阈值触发 <code>Light(0.75f)</code> 触感，点击操作按钮触发 <code>Medium</code> 反馈。</p>
+<p><code class="notranslate" translate="no">LiquidSwipeActionsRow</code> 对齐 SwiftUI <code class="notranslate" translate="no">.swipeActions</code>，水平拖拽可滑出彩色操作胶囊。起拖时自动调用 <code class="notranslate" translate="no">prepare()</code>，跨过 42% 展开阈值触发 <code class="notranslate" translate="no">Light(0.75f)</code> 触感，点击操作按钮触发 <code class="notranslate" translate="no">Medium</code> 反馈。</p>
 
 [LiquidDataAndInspector.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L79)
 
@@ -56,11 +56,11 @@ fun LiquidSwipeActionsRow(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>leadingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 行首滑动操作
-<code>trailingActions</code> | <code>List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code>emptyList()</code> | 行尾滑动操作
-<code>actionWidth</code> | <code>Dp</code> | <code>72.dp</code> | 操作按钮宽度
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">leadingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 行首滑动操作
+<code class="notranslate" translate="no">trailingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 行尾滑动操作
+<code class="notranslate" translate="no">actionWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">72.<wbr>dp</code> | 操作按钮宽度
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必填 | 组件内部显示的内容
 
 ### LiquidSwipeAction
 
@@ -80,7 +80,7 @@ data class LiquidSwipeAction(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | 主标题
-<code>tint</code> | <code>Color</code> | 必填 | 组件强调色
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 显示的图标
-<code>onClick</code> | <code>() -&gt; Unit</code> | 必填 | 点击
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必填 | 主标题
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 组件强调色
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 显示的图标
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 点击

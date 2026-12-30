@@ -39,7 +39,7 @@ LiquidTabSearchOrb(
 
 ### LiquidTabSearchOrb
 
-<p><code>LiquidTabSearchOrb</code> は iOS 26/27 のタブバー横の独立検索ボタンを再現し、タップで検索入力欄とメタボールキャンセルボタンへ展開します。</p>
+<p><code class="notranslate" translate="no">LiquidTabSearchOrb</code> は iOS 26/27 のタブバー横の独立検索ボタンを再現し、タップで検索入力欄とメタボールキャンセルボタンへ展開します。</p>
 
 [LiquidTabBarExtensions.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTabBarExtensions.kt#L142)
 
@@ -62,17 +62,17 @@ fun LiquidTabSearchOrb(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必須 | 展開状態
-<code>onExpandedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | 展開状態の変更
-<code>query</code> | <code>String</code> | 必須 | 現在の検索語
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 検索語の変更
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 空欄時のヒント
-<code>height</code> | <code>Dp</code> | <code>54.dp</code> | 高さ
-<code>expandedWidth</code> | <code>Dp</code> | <code>360.dp</code> | 展開時の 幅
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | キャンセルボタンの文言
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | 展開状態
+<code class="notranslate" translate="no">onExpandedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必須 | 展開状態の変更
+<code class="notranslate" translate="no">query</code> | <code class="notranslate" translate="no">String</code> | 必須 | 現在の検索語
+<code class="notranslate" translate="no">onQueryChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必須 | 検索語の変更
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Search"</code> | 空欄時のヒント
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">54.<wbr>dp</code> | 高さ
+<code class="notranslate" translate="no">expandedWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">360.<wbr>dp</code> | 展開時の 幅
+<code class="notranslate" translate="no">cancelText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Cancel"</code> | キャンセルボタンの文言
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
 
 ## 関連型・デフォルト設定
 
@@ -106,11 +106,11 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色

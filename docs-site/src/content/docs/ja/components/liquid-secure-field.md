@@ -21,7 +21,15 @@ var password by remember { mutableStateOf("") }
 LiquidSecureField(
     value = password,
     onValueChange = { password = it },
-    placeholder = "Password"
+    placeholder = "Password",
+    revealToggle = { revealed, onToggle ->
+        IconButton(onClick = onToggle) {
+            Icon(
+                imageVector = if (revealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = if (revealed) "Hide password" else "Show password"
+            )
+        }
+    }
 )
 ```
 
@@ -35,7 +43,7 @@ LiquidSecureField(
 
 ### LiquidSecureField
 
-<p><code>LiquidSecureField</code> は Compose 1.13 の <code>BasicSecureTextField</code> による安全なマスク入力と、<code>Show / Hide</code> 表示切替を備えた SwiftUI <code>SecureField</code> 互換入力欄です。</p>
+<p><code class="notranslate" translate="no">LiquidSecureField</code> は Compose 1.13 の <code class="notranslate" translate="no">BasicSecureTextField</code> による安全なマスク入力と、<code class="notranslate" translate="no">Show / Hide</code> 表示切替を備えた SwiftUI <code class="notranslate" translate="no">SecureField</code> 互換入力欄です。</p>
 
 [LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
@@ -54,25 +62,29 @@ fun LiquidSecureField(
     onSubmit: ((String) -> Unit)? = null,
     onFocusChanged: ((Boolean) -> Unit)? = null,
     tint: Color = Color.Unspecified,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    revealToggle: (@Composable (revealed: Boolean, onToggle: () -> Unit) -> Unit)? = null
 )
 ```
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必須 | 現在の表示値
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 変更後の値を受け取ります
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>"Password"</code> | 空欄時のヒント
-<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>errorText</code> | <code>String?</code> | <code>null</code> | 入力エラーの説明
-<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 表示スタイルを選びます。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>allowRevealToggle</code> | <code>Boolean</code> | <code>true</code> | 文字の表示と非表示の切替を許可
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 検索送信
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 必須 | 現在の表示値
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必須 | 変更後の値を受け取ります
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Password"</code> | 空欄時のヒント
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | コントロールに添えるラベル。
+<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 入力エラーの説明
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">allowRevealToggle</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 文字の表示と非表示の切替を許可
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 検索送信
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | フォーカス変更
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文字の前のアイコン
+<code class="notranslate" translate="no">revealToggle</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | デフォルトの Show/Hide を置き換えるカスタム表示切替アイコン・ボタン
 
 ## 関連型・デフォルト設定
 

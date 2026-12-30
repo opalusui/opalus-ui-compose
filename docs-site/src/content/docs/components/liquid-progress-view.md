@@ -34,7 +34,7 @@ LiquidProgressView(
 
 ### LiquidProgressView
 
-<p><code>LiquidProgressView</code> mirrors SwiftUI <code>ProgressView</code> across <code>Linear</code> and <code>Circular</code> styles. Pass <code>0f..1f</code> for spring-smoothed progress or <code>null</code> for an indeterminate loop, optionally floated inside a refractive glass platter (<code>inGlassPlatter = true</code>).</p>
+<p><code class="notranslate" translate="no">LiquidProgressView</code> mirrors SwiftUI <code class="notranslate" translate="no">ProgressView</code> across <code class="notranslate" translate="no">Linear</code> and <code class="notranslate" translate="no">Circular</code> styles. Pass <code class="notranslate" translate="no">0f..1f</code> for spring-smoothed progress or <code class="notranslate" translate="no">null</code> for an indeterminate loop, optionally floated inside a refractive glass platter (<code class="notranslate" translate="no">inGlassPlatter = true</code>).</p>
 
 [LiquidProgressView.kt:74](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidProgressView.kt#L74)
 
@@ -61,19 +61,19 @@ fun LiquidProgressView(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>progress</code> | <code>Float?</code> | <code>null</code> | Fraction of the task completed.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>style</code> | <code><a href="#liquidprogressstyle">LiquidProgressStyle</a></code> | <code><a href="#liquidprogressstylelinear">LiquidProgressStyle.Linear</a></code> | Selectshowthecontrolispresented.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>colors</code> | <code><a href="#liquidprogresscolors">LiquidProgressColors</a></code> | <code><a href="#liquidprogressdefaultscolors">LiquidProgressDefaults.colors</a>( tint = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent )</code> | Sets the palette for the different visual states.
-<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | Sets trackHeight.
-<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | Sets circularSize.
-<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | Sets strokeWidth.
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code> | Wraps the control in a glass container.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Displays the current reading.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">progress</code> | <code class="notranslate" translate="no">Float?</code> | <code class="notranslate" translate="no">null</code> | Fraction of the task completed.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidprogressstyle">LiquidProgressStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidprogressstylelinear">LiquidProgressStyle.<wbr>Linear</a></code> | Selectshowthecontrolispresented.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidprogresscolors">LiquidProgressColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidprogressdefaultscolors">LiquidProgressDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;tint = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent<br>)</code> | Sets the palette for the different visual states.
+<code class="notranslate" translate="no">trackHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">6.<wbr>dp</code> | Sets trackHeight.
+<code class="notranslate" translate="no">circularSize</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">36.<wbr>dp</code> | Sets circularSize.
+<code class="notranslate" translate="no">strokeWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>5.<wbr>dp</code> | Sets strokeWidth.
+<code class="notranslate" translate="no">inGlassPlatter</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Wraps the control in a glass container.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">currentValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Displays the current reading.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidProgressStyle
 
@@ -85,7 +85,7 @@ enum class LiquidProgressStyle
 
 ### LiquidProgressStyle.Linear
 
-<p>Horizontal capsule progress bar matching SwiftUI <code>.progressViewStyle(.linear)</code>.</p>
+<p>Horizontal capsule progress bar matching SwiftUI <code class="notranslate" translate="no">.progressViewStyle(.linear)</code>.</p>
 
 [LiquidProgressView.kt:48](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidProgressView.kt#L48)
 
@@ -95,7 +95,7 @@ Linear,
 
 ### LiquidProgressStyle.Circular
 
-<p>Circular ring indicator matching SwiftUI <code>.progressViewStyle(.circular)</code>.</p>
+<p>Circular ring indicator matching SwiftUI <code class="notranslate" translate="no">.progressViewStyle(.circular)</code>.</p>
 
 [LiquidProgressView.kt:51](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidProgressView.kt#L51)
 
@@ -117,8 +117,8 @@ data class LiquidProgressColors(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>indicatorColor</code> | <code>Color</code> | Required | Sets indicatorColor.
-<code>trackColor</code> | <code>Color</code> | Required | Sets trackColor.
+<code class="notranslate" translate="no">indicatorColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets indicatorColor.
+<code class="notranslate" translate="no">trackColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets trackColor.
 
 ### LiquidProgressDefaults
 
@@ -143,9 +143,9 @@ object LiquidProgressDefaults
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | Selects defaults for dark or light surfaces.
-<code>tint</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | Accent color applied to the control.
-<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | Sets trackColor.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>accent</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">trackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>16f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>18f)</code> | Sets trackColor.
 
 ## Related types & defaults
 
@@ -159,7 +159,7 @@ val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefault
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -179,14 +179,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LocalLiquidBackdrop
 
@@ -288,15 +288,15 @@ fun LiquidTheme(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | Selects defaults for dark or light surfaces.
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | Palette used to resolve theme colors.
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | Accessibility settings used when rendering the surface.
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | Default control size token applied to descendant components.
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | Default font family for descendant Liquid components.
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | Global override for glass refraction, blur, and rim optics.
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | Callback invoked when a component emits sensory feedback.
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | Palette used to resolve theme colors.
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | Accessibility settings used when rendering the surface.
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | Default control size token applied to descendant components.
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | Default font family for descendant Liquid components.
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | Global override for glass refraction, blur, and rim optics.
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | Callback invoked when a component emits sensory feedback.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.

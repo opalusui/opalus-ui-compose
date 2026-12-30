@@ -33,7 +33,7 @@ LiquidLink(
 
 ### LiquidLink
 
-<p><code>LiquidLink</code> は SwiftUI <code>Link</code> 準拠の軽量リンクボタンで、<code>Plain</code> スタイルと外部リンクアイコンを備えます。</p>
+<p><code class="notranslate" translate="no">LiquidLink</code> は SwiftUI <code class="notranslate" translate="no">Link</code> 準拠の軽量リンクボタンで、<code class="notranslate" translate="no">Plain</code> スタイルと外部リンクアイコンを備えます。</p>
 
 [LiquidSemanticButtons.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L23)
 
@@ -51,12 +51,12 @@ fun LiquidLink(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>label</code> | <code>String</code> | 必須 | コントロールに添えるラベル。
-<code>onOpen</code> | <code>() -&gt; Unit</code> | 必須 | リンクを開く操作
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleplain">LiquidButtonStyle.Plain</a></code> | 表示スタイルを選びます。
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | コントロールのサイズ
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 必須 | コントロールに添えるラベル。
+<code class="notranslate" translate="no">onOpen</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | リンクを開く操作
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleplain">LiquidButtonStyle.<wbr>Plain</a></code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | コントロールのサイズ
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 
 ## 関連型・デフォルト設定
 

@@ -35,7 +35,7 @@ LiquidGauge(
 
 ### LiquidGauge
 
-<p><code>LiquidGauge</code> 对齐 SwiftUI <code>Gauge</code>，提供线性容量条、270° 圆形仪表盘与 360° 容量环三种样式，支持多段渐变色并钳制弹簧过冲，保证视觉始终严格收敛在 <code>0%..100%</code>。</p>
+<p><code class="notranslate" translate="no">LiquidGauge</code> 对齐 SwiftUI <code class="notranslate" translate="no">Gauge</code>，提供线性容量条、270° 圆形仪表盘与 360° 容量环三种样式，支持多段渐变色并钳制弹簧过冲，保证视觉始终严格收敛在 <code class="notranslate" translate="no">0%..100%</code>。</p>
 
 [LiquidGauge.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L60)
 
@@ -62,21 +62,21 @@ fun LiquidGauge(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>value</code> | <code>Float</code> | 必填 | 当前显示的值
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | 允许的取值范围
-<code>style</code> | <code><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.AccessoryCircular</a></code> | 选择控件的展示样式。
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | 按顺序排列的渐变色
-<code>size</code> | <code>Dp</code> | <code>68.dp</code> | 控件尺寸
-<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | 描边宽度
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | 是否放在玻璃容器内
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 控件旁显示的标签。
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 当前值标签
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 最小值标签
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 最大值标签
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">Float</code> | 必填 | 当前显示的值
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">valueRange</code> | <code class="notranslate" translate="no">ClosedFloatingPointRange&lt;Float&gt;</code> | <code class="notranslate" translate="no">0f.<wbr>.<wbr>1f</code> | 允许的取值范围
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.<wbr>AccessoryCircular</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">gradientColors</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 按顺序排列的渐变色
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">68.<wbr>dp</code> | 控件尺寸
+<code class="notranslate" translate="no">strokeWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">7.<wbr>dp</code> | 描边宽度
+<code class="notranslate" translate="no">inGlassPlatter</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否放在玻璃容器内
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 控件旁显示的标签。
+<code class="notranslate" translate="no">currentValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 当前值标签
+<code class="notranslate" translate="no">minimumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 最小值标签
+<code class="notranslate" translate="no">maximumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 最大值标签
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidGaugeStyle
 
@@ -142,14 +142,14 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
 
 ### LocalLiquidBackdrop
 

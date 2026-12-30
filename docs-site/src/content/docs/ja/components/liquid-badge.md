@@ -37,7 +37,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 
 ### LiquidBadge
 
-<p><code>LiquidBadge</code> は SwiftUI <code>.badge(...)</code> 準拠で、ドット・<code>99+</code> カウント・短いラベルを表示し、背景の輝度に応じて文字色を自動調整します。</p>
+<p><code class="notranslate" translate="no">LiquidBadge</code> は SwiftUI <code class="notranslate" translate="no">.badge(...)</code> 準拠で、ドット・<code class="notranslate" translate="no">99+</code> カウント・短いラベルを表示し、背景の輝度に応じて文字色を自動調整します。</p>
 
 [LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
@@ -54,11 +54,11 @@ fun LiquidBadge(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code> | バッジの件数
-<code>text</code> | <code>String?</code> | <code>null</code> | 表示テキスト
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>maxCount</code> | <code>Int</code> | <code>99</code> | バッジの表示上限
-<code>tint</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive</code> | アクセント色
+<code class="notranslate" translate="no">count</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | バッジの件数
+<code class="notranslate" translate="no">text</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 表示テキスト
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">maxCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">99</code> | バッジの表示上限
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | アクセント色
 
 ## 関連型・デフォルト設定
 

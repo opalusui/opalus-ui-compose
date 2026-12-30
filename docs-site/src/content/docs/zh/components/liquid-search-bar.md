@@ -36,7 +36,7 @@ LiquidSearchBar(
 
 ### LiquidSearchBar
 
-<p><code>LiquidSearchBar</code> 完整对齐 SwiftUI <code>.searchable</code>、<code>.searchScopes</code> 与 <code>.searchSuggestions</code>。展开/收起时取消按钮通过双向液态融球桥平稳分离与融合（已消除水平抖动），支持内联过滤 <code>tokens</code>、搜索范围栏与自动补全建议。</p>
+<p><code class="notranslate" translate="no">LiquidSearchBar</code> 完整对齐 SwiftUI <code class="notranslate" translate="no">.searchable</code>、<code class="notranslate" translate="no">.searchScopes</code> 与 <code class="notranslate" translate="no">.searchSuggestions</code>。展开/收起时取消按钮通过双向液态融球桥平稳分离与融合（已消除水平抖动），支持内联过滤 <code class="notranslate" translate="no">tokens</code>、搜索范围栏与自动补全建议。</p>
 
 [LiquidSearchBar.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L146)
 
@@ -74,32 +74,32 @@ fun LiquidSearchBar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>query</code> | <code>String</code> | 必填 | 当前搜索词
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 搜索词变化
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 输入为空时显示的提示
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
-<code>isPresented</code> | <code>Boolean?</code> | <code>null</code> | 搜索界面是否打开
-<code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 显示状态变化
-<code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | 是否显示取消按钮
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 取消按钮文字
-<code>cancelPosition</code> | <code><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.End</a></code> | 取消按钮位置
-<code>tokens</code> | <code>List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code>emptyList()</code> | 已添加的搜索令牌
-<code>onTokenRemove</code> | <code>((<a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; Unit)?</code> | <code>null</code> | 移除令牌
-<code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | 可选搜索范围
-<code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | 当前搜索范围索引
-<code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | 选择搜索范围
-<code>scopeActivation</code> | <code><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.OnSearchPresentation</a></code> | 显示搜索范围的时机
-<code>suggestions</code> | <code>List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code>emptyList()</code> | 搜索建议列表
-<code>onSuggestionSelected</code> | <code>((<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; Unit)?</code> | <code>null</code> | 选择搜索建议
-<code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 点击语音按钮
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 提交搜索
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 焦点变化
-<code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 取消搜索
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | 高度
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">query</code> | <code class="notranslate" translate="no">String</code> | 必填 | 当前搜索词
+<code class="notranslate" translate="no">onQueryChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必填 | 搜索词变化
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Search"</code> | 输入为空时显示的提示
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
+<code class="notranslate" translate="no">isPresented</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 搜索界面是否打开
+<code class="notranslate" translate="no">onPresentedChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 显示状态变化
+<code class="notranslate" translate="no">showCancelButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否显示取消按钮
+<code class="notranslate" translate="no">cancelText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Cancel"</code> | 取消按钮文字
+<code class="notranslate" translate="no">cancelPosition</code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.<wbr>End</a></code> | 取消按钮位置
+<code class="notranslate" translate="no">tokens</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 已添加的搜索令牌
+<code class="notranslate" translate="no">onTokenRemove</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 移除令牌
+<code class="notranslate" translate="no">scopes</code> | <code class="notranslate" translate="no">List&lt;String&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 可选搜索范围
+<code class="notranslate" translate="no">selectedScopeIndex</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">0</code> | 当前搜索范围索引
+<code class="notranslate" translate="no">onScopeSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 选择搜索范围
+<code class="notranslate" translate="no">scopeActivation</code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.<wbr>OnSearchPresentation</a></code> | 显示搜索范围的时机
+<code class="notranslate" translate="no">suggestions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 搜索建议列表
+<code class="notranslate" translate="no">onSuggestionSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 选择搜索建议
+<code class="notranslate" translate="no">onVoiceClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 点击语音按钮
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 提交搜索
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 焦点变化
+<code class="notranslate" translate="no">onCancel</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 取消搜索
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | 高度
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidSearchToken
 
@@ -118,9 +118,9 @@ data class LiquidSearchToken(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必填 | 唯一标识符
-<code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必填 | 唯一标识符
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 必填 | 控件旁显示的标签。
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
 
 ### LiquidSearchSuggestion
 
@@ -140,10 +140,10 @@ data class LiquidSearchSuggestion(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | 主标题
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
-<code>completionText</code> | <code>String</code> | <code>title</code> | 搜索补全文本
-<code>token</code> | <code><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code>null</code> | 关联的搜索令牌
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必填 | 主标题
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 副标题
+<code class="notranslate" translate="no">completionText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">title</code> | 搜索补全文本
+<code class="notranslate" translate="no">token</code> | <code class="notranslate" translate="no"><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code class="notranslate" translate="no">null</code> | 关联的搜索令牌
 
 ### LiquidSearchScopeActivation
 
@@ -239,14 +239,14 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
 
 ### LocalLiquidBackdrop
 

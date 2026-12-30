@@ -33,7 +33,7 @@ LiquidPasteButton(
 
 ### LiquidPasteButton
 
-<p><code>LiquidPasteButton</code>은 SwiftUI <code>PasteButton</code>에 대응하는 붙여넣기 단축 버튼으로 아이콘과 <code>LiquidButton</code>의 리퀴드 글래스 표현을 그대로 활용합니다.</p>
+<p><code class="notranslate" translate="no">LiquidPasteButton</code>은 SwiftUI <code class="notranslate" translate="no">PasteButton</code>에 대응하는 붙여넣기 단축 버튼으로 아이콘과 <code class="notranslate" translate="no">LiquidButton</code>의 리퀴드 글래스 표현을 그대로 활용합니다.</p>
 
 [LiquidSemanticButtons.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L146)
 
@@ -51,12 +51,12 @@ fun LiquidPasteButton(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>onPaste</code> | <code>() -&gt; Unit</code> | 필수 | 붙여넣기
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>label</code> | <code>String</code> | <code>"Paste"</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyletinted">LiquidButtonStyle.Tinted</a></code> | 표시 스타일을 선택합니다.
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | 컨트롤 크기
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">onPaste</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 붙여넣기
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Paste"</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyletinted">LiquidButtonStyle.<wbr>Tinted</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 컨트롤 크기
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ## 관련 타입 및 기본값
 

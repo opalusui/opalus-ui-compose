@@ -34,7 +34,7 @@ LiquidProgressView(
 
 ### LiquidProgressView
 
-<p><code>LiquidProgressView</code>는 선형과 원형 스타일을 지원하며 <code>0f..1f</code>로 확정 진행률, <code>null</code>로 무한 로딩을 표시합니다. <code>inGlassPlatter = true</code>로 유리 받침을 추가할 수 있습니다.</p>
+<p><code class="notranslate" translate="no">LiquidProgressView</code>는 선형과 원형 스타일을 지원하며 <code class="notranslate" translate="no">0f..1f</code>로 확정 진행률, <code class="notranslate" translate="no">null</code>로 무한 로딩을 표시합니다. <code class="notranslate" translate="no">inGlassPlatter = true</code>로 유리 받침을 추가할 수 있습니다.</p>
 
 [LiquidProgressView.kt:74](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidProgressView.kt#L74)
 
@@ -61,19 +61,19 @@ fun LiquidProgressView(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>progress</code> | <code>Float?</code> | <code>null</code> | 완료 비율
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>style</code> | <code><a href="#liquidprogressstyle">LiquidProgressStyle</a></code> | <code><a href="#liquidprogressstylelinear">LiquidProgressStyle.Linear</a></code> | 표시 스타일을 선택합니다.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>colors</code> | <code><a href="#liquidprogresscolors">LiquidProgressColors</a></code> | <code><a href="#liquidprogressdefaultscolors">LiquidProgressDefaults.colors</a>( tint = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent )</code> | 상태별 색상
-<code>trackHeight</code> | <code>Dp</code> | <code>6.dp</code> | 트랙 높이
-<code>circularSize</code> | <code>Dp</code> | <code>36.dp</code> | 원형 크기
-<code>strokeWidth</code> | <code>Dp</code> | <code>3.5.dp</code> | 선 너비
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>false</code> | 유리 컨테이너 사용 여부
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 현재 값 레이블
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">progress</code> | <code class="notranslate" translate="no">Float?</code> | <code class="notranslate" translate="no">null</code> | 완료 비율
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidprogressstyle">LiquidProgressStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidprogressstylelinear">LiquidProgressStyle.<wbr>Linear</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidprogresscolors">LiquidProgressColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidprogressdefaultscolors">LiquidProgressDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;tint = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent<br>)</code> | 상태별 색상
+<code class="notranslate" translate="no">trackHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">6.<wbr>dp</code> | 트랙 높이
+<code class="notranslate" translate="no">circularSize</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">36.<wbr>dp</code> | 원형 크기
+<code class="notranslate" translate="no">strokeWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>5.<wbr>dp</code> | 선 너비
+<code class="notranslate" translate="no">inGlassPlatter</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 유리 컨테이너 사용 여부
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no">currentValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 현재 값 레이블
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidProgressStyle
 
@@ -117,8 +117,8 @@ data class LiquidProgressColors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>indicatorColor</code> | <code>Color</code> | 필수 | 표시기 색상
-<code>trackColor</code> | <code>Color</code> | 필수 | 트랙 색상
+<code class="notranslate" translate="no">indicatorColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표시기 색상
+<code class="notranslate" translate="no">trackColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 트랙 색상
 
 ### LiquidProgressDefaults
 
@@ -143,9 +143,9 @@ object LiquidProgressDefaults
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | 다크 테마 사용 여부
-<code>tint</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | 강조 색상
-<code>trackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color.White.copy(alpha = 0.18f)</code> | 트랙 색상
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>accent</code> | 강조 색상
+<code class="notranslate" translate="no">trackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>16f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>18f)</code> | 트랙 색상
 
 ## 관련 타입 및 기본값
 
@@ -179,14 +179,14 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
-<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 테두리 색상
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
 
 ### LocalLiquidBackdrop
 
@@ -288,15 +288,15 @@ fun LiquidTheme(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 다크 테마 사용 여부
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 테마 색 구성
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 접근성 설정
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 기본 컨트롤 크기
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 기본 글꼴 패밀리
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 전역 유리 광학 설정 재정의
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 촉각 피드백 콜백
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 렌더링 품질 프리셋(리퀴드/반투명/단색)
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 제로 점유 셰이더 예열 자동 실행 여부
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 네이티브 햅틱 정책 설정
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | 테마 색 구성
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | 접근성 설정
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 기본 컨트롤 크기
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 기본 글꼴 패밀리
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | 전역 유리 광학 설정 재정의
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 촉각 피드백 콜백
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 렌더링 품질 프리셋(리퀴드/반투명/단색)
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 제로 점유 셰이더 예열 자동 실행 여부
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | 네이티브 햅틱 정책 설정
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠

@@ -58,7 +58,7 @@ LiquidButton(onClick = {
 
 ### LiquidPicker
 
-<p><code>LiquidPicker</code> は SwiftUI <code>Picker</code> 準拠で、メニューやホイール表示に対応します。ホイールではスクロール開始時に <code>prepare()</code>、各項目通過ごとに <code>Selection</code> 触覚を鳴らします。</p>
+<p><code class="notranslate" translate="no">LiquidPicker</code> は SwiftUI <code class="notranslate" translate="no">Picker</code> 準拠で、メニューやホイール表示に対応します。ホイールではスクロール開始時に <code class="notranslate" translate="no">prepare()</code>、各項目通過ごとに <code class="notranslate" translate="no">Selection</code> 触覚を鳴らします。</p>
 
 [LiquidPicker.kt:81](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPicker.kt#L81)
 
@@ -82,18 +82,18 @@ fun <T> LiquidPicker(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
-<code>selectedIndex</code> | <code>Int</code> | 必須 | 選択中の項目のインデックス
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | 選択位置の変更
-<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | 項目を表示ラベルに変換
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>style</code> | <code><a href="#liquidpickerstyle">LiquidPickerStyle</a></code> | <code><a href="#liquidpickerstylemenu">LiquidPickerStyle.Menu</a></code> | 表示スタイルを選びます。
-<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code> | ホイールの表示行数
-<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code> | ホイール 項目 高さ
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
+<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int</code> | 必須 | 選択中の項目のインデックス
+<code class="notranslate" translate="no">onSelectedIndexChange</code> | <code class="notranslate" translate="no">(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | 必須 | 選択位置の変更
+<code class="notranslate" translate="no">itemLabel</code> | <code class="notranslate" translate="no">(<wbr>T) -&gt; <wbr>String</code> | <code class="notranslate" translate="no">{ it.<wbr>toString(<wbr>) }</code> | 項目を表示ラベルに変換
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidpickerstyle">LiquidPickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidpickerstylemenu">LiquidPickerStyle.<wbr>Menu</a></code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | コントロールに添えるラベル。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">wheelVisibleCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">5</code> | ホイールの表示行数
+<code class="notranslate" translate="no">wheelItemHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">36.<wbr>dp</code> | ホイール 項目 高さ
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
 
 ### LiquidPickerStyle
 
@@ -157,14 +157,14 @@ fun <T> LiquidWheelPickerContent(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
-<code>selectedIndex</code> | <code>Int</code> | 必須 | 選択中の項目のインデックス
-<code>onSelectedIndexChange</code> | <code>(index: Int, item: T) -&gt; Unit</code> | 必須 | 選択位置の変更
-<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | 項目を表示ラベルに変換
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>visibleCount</code> | <code>Int</code> | <code>5</code> | ホイールの表示行数
-<code>itemHeight</code> | <code>Dp</code> | <code>36.dp</code> | ホイール各項目の高さ
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
+<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int</code> | 必須 | 選択中の項目のインデックス
+<code class="notranslate" translate="no">onSelectedIndexChange</code> | <code class="notranslate" translate="no">(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | 必須 | 選択位置の変更
+<code class="notranslate" translate="no">itemLabel</code> | <code class="notranslate" translate="no">(<wbr>T) -&gt; <wbr>String</code> | <code class="notranslate" translate="no">{ it.<wbr>toString(<wbr>) }</code> | 項目を表示ラベルに変換
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">visibleCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">5</code> | ホイールの表示行数
+<code class="notranslate" translate="no">itemHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">36.<wbr>dp</code> | ホイール各項目の高さ
 
 ### showLiquidPicker
 
@@ -198,25 +198,25 @@ suspend fun <T> SurfaceController.showLiquidPicker(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
-<code>selectedIndex</code> | <code>Int</code> | <code>0</code> | 選択中の項目のインデックス
-<code>itemLabel</code> | <code>(T) -&gt; String</code> | <code>{ it.toString() }</code> | 項目を表示ラベルに変換
-<code>anchor</code> | <code><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code>null</code> | 表示位置の基準点
-<code>edge</code> | <code><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.Bottom</a></code> | 優先する表示方向
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>false</code> | 起動元から変形して開く
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空きが足りない場合に反対側へ表示します。
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 水平方向の配置
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | 基準点に対する配置
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 基準点からのポップアップのずれ
-<code>style</code> | <code><a href="#liquidpickerstyle">LiquidPickerStyle</a></code> | <code><a href="#liquidpickerstylemenu">LiquidPickerStyle.Menu</a></code> | 表示スタイルを選びます。
-<code>wheelVisibleCount</code> | <code>Int</code> | <code>5</code> | ホイールの表示行数
-<code>wheelItemHeight</code> | <code>Dp</code> | <code>36.dp</code> | ホイール 項目 高さ
-<code>confirmTitle</code> | <code>String</code> | <code>"Done"</code> | 確定ボタンの文言
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | ダークテーマの使用
-<code>colorScheme</code> | <code><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code>null</code> | テーマの配色
-<code>accessibility</code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a>()</code> | アクセシビリティ設定
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
+<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">0</code> | 選択中の項目のインデックス
+<code class="notranslate" translate="no">itemLabel</code> | <code class="notranslate" translate="no">(<wbr>T) -&gt; <wbr>String</code> | <code class="notranslate" translate="no">{ it.<wbr>toString(<wbr>) }</code> | 項目を表示ラベルに変換
+<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | 表示位置の基準点
+<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 優先する表示方向
+<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 起動元から変形して開く
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空きが足りない場合に反対側へ表示します。
+<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 水平方向の配置
+<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | 基準点に対する配置
+<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 基準点からのポップアップのずれ
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidpickerstyle">LiquidPickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidpickerstylemenu">LiquidPickerStyle.<wbr>Menu</a></code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no">wheelVisibleCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">5</code> | ホイールの表示行数
+<code class="notranslate" translate="no">wheelItemHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">36.<wbr>dp</code> | ホイール 項目 高さ
+<code class="notranslate" translate="no">confirmTitle</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Done"</code> | 確定ボタンの文言
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | ダークテーマの使用
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | テーマの配色
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | アクセシビリティ設定
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
 
 ## 関連型・デフォルト設定
 
@@ -250,14 +250,14 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
 
 ### SurfaceController
 
@@ -285,7 +285,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.removeSurface
 
@@ -297,7 +297,7 @@ suspend fun removeSurface(id: String)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.hideAll
 
@@ -317,7 +317,7 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義
 
 ### LiquidPopoverAnchorState
 
@@ -434,22 +434,22 @@ data class LiquidColorScheme(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | 必須 | ダークテーマの使用
-<code>accent</code> | <code>Color</code> | 必須 | メインのアクセント色
-<code>destructive</code> | <code>Color</code> | 必須 | 破壊的な操作かどうか
-<code>success</code> | <code>Color</code> | 必須 | 成功状態のセマンティック色
-<code>glassSurface</code> | <code>Color</code> | 必須 | ガラス 表面
-<code>glassClearSurface</code> | <code>Color</code> | 必須 | クリアガラス表面色
-<code>glassProminentSurface</code> | <code>Color</code> | 必須 | 強調ガラス表面色
-<code>glassSolidFallback</code> | <code>Color</code> | 必須 | 単色・透明度低減時の代替色
-<code>glassBorder</code> | <code>Color</code> | 必須 | ガラス枠線色
-<code>glassHighlight</code> | <code>Color</code> | 必須 | ガラスハイライト色
-<code>onGlass</code> | <code>Color</code> | 必須 | ガラス上の主コンテンツ色
-<code>onGlassSecondary</code> | <code>Color</code> | 必須 | ガラス上の副コンテンツ色
-<code>onProminent</code> | <code>Color</code> | 必須 | 強調表面上のコンテンツ色
-<code>controlTrack</code> | <code>Color</code> | 必須 | コントロールトラック色
-<code>controlTrackBorder</code> | <code>Color</code> | 必須 | コントロールトラック枠線色
-<code>controlThumb</code> | <code>Color</code> | 必須 | コントロールつまみ色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | ダークテーマの使用
+<code class="notranslate" translate="no">accent</code> | <code class="notranslate" translate="no">Color</code> | 必須 | メインのアクセント色
+<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 破壊的な操作かどうか
+<code class="notranslate" translate="no">success</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 成功状態のセマンティック色
+<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス 表面
+<code class="notranslate" translate="no">glassClearSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | クリアガラス表面色
+<code class="notranslate" translate="no">glassProminentSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 強調ガラス表面色
+<code class="notranslate" translate="no">glassSolidFallback</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 単色・透明度低減時の代替色
+<code class="notranslate" translate="no">glassBorder</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス枠線色
+<code class="notranslate" translate="no">glassHighlight</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラスハイライト色
+<code class="notranslate" translate="no">onGlass</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス上の主コンテンツ色
+<code class="notranslate" translate="no">onGlassSecondary</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス上の副コンテンツ色
+<code class="notranslate" translate="no">onProminent</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 強調表面上のコンテンツ色
+<code class="notranslate" translate="no">controlTrack</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コントロールトラック色
+<code class="notranslate" translate="no">controlTrackBorder</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コントロールトラック枠線色
+<code class="notranslate" translate="no">controlThumb</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コントロールつまみ色
 
 ### LiquidAccessibility
 
@@ -467,5 +467,5 @@ data class LiquidAccessibility(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>reduceTransparency</code> | <code>Boolean</code> | <code>false</code> | 透明度を下げて不透明表示にするか
-<code>increaseContrast</code> | <code>Boolean</code> | <code>false</code> | コントラストを高めるか
+<code class="notranslate" translate="no">reduceTransparency</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 透明度を下げて不透明表示にするか
+<code class="notranslate" translate="no">increaseContrast</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | コントラストを高めるか

@@ -46,9 +46,9 @@ scope.launch {
 
 ### LiquidAlert
 
-<p><code>LiquidAlert</code>는 SwiftUI <code>.alert</code>에 대응하며 버튼 2개는 가로, 3개 이상은 세로로 자동 배치됩니다. 이중 햅틱 버그가 수정되었으며 선언형 및 <code>showLiquidAlert</code>를 모두 지원합니다.</p>
+<p><code class="notranslate" translate="no">LiquidAlert</code>는 SwiftUI <code class="notranslate" translate="no">.alert</code>에 대응하며 버튼 2개는 가로, 3개 이상은 세로로 자동 배치됩니다. 이중 햅틱 버그가 수정되었으며 선언형 및 <code class="notranslate" translate="no">showLiquidAlert</code>를 모두 지원합니다.</p>
 
-[LiquidOverlays.kt:263](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L263)
+[LiquidOverlays.kt:267](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L267)
 
 ```kotlin
 @Composable
@@ -68,22 +68,22 @@ fun LiquidAlert(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 필수 | 표시 여부
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | 닫기 요청
-<code>title</code> | <code>String</code> | 필수 | 제목
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>message</code> | <code>String?</code> | <code>null</code> | 안내 메시지
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 표시할 아이콘
-<code>actions</code> | <code>List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | <code>emptyList()</code> | 사용 가능한 작업
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">visible</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 표시 여부
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 닫기 요청
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 필수 | 제목
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">message</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 안내 메시지
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 표시할 아이콘
+<code class="notranslate" translate="no">actions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 사용 가능한 작업
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidAlertAction
 
 <p>경고 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:252](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L252)
+[LiquidOverlays.kt:256](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L256)
 
 ```kotlin
 @Immutable
@@ -97,16 +97,16 @@ data class LiquidAlertAction(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | 제목
-<code>role</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | 동작의 역할
-<code>prominent</code> | <code>Boolean</code> | <code>false</code> | 기본 동작 강조 여부
-<code>onClick</code> | <code>() -&gt; Unit</code> | 필수 | 클릭
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 필수 | 제목
+<code class="notranslate" translate="no">role</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | 동작의 역할
+<code class="notranslate" translate="no">prominent</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 기본 동작 강조 여부
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 클릭
 
 ### showLiquidAlert
 
 <p>경고 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:726](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L726)
+[LiquidOverlays.kt:738](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L738)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidAlert(
@@ -123,14 +123,14 @@ suspend fun SurfaceController.showLiquidAlert(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | 제목
-<code>message</code> | <code>String?</code> | <code>null</code> | 안내 메시지
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 표시할 아이콘
-<code>actions</code> | <code>List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | 필수 | 사용 가능한 작업
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 다크 테마 사용 여부
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 필수 | 제목
+<code class="notranslate" translate="no">message</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 안내 메시지
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 표시할 아이콘
+<code class="notranslate" translate="no">actions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidalertaction">LiquidAlertAction</a>&gt;</code> | 필수 | 사용 가능한 작업
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 유리 효과에 사용할 배경입니다.
 
 ## 관련 타입 및 기본값
 
@@ -156,14 +156,14 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
-<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 테두리 색상
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
 
 ### LocalLiquidBackdrop
 
@@ -249,7 +249,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | 고유 식별자
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 필수 | 고유 식별자
 
 ### SurfaceController.removeSurface
 
@@ -261,7 +261,7 @@ suspend fun removeSurface(id: String)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | 고유 식별자
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 필수 | 고유 식별자
 
 ### SurfaceController.hideAll
 
@@ -281,4 +281,4 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | 필수 | 표시할 서피스 정의
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 필수 | 표시할 서피스 정의

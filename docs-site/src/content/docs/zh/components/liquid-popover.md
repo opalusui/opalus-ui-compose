@@ -84,7 +84,7 @@ LiquidButton(
 
 ### LiquidPopover
 
-<p><code>LiquidPopover</code> 对齐 SwiftUI <code>.popover</code>，支持 8 方向锚定、视口自动翻转与从触发器熔化展开。采用绘制阶段 <code>LiquidSurfaceMorph</code>、连续 <code>shadowElevation</code> 渐变与 <code>CompositingStrategy.ModulateAlpha</code>，彻底消除弹出/收回时的阴影突变与触发器方形阴影；同时支持声明式与 <code>SurfaceController.showLiquidPopover</code>。</p>
+<p><code class="notranslate" translate="no">LiquidPopover</code> 对齐 SwiftUI <code class="notranslate" translate="no">.popover</code>，支持 8 方向锚定、视口自动翻转与从触发器熔化展开。采用绘制阶段 <code class="notranslate" translate="no">LiquidSurfaceMorph</code>、连续 <code class="notranslate" translate="no">shadowElevation</code> 渐变与 <code class="notranslate" translate="no">CompositingStrategy.ModulateAlpha</code>，彻底消除弹出/收回时的阴影突变与触发器方形阴影；同时支持声明式与 <code class="notranslate" translate="no">SurfaceController.showLiquidPopover</code>。</p>
 
 [LiquidPopover.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L174)
 
@@ -101,15 +101,15 @@ fun LiquidPopover(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
-<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 打开弹层的控件
+<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否展开内容
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 请求关闭
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必填 | 打开弹层的控件
 
 ### LiquidPopover 重载
 
-<p><code>LiquidPopover</code> 对齐 SwiftUI <code>.popover</code>，支持 8 方向锚定、视口自动翻转与从触发器熔化展开。采用绘制阶段 <code>LiquidSurfaceMorph</code>、连续 <code>shadowElevation</code> 渐变与 <code>CompositingStrategy.ModulateAlpha</code>，彻底消除弹出/收回时的阴影突变与触发器方形阴影；同时支持声明式与 <code>SurfaceController.showLiquidPopover</code>。</p>
+<p><code class="notranslate" translate="no">LiquidPopover</code> 对齐 SwiftUI <code class="notranslate" translate="no">.popover</code>，支持 8 方向锚定、视口自动翻转与从触发器熔化展开。采用绘制阶段 <code class="notranslate" translate="no">LiquidSurfaceMorph</code>、连续 <code class="notranslate" translate="no">shadowElevation</code> 渐变与 <code class="notranslate" translate="no">CompositingStrategy.ModulateAlpha</code>，彻底消除弹出/收回时的阴影突变与触发器方形阴影；同时支持声明式与 <code class="notranslate" translate="no">SurfaceController.showLiquidPopover</code>。</p>
 
 [LiquidPopover.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L193)
 
@@ -138,23 +138,23 @@ fun LiquidPopover(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 必填 | 是否展开内容
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必填 | 请求关闭
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>edge</code> | <code><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.Bottom</a></code> | 弹层优先展开方向
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 从触发控件变形展开
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 水平对齐方式
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 弹窗相对锚点的偏移
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | 最小宽度
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | 最大宽度
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | 圆角半径
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | 内容内边距
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 触发按钮表面颜色
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 打开弹层的控件
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必填 | 组件内部显示的内容
+<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否展开内容
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 请求关闭
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 弹层优先展开方向
+<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 从触发控件变形展开
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空间不足时允许弹层翻转到另一侧。
+<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 水平对齐方式
+<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 弹窗相对锚点的偏移
+<code class="notranslate" translate="no">minWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">200.<wbr>dp</code> | 最小宽度
+<code class="notranslate" translate="no">maxWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">320.<wbr>dp</code> | 最大宽度
+<code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">26.<wbr>dp</code> | 圆角半径
+<code class="notranslate" translate="no">contentPadding</code> | <code class="notranslate" translate="no">PaddingValues</code> | <code class="notranslate" translate="no">PaddingValues(<wbr>14.<wbr>dp)</code> | 内容内边距
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">triggerSurfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 触发按钮表面颜色
+<code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必填 | 打开弹层的控件
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 组件内部显示的内容
 
 ### LiquidPopoverEdge
 
@@ -253,7 +253,7 @@ fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a></code> | 必填 | 重组时保留的状态
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a></code> | 必填 | 重组时保留的状态
 
 ### rememberLiquidPopoverAnchor
 
@@ -297,24 +297,24 @@ suspend fun <T> SurfaceController.showLiquidPopover(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>anchor</code> | <code><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code>null</code> | 弹层定位锚点
-<code>edge</code> | <code><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.Bottom</a></code> | 弹层优先展开方向
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 从触发控件变形展开
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 水平对齐方式
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | 相对锚点的对齐方式
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 弹窗相对锚点的偏移
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | 最小宽度
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | 最大宽度
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | 圆角半径
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | 内容内边距
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 是否使用深色主题
-<code>colorScheme</code> | <code><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code>null</code> | 主题配色方案
-<code>accessibility</code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a>()</code> | 辅助功能设置
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 触发按钮表面颜色
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: (T?) -&gt; Unit) -&gt; Unit</code> | 必填 | 组件内部显示的内容
+<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | 弹层定位锚点
+<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 弹层优先展开方向
+<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 从触发控件变形展开
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空间不足时允许弹层翻转到另一侧。
+<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 水平对齐方式
+<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | 相对锚点的对齐方式
+<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 弹窗相对锚点的偏移
+<code class="notranslate" translate="no">minWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">200.<wbr>dp</code> | 最小宽度
+<code class="notranslate" translate="no">maxWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">320.<wbr>dp</code> | 最大宽度
+<code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">26.<wbr>dp</code> | 圆角半径
+<code class="notranslate" translate="no">contentPadding</code> | <code class="notranslate" translate="no">PaddingValues</code> | <code class="notranslate" translate="no">PaddingValues(<wbr>14.<wbr>dp)</code> | 内容内边距
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 是否使用深色主题
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | 主题配色方案
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | 辅助功能设置
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">triggerSurfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 触发按钮表面颜色
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>T?) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | 必填 | 组件内部显示的内容
 
 ## 附属类型与默认配置
 
@@ -343,17 +343,17 @@ data class LiquidMenuItem(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | 主标题
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文本前的图标
-<code>trailingLabel</code> | <code>String?</code> | <code>null</code> | 末尾附加标签
-<code>selected</code> | <code>Boolean</code> | <code>false</code> | 是否选中此项
-<code>destructive</code> | <code>Boolean</code> | <code>false</code> | 是否为破坏性操作
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
-<code>sectionHeader</code> | <code>String?</code> | <code>null</code> | 分组标题
-<code>subItems</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code>emptyList()</code> | 子菜单项
-<code>dismissOnClick</code> | <code>Boolean?</code> | <code>null</code> | 点击后是否关闭
-<code>onClick</code> | <code>() -&gt; Unit</code> | <code>{}</code> | 点击
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必填 | 主标题
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 副标题
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文本前的图标
+<code class="notranslate" translate="no">trailingLabel</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 末尾附加标签
+<code class="notranslate" translate="no">selected</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否选中此项
+<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否为破坏性操作
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
+<code class="notranslate" translate="no">sectionHeader</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 分组标题
+<code class="notranslate" translate="no">subItems</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 子菜单项
+<code class="notranslate" translate="no">dismissOnClick</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 点击后是否关闭
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | 点击
 
 ### LocalLiquidBackdrop
 
@@ -385,14 +385,14 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
 
 ### SurfaceController
 
@@ -420,7 +420,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必填 | 唯一标识符
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必填 | 唯一标识符
 
 ### SurfaceController.removeSurface
 
@@ -432,7 +432,7 @@ suspend fun removeSurface(id: String)
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必填 | 唯一标识符
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必填 | 唯一标识符
 
 ### SurfaceController.hideAll
 
@@ -452,7 +452,7 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | 必填 | 要显示的浮层描述符
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 必填 | 要显示的浮层描述符
 
 ### LiquidColorScheme
 
@@ -484,22 +484,22 @@ data class LiquidColorScheme(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | 必填 | 是否使用深色主题
-<code>accent</code> | <code>Color</code> | 必填 | 主题主强调色
-<code>destructive</code> | <code>Color</code> | 必填 | 是否为破坏性操作
-<code>success</code> | <code>Color</code> | 必填 | 成功状态语义色
-<code>glassSurface</code> | <code>Color</code> | 必填 | 玻璃表面
-<code>glassClearSurface</code> | <code>Color</code> | 必填 | 高透明玻璃表面颜色
-<code>glassProminentSurface</code> | <code>Color</code> | 必填 | 强调玻璃表面颜色
-<code>glassSolidFallback</code> | <code>Color</code> | 必填 | 纯色模式或减弱透明度时的兜底色
-<code>glassBorder</code> | <code>Color</code> | 必填 | 玻璃表面描边颜色
-<code>glassHighlight</code> | <code>Color</code> | 必填 | 玻璃边缘高光颜色
-<code>onGlass</code> | <code>Color</code> | 必填 | 玻璃表面上的主内容颜色
-<code>onGlassSecondary</code> | <code>Color</code> | 必填 | 玻璃表面上的次要内容颜色
-<code>onProminent</code> | <code>Color</code> | 必填 | 强调表面上的内容颜色
-<code>controlTrack</code> | <code>Color</code> | 必填 | 控件轨道背景色
-<code>controlTrackBorder</code> | <code>Color</code> | 必填 | 控件轨道边框色
-<code>controlThumb</code> | <code>Color</code> | 必填 | 控件滑块填充色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否使用深色主题
+<code class="notranslate" translate="no">accent</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 主题主强调色
+<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 是否为破坏性操作
+<code class="notranslate" translate="no">success</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 成功状态语义色
+<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面
+<code class="notranslate" translate="no">glassClearSurface</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 高透明玻璃表面颜色
+<code class="notranslate" translate="no">glassProminentSurface</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 强调玻璃表面颜色
+<code class="notranslate" translate="no">glassSolidFallback</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 纯色模式或减弱透明度时的兜底色
+<code class="notranslate" translate="no">glassBorder</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面描边颜色
+<code class="notranslate" translate="no">glassHighlight</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃边缘高光颜色
+<code class="notranslate" translate="no">onGlass</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面上的主内容颜色
+<code class="notranslate" translate="no">onGlassSecondary</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面上的次要内容颜色
+<code class="notranslate" translate="no">onProminent</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 强调表面上的内容颜色
+<code class="notranslate" translate="no">controlTrack</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 控件轨道背景色
+<code class="notranslate" translate="no">controlTrackBorder</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 控件轨道边框色
+<code class="notranslate" translate="no">controlThumb</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 控件滑块填充色
 
 ### LiquidAccessibility
 
@@ -517,5 +517,5 @@ data class LiquidAccessibility(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>reduceTransparency</code> | <code>Boolean</code> | <code>false</code> | 是否降低透明度并使用实色表面
-<code>increaseContrast</code> | <code>Boolean</code> | <code>false</code> | 是否增强对比度
+<code class="notranslate" translate="no">reduceTransparency</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否降低透明度并使用实色表面
+<code class="notranslate" translate="no">increaseContrast</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否增强对比度

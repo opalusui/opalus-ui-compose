@@ -38,7 +38,7 @@ LiquidTable(
 
 ### LiquidTable
 
-<p><code>LiquidTable</code> は SwiftUI <code>Table</code> 準拠で、型付き列・<code>sortKey</code> 昇降順ソート・ソート矢印・選択行ハイライトを備えます。</p>
+<p><code class="notranslate" translate="no">LiquidTable</code> は SwiftUI <code class="notranslate" translate="no">Table</code> 準拠で、型付き列・<code class="notranslate" translate="no">sortKey</code> 昇降順ソート・ソート矢印・選択行ハイライトを備えます。</p>
 
 [LiquidDataAndInspector.kt:321](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L321)
 
@@ -57,13 +57,13 @@ fun <T> LiquidTable(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 必須 | 行データ
-<code>columns</code> | <code>List&lt;<a href="#liquidtablecolumn">LiquidTableColumn</a>&lt;T&gt;&gt;</code> | 必須 | 表の列定義
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | 選択中の項目のインデックス
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 行のクリック
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">rows</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | 必須 | 行データ
+<code class="notranslate" translate="no">columns</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidtablecolumn">LiquidTableColumn</a>&lt;T&gt;&gt;</code> | 必須 | 表の列定義
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | 選択中の項目のインデックス
+<code class="notranslate" translate="no">onRowClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 行のクリック
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
 
 ### LiquidTableColumn
 
@@ -84,11 +84,11 @@ data class LiquidTableColumn<T>(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | タイトル
-<code>weight</code> | <code>Float</code> | <code>1f</code> | 列幅の配分比率
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | 基準点に対する配置
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | 並べ替え用の値を取得
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必須 | 各行のセルを描画
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no">weight</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 列幅の配分比率
+<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>CenterStart</code> | 基準点に対する配置
+<code class="notranslate" translate="no">sortKey</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>T) -&gt; <wbr>Comparable&lt;*&gt;)?</code> | <code class="notranslate" translate="no">null</code> | 並べ替え用の値を取得
+<code class="notranslate" translate="no">cell</code> | <code class="notranslate" translate="no">@Composable RowScope.<wbr>(<wbr>T) -&gt; <wbr>Unit</code> | 必須 | 各行のセルを描画
 
 ## 関連型・デフォルト設定
 
@@ -122,11 +122,11 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色

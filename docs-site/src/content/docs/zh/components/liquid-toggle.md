@@ -34,7 +34,7 @@ LiquidToggle(
 
 ### LiquidToggle
 
-<p><code>LiquidToggle</code> 还原 iOS 26/27 <code>64×28.dp</code> 宽胶囊开关，按住或拖动时滑块膨胀为半透明折射玻璃水滴，拥有 4 子步弹簧惯性与到位变色效果，并在切换瞬间触发原版 <code>AppleNative</code> 马达（Android 34+ 原生 <code>TOGGLE_ON/OFF</code>）。</p>
+<p><code class="notranslate" translate="no">LiquidToggle</code> 还原 iOS 26/27 <code class="notranslate" translate="no">64×28.dp</code> 宽胶囊开关，按住或拖动时滑块膨胀为半透明折射玻璃水滴，拥有 4 子步弹簧惯性与到位变色效果，并在切换瞬间触发原版 <code class="notranslate" translate="no">AppleNative</code> 马达（Android 34+ 原生 <code class="notranslate" translate="no">TOGGLE_ON/OFF</code>）。</p>
 
 [LiquidToggle.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L193)
 
@@ -60,18 +60,18 @@ fun LiquidToggle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>checked</code> | <code>Boolean</code> | 必填 | 当前开关状态
-<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 开关状态变化
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 编辑状态变化
-<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 跨过切换阈值
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
-<code>colors</code> | <code><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>( checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success )</code> | 各状态的配色
-<code>dimensions</code> | <code><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.dimensions</a>()</code> | 尺寸和间距配置
-<code>optics</code> | <code><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 玻璃光学效果
-<code>physics</code> | <code><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.physics</a>()</code> | 动画和弹簧参数
+<code class="notranslate" translate="no">checked</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 当前开关状态
+<code class="notranslate" translate="no">onCheckedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必填 | 开关状态变化
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">onEditingChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 编辑状态变化
+<code class="notranslate" translate="no">onThresholdCrossed</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 跨过切换阈值
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success<br>)</code> | 各状态的配色
+<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.<wbr>dimensions</a>(<wbr>)</code> | 尺寸和间距配置
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.<wbr>physics</a>(<wbr>)</code> | 动画和弹簧参数
 
 ### LiquidToggleColors
 
@@ -91,12 +91,12 @@ data class LiquidToggleColors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>checkedTrackColor</code> | <code>Color</code> | 必填 | 开启时的轨道颜色
-<code>uncheckedTrackColor</code> | <code>Color</code> | 必填 | 关闭时的轨道颜色
-<code>trackBorderColor</code> | <code>Color</code> | 必填 | 轨道边框颜色
-<code>thumbColor</code> | <code>Color</code> | 必填 | 滑块颜色
-<code>thumbActiveTint</code> | <code>Color</code> | 必填 | 滑块激活时的着色
-<code>thumbBorderColor</code> | <code>Color</code> | 必填 | 滑块边框颜色
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 开启时的轨道颜色
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 关闭时的轨道颜色
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 轨道边框颜色
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 滑块颜色
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 滑块激活时的着色
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 滑块边框颜色
 
 ### LiquidToggleDimensions
 
@@ -118,12 +118,12 @@ data class LiquidToggleDimensions(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 宽度
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 高度
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | 滑块内边距
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | 滑块静止时的宽度
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | 滑块激活时的宽度缩放比例
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | 滑块激活时的高度缩放比例
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | 宽度
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | 高度
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | 滑块内边距
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | 滑块静止时的宽度
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | 滑块激活时的宽度缩放比例
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | 滑块激活时的高度缩放比例
 
 ### LiquidToggleOptics
 
@@ -148,17 +148,17 @@ data class LiquidToggleOptics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code> | 折射高度最小
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code> | 折射高度最大
-<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code> | 折射强度
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | 高光不透明度
-<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code> | 阴影半径
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | 阴影纵向
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code> | 阴影不透明度
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code> | 内部阴影半径
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code> | 内部阴影不透明度
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 边缘色散效果
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 根据背景调整亮度
+<code class="notranslate" translate="no">refractionHeightMin</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 折射高度最小
+<code class="notranslate" translate="no">refractionHeightMax</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">9.<wbr>dp</code> | 折射高度最大
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>2.<wbr>dp</code> | 折射强度
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | 高光不透明度
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>5.<wbr>dp</code> | 阴影半径
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>5.<wbr>dp</code> | 阴影纵向
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 阴影不透明度
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | 内部阴影半径
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | 内部阴影不透明度
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 边缘色散效果
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 根据背景调整亮度
 
 ### LiquidTogglePhysics
 
@@ -186,20 +186,20 @@ data class LiquidTogglePhysics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code> | 触发切换的拖动距离（像素）
-<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 滑动
-<code>slideStiffness</code> | <code>Float</code> | <code>200f</code> | 滑动弹簧刚度
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 放大
-<code>growStiffness</code> | <code>Float</code> | <code>1350f</code> | 放大弹簧刚度
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 收缩
-<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code> | 收缩弹簧刚度
-<code>dragStiffness</code> | <code>Float</code> | <code>88f</code> | 拖动弹簧刚度
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code> | 拖动
-<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code> | 超出轨道的最大距离
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code> | 停靠惯性系数
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code> | 速度对水平形变的影响
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | 速度对垂直形变的影响
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code> | 运动拉伸上限
+<code class="notranslate" translate="no">dragThresholdPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">6f</code> | 触发切换的拖动距离（像素）
+<code class="notranslate" translate="no">slideDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 滑动
+<code class="notranslate" translate="no">slideStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">200f</code> | 滑动弹簧刚度
+<code class="notranslate" translate="no">growDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 放大
+<code class="notranslate" translate="no">growStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1350f</code> | 放大弹簧刚度
+<code class="notranslate" translate="no">shrinkDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 收缩
+<code class="notranslate" translate="no">shrinkStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">110f</code> | 收缩弹簧刚度
+<code class="notranslate" translate="no">dragStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">88f</code> | 拖动弹簧刚度
+<code class="notranslate" translate="no">dragDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>50f</code> | 拖动
+<code class="notranslate" translate="no">overhangLimit</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | 超出轨道的最大距离
+<code class="notranslate" translate="no">dockingInertiaFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>65f</code> | 停靠惯性系数
+<code class="notranslate" translate="no">velocityHorizontalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>14f</code> | 速度对水平形变的影响
+<code class="notranslate" translate="no">velocityVerticalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>30f</code> | 速度对垂直形变的影响
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | 运动拉伸上限
 
 ### LiquidToggleDefaults
 
@@ -228,13 +228,13 @@ object LiquidToggleDefaults
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | 是否使用深色主题
-<code>checkedTrackColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success</code> | 开启时的轨道颜色
-<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | 关闭时的轨道颜色
-<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | 轨道边框颜色
-<code>thumbColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.controlThumb</code> | 滑块颜色
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | 滑块激活时的着色
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | 滑块边框颜色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | 是否使用深色主题
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>success</code> | 开启时的轨道颜色
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>16f) else Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>36f)</code> | 关闭时的轨道颜色
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>04f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>08f)</code> | 轨道边框颜色
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>controlThumb</code> | 滑块颜色
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>02f)</code> | 滑块激活时的着色
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = if (<wbr>!isDark) 0.<wbr>82f else 0.<wbr>44f)</code> | 滑块边框颜色
 
 ### LiquidToggleDefaults.dimensions
 
@@ -253,12 +253,12 @@ fun dimensions(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 宽度
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 高度
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | 滑块内边距
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | 滑块静止时的宽度
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | 滑块激活时的宽度缩放比例
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | 滑块激活时的高度缩放比例
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | 宽度
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | 高度
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | 滑块内边距
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | 滑块静止时的宽度
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | 滑块激活时的宽度缩放比例
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | 滑块激活时的高度缩放比例
 
 ### LiquidToggleDefaults.optics
 
@@ -270,7 +270,7 @@ fun optics(isDark: Boolean = false): LiquidToggleOptics
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 是否使用深色主题
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否使用深色主题
 
 ### LiquidToggleDefaults.physics
 
@@ -390,15 +390,15 @@ fun LiquidTheme(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 是否使用深色主题
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 主题配色方案
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 辅助功能设置
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 默认控件尺寸
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 默认字体族
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 全局玻璃光学参数覆盖
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触感反馈回调
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 渲染质量预设（流体/磨砂/纯色）
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 是否自动执行零占位着色器预热
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 原生触觉马达策略配置
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必填 | 组件内部显示的内容
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | 是否使用深色主题
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | 主题配色方案
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | 辅助功能设置
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 默认控件尺寸
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 默认字体族
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | 全局玻璃光学参数覆盖
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触感反馈回调
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 渲染质量预设（流体/磨砂/纯色）
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否自动执行零占位着色器预热
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | 原生触觉马达策略配置
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必填 | 组件内部显示的内容

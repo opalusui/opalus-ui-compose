@@ -39,7 +39,7 @@ LiquidContextMenu(
 
 ### LiquidContextMenu
 
-<p><code>LiquidContextMenu</code> mirrors SwiftUI <code>.contextMenu</code>, elevating the target element with a soft spring scale on long-press (touch) or secondary click (desktop) and presenting a floating Liquid Glass action menu with <code>ContextMenu</code> (<code>Medium</code>, <code>0.90f</code>) Taptic feedback.</p>
+<p><code class="notranslate" translate="no">LiquidContextMenu</code> mirrors SwiftUI <code class="notranslate" translate="no">.contextMenu</code>, elevating the target element with a soft spring scale on long-press (touch) or secondary click (desktop) and presenting a floating Liquid Glass action menu with <code class="notranslate" translate="no">ContextMenu</code> (<code class="notranslate" translate="no">Medium</code>, <code class="notranslate" translate="no">0.90f</code>) Taptic feedback.</p>
 
 [LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
 
@@ -59,18 +59,18 @@ fun LiquidContextMenu(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>actions</code> | <code>List&lt;<a href="#liquidcontextmenuaction">LiquidContextMenuAction</a>&gt;</code> | Required | Actions available to the user.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>header</code> | <code>String?</code> | <code>null</code> | Content above the items.
-<code>menuWidth</code> | <code>Dp</code> | <code>224.dp</code> | Sets menuWidth.
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | Shifts the popup relative to its anchor.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">actions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidcontextmenuaction">LiquidContextMenuAction</a>&gt;</code> | Required | Actions available to the user.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Content above the items.
+<code class="notranslate" translate="no">menuWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">224.<wbr>dp</code> | Sets menuWidth.
+<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popup relative to its anchor.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidContextMenuAction
 
-<p>Action descriptor for [LiquidContextMenu], aligned with SwiftUI <code>.contextMenu { ... }</code>.</p>
+<p>Action descriptor for [LiquidContextMenu], aligned with SwiftUI <code class="notranslate" translate="no">.contextMenu { ... }</code>.</p>
 
 [LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
 
@@ -89,13 +89,13 @@ data class LiquidContextMenuAction(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>title</code> | <code>String</code> | Required | Main heading or item caption.
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | Secondary text beneath the title.
-<code>role</code> | <code><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code><a href="#liquidbuttonroledefault">LiquidButtonRole.Default</a></code> | Semantic role used to style the action.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
-<code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | Required | Main heading or item caption.
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Secondary text beneath the title.
+<code class="notranslate" translate="no">role</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | Semantic role used to style the action.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Icon before the text.
+<code class="notranslate" translate="no">trailingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Icon after the text.
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Runs when the user activates the item.
 
 ## Related types & defaults
 
@@ -109,7 +109,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -129,18 +129,18 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LiquidButtonRole
 
-<p>Semantic button role aligned with SwiftUI <code>ButtonRole</code> (including iOS 26 <code>.confirm</code>).</p>
+<p>Semantic button role aligned with SwiftUI <code class="notranslate" translate="no">ButtonRole</code> (including iOS 26 <code class="notranslate" translate="no">.confirm</code>).</p>
 
 [LiquidButton.kt:106](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L106)
 
@@ -180,7 +180,7 @@ Cancel,
 
 ### LiquidButtonRole.Confirm
 
-<p>Confirmation action (SwiftUI iOS 26 <code>.confirm</code>) with high-emphasis accent styling.</p>
+<p>Confirmation action (SwiftUI iOS 26 <code class="notranslate" translate="no">.confirm</code>) with high-emphasis accent styling.</p>
 
 [LiquidButton.kt:120](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L120)
 

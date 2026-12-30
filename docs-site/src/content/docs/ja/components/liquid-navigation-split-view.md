@@ -37,7 +37,7 @@ LiquidNavigationSplitView(
 
 ### LiquidNavigationSplitView
 
-<p><code>LiquidNavigationSplitView</code> は SwiftUI <code>NavigationSplitView</code> 準拠で、<code>LiquidSidebar</code> と詳細ペインを美しく組み合わせます。</p>
+<p><code class="notranslate" translate="no">LiquidNavigationSplitView</code> は SwiftUI <code class="notranslate" translate="no">NavigationSplitView</code> 準拠で、<code class="notranslate" translate="no">LiquidSidebar</code> と詳細ペインを美しく組み合わせます。</p>
 
 [LiquidSidebar.kt:195](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSidebar.kt#L195)
 
@@ -60,17 +60,17 @@ fun LiquidNavigationSplitView(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>sidebarItems</code> | <code>List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | 必須 | サイドバーの項目
-<code>selectedId</code> | <code>String</code> | 必須 | 選択項目の識別子
-<code>onSelect</code> | <code>(<a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; Unit</code> | 必須 | 項目選択
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>sidebarHeader</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | サイドバー上部の内容
-<code>sidebarFooter</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | サイドバー下部の内容
-<code>sidebarWidth</code> | <code>Dp</code> | <code>216.dp</code> | サイドバー 幅
-<code>initialSidebarVisible</code> | <code>Boolean?</code> | <code>null</code> | サイドバーの初期表示状態
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>detail</code> | <code>@Composable (toggleSidebar: () -&gt; Unit, isSidebarVisible: Boolean) -&gt; Unit</code> | 必須 | 選択項目の詳細
+<code class="notranslate" translate="no">sidebarItems</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | 必須 | サイドバーの項目
+<code class="notranslate" translate="no">selectedId</code> | <code class="notranslate" translate="no">String</code> | 必須 | 選択項目の識別子
+<code class="notranslate" translate="no">onSelect</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; <wbr>Unit</code> | 必須 | 項目選択
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">sidebarHeader</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | サイドバー上部の内容
+<code class="notranslate" translate="no">sidebarFooter</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | サイドバー下部の内容
+<code class="notranslate" translate="no">sidebarWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">216.<wbr>dp</code> | サイドバー 幅
+<code class="notranslate" translate="no">initialSidebarVisible</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | サイドバーの初期表示状態
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">detail</code> | <code class="notranslate" translate="no">@Composable (<wbr>toggleSidebar: (<wbr>) -&gt; <wbr>Unit, <wbr>isSidebarVisible: Boolean) -&gt; <wbr>Unit</code> | 必須 | 選択項目の詳細
 
 ### LiquidSidebar
 
@@ -95,15 +95,15 @@ fun LiquidSidebar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>items</code> | <code>List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | 必須 | 表示順の項目一覧
-<code>selectedId</code> | <code>String</code> | 必須 | 選択項目の識別子
-<code>onSelect</code> | <code>(<a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; Unit</code> | 必須 | 項目選択
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>header</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | ヘッダーの内容
-<code>footer</code> | <code>(@Composable ColumnScope.() -&gt; Unit)?</code> | <code>null</code> | フッターの内容
-<code>width</code> | <code>Dp</code> | <code>228.dp</code> | 幅
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | 必須 | 表示順の項目一覧
+<code class="notranslate" translate="no">selectedId</code> | <code class="notranslate" translate="no">String</code> | 必須 | 選択項目の識別子
+<code class="notranslate" translate="no">onSelect</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; <wbr>Unit</code> | 必須 | 項目選択
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | ヘッダーの内容
+<code class="notranslate" translate="no">footer</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | フッターの内容
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">228.<wbr>dp</code> | 幅
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
 
 ### LiquidSidebarItem
 
@@ -124,11 +124,11 @@ data class LiquidSidebarItem(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
-<code>title</code> | <code>String</code> | 必須 | タイトル
-<code>section</code> | <code>String?</code> | <code>null</code> | 項目の所属セクション
-<code>badge</code> | <code>String?</code> | <code>null</code> | 項目横のバッジ
-<code>icon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 表示するアイコン
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no">section</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 項目の所属セクション
+<code class="notranslate" translate="no">badge</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 項目横のバッジ
+<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 表示するアイコン
 
 ## 関連型・デフォルト設定
 
@@ -162,11 +162,11 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色

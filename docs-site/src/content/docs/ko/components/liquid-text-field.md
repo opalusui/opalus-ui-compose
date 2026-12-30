@@ -67,27 +67,27 @@ fun LiquidTextField(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>value</code> | <code>String</code> | 필수 | 현재 표시 값
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 변경된 값을 받습니다
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>""</code> | 입력값이 없을 때 표시할 힌트
-<code>label</code> | <code>String?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>errorText</code> | <code>String?</code> | <code>null</code> | 입력 오류 메시지
-<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 표시 스타일을 선택합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 편집 없이 읽기만 허용
-<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 한 줄 입력만 허용
-<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | 최대 표시 줄 수
-<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | 지우기 버튼 표시 여부
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 텍스트 앞 아이콘
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 텍스트 뒤 아이콘
-<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | 원래 값은 유지하고 표시만 변환
-<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | 키보드 종류 및 동작 키 설정
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 검색 제출
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 최소 높이
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 필수 | 현재 표시 값
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 필수 | 변경된 값을 받습니다
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">""</code> | 입력값이 없을 때 표시할 힌트
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 입력 오류 메시지
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 사용자 조작 허용 여부
+<code class="notranslate" translate="no">readOnly</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 편집 없이 읽기만 허용
+<code class="notranslate" translate="no">singleLine</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 한 줄 입력만 허용
+<code class="notranslate" translate="no">maxLines</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">if (<wbr>singleLine) 1 else 5</code> | 최대 표시 줄 수
+<code class="notranslate" translate="no">showClearButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 지우기 버튼 표시 여부
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 텍스트 앞 아이콘
+<code class="notranslate" translate="no">trailingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 텍스트 뒤 아이콘
+<code class="notranslate" translate="no">outputTransformation</code> | <code class="notranslate" translate="no">OutputTransformation?</code> | <code class="notranslate" translate="no">null</code> | 원래 값은 유지하고 표시만 변환
+<code class="notranslate" translate="no">keyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions(<wbr>imeAction = ImeAction.<wbr>Done)</code> | 키보드 종류 및 동작 키 설정
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 검색 제출
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 포커스 변경
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | 최소 높이
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidTextFieldStyle
 

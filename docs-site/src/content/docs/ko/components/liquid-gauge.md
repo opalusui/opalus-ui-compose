@@ -35,7 +35,7 @@ LiquidGauge(
 
 ### LiquidGauge
 
-<p><code>LiquidGauge</code>는 SwiftUI <code>Gauge</code>에 대응하며 3가지 스타일과 다중 그라데이션을 지원합니다. 스프링 오버슈트는 <code>0%..100%</code> 범위로 엄격히 제한됩니다.</p>
+<p><code class="notranslate" translate="no">LiquidGauge</code>는 SwiftUI <code class="notranslate" translate="no">Gauge</code>에 대응하며 3가지 스타일과 다중 그라데이션을 지원합니다. 스프링 오버슈트는 <code class="notranslate" translate="no">0%..100%</code> 범위로 엄격히 제한됩니다.</p>
 
 [LiquidGauge.kt:60](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidGauge.kt#L60)
 
@@ -62,21 +62,21 @@ fun LiquidGauge(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>value</code> | <code>Float</code> | 필수 | 현재 표시 값
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>valueRange</code> | <code>ClosedFloatingPointRange&lt;Float&gt;</code> | <code>0f..1f</code> | 허용 값 범위
-<code>style</code> | <code><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.AccessoryCircular</a></code> | 표시 스타일을 선택합니다.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>gradientColors</code> | <code>List&lt;Color&gt;</code> | <code>emptyList()</code> | 순서대로 적용할 그라데이션 색상
-<code>size</code> | <code>Dp</code> | <code>68.dp</code> | 컨트롤 크기
-<code>strokeWidth</code> | <code>Dp</code> | <code>7.dp</code> | 선 너비
-<code>inGlassPlatter</code> | <code>Boolean</code> | <code>true</code> | 유리 컨테이너 사용 여부
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>label</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code>currentValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 현재 값 레이블
-<code>minimumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 최솟값 레이블
-<code>maximumValueLabel</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 최댓값 레이블
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">Float</code> | 필수 | 현재 표시 값
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">valueRange</code> | <code class="notranslate" translate="no">ClosedFloatingPointRange&lt;Float&gt;</code> | <code class="notranslate" translate="no">0f.<wbr>.<wbr>1f</code> | 허용 값 범위
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyle">LiquidGaugeStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidgaugestyleaccessorycircular">LiquidGaugeStyle.<wbr>AccessoryCircular</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">gradientColors</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 순서대로 적용할 그라데이션 색상
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">68.<wbr>dp</code> | 컨트롤 크기
+<code class="notranslate" translate="no">strokeWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">7.<wbr>dp</code> | 선 너비
+<code class="notranslate" translate="no">inGlassPlatter</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 유리 컨테이너 사용 여부
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no">currentValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 현재 값 레이블
+<code class="notranslate" translate="no">minimumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 최솟값 레이블
+<code class="notranslate" translate="no">maximumValueLabel</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 최댓값 레이블
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidGaugeStyle
 
@@ -142,14 +142,14 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
-<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 테두리 색상
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
 
 ### LocalLiquidBackdrop
 

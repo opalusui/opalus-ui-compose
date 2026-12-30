@@ -36,7 +36,7 @@ LiquidSearchBar(
 
 ### LiquidSearchBar
 
-<p><code>LiquidSearchBar</code>는 SwiftUI <code>.searchable</code>에 대응하며 확장/축소 시 취소 버튼이 수평 흔들림 없는 양방향 메타볼 브리지로 분리·융합됩니다. 인라인 <code>tokens</code>, 범위 막대, 추천 검색어도 지원합니다.</p>
+<p><code class="notranslate" translate="no">LiquidSearchBar</code>는 SwiftUI <code class="notranslate" translate="no">.searchable</code>에 대응하며 확장/축소 시 취소 버튼이 수평 흔들림 없는 양방향 메타볼 브리지로 분리·융합됩니다. 인라인 <code class="notranslate" translate="no">tokens</code>, 범위 막대, 추천 검색어도 지원합니다.</p>
 
 [LiquidSearchBar.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L146)
 
@@ -74,32 +74,32 @@ fun LiquidSearchBar(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>query</code> | <code>String</code> | 필수 | 현재 검색어
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 필수 | 검색어 변경
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 입력값이 없을 때 표시할 힌트
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
-<code>isPresented</code> | <code>Boolean?</code> | <code>null</code> | 검색 화면 표시 여부
-<code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 표시 상태 변경
-<code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | 취소 버튼 표시 여부
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | 취소 버튼 문구
-<code>cancelPosition</code> | <code><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.End</a></code> | 취소 버튼 위치
-<code>tokens</code> | <code>List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code>emptyList()</code> | 추가한 검색 토큰
-<code>onTokenRemove</code> | <code>((<a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; Unit)?</code> | <code>null</code> | 토큰 삭제
-<code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | 선택 가능한 검색 범위
-<code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | 선택한 검색 범위 인덱스
-<code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | 검색 범위 선택
-<code>scopeActivation</code> | <code><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.OnSearchPresentation</a></code> | 검색 범위 표시 조건
-<code>suggestions</code> | <code>List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code>emptyList()</code> | 검색 추천 목록
-<code>onSuggestionSelected</code> | <code>((<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; Unit)?</code> | <code>null</code> | 검색 추천 선택
-<code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 음성 버튼 클릭
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 검색 제출
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 포커스 변경
-<code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 검색 취소
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | 높이
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">query</code> | <code class="notranslate" translate="no">String</code> | 필수 | 현재 검색어
+<code class="notranslate" translate="no">onQueryChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 필수 | 검색어 변경
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Search"</code> | 입력값이 없을 때 표시할 힌트
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 사용자 조작 허용 여부
+<code class="notranslate" translate="no">isPresented</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 검색 화면 표시 여부
+<code class="notranslate" translate="no">onPresentedChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 표시 상태 변경
+<code class="notranslate" translate="no">showCancelButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 취소 버튼 표시 여부
+<code class="notranslate" translate="no">cancelText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Cancel"</code> | 취소 버튼 문구
+<code class="notranslate" translate="no">cancelPosition</code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.<wbr>End</a></code> | 취소 버튼 위치
+<code class="notranslate" translate="no">tokens</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 추가한 검색 토큰
+<code class="notranslate" translate="no">onTokenRemove</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 토큰 삭제
+<code class="notranslate" translate="no">scopes</code> | <code class="notranslate" translate="no">List&lt;String&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 선택 가능한 검색 범위
+<code class="notranslate" translate="no">selectedScopeIndex</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">0</code> | 선택한 검색 범위 인덱스
+<code class="notranslate" translate="no">onScopeSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 검색 범위 선택
+<code class="notranslate" translate="no">scopeActivation</code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.<wbr>OnSearchPresentation</a></code> | 검색 범위 표시 조건
+<code class="notranslate" translate="no">suggestions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 검색 추천 목록
+<code class="notranslate" translate="no">onSuggestionSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 검색 추천 선택
+<code class="notranslate" translate="no">onVoiceClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 음성 버튼 클릭
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 검색 제출
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 포커스 변경
+<code class="notranslate" translate="no">onCancel</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 검색 취소
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | 높이
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidSearchToken
 
@@ -118,9 +118,9 @@ data class LiquidSearchToken(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | 고유 식별자
-<code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 필수 | 고유 식별자
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
 
 ### LiquidSearchSuggestion
 
@@ -140,10 +140,10 @@ data class LiquidSearchSuggestion(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | 제목
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
-<code>completionText</code> | <code>String</code> | <code>title</code> | 검색 자동 완성 텍스트
-<code>token</code> | <code><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code>null</code> | 관련 검색 토큰
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 필수 | 제목
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 부제목
+<code class="notranslate" translate="no">completionText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">title</code> | 검색 자동 완성 텍스트
+<code class="notranslate" translate="no">token</code> | <code class="notranslate" translate="no"><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code class="notranslate" translate="no">null</code> | 관련 검색 토큰
 
 ### LiquidSearchScopeActivation
 
@@ -239,14 +239,14 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
-<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 테두리 색상
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
 
 ### LocalLiquidBackdrop
 

@@ -35,7 +35,7 @@ LiquidChip(selected = selected, onClick = { selected = !selected }) {
 
 ### LiquidChip
 
-<p><code>LiquidChip</code> is a compact selectable capsule that transitions between <code>Regular</code> glass (unselected) and <code>Prominent</code> tinted glass (selected), with press swell, drag pull inertia, optional leading/trailing slots, and <code>Chip</code> <code>Selection</code> haptics.</p>
+<p><code class="notranslate" translate="no">LiquidChip</code> is a compact selectable capsule that transitions between <code class="notranslate" translate="no">Regular</code> glass (unselected) and <code class="notranslate" translate="no">Prominent</code> tinted glass (selected), with press swell, drag pull inertia, optional leading/trailing slots, and <code class="notranslate" translate="no">Chip</code> <code class="notranslate" translate="no">Selection</code> haptics.</p>
 
 [LiquidBadge.kt:89](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L89)
 
@@ -59,24 +59,24 @@ fun LiquidChip(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>selected</code> | <code>Boolean</code> | Required | Marks the item as selected.
-<code>onClick</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates the item.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | Defines the outline of the surface.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>physics</code> | <code><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.physics</a>(pressedScale = 1.035f, maxPullOffsetDp = 1.5f)</code> | Controls motion and spring behavior.
-<code>leadingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content before the main label.
-<code>trailingContent</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Content after the main label.
-<code>label</code> | <code>@Composable RowScope.() -&gt; Unit</code> | Required | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">selected</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Marks the item as selected.
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Runs when the user activates the item.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">shape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | Defines the outline of the surface.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.<wbr>physics</a>(<wbr>pressedScale = 1.<wbr>035f, <wbr>maxPullOffsetDp = 1.<wbr>5f)</code> | Controls motion and spring behavior.
+<code class="notranslate" translate="no">leadingContent</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content before the main label.
+<code class="notranslate" translate="no">trailingContent</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content after the main label.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">@Composable RowScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Labeldisplayedalongsidethecontrol.
 
 ## Related types & defaults
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -96,14 +96,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LocalLiquidBackdrop
 
@@ -136,17 +136,17 @@ data class LiquidButtonPhysics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets pressedScale.
-<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Sets pressDampingRatio.
-<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Sets pressStiffness.
-<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets highlightSheenAlpha.
-<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Sets releaseDampingRatio.
-<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Sets releaseStiffness.
-<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
-<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
-<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
-<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | Controls how much the shape deforms during interaction.
-<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | Controls the intensity of the glow.
+<code class="notranslate" translate="no">pressedScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>032f</code> | Sets pressedScale.
+<code class="notranslate" translate="no">pressDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>44f</code> | Sets pressDampingRatio.
+<code class="notranslate" translate="no">pressStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">500f</code> | Sets pressStiffness.
+<code class="notranslate" translate="no">highlightSheenAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>32f</code> | Sets highlightSheenAlpha.
+<code class="notranslate" translate="no">releaseDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | Sets releaseDampingRatio.
+<code class="notranslate" translate="no">releaseStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">260f</code> | Sets releaseStiffness.
+<code class="notranslate" translate="no">maxPullOffsetDp</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | Limits how far the button follows a drag, in dp.
+<code class="notranslate" translate="no">maxStretchRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>045f</code> | Caps deformation relative to the original size.
+<code class="notranslate" translate="no">dragDeformationEnabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows dragging to distort the shape.
+<code class="notranslate" translate="no">deformationFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | Controls how much the shape deforms during interaction.
+<code class="notranslate" translate="no">glowFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | Controls the intensity of the glow.
 
 ### LiquidButtonDefaults
 
@@ -184,18 +184,18 @@ object LiquidButtonDefaults
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="../liquid-button/#liquidthemeisdark">LiquidTheme.isDark</a></code> | Selects defaults for dark or light surfaces.
-<code>accentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent</code> | Sets accentColor.
-<code>glassSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassSurface</code> | Glass style for the standard button.
-<code>prominentSurface</code> | <code>Color</code> | <code>accentColor.copy(alpha = 0.98f)</code> | Surface style for emphasized actions.
-<code>secondarySurface</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color(0xFF3A3A3D)</code> | Surface style for secondary actions.
-<code>clearSurface</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassClearSurface</code> | Surface style for clear buttons.
-<code>tintedSurface</code> | <code>Color</code> | <code>if (!isDark) accentColor.copy(alpha = 0.15f) else accentColor.copy(alpha = 0.24f)</code> | Surface style for tinted buttons.
-<code>borderColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.glassBorder</code> | Sets borderColor.
-<code>prominentBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.14f)</code> | Sets prominentBorderColor.
-<code>contentColor</code> | <code>Color</code> | <code><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass</code> | Sets contentColor.
-<code>prominentContentColor</code> | <code>Color</code> | <code>if (accentColor.luminance() &gt; 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White</code> | Sets prominentContentColor.
-<code>tintedContentColor</code> | <code>Color</code> | <code>if (!isDark) { if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor } else { if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f) }</code> | Sets tintedContentColor.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">accentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>accent</code> | Sets accentColor.
+<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassSurface</code> | Glass style for the standard button.
+<code class="notranslate" translate="no">prominentSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>98f)</code> | Surface style for emphasized actions.
+<code class="notranslate" translate="no">secondarySurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>14f) else Color(<wbr>0xFF3A3A3D)</code> | Surface style for secondary actions.
+<code class="notranslate" translate="no">clearSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassClearSurface</code> | Surface style for clear buttons.
+<code class="notranslate" translate="no">tintedSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>15f) else accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>24f)</code> | Surface style for tinted buttons.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassBorder</code> | Sets borderColor.
+<code class="notranslate" translate="no">prominentBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | Sets prominentBorderColor.
+<code class="notranslate" translate="no">contentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>onGlass</code> | Sets contentColor.
+<code class="notranslate" translate="no">prominentContentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>accentColor.<wbr>luminance(<wbr>) &gt; 0.<wbr>62f) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>88f) else Color.<wbr>White</code> | Sets prominentContentColor.
+<code class="notranslate" translate="no">tintedContentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate opalus-code-multiline" translate="no">if (!isDark) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor<br>} else {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)<br>}</code> | Sets tintedContentColor.
 
 ### LiquidButtonDefaults.dimensions
 
@@ -207,7 +207,7 @@ fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDi
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>size</code> | <code><a href="../liquid-button/#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="../liquid-button/#liquidbuttonsizemedium">LiquidButtonSize.Medium</a></code> | Selects the size of the control.
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="../liquid-button/#liquidbuttonsizemedium">LiquidButtonSize.<wbr>Medium</a></code> | Selects the size of the control.
 
 ### LiquidButtonDefaults.optics
 
@@ -219,7 +219,7 @@ fun optics(isDark: Boolean = false): LiquidGlassOptics
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Selects defaults for dark or light surfaces.
 
 ### LiquidButtonDefaults.physics
 
@@ -243,14 +243,14 @@ fun physics(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>pressedScale</code> | <code>Float</code> | <code>1.032f</code> | Sets pressedScale.
-<code>pressDampingRatio</code> | <code>Float</code> | <code>0.44f</code> | Sets pressDampingRatio.
-<code>pressStiffness</code> | <code>Float</code> | <code>500f</code> | Sets pressStiffness.
-<code>highlightSheenAlpha</code> | <code>Float</code> | <code>0.32f</code> | Sets highlightSheenAlpha.
-<code>releaseDampingRatio</code> | <code>Float</code> | <code>0.58f</code> | Sets releaseDampingRatio.
-<code>releaseStiffness</code> | <code>Float</code> | <code>260f</code> | Sets releaseStiffness.
-<code>maxPullOffsetDp</code> | <code>Float</code> | <code>1.8f</code> | Limits how far the button follows a drag, in dp.
-<code>maxStretchRatio</code> | <code>Float</code> | <code>0.045f</code> | Caps deformation relative to the original size.
-<code>dragDeformationEnabled</code> | <code>Boolean</code> | <code>true</code> | Allows dragging to distort the shape.
-<code>deformationFactor</code> | <code>Float</code> | <code>1f</code> | Controls how much the shape deforms during interaction.
-<code>glowFactor</code> | <code>Float</code> | <code>1f</code> | Controls the intensity of the glow.
+<code class="notranslate" translate="no">pressedScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>032f</code> | Sets pressedScale.
+<code class="notranslate" translate="no">pressDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>44f</code> | Sets pressDampingRatio.
+<code class="notranslate" translate="no">pressStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">500f</code> | Sets pressStiffness.
+<code class="notranslate" translate="no">highlightSheenAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>32f</code> | Sets highlightSheenAlpha.
+<code class="notranslate" translate="no">releaseDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | Sets releaseDampingRatio.
+<code class="notranslate" translate="no">releaseStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">260f</code> | Sets releaseStiffness.
+<code class="notranslate" translate="no">maxPullOffsetDp</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | Limits how far the button follows a drag, in dp.
+<code class="notranslate" translate="no">maxStretchRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>045f</code> | Caps deformation relative to the original size.
+<code class="notranslate" translate="no">dragDeformationEnabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows dragging to distort the shape.
+<code class="notranslate" translate="no">deformationFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | Controls how much the shape deforms during interaction.
+<code class="notranslate" translate="no">glowFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | Controls the intensity of the glow.

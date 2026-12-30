@@ -67,27 +67,27 @@ fun LiquidTextField(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必填 | 当前显示的值
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必填 | 接收修改后的值
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>placeholder</code> | <code>String</code> | <code>""</code> | 输入为空时显示的提示
-<code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
-<code>errorText</code> | <code>String?</code> | <code>null</code> | 输入错误提示
-<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | 选择控件的展示样式。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 是否允许交互
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 只允许查看，禁止编辑
-<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | 限制为单行输入
-<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | 最多显示行数
-<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | 是否显示清空按钮
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文本前的图标
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 文本后的图标
-<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | 仅格式化显示文本，不改原值
-<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | 键盘类型和操作键设置
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 提交搜索
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 焦点变化
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | 最小高度
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 必填 | 当前显示的值
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必填 | 接收修改后的值
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">""</code> | 输入为空时显示的提示
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 控件旁显示的标签。
+<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 输入错误提示
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
+<code class="notranslate" translate="no">readOnly</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 只允许查看，禁止编辑
+<code class="notranslate" translate="no">singleLine</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 限制为单行输入
+<code class="notranslate" translate="no">maxLines</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">if (<wbr>singleLine) 1 else 5</code> | 最多显示行数
+<code class="notranslate" translate="no">showClearButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否显示清空按钮
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文本前的图标
+<code class="notranslate" translate="no">trailingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文本后的图标
+<code class="notranslate" translate="no">outputTransformation</code> | <code class="notranslate" translate="no">OutputTransformation?</code> | <code class="notranslate" translate="no">null</code> | 仅格式化显示文本，不改原值
+<code class="notranslate" translate="no">keyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions(<wbr>imeAction = ImeAction.<wbr>Done)</code> | 键盘类型和操作键设置
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 提交搜索
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 焦点变化
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | 最小高度
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidTextFieldStyle
 

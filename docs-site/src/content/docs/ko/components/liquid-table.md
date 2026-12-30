@@ -38,7 +38,7 @@ LiquidTable(
 
 ### LiquidTable
 
-<p><code>LiquidTable</code>은 SwiftUI <code>Table</code>에 대응하며 타입 지정 열, <code>sortKey</code> 오름/내림차순 정렬, 정렬 화살표 및 선택 행 하이라이트를 지원합니다.</p>
+<p><code class="notranslate" translate="no">LiquidTable</code>은 SwiftUI <code class="notranslate" translate="no">Table</code>에 대응하며 타입 지정 열, <code class="notranslate" translate="no">sortKey</code> 오름/내림차순 정렬, 정렬 화살표 및 선택 행 하이라이트를 지원합니다.</p>
 
 [LiquidDataAndInspector.kt:321](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L321)
 
@@ -57,13 +57,13 @@ fun <T> LiquidTable(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 필수 | 행 데이터
-<code>columns</code> | <code>List&lt;<a href="#liquidtablecolumn">LiquidTableColumn</a>&lt;T&gt;&gt;</code> | 필수 | 표 열 정의
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | 선택 항목 인덱스
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 행 클릭
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">rows</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | 필수 | 행 데이터
+<code class="notranslate" translate="no">columns</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidtablecolumn">LiquidTableColumn</a>&lt;T&gt;&gt;</code> | 필수 | 표 열 정의
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | 선택 항목 인덱스
+<code class="notranslate" translate="no">onRowClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 행 클릭
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidTableColumn
 
@@ -84,11 +84,11 @@ data class LiquidTableColumn<T>(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | 제목
-<code>weight</code> | <code>Float</code> | <code>1f</code> | 열 너비 배분 비율
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | 기준점에 대한 정렬 방식
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | 정렬할 값 추출
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 필수 | 각 행의 셀 표시
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 필수 | 제목
+<code class="notranslate" translate="no">weight</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 열 너비 배분 비율
+<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>CenterStart</code> | 기준점에 대한 정렬 방식
+<code class="notranslate" translate="no">sortKey</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>T) -&gt; <wbr>Comparable&lt;*&gt;)?</code> | <code class="notranslate" translate="no">null</code> | 정렬할 값 추출
+<code class="notranslate" translate="no">cell</code> | <code class="notranslate" translate="no">@Composable RowScope.<wbr>(<wbr>T) -&gt; <wbr>Unit</code> | 필수 | 각 행의 셀 표시
 
 ## 관련 타입 및 기본값
 
@@ -122,11 +122,11 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
-<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 테두리 색상
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상

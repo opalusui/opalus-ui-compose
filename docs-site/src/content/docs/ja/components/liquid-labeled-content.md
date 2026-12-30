@@ -34,7 +34,7 @@ LiquidLabeledContent(
 
 ### LiquidLabeledContent
 
-<p><code>LiquidLabeledContent</code> は SwiftUI <code>LabeledContent</code> 準拠で、左側のラベルと右側の値または任意スロットを整列表示します。</p>
+<p><code class="notranslate" translate="no">LiquidLabeledContent</code> は SwiftUI <code class="notranslate" translate="no">LabeledContent</code> 準拠で、左側のラベルと右側の値または任意スロットを整列表示します。</p>
 
 [LiquidStructureContainers.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L174)
 
@@ -51,8 +51,8 @@ fun LiquidLabeledContent(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>label</code> | <code>String</code> | 必須 | コントロールに添えるラベル。
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
-<code>value</code> | <code>String?</code> | <code>null</code> | 現在の表示値
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 末尾のコンテンツ
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 必須 | コントロールに添えるラベル。
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | サブタイトル
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 現在の表示値
+<code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 末尾のコンテンツ

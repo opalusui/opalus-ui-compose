@@ -44,7 +44,7 @@ LiquidMetaballContainer(state = groupState) {
 
 ### LiquidMetaballContainer
 
-<p><code>LiquidMetaballContainer</code> は SwiftUI <code>GlassEffectContainer</code> 準拠で、近接するガラス要素を GPU SDF シェーダーで滑らかに融合します。子要素に <code>Modifier.liquidMetaball</code> を付けるだけで参加できます。</p>
+<p><code class="notranslate" translate="no">LiquidMetaballContainer</code> は SwiftUI <code class="notranslate" translate="no">GlassEffectContainer</code> 準拠で、近接するガラス要素を GPU SDF シェーダーで滑らかに融合します。子要素に <code class="notranslate" translate="no">Modifier.liquidMetaball</code> を付けるだけで参加できます。</p>
 
 [LiquidMetaballModifiers.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L93)
 
@@ -61,11 +61,11 @@ fun LiquidMetaballContainer(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>contentAlignment</code> | <code>Alignment</code> | <code>Alignment.TopStart</code> | 内容の配置
-<code>content</code> | <code>@Composable BoxScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">contentAlignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>TopStart</code> | 内容の配置
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable BoxScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ### liquidMetaball
 
@@ -91,17 +91,17 @@ fun Modifier.liquidMetaball(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
-<code>key</code> | <code>Any?</code> | <code>null</code> | 一意の識別子
-<code>unionId</code> | <code>Any</code> | <code><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 結合するグループの識別子
-<code>shape</code> | <code>Shape</code> | <code>Capsule()</code> | 表面の形状
-<code>tint</code> | <code>Color?</code> | <code>null</code> | アクセント色
-<code>smoothnessScale</code> | <code>Float</code> | <code>1f</code> | 滑らかさの 拡大率
-<code>zIndex</code> | <code>Float</code> | <code>0f</code> | 重なり順
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>offset</code> | <code>(() -&gt; Offset)?</code> | <code>null</code> | 配置位置からのずれ
-<code>scale</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 形状の拡大率
-<code>alpha</code> | <code>(() -&gt; Float)?</code> | <code>null</code> | 不透明度
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
+<code class="notranslate" translate="no">key</code> | <code class="notranslate" translate="no">Any?</code> | <code class="notranslate" translate="no">null</code> | 一意の識別子
+<code class="notranslate" translate="no">unionId</code> | <code class="notranslate" translate="no">Any</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 結合するグループの識別子
+<code class="notranslate" translate="no">shape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | 表面の形状
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color?</code> | <code class="notranslate" translate="no">null</code> | アクセント色
+<code class="notranslate" translate="no">smoothnessScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 滑らかさの 拡大率
+<code class="notranslate" translate="no">zIndex</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 重なり順
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">offset</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Offset)?</code> | <code class="notranslate" translate="no">null</code> | 配置位置からのずれ
+<code class="notranslate" translate="no">scale</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | 形状の拡大率
+<code class="notranslate" translate="no">alpha</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | 不透明度
 
 ### liquidMetaballHost
 
@@ -118,8 +118,8 @@ fun Modifier.liquidMetaballHost(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
-<code>backdrop</code> | <code>Backdrop</code> | <code>emptyBackdrop()</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必須 | 再コンポーズ時に保持する状態
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | ガラス効果で参照する背景。
 
 ### LiquidMetaballGroupState
 
@@ -141,12 +141,12 @@ class LiquidMetaballGroupState(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>animationScope</code> | <code>CoroutineScope</code> | 必須 | アニメーション用コルーチンスコープ
-<code>initialSpacing</code> | <code>Dp</code> | <code>24.dp</code> | 初期の 間隔
-<code>initialColors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 初期の 配色
-<code>initialOptics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | 初期の 光学設定
-<code>initialPhysics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 初期の 動きの設定
-<code>initialEvents</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | 初期の イベント処理
+<code class="notranslate" translate="no">animationScope</code> | <code class="notranslate" translate="no">CoroutineScope</code> | 必須 | アニメーション用コルーチンスコープ
+<code class="notranslate" translate="no">initialSpacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | 初期の 間隔
+<code class="notranslate" translate="no">initialColors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 初期の 配色
+<code class="notranslate" translate="no">initialOptics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 初期の 光学設定
+<code class="notranslate" translate="no">initialPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 初期の 動きの設定
+<code class="notranslate" translate="no">initialEvents</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 初期の イベント処理
 
 ### LiquidMetaballGroupState.spacing
 
@@ -216,8 +216,8 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 必須 | 最初の形状の識別子
-<code>keyB</code> | <code>Any</code> | 必須 | 次の形状の識別子
+<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | 必須 | 最初の形状の識別子
+<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | 必須 | 次の形状の識別子
 
 ### LiquidMetaballGroupState.isMerged
 
@@ -231,8 +231,8 @@ fun isMerged(keyA: Any, keyB: Any): Boolean
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>keyA</code> | <code>Any</code> | 必須 | 最初の形状の識別子
-<code>keyB</code> | <code>Any</code> | 必須 | 次の形状の識別子
+<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | 必須 | 最初の形状の識別子
+<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | 必須 | 次の形状の識別子
 
 ### LiquidMetaballGroupState.prewarm
 
@@ -263,11 +263,11 @@ fun rememberLiquidMetaballGroupState(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>spacing</code> | <code>Dp</code> | <code>24.dp</code> | 間隔
-<code>colors</code> | <code><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.colors</a>()</code> | 状態別の配色
-<code>optics</code> | <code><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.optics</a>()</code> | ガラスの光学効果
-<code>physics</code> | <code><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.physics</a>()</code> | 動きとばねの設定
-<code>events</code> | <code><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.events</a>()</code> | イベント処理の一覧
+<code class="notranslate" translate="no">spacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | 間隔
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 状態別の配色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
+<code class="notranslate" translate="no">events</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | イベント処理の一覧
 
 ### LiquidMetaballColors
 
@@ -288,11 +288,11 @@ data class LiquidMetaballColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>borderColor</code> | <code>Color</code> | 必須 | 枠線 色
-<code>highlightColor</code> | <code>Color</code> | 必須 | ハイライト 色
-<code>shadowColor</code> | <code>Color</code> | 必須 | 影 色
-<code>innerShadowColor</code> | <code>Color</code> | 必須 | 内側の 影 色
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 枠線 色
+<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ハイライト 色
+<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 影 色
+<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 内側の 影 色
 
 ### LiquidMetaballDefaultUnion
 
@@ -331,12 +331,12 @@ fun colors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
-<code>surfaceColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.36f) else Color(0xFF1C1C1E).copy(alpha = 0.40f)</code> | 表面 色
-<code>borderColor</code> | <code>Color</code> | <code>if (!isDark) Color.White.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.14f)</code> | 枠線 色
-<code>highlightColor</code> | <code>Color</code> | <code>Color.White</code> | ハイライト 色
-<code>shadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 影 色
-<code>innerShadowColor</code> | <code>Color</code> | <code>Color.Black</code> | 内側の 影 色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>36f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>40f)</code> | 表面 色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>24f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 枠線 色
+<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White</code> | ハイライト 色
+<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | 影 色
+<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | 内側の 影 色
 
 ### LiquidMetaballDefaults.optics
 
@@ -367,24 +367,24 @@ fun optics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
-<code>blurRadius</code> | <code>Dp</code> | <code>3.dp</code> | ぼかし 半径
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 屈折 高さ
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 屈折 強度
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | ガラスの奥行き効果
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 輪郭の色収差
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 強度
-<code>highlightAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.34f else 0.30f</code> | ハイライト 不透明度
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | ハイライトの角度（度）
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | ハイライトの減衰率
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.0.dp</code> | ハイライト 幅
-<code>borderWidth</code> | <code>Dp</code> | <code>0.5.dp</code> | 枠線 幅
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 影 半径
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 影 縦方向
-<code>shadowAlpha</code> | <code>Float</code> | <code>if (!isDark) 0.12f else 0.30f</code> | 影 不透明度
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>0.dp</code> | 内側の 影 半径
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0f</code> | 内側の 影 不透明度
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 背景に合わせて明るさを調整
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | ぼかし 半径
+<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | 屈折 高さ
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 屈折 強度
+<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | ガラスの奥行き効果
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 輪郭の色収差
+<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | 強度
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>34f else 0.<wbr>30f</code> | ハイライト 不透明度
+<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | ハイライトの角度（度）
+<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | ハイライトの減衰率
+<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>0.<wbr>dp</code> | ハイライト 幅
+<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | 枠線 幅
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 影 半径
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 影 縦方向
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>12f else 0.<wbr>30f</code> | 影 不透明度
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>dp</code> | 内側の 影 半径
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 内側の 影 不透明度
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 背景に合わせて明るさを調整
 
 ### LiquidMetaballDefaults.physics
 
@@ -402,11 +402,11 @@ fun physics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | メタボールの結合強度
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重なり時の変形減衰
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 結合通知のしきい値
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 速度による伸びの係数
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 移動時の伸びの上限
+<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | メタボールの結合強度
+<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | 重なり時の変形減衰
+<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 結合通知のしきい値
+<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 速度による伸びの係数
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | 移動時の伸びの上限
 
 ### LiquidMetaballDefaults.events
 
@@ -432,8 +432,8 @@ data class LiquidMetaballEvents(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>onMerged</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 結合
-<code>onSeparated</code> | <code>((keyA: Any, keyB: Any) -&gt; Unit)?</code> | <code>null</code> | 分離
+<code class="notranslate" translate="no">onMerged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 結合
+<code class="notranslate" translate="no">onSeparated</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 分離
 
 ### LiquidMetaballOptics
 
@@ -466,23 +466,23 @@ data class LiquidMetaballOptics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>blurRadius</code> | <code>Dp</code> | <code>4.dp</code> | ぼかし 半径
-<code>refractionHeight</code> | <code>Dp</code> | <code>14.dp</code> | 屈折 高さ
-<code>refractionAmount</code> | <code>Dp</code> | <code>10.dp</code> | 屈折 強度
-<code>depthEffect</code> | <code>Float</code> | <code>0.35f</code> | ガラスの奥行き効果
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>false</code> | 輪郭の色収差
-<code>chromaticAberrationAmount</code> | <code>Float</code> | <code>0.45f</code> | 強度
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.36f</code> | ハイライト 不透明度
-<code>highlightAngleDegrees</code> | <code>Float</code> | <code>-55f</code> | ハイライトの角度（度）
-<code>highlightFalloff</code> | <code>Float</code> | <code>2.6f</code> | ハイライトの減衰率
-<code>highlightWidth</code> | <code>Dp</code> | <code>1.6.dp</code> | ハイライト 幅
-<code>borderWidth</code> | <code>Dp</code> | <code>0.75.dp</code> | 枠線 幅
-<code>shadowRadius</code> | <code>Dp</code> | <code>10.dp</code> | 影 半径
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>3.dp</code> | 影 縦方向
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.28f</code> | 影 不透明度
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>5.dp</code> | 内側の 影 半径
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.18f</code> | 内側の 影 不透明度
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 背景に合わせて明るさを調整
+<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | ぼかし 半径
+<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | 屈折 高さ
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 屈折 強度
+<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | ガラスの奥行き効果
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 輪郭の色収差
+<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | 強度
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>36f</code> | ハイライト 不透明度
+<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | ハイライトの角度（度）
+<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | ハイライトの減衰率
+<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>6.<wbr>dp</code> | ハイライト 幅
+<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>75.<wbr>dp</code> | 枠線 幅
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 影 半径
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 影 縦方向
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>28f</code> | 影 不透明度
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">5.<wbr>dp</code> | 内側の 影 半径
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>18f</code> | 内側の 影 不透明度
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 背景に合わせて明るさを調整
 
 ### LiquidMetaballPhysics
 
@@ -525,8 +525,8 @@ data class LiquidMetaballPhysics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>bridgeStrength</code> | <code>Float</code> | <code>0.72f</code> | メタボールの結合強度
-<code>overlapDamping</code> | <code>Float</code> | <code>1.0f</code> | 重なり時の変形減衰
-<code>mergeEventThreshold</code> | <code>Float</code> | <code>0.35f</code> | 結合通知のしきい値
-<code>velocityStretchFactor</code> | <code>Float</code> | <code>0.12f</code> | 速度による伸びの係数
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.22f</code> | 移動時の伸びの上限
+<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | メタボールの結合強度
+<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | 重なり時の変形減衰
+<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 結合通知のしきい値
+<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 速度による伸びの係数
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | 移動時の伸びの上限

@@ -34,7 +34,7 @@ LiquidToggle(
 
 ### LiquidToggle
 
-<p><code>LiquidToggle</code>은 iOS 26/27 <code>64×28.dp</code> 스위치를 구현하며 누르거나 끌 때 굴절 유리 액적으로 변형됩니다. 4서브스텝 관성과 네이티브 햅틱(Android 34+ <code>TOGGLE_ON/OFF</code>)을 제공합니다.</p>
+<p><code class="notranslate" translate="no">LiquidToggle</code>은 iOS 26/27 <code class="notranslate" translate="no">64×28.dp</code> 스위치를 구현하며 누르거나 끌 때 굴절 유리 액적으로 변형됩니다. 4서브스텝 관성과 네이티브 햅틱(Android 34+ <code class="notranslate" translate="no">TOGGLE_ON/OFF</code>)을 제공합니다.</p>
 
 [LiquidToggle.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L193)
 
@@ -60,18 +60,18 @@ fun LiquidToggle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>checked</code> | <code>Boolean</code> | 필수 | 현재 스위치 상태
-<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | 필수 | 스위치 변경
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 편집 상태 변경
-<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 전환 임계값 통과
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
-<code>colors</code> | <code><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>( checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success )</code> | 상태별 색상
-<code>dimensions</code> | <code><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.dimensions</a>()</code> | 크기 및 간격 설정
-<code>optics</code> | <code><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | 유리 광학 효과
-<code>physics</code> | <code><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.physics</a>()</code> | 움직임과 스프링 설정
+<code class="notranslate" translate="no">checked</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 현재 스위치 상태
+<code class="notranslate" translate="no">onCheckedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 필수 | 스위치 변경
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 사용자 조작 허용 여부
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">onEditingChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 편집 상태 변경
+<code class="notranslate" translate="no">onThresholdCrossed</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 전환 임계값 통과
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success<br>)</code> | 상태별 색상
+<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.<wbr>dimensions</a>(<wbr>)</code> | 크기 및 간격 설정
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.<wbr>physics</a>(<wbr>)</code> | 움직임과 스프링 설정
 
 ### LiquidToggleColors
 
@@ -91,12 +91,12 @@ data class LiquidToggleColors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>checkedTrackColor</code> | <code>Color</code> | 필수 | 켜짐 트랙 색상
-<code>uncheckedTrackColor</code> | <code>Color</code> | 필수 | 꺼짐 트랙 색상
-<code>trackBorderColor</code> | <code>Color</code> | 필수 | 트랙 테두리 색상
-<code>thumbColor</code> | <code>Color</code> | 필수 | 손잡이 색상
-<code>thumbActiveTint</code> | <code>Color</code> | 필수 | 손잡이 활성 색조
-<code>thumbBorderColor</code> | <code>Color</code> | 필수 | 손잡이 테두리 색상
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 켜짐 트랙 색상
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 꺼짐 트랙 색상
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 트랙 테두리 색상
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 손잡이 색상
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 손잡이 활성 색조
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 손잡이 테두리 색상
 
 ### LiquidToggleDimensions
 
@@ -118,12 +118,12 @@ data class LiquidToggleDimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 너비
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 높이
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | 손잡이 안쪽여백
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | 손잡이 대기 너비
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | 손잡이 활성 너비 배율
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | 손잡이 활성 높이 배율
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | 너비
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | 높이
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | 손잡이 안쪽여백
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | 손잡이 대기 너비
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | 손잡이 활성 너비 배율
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | 손잡이 활성 높이 배율
 
 ### LiquidToggleOptics
 
@@ -148,17 +148,17 @@ data class LiquidToggleOptics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code> | 굴절 높이 최소
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code> | 굴절 높이 최대
-<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code> | 굴절 강도
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | 하이라이트 불투명도
-<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code> | 그림자 반경
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | 그림자 세로
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code> | 그림자 불투명도
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code> | 내부 그림자 반경
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code> | 내부 그림자 불투명도
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 가장자리 색수차
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 배경에 맞춰 밝기 조절
+<code class="notranslate" translate="no">refractionHeightMin</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 굴절 높이 최소
+<code class="notranslate" translate="no">refractionHeightMax</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">9.<wbr>dp</code> | 굴절 높이 최대
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>2.<wbr>dp</code> | 굴절 강도
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | 하이라이트 불투명도
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>5.<wbr>dp</code> | 그림자 반경
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>5.<wbr>dp</code> | 그림자 세로
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 그림자 불투명도
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | 내부 그림자 반경
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | 내부 그림자 불투명도
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 가장자리 색수차
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidTogglePhysics
 
@@ -186,20 +186,20 @@ data class LiquidTogglePhysics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code> | 전환에 필요한 거리(픽셀)
-<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 슬라이드
-<code>slideStiffness</code> | <code>Float</code> | <code>200f</code> | 슬라이드 스프링강성
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 확대
-<code>growStiffness</code> | <code>Float</code> | <code>1350f</code> | 확대 스프링강성
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 축소
-<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code> | 축소 스프링강성
-<code>dragStiffness</code> | <code>Float</code> | <code>88f</code> | 드래그 스프링강성
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code> | 드래그
-<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code> | 트랙 끝을 넘는 최대 거리
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code> | 정착 관성 계수
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code> | 속도에 따른 가로 변형 계수
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | 속도에 따른 세로 변형 계수
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code> | 이동 중 늘어남 상한
+<code class="notranslate" translate="no">dragThresholdPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">6f</code> | 전환에 필요한 거리(픽셀)
+<code class="notranslate" translate="no">slideDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 슬라이드
+<code class="notranslate" translate="no">slideStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">200f</code> | 슬라이드 스프링강성
+<code class="notranslate" translate="no">growDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 확대
+<code class="notranslate" translate="no">growStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1350f</code> | 확대 스프링강성
+<code class="notranslate" translate="no">shrinkDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 축소
+<code class="notranslate" translate="no">shrinkStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">110f</code> | 축소 스프링강성
+<code class="notranslate" translate="no">dragStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">88f</code> | 드래그 스프링강성
+<code class="notranslate" translate="no">dragDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>50f</code> | 드래그
+<code class="notranslate" translate="no">overhangLimit</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | 트랙 끝을 넘는 최대 거리
+<code class="notranslate" translate="no">dockingInertiaFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>65f</code> | 정착 관성 계수
+<code class="notranslate" translate="no">velocityHorizontalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>14f</code> | 속도에 따른 가로 변형 계수
+<code class="notranslate" translate="no">velocityVerticalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>30f</code> | 속도에 따른 세로 변형 계수
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | 이동 중 늘어남 상한
 
 ### LiquidToggleDefaults
 
@@ -228,13 +228,13 @@ object LiquidToggleDefaults
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | 다크 테마 사용 여부
-<code>checkedTrackColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success</code> | 켜짐 트랙 색상
-<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | 꺼짐 트랙 색상
-<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | 트랙 테두리 색상
-<code>thumbColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.controlThumb</code> | 손잡이 색상
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | 손잡이 활성 색조
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | 손잡이 테두리 색상
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>success</code> | 켜짐 트랙 색상
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>16f) else Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>36f)</code> | 꺼짐 트랙 색상
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>04f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>08f)</code> | 트랙 테두리 색상
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>controlThumb</code> | 손잡이 색상
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>02f)</code> | 손잡이 활성 색조
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = if (<wbr>!isDark) 0.<wbr>82f else 0.<wbr>44f)</code> | 손잡이 테두리 색상
 
 ### LiquidToggleDefaults.dimensions
 
@@ -253,12 +253,12 @@ fun dimensions(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 너비
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 높이
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | 손잡이 안쪽여백
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | 손잡이 대기 너비
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | 손잡이 활성 너비 배율
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | 손잡이 활성 높이 배율
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | 너비
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | 높이
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | 손잡이 안쪽여백
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | 손잡이 대기 너비
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | 손잡이 활성 너비 배율
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | 손잡이 활성 높이 배율
 
 ### LiquidToggleDefaults.optics
 
@@ -270,7 +270,7 @@ fun optics(isDark: Boolean = false): LiquidToggleOptics
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 다크 테마 사용 여부
 
 ### LiquidToggleDefaults.physics
 
@@ -390,15 +390,15 @@ fun LiquidTheme(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | 다크 테마 사용 여부
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | 테마 색 구성
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | 접근성 설정
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 기본 컨트롤 크기
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 기본 글꼴 패밀리
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | 전역 유리 광학 설정 재정의
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 촉각 피드백 콜백
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 렌더링 품질 프리셋(리퀴드/반투명/단색)
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | 제로 점유 셰이더 예열 자동 실행 여부
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | 네이티브 햅틱 정책 설정
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | 테마 색 구성
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | 접근성 설정
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 기본 컨트롤 크기
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 기본 글꼴 패밀리
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | 전역 유리 광학 설정 재정의
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 촉각 피드백 콜백
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 렌더링 품질 프리셋(리퀴드/반투명/단색)
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 제로 점유 셰이더 예열 자동 실행 여부
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | 네이티브 햅틱 정책 설정
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠

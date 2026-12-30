@@ -36,7 +36,7 @@ LiquidSearchBar(
 
 ### LiquidSearchBar
 
-<p><code>LiquidSearchBar</code> は SwiftUI <code>.searchable</code> 準拠で、展開・縮小時にキャンセルボタンが揺れのない双方向メタボール橋で分離・融合します。インライン <code>tokens</code> やスコープ、検索候補も備えます。</p>
+<p><code class="notranslate" translate="no">LiquidSearchBar</code> は SwiftUI <code class="notranslate" translate="no">.searchable</code> 準拠で、展開・縮小時にキャンセルボタンが揺れのない双方向メタボール橋で分離・融合します。インライン <code class="notranslate" translate="no">tokens</code> やスコープ、検索候補も備えます。</p>
 
 [LiquidSearchBar.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L146)
 
@@ -74,32 +74,32 @@ fun LiquidSearchBar(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>query</code> | <code>String</code> | 必須 | 現在の検索語
-<code>onQueryChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 検索語の変更
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>"Search"</code> | 空欄時のヒント
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>isPresented</code> | <code>Boolean?</code> | <code>null</code> | 検索画面の表示状態
-<code>onPresentedChange</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 表示状態の変更
-<code>showCancelButton</code> | <code>Boolean</code> | <code>true</code> | キャンセルボタンの表示
-<code>cancelText</code> | <code>String</code> | <code>"Cancel"</code> | キャンセルボタンの文言
-<code>cancelPosition</code> | <code><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.End</a></code> | キャンセルボタンの位置
-<code>tokens</code> | <code>List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code>emptyList()</code> | 追加済みの検索トークン
-<code>onTokenRemove</code> | <code>((<a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; Unit)?</code> | <code>null</code> | トークン削除
-<code>scopes</code> | <code>List&lt;String&gt;</code> | <code>emptyList()</code> | 検索範囲の候補
-<code>selectedScopeIndex</code> | <code>Int</code> | <code>0</code> | 選択した検索範囲のインデックス
-<code>onScopeSelected</code> | <code>((Int) -&gt; Unit)?</code> | <code>null</code> | 検索範囲の選択
-<code>scopeActivation</code> | <code><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.OnSearchPresentation</a></code> | 検索範囲を表示する条件
-<code>suggestions</code> | <code>List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code>emptyList()</code> | 検索候補の一覧
-<code>onSuggestionSelected</code> | <code>((<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; Unit)?</code> | <code>null</code> | 検索候補の選択
-<code>onVoiceClick</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 音声ボタンの押下
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | 検索送信
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | フォーカス変更
-<code>onCancel</code> | <code>(() -&gt; Unit)?</code> | <code>null</code> | 検索キャンセル
-<code>height</code> | <code>Dp</code> | <code>44.dp</code> | 高さ
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">query</code> | <code class="notranslate" translate="no">String</code> | 必須 | 現在の検索語
+<code class="notranslate" translate="no">onQueryChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必須 | 検索語の変更
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Search"</code> | 空欄時のヒント
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">isPresented</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 検索画面の表示状態
+<code class="notranslate" translate="no">onPresentedChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 表示状態の変更
+<code class="notranslate" translate="no">showCancelButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | キャンセルボタンの表示
+<code class="notranslate" translate="no">cancelText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Cancel"</code> | キャンセルボタンの文言
+<code class="notranslate" translate="no">cancelPosition</code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.<wbr>End</a></code> | キャンセルボタンの位置
+<code class="notranslate" translate="no">tokens</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 追加済みの検索トークン
+<code class="notranslate" translate="no">onTokenRemove</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | トークン削除
+<code class="notranslate" translate="no">scopes</code> | <code class="notranslate" translate="no">List&lt;String&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 検索範囲の候補
+<code class="notranslate" translate="no">selectedScopeIndex</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">0</code> | 選択した検索範囲のインデックス
+<code class="notranslate" translate="no">onScopeSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 検索範囲の選択
+<code class="notranslate" translate="no">scopeActivation</code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.<wbr>OnSearchPresentation</a></code> | 検索範囲を表示する条件
+<code class="notranslate" translate="no">suggestions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 検索候補の一覧
+<code class="notranslate" translate="no">onSuggestionSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 検索候補の選択
+<code class="notranslate" translate="no">onVoiceClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 音声ボタンの押下
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 検索送信
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | フォーカス変更
+<code class="notranslate" translate="no">onCancel</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 検索キャンセル
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | 高さ
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 
 ### LiquidSearchToken
 
@@ -118,9 +118,9 @@ data class LiquidSearchToken(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
-<code>label</code> | <code>String</code> | 必須 | コントロールに添えるラベル。
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 必須 | コントロールに添えるラベル。
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
 
 ### LiquidSearchSuggestion
 
@@ -140,10 +140,10 @@ data class LiquidSearchSuggestion(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必須 | タイトル
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | サブタイトル
-<code>completionText</code> | <code>String</code> | <code>title</code> | 検索の補完文字列
-<code>token</code> | <code><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code>null</code> | 関連する検索トークン
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | サブタイトル
+<code class="notranslate" translate="no">completionText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">title</code> | 検索の補完文字列
+<code class="notranslate" translate="no">token</code> | <code class="notranslate" translate="no"><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code class="notranslate" translate="no">null</code> | 関連する検索トークン
 
 ### LiquidSearchScopeActivation
 
@@ -239,14 +239,14 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
 
 ### LocalLiquidBackdrop
 

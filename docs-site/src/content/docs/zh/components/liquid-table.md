@@ -38,7 +38,7 @@ LiquidTable(
 
 ### LiquidTable
 
-<p><code>LiquidTable</code> 对齐 SwiftUI <code>Table</code>，支持强类型列定义、基于 <code>sortKey</code> 的升降序排序、方向指示箭头与全宽选中高亮行，默认使用清晰易读的 <code>Solid</code> 内容层表面。</p>
+<p><code class="notranslate" translate="no">LiquidTable</code> 对齐 SwiftUI <code class="notranslate" translate="no">Table</code>，支持强类型列定义、基于 <code class="notranslate" translate="no">sortKey</code> 的升降序排序、方向指示箭头与全宽选中高亮行，默认使用清晰易读的 <code class="notranslate" translate="no">Solid</code> 内容层表面。</p>
 
 [LiquidDataAndInspector.kt:321](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L321)
 
@@ -57,13 +57,13 @@ fun <T> LiquidTable(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>rows</code> | <code>List&lt;T&gt;</code> | 必填 | 各行数据
-<code>columns</code> | <code>List&lt;<a href="#liquidtablecolumn">LiquidTableColumn</a>&lt;T&gt;&gt;</code> | 必填 | 表格列定义
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>selectedIndex</code> | <code>Int?</code> | <code>null</code> | 选中项索引
-<code>onRowClick</code> | <code>((index: Int, item: T) -&gt; Unit)?</code> | <code>null</code> | 点击行
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">rows</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | 必填 | 各行数据
+<code class="notranslate" translate="no">columns</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidtablecolumn">LiquidTableColumn</a>&lt;T&gt;&gt;</code> | 必填 | 表格列定义
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | 选中项索引
+<code class="notranslate" translate="no">onRowClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 点击行
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidTableColumn
 
@@ -84,11 +84,11 @@ data class LiquidTableColumn<T>(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>title</code> | <code>String</code> | 必填 | 主标题
-<code>weight</code> | <code>Float</code> | <code>1f</code> | 列宽分配权重
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.CenterStart</code> | 相对锚点的对齐方式
-<code>sortKey</code> | <code>((T) -&gt; Comparable&lt;*&gt;)?</code> | <code>null</code> | 提取用于排序的值
-<code>cell</code> | <code>@Composable RowScope.(T) -&gt; Unit</code> | 必填 | 渲染每行的单元格
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必填 | 主标题
+<code class="notranslate" translate="no">weight</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 列宽分配权重
+<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>CenterStart</code> | 相对锚点的对齐方式
+<code class="notranslate" translate="no">sortKey</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>T) -&gt; <wbr>Comparable&lt;*&gt;)?</code> | <code class="notranslate" translate="no">null</code> | 提取用于排序的值
+<code class="notranslate" translate="no">cell</code> | <code class="notranslate" translate="no">@Composable RowScope.<wbr>(<wbr>T) -&gt; <wbr>Unit</code> | 必填 | 渲染每行的单元格
 
 ## 附属类型与默认配置
 
@@ -122,11 +122,11 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色

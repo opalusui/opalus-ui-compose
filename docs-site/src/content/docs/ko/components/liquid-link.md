@@ -33,7 +33,7 @@ LiquidLink(
 
 ### LiquidLink
 
-<p><code>LiquidLink</code>는 SwiftUI <code>Link</code>에 대응하는 경량 링크 버튼으로 <code>Plain</code> 스타일과 외부 링크 아이콘을 제공합니다.</p>
+<p><code class="notranslate" translate="no">LiquidLink</code>는 SwiftUI <code class="notranslate" translate="no">Link</code>에 대응하는 경량 링크 버튼으로 <code class="notranslate" translate="no">Plain</code> 스타일과 외부 링크 아이콘을 제공합니다.</p>
 
 [LiquidSemanticButtons.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L23)
 
@@ -51,12 +51,12 @@ fun LiquidLink(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>label</code> | <code>String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
-<code>onOpen</code> | <code>() -&gt; Unit</code> | 필수 | 링크 열기
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleplain">LiquidButtonStyle.Plain</a></code> | 표시 스타일을 선택합니다.
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | 컨트롤 크기
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no">onOpen</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 링크 열기
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleplain">LiquidButtonStyle.<wbr>Plain</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 컨트롤 크기
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ## 관련 타입 및 기본값
 

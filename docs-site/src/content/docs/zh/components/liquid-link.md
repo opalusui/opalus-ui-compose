@@ -33,7 +33,7 @@ LiquidLink(
 
 ### LiquidLink
 
-<p><code>LiquidLink</code> 对齐 SwiftUI <code>Link</code>，默认采用轻量 <code>Plain</code> 样式与外链图标，适合放在列表、设置页脚或说明卡片中打开外部链接。</p>
+<p><code class="notranslate" translate="no">LiquidLink</code> 对齐 SwiftUI <code class="notranslate" translate="no">Link</code>，默认采用轻量 <code class="notranslate" translate="no">Plain</code> 样式与外链图标，适合放在列表、设置页脚或说明卡片中打开外部链接。</p>
 
 [LiquidSemanticButtons.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L23)
 
@@ -51,12 +51,12 @@ fun LiquidLink(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
-<code>onOpen</code> | <code>() -&gt; Unit</code> | 必填 | 打开链接
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyleplain">LiquidButtonStyle.Plain</a></code> | 选择控件的展示样式。
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | 控件尺寸
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 必填 | 控件旁显示的标签。
+<code class="notranslate" translate="no">onOpen</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 打开链接
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleplain">LiquidButtonStyle.<wbr>Plain</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 控件尺寸
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ## 附属类型与默认配置
 

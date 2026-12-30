@@ -36,7 +36,7 @@ LiquidTextEditor(
 
 ### LiquidTextEditor
 
-<p><code>LiquidTextEditor</code> は SwiftUI <code>TextEditor</code> 準拠の複数行エディタで、プレースホルダー・フォーカス枠遷移・任意の文字数上限カウンターを備えます。</p>
+<p><code class="notranslate" translate="no">LiquidTextEditor</code> は SwiftUI <code class="notranslate" translate="no">TextEditor</code> 準拠の複数行エディタで、プレースホルダー・フォーカス枠遷移・任意の文字数上限カウンターを備えます。</p>
 
 [LiquidTextEditor.kt:46](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextEditor.kt#L46)
 
@@ -62,20 +62,20 @@ fun LiquidTextEditor(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>value</code> | <code>String</code> | 必須 | 現在の表示値
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | 必須 | 変更後の値を受け取ります
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>placeholder</code> | <code>String</code> | <code>""</code> | 空欄時のヒント
-<code>label</code> | <code>String?</code> | <code>null</code> | コントロールに添えるラベル。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | 編集を禁止して表示のみ許可
-<code>minHeight</code> | <code>Dp</code> | <code>112.dp</code> | 最小 高さ
-<code>maxHeight</code> | <code>Dp</code> | <code>240.dp</code> | 最大 高さ
-<code>cornerRadius</code> | <code>Dp</code> | <code>20.dp</code> | 角丸の半径
-<code>characterLimit</code> | <code>Int?</code> | <code>null</code> | 入力できる最大文字数
-<code>textStyle</code> | <code>TextStyle</code> | <code>LocalTextStyle.current.copy(fontSize = 15.sp, lineHeight = 22.sp)</code> | 入力文字のスタイル
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 必須 | 現在の表示値
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必須 | 変更後の値を受け取ります
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">""</code> | 空欄時のヒント
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | コントロールに添えるラベル。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">readOnly</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 編集を禁止して表示のみ許可
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">112.<wbr>dp</code> | 最小 高さ
+<code class="notranslate" translate="no">maxHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">240.<wbr>dp</code> | 最大 高さ
+<code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">20.<wbr>dp</code> | 角丸の半径
+<code class="notranslate" translate="no">characterLimit</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | 入力できる最大文字数
+<code class="notranslate" translate="no">textStyle</code> | <code class="notranslate" translate="no">TextStyle</code> | <code class="notranslate" translate="no">LocalTextStyle.<wbr>current.<wbr>copy(<wbr>fontSize = 15.<wbr>sp, <wbr>lineHeight = 22.<wbr>sp)</code> | 入力文字のスタイル
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
 
 ## 関連型・デフォルト設定
 
@@ -109,11 +109,11 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色

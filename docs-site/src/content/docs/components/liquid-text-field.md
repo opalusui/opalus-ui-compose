@@ -67,31 +67,31 @@ fun LiquidTextField(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>value</code> | <code>String</code> | Required | Current value displayed by the control.
-<code>onValueChange</code> | <code>(String) -&gt; Unit</code> | Required | Receives the proposed new value.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>placeholder</code> | <code>String</code> | <code>""</code> | Hint displayed when the input is empty.
-<code>label</code> | <code>String?</code> | <code>null</code> | Labeldisplayedalongsidethecontrol.
-<code>errorText</code> | <code>String?</code> | <code>null</code> | Validation message shown with the input.
-<code>style</code> | <code><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.Capsule</a></code> | Selectshowthecontrolispresented.
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | Allows user interaction when true.
-<code>readOnly</code> | <code>Boolean</code> | <code>false</code> | Allows viewing without editing.
-<code>singleLine</code> | <code>Boolean</code> | <code>true</code> | Restricts input to one line.
-<code>maxLines</code> | <code>Int</code> | <code>if (singleLine) 1 else 5</code> | Maximum number of visible lines.
-<code>showClearButton</code> | <code>Boolean</code> | <code>true</code> | Offers a shortcut to erase the input.
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon before the text.
-<code>trailingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | Icon after the text.
-<code>outputTransformation</code> | <code>OutputTransformation?</code> | <code>null</code> | Formats displayed text without altering the stored value.
-<code>keyboardOptions</code> | <code>KeyboardOptions</code> | <code>KeyboardOptions(imeAction = ImeAction.Done)</code> | Configures the keyboard and its action key.
-<code>onSubmit</code> | <code>((String) -&gt; Unit)?</code> | <code>null</code> | Handles submission of the query.
-<code>onFocusChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | Reports focus gain or loss.
-<code>minHeight</code> | <code>Dp</code> | <code>44.dp</code> | Sets minHeight.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | Required | Current value displayed by the control.
+<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | Required | Receives the proposed new value.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">""</code> | Hint displayed when the input is empty.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Validation message shown with the input.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | Selectshowthecontrolispresented.
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no">readOnly</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Allows viewing without editing.
+<code class="notranslate" translate="no">singleLine</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Restricts input to one line.
+<code class="notranslate" translate="no">maxLines</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">if (<wbr>singleLine) 1 else 5</code> | Maximum number of visible lines.
+<code class="notranslate" translate="no">showClearButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Offers a shortcut to erase the input.
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Icon before the text.
+<code class="notranslate" translate="no">trailingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Icon after the text.
+<code class="notranslate" translate="no">outputTransformation</code> | <code class="notranslate" translate="no">OutputTransformation?</code> | <code class="notranslate" translate="no">null</code> | Formats displayed text without altering the stored value.
+<code class="notranslate" translate="no">keyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions</code> | <code class="notranslate" translate="no">KeyboardOptions(<wbr>imeAction = ImeAction.<wbr>Done)</code> | Configures the keyboard and its action key.
+<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Handles submission of the query.
+<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Reports focus gain or loss.
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | Sets minHeight.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
 
 ### LiquidTextFieldStyle
 
-<p>Shape &amp; surface style aligned with SwiftUI <code>TextFieldStyle</code>.</p>
+<p>Shape &amp; surface style aligned with SwiftUI <code class="notranslate" translate="no">TextFieldStyle</code>.</p>
 
 [LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
 
@@ -111,7 +111,7 @@ Capsule,
 
 ### LiquidTextFieldStyle.RoundedBorder
 
-<p>Rounded-rectangle Liquid Glass input matching <code>.roundedBorder</code> / multi-line fields.</p>
+<p>Rounded-rectangle Liquid Glass input matching <code class="notranslate" translate="no">.roundedBorder</code> / multi-line fields.</p>
 
 [LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
 
@@ -131,7 +131,7 @@ Clear,
 
 ### LiquidTextFieldStyle.Solid
 
-<p>100% opaque native iOS solid form field (<code>Color(.secondarySystemGroupedBackground)</code>).</p>
+<p>100% opaque native iOS solid form field (<code class="notranslate" translate="no">Color(.secondarySystemGroupedBackground)</code>).</p>
 
 [LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
 

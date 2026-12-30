@@ -268,7 +268,15 @@ LiquidTextField(
 LiquidSecureField(
     value = password,
     onValueChange = { password = it },
-    placeholder = "Password"
+    placeholder = "Password",
+    revealToggle = { revealed, onToggle ->
+        IconButton(onClick = onToggle) {
+            Icon(
+                imageVector = if (revealed) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                contentDescription = if (revealed) "Hide password" else "Show password"
+            )
+        }
+    }
 )`,
   },
   LiquidTextEditor: {

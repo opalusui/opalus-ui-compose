@@ -34,7 +34,7 @@ LiquidToggle(
 
 ### LiquidToggle
 
-<p><code>LiquidToggle</code> は iOS 26/27 の <code>64×28.dp</code> スイッチを再現し、押下・ドラッグで屈折ガラス液滴へ変形。4 サブステップ慣性とネイティブ触覚（Android 34+ <code>TOGGLE_ON/OFF</code>）を備えます。</p>
+<p><code class="notranslate" translate="no">LiquidToggle</code> は iOS 26/27 の <code class="notranslate" translate="no">64×28.dp</code> スイッチを再現し、押下・ドラッグで屈折ガラス液滴へ変形。4 サブステップ慣性とネイティブ触覚（Android 34+ <code class="notranslate" translate="no">TOGGLE_ON/OFF</code>）を備えます。</p>
 
 [LiquidToggle.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidToggle.kt#L193)
 
@@ -60,18 +60,18 @@ fun LiquidToggle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>checked</code> | <code>Boolean</code> | 必須 | 現在のスイッチ状態
-<code>onCheckedChange</code> | <code>(Boolean) -&gt; Unit</code> | 必須 | スイッチ変更
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 操作を許可するかどうか
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>onEditingChanged</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 編集状態の変更
-<code>onThresholdCrossed</code> | <code>((Boolean) -&gt; Unit)?</code> | <code>null</code> | 切替しきい値の通過
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>colors</code> | <code><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>( checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success )</code> | 状態別の配色
-<code>dimensions</code> | <code><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.dimensions</a>()</code> | サイズと間隔の設定
-<code>optics</code> | <code><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.optics</a>(isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>)</code> | ガラスの光学効果
-<code>physics</code> | <code><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.physics</a>()</code> | 動きとばねの設定
+<code class="notranslate" translate="no">checked</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | 現在のスイッチ状態
+<code class="notranslate" translate="no">onCheckedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必須 | スイッチ変更
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">onEditingChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 編集状態の変更
+<code class="notranslate" translate="no">onThresholdCrossed</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 切替しきい値の通過
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtogglecolors">LiquidToggleColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtoggledefaultscolors">LiquidToggleDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;checkedTrackColor = if (tint != Color.Unspecified) tint else <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success<br>)</code> | 状態別の配色
+<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidtoggledimensions">LiquidToggleDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsdimensions">LiquidToggleDefaults.<wbr>dimensions</a>(<wbr>)</code> | サイズと間隔の設定
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidtoggleoptics">LiquidToggleOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsoptics">LiquidToggleDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtogglephysics">LiquidTogglePhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtoggledefaultsphysics">LiquidToggleDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
 
 ### LiquidToggleColors
 
@@ -91,12 +91,12 @@ data class LiquidToggleColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>checkedTrackColor</code> | <code>Color</code> | 必須 | オン時の トラック 色
-<code>uncheckedTrackColor</code> | <code>Color</code> | 必須 | オフ時の トラック 色
-<code>trackBorderColor</code> | <code>Color</code> | 必須 | トラック 枠線 色
-<code>thumbColor</code> | <code>Color</code> | 必須 | つまみ 色
-<code>thumbActiveTint</code> | <code>Color</code> | 必須 | つまみ 操作中の 色合い
-<code>thumbBorderColor</code> | <code>Color</code> | 必須 | つまみ 枠線 色
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | オン時の トラック 色
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | オフ時の トラック 色
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | トラック 枠線 色
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | つまみ 色
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | 必須 | つまみ 操作中の 色合い
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | つまみ 枠線 色
 
 ### LiquidToggleDimensions
 
@@ -118,12 +118,12 @@ data class LiquidToggleDimensions(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 幅
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 高さ
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | つまみ 内側の余白
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | つまみ 静止時の 幅
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | つまみ 操作中の 幅 拡大率
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | つまみ 操作中の 高さ 拡大率
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | 幅
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | 高さ
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | つまみ 内側の余白
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | つまみ 静止時の 幅
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | つまみ 操作中の 幅 拡大率
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | つまみ 操作中の 高さ 拡大率
 
 ### LiquidToggleOptics
 
@@ -148,17 +148,17 @@ data class LiquidToggleOptics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>refractionHeightMin</code> | <code>Dp</code> | <code>3.dp</code> | 屈折 高さ 最小
-<code>refractionHeightMax</code> | <code>Dp</code> | <code>9.dp</code> | 屈折 高さ 最大
-<code>refractionAmount</code> | <code>Dp</code> | <code>4.2.dp</code> | 屈折 強度
-<code>highlightAlpha</code> | <code>Float</code> | <code>0.58f</code> | ハイライト 不透明度
-<code>shadowRadius</code> | <code>Dp</code> | <code>4.5.dp</code> | 影 半径
-<code>shadowOffsetY</code> | <code>Dp</code> | <code>1.5.dp</code> | 影 縦方向
-<code>shadowAlpha</code> | <code>Float</code> | <code>0.12f</code> | 影 不透明度
-<code>innerShadowRadius</code> | <code>Dp</code> | <code>2.5.dp</code> | 内側の 影 半径
-<code>innerShadowAlpha</code> | <code>Float</code> | <code>0.06f</code> | 内側の 影 不透明度
-<code>chromaticAberration</code> | <code>Boolean</code> | <code>true</code> | 輪郭の色収差
-<code>adaptiveLuminance</code> | <code>Boolean</code> | <code>true</code> | 背景に合わせて明るさを調整
+<code class="notranslate" translate="no">refractionHeightMin</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 屈折 高さ 最小
+<code class="notranslate" translate="no">refractionHeightMax</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">9.<wbr>dp</code> | 屈折 高さ 最大
+<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>2.<wbr>dp</code> | 屈折 強度
+<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | ハイライト 不透明度
+<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>5.<wbr>dp</code> | 影 半径
+<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>5.<wbr>dp</code> | 影 縦方向
+<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 影 不透明度
+<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | 内側の 影 半径
+<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | 内側の 影 不透明度
+<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 輪郭の色収差
+<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 背景に合わせて明るさを調整
 
 ### LiquidTogglePhysics
 
@@ -186,20 +186,20 @@ data class LiquidTogglePhysics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>dragThresholdPx</code> | <code>Float</code> | <code>6f</code> | 切替に必要な距離（ピクセル）
-<code>slideDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | スライド
-<code>slideStiffness</code> | <code>Float</code> | <code>200f</code> | スライド ばね定数
-<code>growDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 拡大時の
-<code>growStiffness</code> | <code>Float</code> | <code>1350f</code> | 拡大時の ばね定数
-<code>shrinkDampingRatio</code> | <code>Float</code> | <code>0.46f</code> | 縮小時の
-<code>shrinkStiffness</code> | <code>Float</code> | <code>110f</code> | 縮小時の ばね定数
-<code>dragStiffness</code> | <code>Float</code> | <code>88f</code> | ドラッグ ばね定数
-<code>dragDampingRatio</code> | <code>Float</code> | <code>0.50f</code> | ドラッグ
-<code>overhangLimit</code> | <code>Float</code> | <code>0.16f</code> | トラック端からの最大超過距離
-<code>dockingInertiaFactor</code> | <code>Float</code> | <code>1.65f</code> | 停止時の慣性係数
-<code>velocityHorizontalFactor</code> | <code>Float</code> | <code>0.14f</code> | 速度による横変形の係数
-<code>velocityVerticalFactor</code> | <code>Float</code> | <code>0.30f</code> | 速度による縦変形の係数
-<code>maxVelocityStretch</code> | <code>Float</code> | <code>0.06f</code> | 移動時の伸びの上限
+<code class="notranslate" translate="no">dragThresholdPx</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">6f</code> | 切替に必要な距離（ピクセル）
+<code class="notranslate" translate="no">slideDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | スライド
+<code class="notranslate" translate="no">slideStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">200f</code> | スライド ばね定数
+<code class="notranslate" translate="no">growDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 拡大時の
+<code class="notranslate" translate="no">growStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1350f</code> | 拡大時の ばね定数
+<code class="notranslate" translate="no">shrinkDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>46f</code> | 縮小時の
+<code class="notranslate" translate="no">shrinkStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">110f</code> | 縮小時の ばね定数
+<code class="notranslate" translate="no">dragStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">88f</code> | ドラッグ ばね定数
+<code class="notranslate" translate="no">dragDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>50f</code> | ドラッグ
+<code class="notranslate" translate="no">overhangLimit</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | トラック端からの最大超過距離
+<code class="notranslate" translate="no">dockingInertiaFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>65f</code> | 停止時の慣性係数
+<code class="notranslate" translate="no">velocityHorizontalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>14f</code> | 速度による横変形の係数
+<code class="notranslate" translate="no">velocityVerticalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>30f</code> | 速度による縦変形の係数
+<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>06f</code> | 移動時の伸びの上限
 
 ### LiquidToggleDefaults
 
@@ -228,13 +228,13 @@ object LiquidToggleDefaults
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code><a href="#liquidthemeisdark">LiquidTheme.isDark</a></code> | ダークテーマの使用
-<code>checkedTrackColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.success</code> | オン時の トラック 色
-<code>uncheckedTrackColor</code> | <code>Color</code> | <code>if (!isDark) Color(0xFF787880).copy(alpha = 0.16f) else Color(0xFF787880).copy(alpha = 0.36f)</code> | オフ時の トラック 色
-<code>trackBorderColor</code> | <code>Color</code> | <code>if (!isDark) Color.Black.copy(alpha = 0.04f) else Color.White.copy(alpha = 0.08f)</code> | トラック 枠線 色
-<code>thumbColor</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.controlThumb</code> | つまみ 色
-<code>thumbActiveTint</code> | <code>Color</code> | <code>Color.White.copy(alpha = 0.02f)</code> | つまみ 操作中の 色合い
-<code>thumbBorderColor</code> | <code>Color</code> | <code>Color.White.copy(alpha = if (!isDark) 0.82f else 0.44f)</code> | つまみ 枠線 色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | ダークテーマの使用
+<code class="notranslate" translate="no">checkedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>success</code> | オン時の トラック 色
+<code class="notranslate" translate="no">uncheckedTrackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>16f) else Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>36f)</code> | オフ時の トラック 色
+<code class="notranslate" translate="no">trackBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>04f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>08f)</code> | トラック 枠線 色
+<code class="notranslate" translate="no">thumbColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>controlThumb</code> | つまみ 色
+<code class="notranslate" translate="no">thumbActiveTint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>02f)</code> | つまみ 操作中の 色合い
+<code class="notranslate" translate="no">thumbBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = if (<wbr>!isDark) 0.<wbr>82f else 0.<wbr>44f)</code> | つまみ 枠線 色
 
 ### LiquidToggleDefaults.dimensions
 
@@ -253,12 +253,12 @@ fun dimensions(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>width</code> | <code>Dp</code> | <code>64.dp</code> | 幅
-<code>height</code> | <code>Dp</code> | <code>28.dp</code> | 高さ
-<code>thumbPadding</code> | <code>Dp</code> | <code>2.dp</code> | つまみ 内側の余白
-<code>thumbIdleWidth</code> | <code>Dp</code> | <code>38.dp</code> | つまみ 静止時の 幅
-<code>thumbActiveWidthScale</code> | <code>Float</code> | <code>1.18f</code> | つまみ 操作中の 幅 拡大率
-<code>thumbActiveHeightScale</code> | <code>Float</code> | <code>1.62f</code> | つまみ 操作中の 高さ 拡大率
+<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">64.<wbr>dp</code> | 幅
+<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">28.<wbr>dp</code> | 高さ
+<code class="notranslate" translate="no">thumbPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | つまみ 内側の余白
+<code class="notranslate" translate="no">thumbIdleWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">38.<wbr>dp</code> | つまみ 静止時の 幅
+<code class="notranslate" translate="no">thumbActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>18f</code> | つまみ 操作中の 幅 拡大率
+<code class="notranslate" translate="no">thumbActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>62f</code> | つまみ 操作中の 高さ 拡大率
 
 ### LiquidToggleDefaults.optics
 
@@ -270,7 +270,7 @@ fun optics(isDark: Boolean = false): LiquidToggleOptics
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>false</code> | ダークテーマの使用
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
 
 ### LiquidToggleDefaults.physics
 
@@ -390,15 +390,15 @@ fun LiquidTheme(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | <code>isSystemInDarkTheme()</code> | ダークテーマの使用
-<code>colorScheme</code> | <code><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code>if (isDark) LiquidColorSchemeDefaults.dark() else LiquidColorSchemeDefaults.light()</code> | テーマの配色
-<code>accessibility</code> | <code><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.current</code> | アクセシビリティ設定
-<code>controlSize</code> | <code>LiquidControlSize</code> | <code><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.current</code> | 既定のコントロールサイズ
-<code>fontFamily</code> | <code>FontFamily?</code> | <code>null</code> | 既定のフォントファミリー
-<code>glassOpticsOverride</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code>LocalLiquidGlassOpticsOverride.current</code> | ガラス光学パラメータ上書き
-<code>onSensoryFeedback</code> | <code>(LiquidSensoryFeedback) -&gt; Unit</code> | <code>LocalRawSensoryFeedbackObserver.current</code> | 触覚フィードバックコールバック
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
-<code>renderQuality</code> | <code>LiquidRenderQuality</code> | <code>LocalLiquidRenderQuality.current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
-<code>prewarmShaders</code> | <code>Boolean</code> | <code>true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
-<code>hapticsPolicy</code> | <code>LiquidHapticsPolicy</code> | <code>LocalLiquidHapticsPolicy.current</code> | ネイティブ触覚ポリシー設定
-<code>content</code> | <code>@Composable () -&gt; Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | ダークテーマの使用
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | テーマの配色
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | アクセシビリティ設定
+<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 既定のコントロールサイズ
+<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 既定のフォントファミリー
+<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | ガラス光学パラメータ上書き
+<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触覚フィードバックコールバック
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
+<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
+<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | ネイティブ触覚ポリシー設定
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容

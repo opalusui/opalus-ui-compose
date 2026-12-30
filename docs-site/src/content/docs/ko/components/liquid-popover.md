@@ -84,7 +84,7 @@ LiquidButton(
 
 ### LiquidPopover
 
-<p><code>LiquidPopover</code>는 SwiftUI <code>.popover</code>에 대응하며 8방향 앵커와 자동 반전을 지원합니다. <code>LiquidSurfaceMorph</code>, 연속 <code>shadowElevation</code>, <code>ModulateAlpha</code>로 사각형 그림자 잘림 없이 부드럽게 열리고 닫히며 <code>showLiquidPopover</code>를 지원합니다.</p>
+<p><code class="notranslate" translate="no">LiquidPopover</code>는 SwiftUI <code class="notranslate" translate="no">.popover</code>에 대응하며 8방향 앵커와 자동 반전을 지원합니다. <code class="notranslate" translate="no">LiquidSurfaceMorph</code>, 연속 <code class="notranslate" translate="no">shadowElevation</code>, <code class="notranslate" translate="no">ModulateAlpha</code>로 사각형 그림자 잘림 없이 부드럽게 열리고 닫히며 <code class="notranslate" translate="no">showLiquidPopover</code>를 지원합니다.</p>
 
 [LiquidPopover.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L174)
 
@@ -101,15 +101,15 @@ fun LiquidPopover(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수 | 펼침 여부
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | 닫기 요청
-<code>items</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 팝업을 여는 요소
+<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 펼침 여부
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 닫기 요청
+<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 필수 | 표시 순서대로 정렬된 항목
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 필수 | 팝업을 여는 요소
 
 ### LiquidPopover 오버로드
 
-<p><code>LiquidPopover</code>는 SwiftUI <code>.popover</code>에 대응하며 8방향 앵커와 자동 반전을 지원합니다. <code>LiquidSurfaceMorph</code>, 연속 <code>shadowElevation</code>, <code>ModulateAlpha</code>로 사각형 그림자 잘림 없이 부드럽게 열리고 닫히며 <code>showLiquidPopover</code>를 지원합니다.</p>
+<p><code class="notranslate" translate="no">LiquidPopover</code>는 SwiftUI <code class="notranslate" translate="no">.popover</code>에 대응하며 8방향 앵커와 자동 반전을 지원합니다. <code class="notranslate" translate="no">LiquidSurfaceMorph</code>, 연속 <code class="notranslate" translate="no">shadowElevation</code>, <code class="notranslate" translate="no">ModulateAlpha</code>로 사각형 그림자 잘림 없이 부드럽게 열리고 닫히며 <code class="notranslate" translate="no">showLiquidPopover</code>를 지원합니다.</p>
 
 [LiquidPopover.kt:193](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L193)
 
@@ -138,23 +138,23 @@ fun LiquidPopover(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>expanded</code> | <code>Boolean</code> | 필수 | 펼침 여부
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 필수 | 닫기 요청
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>edge</code> | <code><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.Bottom</a></code> | 팝업을 열 기본 방향
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 실행 요소에서 변형되며 열기
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 공간이 부족하면 반대편에 표시합니다.
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 가로 정렬 방식
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 기준점에서 팝업까지의 오프셋
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | 최소 너비
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | 최대 너비
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | 모서리 반경
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | 콘텐츠 안쪽여백
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 실행버튼 표면 색상
-<code>trigger</code> | <code>@Composable () -&gt; Unit</code> | 필수 | 팝업을 여는 요소
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 펼침 여부
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 닫기 요청
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 팝업을 열 기본 방향
+<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 실행 요소에서 변형되며 열기
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 공간이 부족하면 반대편에 표시합니다.
+<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 가로 정렬 방식
+<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 기준점에서 팝업까지의 오프셋
+<code class="notranslate" translate="no">minWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">200.<wbr>dp</code> | 최소 너비
+<code class="notranslate" translate="no">maxWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">320.<wbr>dp</code> | 최대 너비
+<code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">26.<wbr>dp</code> | 모서리 반경
+<code class="notranslate" translate="no">contentPadding</code> | <code class="notranslate" translate="no">PaddingValues</code> | <code class="notranslate" translate="no">PaddingValues(<wbr>14.<wbr>dp)</code> | 콘텐츠 안쪽여백
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">triggerSurfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 실행버튼 표면 색상
+<code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 필수 | 팝업을 여는 요소
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### LiquidPopoverEdge
 
@@ -253,7 +253,7 @@ fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>state</code> | <code><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a></code> | 필수 | 재구성 시 유지할 상태
+<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a></code> | 필수 | 재구성 시 유지할 상태
 
 ### rememberLiquidPopoverAnchor
 
@@ -297,24 +297,24 @@ suspend fun <T> SurfaceController.showLiquidPopover(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>anchor</code> | <code><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code>null</code> | 팝업 위치 기준점
-<code>edge</code> | <code><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.Bottom</a></code> | 팝업을 열 기본 방향
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>true</code> | 실행 요소에서 변형되며 열기
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 공간이 부족하면 반대편에 표시합니다.
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 가로 정렬 방식
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | 기준점에 대한 정렬 방식
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 기준점에서 팝업까지의 오프셋
-<code>minWidth</code> | <code>Dp</code> | <code>200.dp</code> | 최소 너비
-<code>maxWidth</code> | <code>Dp</code> | <code>320.dp</code> | 최대 너비
-<code>cornerRadius</code> | <code>Dp</code> | <code>26.dp</code> | 모서리 반경
-<code>contentPadding</code> | <code>PaddingValues</code> | <code>PaddingValues(14.dp)</code> | 콘텐츠 안쪽여백
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 다크 테마 사용 여부
-<code>colorScheme</code> | <code><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code>null</code> | 테마 색 구성
-<code>accessibility</code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a>()</code> | 접근성 설정
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code>triggerSurfaceColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 실행버튼 표면 색상
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 유리 효과에 사용할 배경입니다.
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: (T?) -&gt; Unit) -&gt; Unit</code> | 필수 | 내부에 표시할 콘텐츠
+<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | 팝업 위치 기준점
+<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 팝업을 열 기본 방향
+<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 실행 요소에서 변형되며 열기
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 공간이 부족하면 반대편에 표시합니다.
+<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 가로 정렬 방식
+<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | 기준점에 대한 정렬 방식
+<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 기준점에서 팝업까지의 오프셋
+<code class="notranslate" translate="no">minWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">200.<wbr>dp</code> | 최소 너비
+<code class="notranslate" translate="no">maxWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">320.<wbr>dp</code> | 최대 너비
+<code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">26.<wbr>dp</code> | 모서리 반경
+<code class="notranslate" translate="no">contentPadding</code> | <code class="notranslate" translate="no">PaddingValues</code> | <code class="notranslate" translate="no">PaddingValues(<wbr>14.<wbr>dp)</code> | 콘텐츠 안쪽여백
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | 테마 색 구성
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | 접근성 설정
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">triggerSurfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 실행버튼 표면 색상
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>T?) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ## 관련 타입 및 기본값
 
@@ -343,17 +343,17 @@ data class LiquidMenuItem(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>title</code> | <code>String</code> | 필수 | 제목
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | 부제목
-<code>leadingIcon</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 텍스트 앞 아이콘
-<code>trailingLabel</code> | <code>String?</code> | <code>null</code> | 끝부분 보조 레이블
-<code>selected</code> | <code>Boolean</code> | <code>false</code> | 선택 여부
-<code>destructive</code> | <code>Boolean</code> | <code>false</code> | 삭제 등 파괴적 동작 여부
-<code>enabled</code> | <code>Boolean</code> | <code>true</code> | 사용자 조작 허용 여부
-<code>sectionHeader</code> | <code>String?</code> | <code>null</code> | 그룹 제목
-<code>subItems</code> | <code>List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code>emptyList()</code> | 하위 메뉴 항목
-<code>dismissOnClick</code> | <code>Boolean?</code> | <code>null</code> | 클릭 후 닫기 여부
-<code>onClick</code> | <code>() -&gt; Unit</code> | <code>{}</code> | 클릭
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 필수 | 제목
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 부제목
+<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 텍스트 앞 아이콘
+<code class="notranslate" translate="no">trailingLabel</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 끝부분 보조 레이블
+<code class="notranslate" translate="no">selected</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 선택 여부
+<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 삭제 등 파괴적 동작 여부
+<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 사용자 조작 허용 여부
+<code class="notranslate" translate="no">sectionHeader</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 그룹 제목
+<code class="notranslate" translate="no">subItems</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 하위 메뉴 항목
+<code class="notranslate" translate="no">dismissOnClick</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 클릭 후 닫기 여부
+<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | 클릭
 
 ### LocalLiquidBackdrop
 
@@ -385,14 +385,14 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
-<code>surfaceColor</code> | <code>Color</code> | 필수 | 표면 색상
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 강조 색상
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 테두리 색상
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 유리 광학 효과
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 상호 작용 반응 여부
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 배경을 어둡게 하는 막
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 유리 효과 대신 사용할 색상
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 테두리 색상
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
 
 ### SurfaceController
 
@@ -420,7 +420,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | 고유 식별자
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 필수 | 고유 식별자
 
 ### SurfaceController.removeSurface
 
@@ -432,7 +432,7 @@ suspend fun removeSurface(id: String)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>id</code> | <code>String</code> | 필수 | 고유 식별자
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 필수 | 고유 식별자
 
 ### SurfaceController.hideAll
 
@@ -452,7 +452,7 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | 필수 | 표시할 서피스 정의
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 필수 | 표시할 서피스 정의
 
 ### LiquidColorScheme
 
@@ -484,22 +484,22 @@ data class LiquidColorScheme(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | 필수 | 다크 테마 사용 여부
-<code>accent</code> | <code>Color</code> | 필수 | 기본 강조 색상
-<code>destructive</code> | <code>Color</code> | 필수 | 삭제 등 파괴적 동작 여부
-<code>success</code> | <code>Color</code> | 필수 | 성공 상태 시맨틱 색상
-<code>glassSurface</code> | <code>Color</code> | 필수 | 유리 표면
-<code>glassClearSurface</code> | <code>Color</code> | 필수 | 클리어 유리 표면 색상
-<code>glassProminentSurface</code> | <code>Color</code> | 필수 | 강조 유리 표면 색상
-<code>glassSolidFallback</code> | <code>Color</code> | 필수 | 단색·투명도 축소 시 대체 색상
-<code>glassBorder</code> | <code>Color</code> | 필수 | 유리 테두리 색상
-<code>glassHighlight</code> | <code>Color</code> | 필수 | 유리 하이라이트 색상
-<code>onGlass</code> | <code>Color</code> | 필수 | 유리 표면 위 기본 콘텐츠 색상
-<code>onGlassSecondary</code> | <code>Color</code> | 필수 | 유리 표면 위 보조 콘텐츠 색상
-<code>onProminent</code> | <code>Color</code> | 필수 | 강조 표면 위 콘텐츠 색상
-<code>controlTrack</code> | <code>Color</code> | 필수 | 컨트롤 트랙 색상
-<code>controlTrackBorder</code> | <code>Color</code> | 필수 | 컨트롤 트랙 테두리 색상
-<code>controlThumb</code> | <code>Color</code> | 필수 | 컨트롤 손잡이 색상
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 다크 테마 사용 여부
+<code class="notranslate" translate="no">accent</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 기본 강조 색상
+<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 삭제 등 파괴적 동작 여부
+<code class="notranslate" translate="no">success</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 성공 상태 시맨틱 색상
+<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 표면
+<code class="notranslate" translate="no">glassClearSurface</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 클리어 유리 표면 색상
+<code class="notranslate" translate="no">glassProminentSurface</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 강조 유리 표면 색상
+<code class="notranslate" translate="no">glassSolidFallback</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 단색·투명도 축소 시 대체 색상
+<code class="notranslate" translate="no">glassBorder</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 테두리 색상
+<code class="notranslate" translate="no">glassHighlight</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 하이라이트 색상
+<code class="notranslate" translate="no">onGlass</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 표면 위 기본 콘텐츠 색상
+<code class="notranslate" translate="no">onGlassSecondary</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 표면 위 보조 콘텐츠 색상
+<code class="notranslate" translate="no">onProminent</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 강조 표면 위 콘텐츠 색상
+<code class="notranslate" translate="no">controlTrack</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 컨트롤 트랙 색상
+<code class="notranslate" translate="no">controlTrackBorder</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 컨트롤 트랙 테두리 색상
+<code class="notranslate" translate="no">controlThumb</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 컨트롤 손잡이 색상
 
 ### LiquidAccessibility
 
@@ -517,5 +517,5 @@ data class LiquidAccessibility(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>reduceTransparency</code> | <code>Boolean</code> | <code>false</code> | 투명도를 줄이고 불투명하게 표시할지 여부
-<code>increaseContrast</code> | <code>Boolean</code> | <code>false</code> | 대비를 높일지 여부
+<code class="notranslate" translate="no">reduceTransparency</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 투명도를 줄이고 불투명하게 표시할지 여부
+<code class="notranslate" translate="no">increaseContrast</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 대비를 높일지 여부

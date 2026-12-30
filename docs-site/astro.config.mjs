@@ -2,10 +2,35 @@ import { sidebar } from './catalog.mjs';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 
+function rehypeNoTranslateCode() {
+  const visit = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'element' && (node.tagName === 'code' || node.tagName === 'pre')) {
+      node.properties = node.properties || {};
+      node.properties.translate = 'no';
+      const existing = node.properties.className;
+      if (Array.isArray(existing)) {
+        if (!existing.includes('notranslate')) existing.push('notranslate');
+      } else if (typeof existing === 'string') {
+        if (!existing.split(/\s+/).includes('notranslate')) node.properties.className = `${existing} notranslate`;
+      } else {
+        node.properties.className = ['notranslate'];
+      }
+    }
+    if (Array.isArray(node.children)) {
+      for (const child of node.children) visit(child);
+    }
+  };
+  return (tree) => visit(tree);
+}
+
 export default defineConfig({
   site: 'https://opalusui.github.io/opalus-ui-compose/',
   base: '/opalus-ui-compose',
   trailingSlash: 'always',
+  markdown: {
+    rehypePlugins: [rehypeNoTranslateCode],
+  },
   integrations: [starlight({
     title: 'Opalus UI Compose',
     description: 'Compose Multiplatform Liquid UI documentation with live examples.',

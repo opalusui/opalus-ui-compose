@@ -44,9 +44,9 @@ LiquidSheet(
 
 ### LiquidSheet
 
-<p><code>LiquidSheet</code> は SwiftUI <code>.sheet</code> 準拠で、3 段階デテントと下スワイプ抵抗を備えます。しきい値を超えて閉じると <code>SheetDismiss</code> 触覚が発火します。</p>
+<p><code class="notranslate" translate="no">LiquidSheet</code> は SwiftUI <code class="notranslate" translate="no">.sheet</code> 準拠で、3 段階デテントと下スワイプ抵抗を備えます。しきい値を超えて閉じると <code class="notranslate" translate="no">SheetDismiss</code> 触覚が発火します。</p>
 
-[LiquidOverlays.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L95)
+[LiquidOverlays.kt:96](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L96)
 
 ```kotlin
 @Composable
@@ -65,21 +65,21 @@ fun LiquidSheet(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | 必須 | 表示の有無
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | 必須 | 終了要求
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code>title</code> | <code>String?</code> | <code>null</code> | タイトル
-<code>detent</code> | <code><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code><a href="#liquidsheetdetentmedium">LiquidSheetDetent.Medium</a></code> | シートの停止位置
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | ドラッグハンドルの表示
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | ガラス効果で参照する背景。
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no">visible</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | 表示の有無
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | 終了要求
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | タイトル
+<code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | シートの停止位置
+<code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ドラッグハンドルの表示
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidSheetDetent
 
 <p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L72)
+[LiquidOverlays.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L73)
 
 ```kotlin
 enum class LiquidSheetDetent(val minHeight: Dp)
@@ -87,13 +87,13 @@ enum class LiquidSheetDetent(val minHeight: Dp)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>minHeight</code> | <code>Dp</code> | 必須 | 最小 高さ
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | 必須 | 最小 高さ
 
 ### LiquidSheetDetent.Compact
 
 <p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L77)
+[LiquidOverlays.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L78)
 
 ```kotlin
 Compact(180.dp),
@@ -103,7 +103,7 @@ Compact(180.dp),
 
 <p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L80)
+[LiquidOverlays.kt:81](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L81)
 
 ```kotlin
 Medium(260.dp),
@@ -113,7 +113,7 @@ Medium(260.dp),
 
 <p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:83](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L83)
+[LiquidOverlays.kt:84](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L84)
 
 ```kotlin
 Large(380.dp)
@@ -123,7 +123,7 @@ Large(380.dp)
 
 <p>シート コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:864](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L864)
+[LiquidOverlays.kt:875](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L875)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -139,13 +139,13 @@ suspend fun SurfaceController.showLiquidSheet(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>title</code> | <code>String?</code> | <code>null</code> | タイトル
-<code>detent</code> | <code><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code><a href="#liquidsheetdetentmedium">LiquidSheetDetent.Medium</a></code> | シートの停止位置
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | ドラッグハンドルの表示
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | ダークテーマの使用
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | ガラス面の外観を上書きします。
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | ガラス効果で参照する背景。
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | タイトル
+<code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | シートの停止位置
+<code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ドラッグハンドルの表示
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | ダークテーマの使用
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ## 関連型・デフォルト設定
 
@@ -171,14 +171,14 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code>surfaceColor</code> | <code>Color</code> | 必須 | 表面 色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | アクセント色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 枠線 色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | ガラスの光学効果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 操作への反応の有無
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 背景を暗くする幕
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | ガラス効果の代替色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
 
 ### LocalLiquidBackdrop
 
@@ -214,7 +214,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.removeSurface
 
@@ -226,7 +226,7 @@ suspend fun removeSurface(id: String)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.hideAll
 
@@ -246,4 +246,4 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義

@@ -37,7 +37,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 
 ### LiquidBadge
 
-<p><code>LiquidBadge</code> mirrors SwiftUI <code>.badge(...)</code> as a compact dot (when <code>count</code> and <code>text</code> are omitted), overflow-capped counter (<code>99+</code>), or short text pill (<code>NEW</code>). Foreground color flips automatically between black and white based on RGB luminance.</p>
+<p><code class="notranslate" translate="no">LiquidBadge</code> mirrors SwiftUI <code class="notranslate" translate="no">.badge(...)</code> as a compact dot (when <code class="notranslate" translate="no">count</code> and <code class="notranslate" translate="no">text</code> are omitted), overflow-capped counter (<code class="notranslate" translate="no">99+</code>), or short text pill (<code class="notranslate" translate="no">NEW</code>). Foreground color flips automatically between black and white based on RGB luminance.</p>
 
 [LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
@@ -54,11 +54,11 @@ fun LiquidBadge(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>count</code> | <code>Int?</code> | <code>null</code> | Number to display in the badge.
-<code>text</code> | <code>String?</code> | <code>null</code> | Text displayed by the component.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>maxCount</code> | <code>Int</code> | <code>99</code> | Largest count shown before switching to an overflow label.
-<code>tint</code> | <code>Color</code> | <code><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">count</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | Number to display in the badge.
+<code class="notranslate" translate="no">text</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Text displayed by the component.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">maxCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">99</code> | Largest count shown before switching to an overflow label.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | Accent color applied to the control.
 
 ## Related types & defaults
 

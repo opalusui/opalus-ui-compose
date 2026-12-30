@@ -60,7 +60,7 @@ LiquidButton(onClick = {
 
 ### LiquidDatePicker
 
-<p><code>LiquidDatePicker</code> 对齐 SwiftUI <code>DatePicker</code>，支持 <code>Compact</code>、<code>Graphical</code> 与 <code>Wheel</code> 三种样式。<code>Graphical</code> 日历面板最大宽度限制为 <code>340.dp</code> 并始终保持 6 周固定网格（42 格），切换月份表面高度零突变，点选日期与切月箭头均带 <code>AppleNative</code> 触感。</p>
+<p><code class="notranslate" translate="no">LiquidDatePicker</code> 对齐 SwiftUI <code class="notranslate" translate="no">DatePicker</code>，支持 <code class="notranslate" translate="no">Compact</code>、<code class="notranslate" translate="no">Graphical</code> 与 <code class="notranslate" translate="no">Wheel</code> 三种样式。<code class="notranslate" translate="no">Graphical</code> 日历面板最大宽度限制为 <code class="notranslate" translate="no">340.dp</code> 并始终保持 6 周固定网格（42 格），切换月份表面高度零突变，点选日期与切月箭头均带 <code class="notranslate" translate="no">AppleNative</code> 触感。</p>
 
 [LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
 
@@ -85,19 +85,19 @@ fun LiquidDatePicker(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>date</code> | <code><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 必填 | 当前选中的日期。
-<code>onDateChange</code> | <code>(<a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; Unit</code> | 必填 | 用户选择日期时回传新日期。
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>time</code> | <code><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code><a href="#liquidlocaltime">LiquidLocalTime</a>(9, 41)</code> | 启用时间选择时显示的时间。
-<code>onTimeChange</code> | <code>((<a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; Unit)?</code> | <code>null</code> | 小时或分钟变化时回传新时间，省略则不通知。
-<code>label</code> | <code>String?</code> | <code>null</code> | 控件旁显示的标签。
-<code>style</code> | <code><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code><a href="#liquiddatepickerstylecompact">LiquidDatePickerStyle.Compact</a></code> | 选择控件的展示样式。
-<code>components</code> | <code><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.Date</a></code> | 选择仅日期、仅时分或同时显示日期和时间。
-<code>popoverEdge</code> | <code><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.Bottom</a></code> | 弹层优先显示在触发控件的哪一侧。
-<code>popoverOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 相对锚点调整弹层的水平和垂直位置。
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 必填 | 当前选中的日期。
+<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | 必填 | 用户选择日期时回传新日期。
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 启用时间选择时显示的时间。
+<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 小时或分钟变化时回传新时间，省略则不通知。
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 控件旁显示的标签。
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylecompact">LiquidDatePickerStyle.<wbr>Compact</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 选择仅日期、仅时分或同时显示日期和时间。
+<code class="notranslate" translate="no">popoverEdge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 弹层优先显示在触发控件的哪一侧。
+<code class="notranslate" translate="no">popoverOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 相对锚点调整弹层的水平和垂直位置。
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空间不足时允许弹层翻转到另一侧。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
 
 ### LiquidLocalDate
 
@@ -116,9 +116,9 @@ data class LiquidLocalDate(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必填 | 年份
-<code>month</code> | <code>Int</code> | 必填 | 月份（1–12）
-<code>day</code> | <code>Int</code> | 必填 | 当月的第几天
+<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 年份
+<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 月份（1–12）
+<code class="notranslate" translate="no">day</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 当月的第几天
 
 ### LiquidLocalDate.plusMonths
 
@@ -132,7 +132,7 @@ fun plusMonths(delta: Int): LiquidLocalDate
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>delta</code> | <code>Int</code> | 必填 | 前进或后退的月数
+<code class="notranslate" translate="no">delta</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 前进或后退的月数
 
 ### LiquidLocalDate.formatShort
 
@@ -162,7 +162,7 @@ fun monthName(month: Int): String
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>month</code> | <code>Int</code> | 必填 | 月份（1–12）
+<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 月份（1–12）
 
 ### LiquidLocalDate.Companion.isLeapYear
 
@@ -174,7 +174,7 @@ fun isLeapYear(year: Int): Boolean
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必填 | 年份
+<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 年份
 
 ### LiquidLocalDate.Companion.daysInMonth
 
@@ -186,8 +186,8 @@ fun daysInMonth(year: Int, month: Int): Int
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必填 | 年份
-<code>month</code> | <code>Int</code> | 必填 | 月份（1–12）
+<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 年份
+<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 月份（1–12）
 
 ### LiquidLocalDate.Companion.dayOfWeek
 
@@ -201,9 +201,9 @@ fun dayOfWeek(year: Int, month: Int, day: Int): Int
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>year</code> | <code>Int</code> | 必填 | 年份
-<code>month</code> | <code>Int</code> | 必填 | 月份（1–12）
-<code>day</code> | <code>Int</code> | 必填 | 当月的第几天
+<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 年份
+<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 月份（1–12）
+<code class="notranslate" translate="no">day</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 当月的第几天
 
 ### LiquidLocalTime
 
@@ -221,8 +221,8 @@ data class LiquidLocalTime(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>hour</code> | <code>Int</code> | 必填 | 小时（24小时制）
-<code>minute</code> | <code>Int</code> | 必填 | 分钟
+<code class="notranslate" translate="no">hour</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 小时（24小时制）
+<code class="notranslate" translate="no">minute</code> | <code class="notranslate" translate="no">Int</code> | 必填 | 分钟
 
 ### LiquidLocalTime.format24h
 
@@ -323,13 +323,13 @@ fun LiquidDatePickerContent(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>date</code> | <code><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 必填 | 当前选中的日期。
-<code>onDateChange</code> | <code>(<a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; Unit</code> | 必填 | 用户选择日期时回传新日期。
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>time</code> | <code><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code><a href="#liquidlocaltime">LiquidLocalTime</a>(9, 41)</code> | 启用时间选择时显示的时间。
-<code>onTimeChange</code> | <code>((<a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; Unit)?</code> | <code>null</code> | 小时或分钟变化时回传新时间，省略则不通知。
-<code>style</code> | <code><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.Graphical</a></code> | 选择控件的展示样式。
-<code>components</code> | <code><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.Date</a></code> | 选择仅日期、仅时分或同时显示日期和时间。
+<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 必填 | 当前选中的日期。
+<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | 必填 | 用户选择日期时回传新日期。
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 启用时间选择时显示的时间。
+<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 小时或分钟变化时回传新时间，省略则不通知。
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 选择仅日期、仅时分或同时显示日期和时间。
 
 ### showLiquidDatePicker
 
@@ -363,25 +363,25 @@ suspend fun SurfaceController.showLiquidDatePicker(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>initialDate</code> | <code><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 必填 | 打开时默认选中的日期
-<code>initialTime</code> | <code><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code><a href="#liquidlocaltime">LiquidLocalTime</a>(9, 41)</code> | 打开时默认选中的时间
-<code>anchor</code> | <code><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code>null</code> | 弹层定位锚点
-<code>edge</code> | <code><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.Bottom</a></code> | 弹层优先展开方向
-<code>morphFromTrigger</code> | <code>Boolean</code> | <code>false</code> | 从触发控件变形展开
-<code>autoFlip</code> | <code>Boolean</code> | <code>true</code> | 空间不足时允许弹层翻转到另一侧。
-<code>horizontalAlignment</code> | <code>Alignment.Horizontal?</code> | <code>null</code> | 水平对齐方式
-<code>alignment</code> | <code>Alignment</code> | <code>Alignment.Center</code> | 相对锚点的对齐方式
-<code>popupOffset</code> | <code>DpOffset</code> | <code>DpOffset.Zero</code> | 弹窗相对锚点的偏移
-<code>style</code> | <code><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.Graphical</a></code> | 选择控件的展示样式。
-<code>components</code> | <code><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.Date</a></code> | 选择仅日期、仅时分或同时显示日期和时间。
-<code>confirmTitle</code> | <code>String</code> | <code>"Done"</code> | 确认按钮文字
-<code>onDateChange</code> | <code>((<a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; Unit)?</code> | <code>null</code> | 用户选择日期时回传新日期。
-<code>onTimeChange</code> | <code>((<a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; Unit)?</code> | <code>null</code> | 小时或分钟变化时回传新时间，省略则不通知。
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | 是否使用深色主题
-<code>colorScheme</code> | <code><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code>null</code> | 主题配色方案
-<code>accessibility</code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code><a href="#liquidaccessibility">LiquidAccessibility</a>()</code> | 辅助功能设置
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | 覆盖玻璃表面的默认外观。
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">initialDate</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 必填 | 打开时默认选中的日期
+<code class="notranslate" translate="no">initialTime</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 打开时默认选中的时间
+<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | 弹层定位锚点
+<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 弹层优先展开方向
+<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 从触发控件变形展开
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空间不足时允许弹层翻转到另一侧。
+<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 水平对齐方式
+<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | 相对锚点的对齐方式
+<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 弹窗相对锚点的偏移
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 选择仅日期、仅时分或同时显示日期和时间。
+<code class="notranslate" translate="no">confirmTitle</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Done"</code> | 确认按钮文字
+<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 用户选择日期时回传新日期。
+<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 小时或分钟变化时回传新时间，省略则不通知。
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 是否使用深色主题
+<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | 主题配色方案
+<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | 辅助功能设置
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 提供玻璃效果采样的背景。
 
 ## 附属类型与默认配置
 
@@ -489,14 +489,14 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code>surfaceColor</code> | <code>Color</code> | 必填 | 表面颜色
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | 组件强调色
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | 边框颜色
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | 玻璃光学效果
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | 是否响应交互
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | 压暗背景的遮罩
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
 
 ### SurfaceController
 
@@ -524,7 +524,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必填 | 唯一标识符
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必填 | 唯一标识符
 
 ### SurfaceController.removeSurface
 
@@ -536,7 +536,7 @@ suspend fun removeSurface(id: String)
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>id</code> | <code>String</code> | 必填 | 唯一标识符
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必填 | 唯一标识符
 
 ### SurfaceController.hideAll
 
@@ -556,7 +556,7 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | 必填 | 要显示的浮层描述符
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 必填 | 要显示的浮层描述符
 
 ### LiquidPopoverAnchorState
 
@@ -599,22 +599,22 @@ data class LiquidColorScheme(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isDark</code> | <code>Boolean</code> | 必填 | 是否使用深色主题
-<code>accent</code> | <code>Color</code> | 必填 | 主题主强调色
-<code>destructive</code> | <code>Color</code> | 必填 | 是否为破坏性操作
-<code>success</code> | <code>Color</code> | 必填 | 成功状态语义色
-<code>glassSurface</code> | <code>Color</code> | 必填 | 玻璃表面
-<code>glassClearSurface</code> | <code>Color</code> | 必填 | 高透明玻璃表面颜色
-<code>glassProminentSurface</code> | <code>Color</code> | 必填 | 强调玻璃表面颜色
-<code>glassSolidFallback</code> | <code>Color</code> | 必填 | 纯色模式或减弱透明度时的兜底色
-<code>glassBorder</code> | <code>Color</code> | 必填 | 玻璃表面描边颜色
-<code>glassHighlight</code> | <code>Color</code> | 必填 | 玻璃边缘高光颜色
-<code>onGlass</code> | <code>Color</code> | 必填 | 玻璃表面上的主内容颜色
-<code>onGlassSecondary</code> | <code>Color</code> | 必填 | 玻璃表面上的次要内容颜色
-<code>onProminent</code> | <code>Color</code> | 必填 | 强调表面上的内容颜色
-<code>controlTrack</code> | <code>Color</code> | 必填 | 控件轨道背景色
-<code>controlTrackBorder</code> | <code>Color</code> | 必填 | 控件轨道边框色
-<code>controlThumb</code> | <code>Color</code> | 必填 | 控件滑块填充色
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否使用深色主题
+<code class="notranslate" translate="no">accent</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 主题主强调色
+<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 是否为破坏性操作
+<code class="notranslate" translate="no">success</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 成功状态语义色
+<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面
+<code class="notranslate" translate="no">glassClearSurface</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 高透明玻璃表面颜色
+<code class="notranslate" translate="no">glassProminentSurface</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 强调玻璃表面颜色
+<code class="notranslate" translate="no">glassSolidFallback</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 纯色模式或减弱透明度时的兜底色
+<code class="notranslate" translate="no">glassBorder</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面描边颜色
+<code class="notranslate" translate="no">glassHighlight</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃边缘高光颜色
+<code class="notranslate" translate="no">onGlass</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面上的主内容颜色
+<code class="notranslate" translate="no">onGlassSecondary</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 玻璃表面上的次要内容颜色
+<code class="notranslate" translate="no">onProminent</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 强调表面上的内容颜色
+<code class="notranslate" translate="no">controlTrack</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 控件轨道背景色
+<code class="notranslate" translate="no">controlTrackBorder</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 控件轨道边框色
+<code class="notranslate" translate="no">controlThumb</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 控件滑块填充色
 
 ### LiquidAccessibility
 
@@ -632,5 +632,5 @@ data class LiquidAccessibility(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>reduceTransparency</code> | <code>Boolean</code> | <code>false</code> | 是否降低透明度并使用实色表面
-<code>increaseContrast</code> | <code>Boolean</code> | <code>false</code> | 是否增强对比度
+<code class="notranslate" translate="no">reduceTransparency</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否降低透明度并使用实色表面
+<code class="notranslate" translate="no">increaseContrast</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否增强对比度

@@ -33,7 +33,7 @@ LiquidPasteButton(
 
 ### LiquidPasteButton
 
-<p><code>LiquidPasteButton</code> mirrors SwiftUI <code>PasteButton</code> as a pre-styled <code>LiquidButton</code> with a built-in paste glyph and localized action label. It preserves full Liquid Glass optics, press swell, and <code>LiquidTheme</code> theming.</p>
+<p><code class="notranslate" translate="no">LiquidPasteButton</code> mirrors SwiftUI <code class="notranslate" translate="no">PasteButton</code> as a pre-styled <code class="notranslate" translate="no">LiquidButton</code> with a built-in paste glyph and localized action label. It preserves full Liquid Glass optics, press swell, and <code class="notranslate" translate="no">LiquidTheme</code> theming.</p>
 
 [LiquidSemanticButtons.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L146)
 
@@ -51,18 +51,18 @@ fun LiquidPasteButton(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>onPaste</code> | <code>() -&gt; Unit</code> | Required | Runs when the user activates Paste.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>label</code> | <code>String</code> | <code>"Paste"</code> | Labeldisplayedalongsidethecontrol.
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code><a href="#liquidbuttonstyletinted">LiquidButtonStyle.Tinted</a></code> | Selectshowthecontrolispresented.
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">onPaste</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Runs when the user activates Paste.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Paste"</code> | Labeldisplayedalongsidethecontrol.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyletinted">LiquidButtonStyle.<wbr>Tinted</a></code> | Selectshowthecontrolispresented.
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | Selects the size of the control.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
 
 ## Related types & defaults
 
 ### LiquidButtonStyle
 
-<p>Button visual hierarchy aligned with SwiftUI <code>.buttonStyle(.glass / .glassProminent)</code>.</p>
+<p>Button visual hierarchy aligned with SwiftUI <code class="notranslate" translate="no">.buttonStyle(.glass / .glassProminent)</code>.</p>
 
 [LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
 
@@ -128,7 +128,7 @@ Plain
 
 ### LiquidButtonSize
 
-<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code>.controlSize(_:)</code>.</p>
+<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code class="notranslate" translate="no">.controlSize(_:)</code>.</p>
 
 [LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
 

@@ -34,7 +34,7 @@ LiquidEditButton(
 
 ### LiquidEditButton
 
-<p><code>LiquidEditButton</code> mirrors SwiftUI <code>EditButton</code>, transitioning seamlessly between <code>Edit</code> (<code>Glass</code>) and <code>Done</code> (<code>GlassProminent</code>). It animates surface, border, and foreground colors with <code>animateColorAsState(tween(220))</code> on a single <code>LiquidButton</code> capsule plus inner <code>AnimatedContent</code> crossfade to prevent double-capsule jitter.</p>
+<p><code class="notranslate" translate="no">LiquidEditButton</code> mirrors SwiftUI <code class="notranslate" translate="no">EditButton</code>, transitioning seamlessly between <code class="notranslate" translate="no">Edit</code> (<code class="notranslate" translate="no">Glass</code>) and <code class="notranslate" translate="no">Done</code> (<code class="notranslate" translate="no">GlassProminent</code>). It animates surface, border, and foreground colors with <code class="notranslate" translate="no">animateColorAsState(tween(220))</code> on a single <code class="notranslate" translate="no">LiquidButton</code> capsule plus inner <code class="notranslate" translate="no">AnimatedContent</code> crossfade to prevent double-capsule jitter.</p>
 
 [LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
@@ -52,18 +52,18 @@ fun LiquidEditButton(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>isEditing</code> | <code>Boolean</code> | Required | Indicates whether edit mode is active.
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | Required | Requests a switch between editing and viewing.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code>null</code> | Selectshowthecontrolispresented.
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | Selects the size of the control.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">isEditing</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Indicates whether edit mode is active.
+<code class="notranslate" translate="no">onToggle</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | Required | Requests a switch between editing and viewing.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Selectshowthecontrolispresented.
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | Selects the size of the control.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
 
 ## Related types & defaults
 
 ### LiquidButtonStyle
 
-<p>Button visual hierarchy aligned with SwiftUI <code>.buttonStyle(.glass / .glassProminent)</code>.</p>
+<p>Button visual hierarchy aligned with SwiftUI <code class="notranslate" translate="no">.buttonStyle(.glass / .glassProminent)</code>.</p>
 
 [LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
 
@@ -129,7 +129,7 @@ Plain
 
 ### LiquidButtonSize
 
-<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code>.controlSize(_:)</code>.</p>
+<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code class="notranslate" translate="no">.controlSize(_:)</code>.</p>
 
 [LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
 

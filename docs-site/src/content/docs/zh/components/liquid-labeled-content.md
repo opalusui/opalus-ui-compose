@@ -34,7 +34,7 @@ LiquidLabeledContent(
 
 ### LiquidLabeledContent
 
-<p><code>LiquidLabeledContent</code> 对齐 SwiftUI <code>LabeledContent</code>，用于展示清晰的左侧标签与右侧值/自定义控件，适合属性检查器与订单/设备详情页。</p>
+<p><code class="notranslate" translate="no">LiquidLabeledContent</code> 对齐 SwiftUI <code class="notranslate" translate="no">LabeledContent</code>，用于展示清晰的左侧标签与右侧值/自定义控件，适合属性检查器与订单/设备详情页。</p>
 
 [LiquidStructureContainers.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L174)
 
@@ -51,8 +51,8 @@ fun LiquidLabeledContent(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>label</code> | <code>String</code> | 必填 | 控件旁显示的标签。
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>subtitle</code> | <code>String?</code> | <code>null</code> | 副标题
-<code>value</code> | <code>String?</code> | <code>null</code> | 当前显示的值
-<code>trailing</code> | <code>(@Composable () -&gt; Unit)?</code> | <code>null</code> | 末尾内容
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 必填 | 控件旁显示的标签。
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 副标题
+<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 当前显示的值
+<code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 末尾内容

@@ -393,11 +393,17 @@ fun LiquidSecureField(
     onSubmit: ((String) -> Unit)? = null,
     onFocusChanged: ((Boolean) -> Unit)? = null,
     tint: Color = Color.Unspecified,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    revealToggle: (@Composable (revealed: Boolean, onToggle: () -> Unit) -> Unit)? = null
 ) {
     val scheme = LocalLiquidColorScheme.current
     val haptics = LocalLiquidHapticsController.current
     var revealed by remember { mutableStateOf(false) }
+    val toggleReveal = {
+        haptics.perform(LiquidHapticSource.Button, LiquidSensoryFeedback.Selection)
+        revealed = !revealed
+    }
 
     LiquidTextFieldImpl(
         value = value,
@@ -412,23 +418,26 @@ fun LiquidSecureField(
         singleLine = true,
         maxLines = 1,
         showClearButton = false,
-        leadingIcon = null,
+        leadingIcon = leadingIcon,
         trailingIcon = if (allowRevealToggle) {
             {
-                Text(
-                    text = if (revealed) "Hide" else "Show",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (tint != Color.Unspecified) tint else scheme.onGlassSecondary,
-                    modifier = Modifier.clickable(
-                        enabled = enabled,
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) {
-                        haptics.perform(LiquidHapticSource.Button, LiquidSensoryFeedback.Selection)
-                        revealed = !revealed
-                    }
-                )
+                if (revealToggle != null) {
+                    revealToggle(revealed, toggleReveal)
+                } else {
+                    Text(
+                        text = if (revealed) "Hide" else "Show",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (tint != Color.Unspecified) tint else scheme.onGlassSecondary,
+                        modifier = Modifier.clickable(
+                            enabled = enabled,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null
+                        ) {
+                            toggleReveal()
+                        }
+                    )
+                }
             }
         } else {
             null

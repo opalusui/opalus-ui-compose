@@ -44,9 +44,9 @@ LiquidSheet(
 
 ### LiquidSheet
 
-<p><code>LiquidSheet</code> mirrors SwiftUI <code>.sheet</code> + <code>.presentationDetents</code> with drag-down rubber-band resistance, a top grabber handle, and an optional header with a trailing <code>Done</code> button. Dismissing past the drag threshold triggers <code>SheetDismiss</code> native feedback.</p>
+<p><code class="notranslate" translate="no">LiquidSheet</code> mirrors SwiftUI <code class="notranslate" translate="no">.sheet</code> + <code class="notranslate" translate="no">.presentationDetents</code> with drag-down rubber-band resistance, a top grabber handle, and an optional header with a trailing <code class="notranslate" translate="no">Done</code> button. Dismissing past the drag threshold triggers <code class="notranslate" translate="no">SheetDismiss</code> native feedback.</p>
 
-[LiquidOverlays.kt:95](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L95)
+[LiquidOverlays.kt:96](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L96)
 
 ```kotlin
 @Composable
@@ -65,21 +65,21 @@ fun LiquidSheet(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>visible</code> | <code>Boolean</code> | Required | Controls whether the view is shown.
-<code>onDismissRequest</code> | <code>() -&gt; Unit</code> | Required | Handles a request to close the view.
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code><a href="#liquidsheetdetentmedium">LiquidSheetDetent.Medium</a></code> | Sets the resting height of the sheet.
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | Providesthebackgroundsampledforglasseffects.
-<code>content</code> | <code>@Composable ColumnScope.() -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">visible</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Controls whether the view is shown.
+<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles a request to close the view.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Main heading or item caption.
+<code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
+<code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Shows the sheet drag handle.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSheetDetent
 
-<p>Presentation detent heights aligned with SwiftUI <code>PresentationDetent</code>.</p>
+<p>Presentation detent heights aligned with SwiftUI <code class="notranslate" translate="no">PresentationDetent</code>.</p>
 
-[LiquidOverlays.kt:72](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L72)
+[LiquidOverlays.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L73)
 
 ```kotlin
 enum class LiquidSheetDetent(val minHeight: Dp)
@@ -87,13 +87,13 @@ enum class LiquidSheetDetent(val minHeight: Dp)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>minHeight</code> | <code>Dp</code> | Required | Sets minHeight.
+<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | Required | Sets minHeight.
 
 ### LiquidSheetDetent.Compact
 
 <p>Compact quarter-height quick action sheet.</p>
 
-[LiquidOverlays.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L77)
+[LiquidOverlays.kt:78](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L78)
 
 ```kotlin
 Compact(180.dp),
@@ -101,9 +101,9 @@ Compact(180.dp),
 
 ### LiquidSheetDetent.Medium
 
-<p>Standard <code>.medium</code> half-height sheet.</p>
+<p>Standard <code class="notranslate" translate="no">.medium</code> half-height sheet.</p>
 
-[LiquidOverlays.kt:80](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L80)
+[LiquidOverlays.kt:81](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L81)
 
 ```kotlin
 Medium(260.dp),
@@ -111,9 +111,9 @@ Medium(260.dp),
 
 ### LiquidSheetDetent.Large
 
-<p>Tall <code>.large</code> modal sheet.</p>
+<p>Tall <code class="notranslate" translate="no">.large</code> modal sheet.</p>
 
-[LiquidOverlays.kt:83](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L83)
+[LiquidOverlays.kt:84](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L84)
 
 ```kotlin
 Large(380.dp)
@@ -123,7 +123,7 @@ Large(380.dp)
 
 <p>Presents a [LiquidSheet] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system.</p>
 
-[LiquidOverlays.kt:864](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L864)
+[LiquidOverlays.kt:875](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L875)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -139,19 +139,19 @@ suspend fun SurfaceController.showLiquidSheet(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>title</code> | <code>String?</code> | <code>null</code> | Main heading or item caption.
-<code>detent</code> | <code><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code><a href="#liquidsheetdetentmedium">LiquidSheetDetent.Medium</a></code> | Sets the resting height of the sheet.
-<code>showDragIndicator</code> | <code>Boolean</code> | <code>true</code> | Shows the sheet drag handle.
-<code>isDark</code> | <code>Boolean?</code> | <code>null</code> | Selects defaults for dark or light surfaces.
-<code>surfaceStyle</code> | <code><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code>null</code> | Overridestheglasssurfaceappearance.
-<code>backdrop</code> | <code>Backdrop?</code> | <code>null</code> | Providesthebackgroundsampledforglasseffects.
-<code>content</code> | <code>@Composable ColumnScope.(dismiss: () -&gt; Unit) -&gt; Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Main heading or item caption.
+<code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
+<code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Shows the sheet drag handle.
+<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ## Related types & defaults
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code>Glass</code> + <code>.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
 [LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
@@ -171,14 +171,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>variant</code> | <code><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code>surfaceColor</code> | <code>Color</code> | Required | Sets surfaceColor.
-<code>tint</code> | <code>Color</code> | <code>Color.Unspecified</code> | Accent color applied to the control.
-<code>borderColor</code> | <code>Color</code> | <code>Color.Transparent</code> | Sets borderColor.
-<code>optics</code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>()</code> | Configures glass rendering and lighting.
-<code>interactive</code> | <code>Boolean</code> | <code>false</code> | Enables visual responses to interaction.
-<code>dimmingScrim</code> | <code>Boolean</code> | <code>false</code> | Overlay that dims the background.
-<code>solidFallbackColor</code> | <code>Color</code> | <code>Color.Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LocalLiquidBackdrop
 
@@ -214,7 +214,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>id</code> | <code>String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
 
 ### SurfaceController.removeSurface
 
@@ -226,7 +226,7 @@ suspend fun removeSurface(id: String)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>id</code> | <code>String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
 
 ### SurfaceController.hideAll
 
@@ -246,4 +246,4 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code>surface</code> | <code>Surface&lt;T&gt;</code> | Required | Surface descriptor to present in the SurfaceHost overlay stack.
+<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | Required | Surface descriptor to present in the SurfaceHost overlay stack.

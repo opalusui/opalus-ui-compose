@@ -34,7 +34,7 @@ LiquidEditButton(
 
 ### LiquidEditButton
 
-<p><code>LiquidEditButton</code> 对齐 SwiftUI <code>EditButton</code>，在单颗 <code>LiquidButton</code> 胶囊内通过 <code>animateColorAsState(tween(220))</code> 平滑淡变背景、边框与文字色，配合内部 <code>AnimatedContent</code> 交叉淡入淡出，彻底消除双胶囊切换抖动。</p>
+<p><code class="notranslate" translate="no">LiquidEditButton</code> 对齐 SwiftUI <code class="notranslate" translate="no">EditButton</code>，在单颗 <code class="notranslate" translate="no">LiquidButton</code> 胶囊内通过 <code class="notranslate" translate="no">animateColorAsState(tween(220))</code> 平滑淡变背景、边框与文字色，配合内部 <code class="notranslate" translate="no">AnimatedContent</code> 交叉淡入淡出，彻底消除双胶囊切换抖动。</p>
 
 [LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
@@ -52,12 +52,12 @@ fun LiquidEditButton(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code>isEditing</code> | <code>Boolean</code> | 必填 | 是否处于编辑模式
-<code>onToggle</code> | <code>(Boolean) -&gt; Unit</code> | 必填 | 切换编辑模式
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 设置布局、外观和输入行为。
-<code>style</code> | <code><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code>null</code> | 选择控件的展示样式。
-<code>size</code> | <code><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code><a href="#liquidbuttonsizesmall">LiquidButtonSize.Small</a></code> | 控件尺寸
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">isEditing</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否处于编辑模式
+<code class="notranslate" translate="no">onToggle</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必填 | 切换编辑模式
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 选择控件的展示样式。
+<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 控件尺寸
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ## 附属类型与默认配置
 

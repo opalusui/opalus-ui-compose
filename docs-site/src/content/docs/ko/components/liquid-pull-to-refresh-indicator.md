@@ -35,7 +35,7 @@ LiquidPullToRefreshIndicator(
 
 ### LiquidPullToRefreshIndicator
 
-<p><code>LiquidPullToRefreshIndicator</code>는 당기는 정도에 따라 늘어나고 회전하며 <code>pullProgress &gt;= 1f</code> 도달 시 1회 <code>Light(0.85f)</code> 햅틱을 자동 실행합니다.</p>
+<p><code class="notranslate" translate="no">LiquidPullToRefreshIndicator</code>는 당기는 정도에 따라 늘어나고 회전하며 <code class="notranslate" translate="no">pullProgress &gt;= 1f</code> 도달 시 1회 <code class="notranslate" translate="no">Light(0.85f)</code> 햅틱을 자동 실행합니다.</p>
 
 [LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
@@ -51,10 +51,10 @@ fun LiquidPullToRefreshIndicator(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code>pullProgress</code> | <code>Float</code> | 필수 | 당겨서 새로고침 진행률
-<code>isRefreshing</code> | <code>Boolean</code> | 필수 | 새로고침 진행 여부
-<code>modifier</code> | <code>Modifier</code> | <code>Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code>backdrop</code> | <code>Backdrop</code> | <code><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">pullProgress</code> | <code class="notranslate" translate="no">Float</code> | 필수 | 당겨서 새로고침 진행률
+<code class="notranslate" translate="no">isRefreshing</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 새로고침 진행 여부
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ## 관련 타입 및 기본값
 
