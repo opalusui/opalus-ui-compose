@@ -27,6 +27,7 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":opalus-ui-core"))
             implementation(project(":opalus-ui-liquid"))
+            implementation(project(":opalus-ui-adapter-nav3"))
             implementation(libs.compose.components.resources)
         }
         androidMain.dependencies { implementation(libs.androidx.activity.compose) }

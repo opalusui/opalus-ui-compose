@@ -47,8 +47,11 @@ kotlin {
                 // api(compose.components.uiToolingPreview) // 预览相关，通常只在 demo 中用
             }
         }
-
-        // 如果将来有平台特有实现，可以在这里添加
+        val commonTest by getting {
+            dependencies {
+                implementation(libs.kotlin.test)
+            }
+        }
         // val androidMain by getting { }
         // val iosMain by getting { }
         // val desktopMain by getting { }

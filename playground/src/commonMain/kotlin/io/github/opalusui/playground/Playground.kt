@@ -43,6 +43,11 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation3.runtime.NavEntry
+import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNav3Metadata
+import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
+import io.github.opalusui.opalus.ui.adapter.nav3.opalusSwipeBack
+import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
 import io.github.opalusui.opalus.ui.liquid.foundation.*
 import io.github.opalusui.opalus.ui.liquid.controls.*
 import io.github.opalusui.opalus.ui.surface.SurfaceHost
@@ -189,7 +194,67 @@ internal fun Playground(
             hapticsPolicy = hapticsPolicy
         ) {
             SurfaceHost {
-                BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().imePadding()) {
+                val navStack = remember { mutableStateListOf<PlaygroundRoute>(PlaygroundRoute.Catalog) }
+                var nav3PresetIndex by rememberSaveable { mutableIntStateOf(0) }
+                var nav3VerticalMode by rememberSaveable { mutableIntStateOf(0) }
+                val nav3Motion = remember(nav3PresetIndex) { nav3TransitionForPreset(nav3PresetIndex) }
+                val verticalMotion = if (nav3VerticalMode == 1) OpalusPageTransitions.BottomPush else OpalusPageTransitions.Cover
+
+                OpalusNavDisplay(
+                    backStack = navStack,
+                    onBack = { if (navStack.size > 1) navStack.removeAt(navStack.lastIndex) },
+                    modifier = Modifier.fillMaxSize().opalusSwipeBack(),
+                    transition = nav3Motion,
+                    entryProvider = { route ->
+                        when (route) {
+                            is PlaygroundRoute.Nav3 -> NavEntry(route) {
+                                val currentMotion = nav3TransitionForPreset(nav3PresetIndex)
+                                Nav3LevelScreen(
+                                    level = route.level,
+                                    language = l,
+                                    presetIndex = nav3PresetIndex,
+                                    onPresetIndexChange = { nav3PresetIndex = it },
+                                    motion = currentMotion,
+                                    canSwipeBackHere = true,
+                                    onPushNext = {
+                                        if (navStack.lastOrNull() == route && route.level < 3) {
+                                            navStack.add(PlaygroundRoute.Nav3(route.level + 1))
+                                        }
+                                    },
+                                    onBack = {
+                                        if (navStack.lastOrNull() == route && navStack.size > 1) {
+                                            navStack.removeAt(navStack.lastIndex)
+                                        }
+                                    },
+                                )
+                            }
+
+                            is PlaygroundRoute.Nav3Vertical -> NavEntry(
+                                route,
+                                metadata = OpalusNav3Metadata.transition(verticalMotion)
+                            ) {
+                                Nav3VerticalScreen(
+                                    language = l,
+                                    modeIndex = nav3VerticalMode,
+                                    onModeIndexChange = { nav3VerticalMode = it },
+                                    onOpenNested = {
+                                        if (navStack.lastOrNull() == route && route.level < 3) {
+                                            navStack.add(PlaygroundRoute.Nav3Vertical(route.level + 1))
+                                        }
+                                    },
+                                    onBack = {
+                                        if (navStack.lastOrNull() == route && navStack.size > 1) {
+                                            navStack.removeAt(navStack.lastIndex)
+                                        }
+                                    }
+                                )
+                            }
+
+                            PlaygroundRoute.Catalog -> NavEntry(route) {
+                                val colors = MaterialTheme.colorScheme
+                                val accent = preset.color(dark)
+                                val edgeShadowBrush = if (dark) edgeShadowBrushDark else edgeShadowBrushLight
+                                BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding().imePadding()) {
                     val split = maxWidth >= 760.dp
                     var renderedSection by rememberSaveable { mutableStateOf(initial?.section) }
                     var renderedSample by rememberSaveable { mutableStateOf(initial) }
@@ -345,13 +410,14 @@ internal fun Playground(
                     }
 
                     val back: () -> Unit = { commitBack() }
+                    val catalogActive = navStack.size == 1
                     predictiveBackHandler(
-                        canGoBack,
+                        catalogActive && canGoBack,
                         { progress -> setActiveLayerProgress(progress) },
                         { cancelBack() },
                         { commitBack() }
                     )
-                    backHandler(canGoBack, back)
+                    backHandler(catalogActive && canGoBack, back)
                     val directoryScroll = rememberScrollState()
                     val categoryScroll = Section.entries.associateWith { rememberScrollState() }
                     val settings: @Composable () -> Unit = {
@@ -404,7 +470,28 @@ internal fun Playground(
                                             Accent.entries.map { it.title(l) }, Accent.entries.map { it.color(dark) }) { preset = Accent.entries[it] }
                                     ), dividerHorizontalPadding = 18.dp)
                                     Caption(l("组件分类", "Categories", "カテゴリ", "카테고리"))
-                                    LiquidList(rows = Section.entries.mapIndexed { i, category ->
+                                    LiquidList(rows = listOf(
+                                        LiquidListRow(
+                                            title = "Navigation 3",
+                                            leading = { SettingsIcon(0) },
+                                            showChevron = true,
+                                            onClick = {
+                                                if (navStack.lastOrNull() == PlaygroundRoute.Catalog) {
+                                                    navStack.add(PlaygroundRoute.Nav3(1))
+                                                }
+                                            }
+                                        ),
+                                        LiquidListRow(
+                                            title = l("Navigation 3 · 上下滑动", "Navigation 3 · Vertical", "Navigation 3 · 垂直", "Navigation 3 · 수직"),
+                                            leading = { SettingsIcon(1) },
+                                            showChevron = true,
+                                            onClick = {
+                                                if (navStack.lastOrNull() == PlaygroundRoute.Catalog) {
+                                                    navStack.add(PlaygroundRoute.Nav3Vertical(1))
+                                                }
+                                            }
+                                        )
+                                    ) + Section.entries.mapIndexed { i, category ->
                                         LiquidListRow(
                                             title = category.title(l),
                                             leading = { SettingsIcon(i) },
@@ -651,10 +738,20 @@ internal fun Playground(
                             }
                         }
                     }
-                }
+                                }
+                            }
+                        }
+                    }
+                )
             }
         }
     }
+}
+
+private sealed interface PlaygroundRoute {
+    data object Catalog : PlaygroundRoute
+    data class Nav3(val level: Int) : PlaygroundRoute
+    data class Nav3Vertical(val level: Int) : PlaygroundRoute
 }
 
 @Composable
@@ -668,7 +765,7 @@ private fun ComponentList(samples: List<Sample>, l: Language, select: (Sample) -
 }
 
 @Composable
-private fun Caption(text: String) {
+internal fun Caption(text: String) {
     Text(text, Modifier.padding(start = 16.dp, top = 20.dp, bottom = 9.dp),
         fontSize = 15.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
@@ -688,7 +785,7 @@ private val iconColors = listOf(0xff007aff, 0xffff9500, 0xff34c759, 0xff5856d6, 
     0xffaf52de, 0xff32ade6, 0xff007aff, 0xff363647, 0xff007aff, 0xff5856d6, 0xffff2d55, 0xffff6b35)
 
 @Composable
-private fun SettingsIcon(id: Int) {
+internal fun SettingsIcon(id: Int) {
     Canvas(Modifier.size(32.dp).background(Color(iconColors[id]), RoundedCornerShape(9.dp))) {
         val u = size.width / 30f
         val white = Color.White
