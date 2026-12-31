@@ -32,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import io.github.opalusui.opalus.ui.navigation.opalusTransitionClickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -47,10 +48,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.opalusui.opalus.ui.adapter.nav3.LocalOpalusZoomDestination
-import io.github.opalusui.opalus.ui.adapter.nav3.excludeSwipeBack
-import io.github.opalusui.opalus.ui.adapter.nav3.opalusMatchedTransitionSource
-import io.github.opalusui.opalus.ui.adapter.nav3.opalusZoomAlignmentTarget
+import io.github.opalusui.opalus.ui.navigation.LocalOpalusZoomDestination
+import io.github.opalusui.opalus.ui.navigation.excludeSwipeBack
+import io.github.opalusui.opalus.ui.navigation.opalusMatchedTransitionSource
+import io.github.opalusui.opalus.ui.navigation.opalusZoomAlignmentTarget
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidBadge
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButton
 import io.github.opalusui.opalus.ui.liquid.controls.LiquidButtonStyle
@@ -657,7 +658,7 @@ internal fun IosZoomGallerySection(
                         flightContent = { PosterArtwork(poster, Modifier.fillMaxSize()) },
                     )
                     .clip(RoundedCornerShape(16.dp))
-                    .clickable { onOpenPoster(idx, srcId) },
+                    .opalusTransitionClickable { onOpenPoster(idx, srcId) },
             )
         }
     }
@@ -680,7 +681,7 @@ internal fun IosZoomGallerySection(
                 modifier = Modifier
                     .width(206.dp)
                     .clip(RoundedCornerShape(18.dp))
-                    .clickable { onOpenStill(idx, srcId) },
+                    .opalusTransitionClickable { onOpenStill(idx, srcId) },
             )
         }
     }
@@ -708,7 +709,7 @@ internal fun IosZoomGallerySection(
                         flightContent = { MusicAlbumTriggerCard(poster, Modifier.fillMaxSize()) },
                     )
                     .clip(RoundedCornerShape(18.dp))
-                    .clickable { onOpenFilm(idx, srcId) },
+                    .opalusTransitionClickable { onOpenFilm(idx, srcId) },
             )
         }
     }
@@ -1158,7 +1159,7 @@ internal fun IosBackdropGalleryScreen(
                                     containerColor = poster.color,
                                     flightContent = { WeatherCityWidgetCard(poster, Modifier.fillMaxSize()) },
                                 )
-                                .clickable { onOpenPoster(idx, srcId) },
+                                .opalusTransitionClickable { onOpenPoster(idx, srcId) },
                         )
                     }
                 }

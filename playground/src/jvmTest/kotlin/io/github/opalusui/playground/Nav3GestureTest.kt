@@ -26,12 +26,73 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavEntry
 import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNav3Metadata
 import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
-import io.github.opalusui.opalus.ui.adapter.nav3.opalusSwipeBack
+import io.github.opalusui.opalus.ui.navigation.opalusSwipeBack
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Nav3GestureTest {
+    @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+    @Test
+    fun slowZoomDismissCannotPopANewerEntry() {
+        java.awt.EventQueue.invokeAndWait {
+            val stack = mutableStateListOf(0, 1)
+            val scene = ImageComposeScene(400, 800, density = Density(1f)) {
+                OpalusNavDisplay(
+                    backStack = stack,
+                    durationScale = 4f,
+                    onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+                    modifier = Modifier.fillMaxSize().opalusSwipeBack(),
+                    transition = OpalusPageTransitions.Ios.Zoom,
+                    entryProvider = { layer ->
+                        NavEntry(layer, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom)) {
+                            Box(Modifier.fillMaxSize().background(if (layer % 2 == 0) Color.DarkGray else Color.Blue))
+                        }
+                    }
+                )
+            }
+            var frame = 0L
+            fun advance(n: Int) = repeat(n) { scene.render(frame++ * 16_000_000L).close() }
+            fun pointer(type: PointerEventType, x: Float, y: Float, down: Boolean) {
+                scene.sendPointerEvent(
+                    type,
+                    listOf(ComposeScenePointer(PointerId(1), Offset(x, y), pressed = down, type = PointerType.Mouse)),
+                    buttons = PointerButtons(isPrimaryPressed = down),
+                    timeMillis = frame++ * 16
+                )
+                advance(2)
+            }
+            try {
+                advance(10)
+                pointer(PointerEventType.Press, 200f, 120f, true)
+                pointer(PointerEventType.Move, 200f, 150f, true)
+                pointer(PointerEventType.Move, 200f, 450f, true)
+                advance(10)
+                pointer(PointerEventType.Release, 200f, 450f, false)
+                advance(5)
+                assertEquals(listOf(0, 1), stack.toList())
+                stack.add(2)
+                advance(240)
+                assertEquals(listOf(0, 1, 2), stack.toList(), "old dismissal popped the new page")
+                stack.removeAt(2)
+                advance(240)
+                fun assertPage(color: Int) {
+                    scene.render(frame++ * 16_000_000L).use { image ->
+                        org.jetbrains.skia.Bitmap.makeFromImage(image).use { bitmap ->
+                            assertEquals(color, bitmap.getColor(200, 400) and 0xffffff)
+                        }
+                    }
+                }
+                assertPage(0x0000ff)
+                stack.add(2)
+                advance(240)
+                assertPage(0x444444)
+            } finally {
+                scene.close()
+            }
+        }
+    }
+
     @OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
     @Test
     fun rightSwipeCancelsOrPopsOneLayer() {
@@ -108,10 +169,10 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.Push,
+                    transition = OpalusPageTransitions.Ios.Push,
                     entryProvider = { key ->
                         val meta = if (key == "cover") {
-                            OpalusNav3Metadata.transition(OpalusPageTransitions.Cover)
+                            OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.FullScreenCover)
                         } else {
                             emptyMap()
                         }
@@ -306,11 +367,11 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(threshold = 0.50f),
-                    transition = OpalusPageTransitions.Push,
+                    transition = OpalusPageTransitions.Ios.Push,
                     onBackProgress = { observedProgress.add(it) },
                     entryProvider = { key ->
                         val meta = if (key == "cover") {
-                            OpalusNav3Metadata.transition(OpalusPageTransitions.Cover)
+                            OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.FullScreenCover)
                         } else emptyMap()
                         NavEntry(key, metadata = meta) {
                             Box(Modifier.fillMaxSize().background(if (key == "cover") Color.Blue else Color.Gray))
@@ -380,14 +441,14 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(threshold = 0.35f),
-                    transition = OpalusPageTransitions.Push,
+                    transition = OpalusPageTransitions.Ios.Push,
                     entryProvider = { key ->
                         val meta = if (key == "cover") {
                             OpalusNav3Metadata.transition(
-                                OpalusPageTransitions.Cover.copy(backgroundAlpha = 1f, foregroundAlpha = 1f)
+                                OpalusPageTransitions.Ios.FullScreenCover.copy(backgroundAlpha = 1f, foregroundAlpha = 1f)
                             )
                         } else {
-                            OpalusNav3Metadata.transition(OpalusPageTransitions.Fade)
+                            OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade)
                         }
                         NavEntry(key, metadata = meta) {
                             Box(Modifier.fillMaxSize().background(if (key == "cover") Color.Blue else Color.White))
@@ -457,9 +518,9 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.Zoom,
+                    transition = OpalusPageTransitions.Ios.Zoom,
                     entryProvider = { layer ->
-                        NavEntry(layer, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Zoom)) {
+                        NavEntry(layer, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom)) {
                             Box(Modifier.fillMaxSize().background(if (layer % 2 == 0) Color.DarkGray else Color.Blue))
                         }
                     }
@@ -518,9 +579,9 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.PushLeadingEdge,
+                    transition = OpalusPageTransitions.Ios.PushLeadingEdge,
                     entryProvider = { key ->
-                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.PushLeadingEdge)) {
+                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.PushLeadingEdge)) {
                             Box(Modifier.fillMaxSize().background(if (key == "edge") Color.Blue else Color.Gray))
                         }
                     }
@@ -584,9 +645,9 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.Zoom,
+                    transition = OpalusPageTransitions.Ios.Zoom,
                     entryProvider = { key ->
-                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Zoom)) {
+                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom)) {
                             if (key == "detail") {
                                 val ss = rememberScrollState()
                                 scrollStateRef[0] = ss
@@ -665,9 +726,9 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.Zoom,
+                    transition = OpalusPageTransitions.Ios.Zoom,
                     entryProvider = { key ->
-                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Zoom)) {
+                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom)) {
                             Box(Modifier.fillMaxSize().background(if (key == "zoom") Color.Blue else Color.Gray))
                         }
                     }
@@ -742,9 +803,9 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.Push,
+                    transition = OpalusPageTransitions.Ios.Push,
                     entryProvider = { key ->
-                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Push)) {
+                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Push)) {
                             Box(Modifier.fillMaxSize().background(if (key == "page") Color.Blue else Color.Gray))
                         }
                     }
@@ -781,13 +842,13 @@ class Nav3GestureTest {
             }
             try {
                 advance(25)
-                // Anywhere drag of 180px: effective = (180 - 27) / 400 = 0.3825 < 0.42 -> must NOT pop
+                // Anywhere drag of 180px: effective = (180 - 27) / 373 ≈ 0.410 < 0.42 -> must NOT pop
                 drag(fromX = 100f, toX = 280f)
-                assertEquals(listOf("root", "page"), stack.toList(), "38% effective travel from anywhere must rebound")
+                assertEquals(listOf("root", "page"), stack.toList(), "41% effective travel from anywhere must rebound")
 
-                // Anywhere drag of 220px: effective = (220 - 27) / 400 = 0.4825 >= 0.42 -> MUST pop
+                // Anywhere drag of 220px: effective = (220 - 27) / 373 ≈ 0.517 >= 0.42 -> MUST pop
                 drag(fromX = 100f, toX = 320f)
-                assertEquals(listOf("root"), stack.toList(), "48% effective travel from anywhere must pop")
+                assertEquals(listOf("root"), stack.toList(), "52% effective travel from anywhere must pop")
             } finally {
                 scene.close()
             }
@@ -804,9 +865,9 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.BottomPush,
+                    transition = OpalusPageTransitions.VerticalDepthPush,
                     entryProvider = { key ->
-                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.BottomPush)) {
+                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.VerticalDepthPush)) {
                             Box(Modifier.fillMaxSize().background(if (key == "root") Color.Gray else Color.Blue))
                         }
                     }
@@ -863,17 +924,17 @@ class Nav3GestureTest {
     fun allDesktopExpressiveAndMaterialTransitionsPushAndPopCleanly() {
         java.awt.EventQueue.invokeAndWait {
             val presets = listOf(
-                OpalusPageTransitions.DesktopVertical,
-                OpalusPageTransitions.DepthPush,
-                OpalusPageTransitions.BottomPush,
-                OpalusPageTransitions.SoftFocus,
-                OpalusPageTransitions.CardLift,
-                OpalusPageTransitions.ContainerTransform,
-                OpalusPageTransitions.MaterialSharedAxisX,
-                OpalusPageTransitions.MaterialSharedAxisY,
-                OpalusPageTransitions.MaterialSharedAxisZ,
-                OpalusPageTransitions.MaterialFadeThrough,
-                OpalusPageTransitions.MaterialFade,
+                OpalusPageTransitions.VerticalFadeThrough,
+                OpalusPageTransitions.HorizontalDepthPush,
+                OpalusPageTransitions.VerticalDepthPush,
+                OpalusPageTransitions.BlurCrossfade,
+                OpalusPageTransitions.CardExpansion,
+                OpalusPageTransitions.Material3.ContainerTransform,
+                OpalusPageTransitions.Material3.SharedAxisX,
+                OpalusPageTransitions.Material3.SharedAxisY,
+                OpalusPageTransitions.Material3.SharedAxisZ,
+                OpalusPageTransitions.Material3.FadeThrough,
+                OpalusPageTransitions.Material3.Fade,
             )
             val stack = mutableStateListOf(0)
             val scene = ImageComposeScene(400, 800, density = Density(1f)) {
@@ -881,7 +942,7 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.Push,
+                    transition = OpalusPageTransitions.Ios.Push,
                     entryProvider = { idx ->
                         val t = presets[(idx - 1).coerceIn(0, presets.lastIndex)]
                         NavEntry(idx, metadata = if (idx == 0) emptyMap() else OpalusNav3Metadata.transition(t)) {
@@ -922,9 +983,9 @@ class Nav3GestureTest {
                     backStack = stack,
                     onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
                     modifier = Modifier.fillMaxSize().opalusSwipeBack(),
-                    transition = OpalusPageTransitions.DepthPush,
+                    transition = OpalusPageTransitions.HorizontalDepthPush,
                     entryProvider = { key ->
-                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.DepthPush)) {
+                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.HorizontalDepthPush)) {
                             Box(
                                 Modifier.fillMaxSize().background(
                                     if (key == "depth") Color.Blue else Color.Red
@@ -974,20 +1035,20 @@ class Nav3GestureTest {
                         threshold = 0.35f,
                         onGestureEvent = { ev ->
                             when (ev) {
-                                is io.github.opalusui.opalus.ui.adapter.nav3.OpalusBackGestureEvent.Started -> events.add("started")
-                                is io.github.opalusui.opalus.ui.adapter.nav3.OpalusBackGestureEvent.ThresholdReached -> events.add("reached")
-                                is io.github.opalusui.opalus.ui.adapter.nav3.OpalusBackGestureEvent.ThresholdRetreated -> events.add("retreated")
-                                is io.github.opalusui.opalus.ui.adapter.nav3.OpalusBackGestureEvent.WillCommit -> {
+                                is io.github.opalusui.opalus.ui.navigation.OpalusBackGestureEvent.Started -> events.add("started")
+                                is io.github.opalusui.opalus.ui.navigation.OpalusBackGestureEvent.ThresholdReached -> events.add("reached")
+                                is io.github.opalusui.opalus.ui.navigation.OpalusBackGestureEvent.ThresholdRetreated -> events.add("retreated")
+                                is io.github.opalusui.opalus.ui.navigation.OpalusBackGestureEvent.WillCommit -> {
                                     events.add("willCommit")
                                     if (vetoNextCommit) ev.cancel()
                                 }
-                                is io.github.opalusui.opalus.ui.adapter.nav3.OpalusBackGestureEvent.WillCancel -> events.add("willCancel")
+                                is io.github.opalusui.opalus.ui.navigation.OpalusBackGestureEvent.WillCancel -> events.add("willCancel")
                             }
                         },
                     ),
-                    transition = OpalusPageTransitions.DepthPush,
+                    transition = OpalusPageTransitions.HorizontalDepthPush,
                     entryProvider = { key ->
-                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.DepthPush)) {
+                        NavEntry(key, metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.HorizontalDepthPush)) {
                             Box(Modifier.fillMaxSize().background(if (key == "detail") Color.Blue else Color.Red))
                         }
                     }

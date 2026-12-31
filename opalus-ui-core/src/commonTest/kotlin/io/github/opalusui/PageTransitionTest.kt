@@ -21,15 +21,15 @@ class PageTransitionTest {
 
     @Test
     fun pushDefaultDirectionIsEnd() {
-        assertEquals(SwipeDirection.End, OpalusPageTransitions.Push.direction)
-        assertEquals(SwipeDirection.End, OpalusPageTransitions.DepthPush.direction)
-        assertEquals(SwipeDirection.Down, OpalusPageTransitions.Cover.direction)
-        assertEquals(SwipeDirection.Down, OpalusPageTransitions.BottomPush.direction)
+        assertEquals(SwipeDirection.End, OpalusPageTransitions.Ios.Push.direction)
+        assertEquals(SwipeDirection.End, OpalusPageTransitions.HorizontalDepthPush.direction)
+        assertEquals(SwipeDirection.Down, OpalusPageTransitions.Ios.FullScreenCover.direction)
+        assertEquals(SwipeDirection.Down, OpalusPageTransitions.VerticalDepthPush.direction)
     }
 
     @Test
     fun explicitZIndexOverridesDefaultForConsecutivePops() {
-        val push = OpalusPageTransitions.Push
+        val push = OpalusPageTransitions.Ios.Push
         assertEquals(0f, push.forward().targetContentZIndex)
         assertEquals(-1f, push.pop().targetContentZIndex)
         assertEquals(2f, push.pop(zIndex = 2f).targetContentZIndex)
@@ -106,30 +106,30 @@ class PageTransitionTest {
     @Test
     fun allCuratedPresetsBuildValidContentTransforms() {
         val presets = listOf(
-            OpalusPageTransitions.Push,
-            OpalusPageTransitions.Zoom,
-            OpalusPageTransitions.CardZoom,
-            OpalusPageTransitions.Cover,
-            OpalusPageTransitions.DesktopVertical,
-            OpalusPageTransitions.DepthPush,
-            OpalusPageTransitions.BottomPush,
-            OpalusPageTransitions.SoftFocus,
-            OpalusPageTransitions.CardLift,
-            OpalusPageTransitions.ContainerTransform,
-            OpalusPageTransitions.MaterialSharedAxisX,
-            OpalusPageTransitions.MaterialSharedAxisY,
-            OpalusPageTransitions.MaterialSharedAxisZ,
-            OpalusPageTransitions.MaterialFadeThrough,
-            OpalusPageTransitions.MaterialFade,
-            OpalusPageTransitions.Fade,
+            OpalusPageTransitions.Ios.Push,
+            OpalusPageTransitions.Ios.Zoom,
+            OpalusPageTransitions.Ios.PushLeadingEdge,
+            OpalusPageTransitions.Ios.FullScreenCover,
+            OpalusPageTransitions.VerticalFadeThrough,
+            OpalusPageTransitions.HorizontalDepthPush,
+            OpalusPageTransitions.VerticalDepthPush,
+            OpalusPageTransitions.BlurCrossfade,
+            OpalusPageTransitions.CardExpansion,
+            OpalusPageTransitions.Material3.ContainerTransform,
+            OpalusPageTransitions.Material3.SharedAxisX,
+            OpalusPageTransitions.Material3.SharedAxisY,
+            OpalusPageTransitions.Material3.SharedAxisZ,
+            OpalusPageTransitions.Material3.FadeThrough,
+            OpalusPageTransitions.Material3.Fade,
+            OpalusPageTransitions.Crossfade,
             OpalusPageTransitions.None,
         )
         presets.forEach { preset ->
             assertEquals(0f, preset.forward().targetContentZIndex)
             assertEquals(-1f, preset.pop().targetContentZIndex)
         }
-        assertTrue(OpalusPageTransitions.Zoom.supportsSourceMorph)
-        assertTrue(OpalusPageTransitions.CardLift.supportsSourceMorph)
-        assertTrue(OpalusPageTransitions.ContainerTransform.supportsSourceMorph)
+        assertTrue(OpalusPageTransitions.Ios.Zoom.supportsSourceMorph)
+        assertTrue(OpalusPageTransitions.CardExpansion.supportsSourceMorph)
+        assertTrue(OpalusPageTransitions.Material3.ContainerTransform.supportsSourceMorph)
     }
 }

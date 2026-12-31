@@ -22,11 +22,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavEntry
-import io.github.opalusui.opalus.ui.adapter.nav3.LocalOpalusBackGesture
+import io.github.opalusui.opalus.ui.navigation.LocalOpalusBackGesture
 import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNav3Metadata
 import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
-import io.github.opalusui.opalus.ui.adapter.nav3.excludeSwipeBack
-import io.github.opalusui.opalus.ui.adapter.nav3.opalusSwipeBack
+import io.github.opalusui.opalus.ui.navigation.excludeSwipeBack
+import io.github.opalusui.opalus.ui.navigation.opalusSwipeBack
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
 import io.github.opalusui.opalus.ui.liquid.controls.*
 import io.github.opalusui.opalus.ui.liquid.foundation.*
@@ -161,7 +161,7 @@ internal fun Playground(
                 val swipeThresholds = remember { listOf(0.20f, 0.35f, 0.50f) }
                 val swipeThreshold = swipeThresholds[swipeThresholdIndex.coerceIn(0, swipeThresholds.lastIndex)]
                 val currentSwipeThreshold by rememberUpdatedState(swipeThreshold)
-                val navMotion = OpalusPageTransitions.Push
+                val navMotion = OpalusPageTransitions.Ios.Push
 
                 BoxWithConstraints(
                     Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding().imePadding()
@@ -390,7 +390,7 @@ internal fun Playground(
 
                                         is PlaygroundRoute.Category -> NavEntry(
                                             route,
-                                            metadata = if (currentSplit) OpalusNav3Metadata.transition(OpalusPageTransitions.Fade) else emptyMap()
+                                            metadata = if (currentSplit) OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade) else emptyMap()
                                         ) {
                                             val themeColors = MaterialTheme.colorScheme
                                             val isSplit = currentSplit
@@ -484,7 +484,7 @@ internal fun Playground(
                                         PlaygroundRoute.Nav3Hub -> NavEntry(
                                             route,
                                             metadata = if (currentSplit) {
-                                                OpalusNav3Metadata.transition(OpalusPageTransitions.Fade)
+                                                OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade)
                                             } else emptyMap()
                                         ) {
                                             val canGoBack = navStack.size > 1
@@ -550,8 +550,9 @@ internal fun Playground(
                                             metadata = OpalusNav3Metadata.zoom(
                                                 route.sourceId,
                                                 io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
-                                            ),
-                                        ) {
+                                            ) + if (route.sourcePrefix == "backdrop") {
+                                                OpalusNav3Metadata.zoomFallback(centerX = 0.5f, centerY = 0.5f)
+                                            } else emptyMap(),                                        ) {
                                             val canGoBack = navStack.size > 1
                                             if (navStack.lastOrNull() == route) {
                                                 Nav3BackBridge(canGoBack, popBack, predictiveBackHandler, backHandler)
@@ -639,7 +640,7 @@ internal fun Playground(
 
                                         is PlaygroundRoute.IosBackdropGallery -> NavEntry(
                                             route,
-                                            metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Push),
+                                            metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Push),
                                         ) {
                                             val canGoBack = navStack.size > 1
                                             if (navStack.lastOrNull() == route) {

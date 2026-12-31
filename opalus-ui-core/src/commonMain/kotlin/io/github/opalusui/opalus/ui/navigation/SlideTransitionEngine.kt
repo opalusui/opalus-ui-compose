@@ -1,4 +1,4 @@
-package io.github.opalusui.opalus.ui.adapter.nav3
+package io.github.opalusui.opalus.ui.navigation
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
@@ -54,7 +54,8 @@ private val MaterialFadeEnterSpec: AnimationSpec<Float> =
 private val MaterialFadeExitSpec: AnimationSpec<Float> =
     tween(durationMillis = 80, easing = LinearEasing)
 
-internal fun enterSpringFor(transition: OpalusPageTransition): AnimationSpec<Float> = when (transition.effect) {
+internal fun enterSpringFor(transition: OpalusPageTransition): AnimationSpec<Float> =
+    transition.customMotion?.enter ?: when (transition.effect) {
     OpalusPageTransition.Effect.DesktopVertical,
     OpalusPageTransition.Effect.DepthPush,
     OpalusPageTransition.Effect.BottomPush,
@@ -78,7 +79,8 @@ internal fun enterSpringFor(transition: OpalusPageTransition): AnimationSpec<Flo
     }
 }
 
-internal fun exitSpringFor(transition: OpalusPageTransition): AnimationSpec<Float> = when (transition.effect) {
+internal fun exitSpringFor(transition: OpalusPageTransition): AnimationSpec<Float> =
+    transition.customMotion?.exit ?: when (transition.effect) {
     OpalusPageTransition.Effect.DesktopVertical,
     OpalusPageTransition.Effect.DepthPush,
     OpalusPageTransition.Effect.BottomPush,

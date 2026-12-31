@@ -1,0 +1,158 @@
+package io.github.opalusui.playground
+
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.*
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Density
+import androidx.navigation3.runtime.NavEntry
+import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNav3Metadata
+import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
+import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
+import io.github.opalusui.opalus.ui.navigation.*
+import org.jetbrains.skia.Bitmap
+import kotlin.test.*
+
+@OptIn(InternalComposeUiApi::class, ExperimentalComposeUiApi::class)
+class CustomTransitionTest {
+    @Test fun customMotionUpdatesPixelsWithoutRecomposingPage() {
+        java.awt.EventQueue.invokeAndWait {
+            val stack = mutableStateListOf(0)
+            var pageCompositions = 0
+            var rendererCompositions = 0
+            var front = 0f
+            var back = 0f
+            var above: OpalusTransitionState? = null
+            var nav: OpalusNavigationState? = null
+            val effect = opalusTransition {
+                scaleCoveredPage = false
+                motion = tween(640, easing = LinearEasing)
+                exitMotion = tween(160, easing = LinearEasing)
+                foreground { front = progress; translationX = width * (1f - progress) }
+                background { back = coveredProgress; scale = 1f - progress * 0.1f }
+                renderer = object : OpalusTransitionRenderer {
+                    @Composable override fun Render(state: OpalusTransitionState, content: @Composable () -> Unit) {
+                        SideEffect { rendererCompositions++ }
+                        content()
+                    }
+                }
+            }
+            val scene = ImageComposeScene(240, 320, density = Density(1f)) {
+                OpalusNavDisplay(stack, { stack.removeAt(stack.lastIndex) }) { id ->
+                    NavEntry(id, metadata = if (id == 1) OpalusNav3Metadata.transition(effect) else emptyMap()) {
+                        if (id == 0) {
+                            above = LocalOpalusAboveTransition.current
+                            nav = LocalOpalusNavigationState.current
+                        } else SideEffect { pageCompositions++ }
+                        Box(Modifier.fillMaxSize().background(if (id == 0) Color.Red else Color.Blue))
+                    }
+                }
+            }
+            var frame = 0L
+            fun advance(n: Int) = repeat(n) { scene.render(frame++ * 16_000_000L).close() }
+            try {
+                advance(6)
+                stack.add(1)
+                advance(8)
+                val initial = pageCompositions to rendererCompositions
+                assertTrue(initial.first > 0 && initial.second > 0)
+                advance(14)
+                assertEquals(initial, pageCompositions to rendererCompositions)
+                assertTrue(front in 0.30f..0.60f, "progress $front")
+                assertEquals(front, back, 0.03f)
+                assertSame(above, nav?.top)
+                assertEquals(TransitionPhase.Entering, above?.phase)
+                scene.render(frame++ * 16_000_000L).use { image ->
+                    Bitmap.makeFromImage(image).use { b ->
+                        assertEquals(0xff0000, b.getColor(1, 150) and 0xffffff)
+                        assertEquals(0x0000ff, b.getColor(210, 150) and 0xffffff)
+                    }
+                }
+                advance(35)
+                assertEquals(TransitionPhase.Entered, above?.phase)
+                stack.removeAt(1)
+                advance(5)
+                assertEquals(TransitionPhase.Exiting, above?.phase)
+                advance(15)
+                assertNull(above)
+                assertEquals(1, nav?.depth)
+            } finally { scene.close() }
+        }
+    }
+
+    @Test fun oldSystemProgressDoesNotFollowANewDestination() {
+        java.awt.EventQueue.invokeAndWait {
+            val external = mutableStateOf<Float?>(null)
+            val pages = mutableStateListOf(OpalusTransitionEntry(0) {}, OpalusTransitionEntry(1) {})
+            lateinit var next: OpalusTransitionState
+            val scene = ImageComposeScene(200, 320, density = Density(1f)) {
+                OpalusTransitionHost(pages.toList(), { fail("unexpected pop") }, externalBackProgress = external.value)
+            }
+            var frame = 0L
+            fun advance(n: Int) = repeat(n) { scene.render(frame++ * 16_000_000L).close() }
+            try {
+                advance(6)
+                external.value = 0.55f
+                advance(4)
+                pages.add(OpalusTransitionEntry(2) { next = checkNotNull(LocalOpalusTransition.current) })
+                advance(5)
+                external.value = 0.95f
+                advance(50)
+                assertFalse(next.isInteractive)
+                assertEquals(1f, next.progress)
+                external.value = null
+                advance(5)
+                assertEquals(TransitionPhase.Entered, next.phase)
+            } finally { scene.close() }
+        }
+    }
+
+    @Test fun systemGestureDrivesZoomAndCancelsWithoutPopping() {
+        java.awt.EventQueue.invokeAndWait {
+            val external = mutableStateOf<Float?>(null)
+            val mode = mutableStateOf(OpalusGestureMode.Hybrid)
+            lateinit var state: OpalusTransitionState
+            lateinit var gesture: OpalusBackGesture
+            val entries = listOf(OpalusTransitionEntry(0) {}, OpalusTransitionEntry(1, transition = OpalusPageTransitions.Ios.Zoom) {
+                state = checkNotNull(LocalOpalusTransition.current)
+                gesture = LocalOpalusBackGesture.current
+            })
+            val scene = ImageComposeScene(240, 320, density = Density(1f)) {
+                OpalusTransitionHost(entries, { fail("unexpected pop") }, gestureMode = mode.value, externalBackProgress = external.value)
+            }
+            var tick = 0L
+            fun advance(n: Int) = repeat(n) { scene.render(tick++ * 16_000_000L).close() }
+            try {
+                advance(6)
+                external.value = 0.65f
+                advance(5)
+                assertEquals(TransitionPhase.Dragging, state.phase)
+                assertEquals(0.35f, state.progress, 0.001f)
+                assertEquals(state.progress, state.coveredProgress)
+                assertFalse(gesture.start())
+                external.value = null
+                advance(90)
+                assertEquals(1f, state.progress)
+                assertEquals(TransitionPhase.Entered, state.phase)
+                mode.value = OpalusGestureMode.SystemOnly
+                advance(3)
+                assertFalse(gesture.isEnabled)
+                mode.value = OpalusGestureMode.OpalusOnly
+                external.value = 0.45f
+                advance(4)
+                assertTrue(gesture.isEnabled)
+                assertEquals(1f, state.progress)
+                mode.value = OpalusGestureMode.Disabled
+                advance(3)
+                assertFalse(gesture.isEnabled)
+            } finally { scene.close() }
+        }
+    }
+}

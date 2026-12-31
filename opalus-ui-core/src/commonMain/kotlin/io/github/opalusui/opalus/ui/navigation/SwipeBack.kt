@@ -1,4 +1,4 @@
-package io.github.opalusui.opalus.ui.adapter.nav3
+package io.github.opalusui.opalus.ui.navigation
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import androidx.navigationevent.NavigationEvent
 import io.github.opalusui.opalus.ui.animation.BackGestureRegion
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
 import io.github.opalusui.opalus.ui.animation.SwipeDirection
@@ -92,14 +91,14 @@ private class ZoomGestureCoordState {
 
 /**
  * Enables interactive swipe-back, Zoom pan/back-swipe/two-finger-pinch dismissal, and
- * top-of-scroll seamless handoff wired directly into [OpalusNavDisplay]'s physics compositor.
+ * top-of-scroll seamless handoff wired directly into [OpalusTransitionHost]'s physics compositor.
  */
 fun Modifier.opalusSwipeBack(
     enabled: Boolean = true,
     direction: SwipeDirection? = null,
     edgeOnly: Boolean = false,
     edgeWidth: Dp = 20.dp,
-    threshold: Float = 0.35f,
+    threshold: Float? = null,
     flingVelocity: Float = 450f,
     cancelVelocity: Float = 150f,
     backGestureRegion: BackGestureRegion = BackGestureRegion.Anywhere,
@@ -108,7 +107,7 @@ fun Modifier.opalusSwipeBack(
     onGestureEvent: ((OpalusBackGestureEvent) -> Unit)? = null,
 ): Modifier = composed {
     require(
-        threshold in 0f..1f &&
+        (threshold == null || threshold in 0f..1f) &&
             flingVelocity.isFinite() && flingVelocity > 0f &&
             cancelVelocity.isFinite() && cancelVelocity >= 0f &&
             edgeWidth >= 0.dp
@@ -447,6 +446,7 @@ fun Modifier.opalusSwipeBack(
                 ) return@awaitEachGesture
                 if (down.type == PointerType.Mouse && !currentEvent.buttons.isPrimaryPressed) return@awaitEachGesture
 
+                val moving = input?.movingLayer
                 val activeTrans = input?.activeTransition
                 val effect = activeTrans?.effect
                 val isZoom = effect == OpalusPageTransition.Effect.IosZoom
@@ -468,6 +468,13 @@ fun Modifier.opalusSwipeBack(
                     (isZoom && zoomOpts?.backGestureRegion == BackGestureRegion.LeadingEdge)
                 val swipeRegion = if (startedInEdgeStrip) BackGestureRegion.LeadingEdge else BackGestureRegion.Anywhere
 
+                val commitThreshold = activeTrans?.swipeThreshold
+                    ?: currentThreshold.value
+                    ?: when {
+                        !isIosPush -> 0.35f
+                        startedInEdgeStrip -> 0.53f
+                        else -> 0.42f
+                    }
                 val defaultAxis = (explicitDirection.value ?: gesture.activeDirection).resolve(layoutDirection.value)
                 var axis = defaultAxis
                 var horizontal = axis == SwipeDirection.Left || axis == SwipeDirection.Right
@@ -493,6 +500,7 @@ fun Modifier.opalusSwipeBack(
                 var effectiveSpan = span0
                 var lastMoveTime = down.uptimeMillis
                 var lastFraction = 0f
+                var grabFraction = 0f
                 var prevZoomDragged = 0f
                 var zoomSession: OpalusZoomDismissSession? = null
                 var iosPushOpenedTrailing: Boolean? = null
@@ -529,7 +537,25 @@ fun Modifier.opalusSwipeBack(
                             if (!change.pressed) break
                             val delta = change.position - down.position
 
-                            if (isZoom && zoomOpts != null && input != null) {
+                            if (moving != null) {
+                                // A moving page can be pulled in either direction. Claim only after
+                                // slop, sampling the current frame rather than the earlier down frame.
+                                if (!input.isTop(moving)) break
+                                val ax = abs(delta.x)
+                                val ay = abs(delta.y)
+                                if (max(ax, ay) < slop) continue
+                                if (isBottomPush || isZoom) {
+                                    horizontal = ax > ay
+                                    if (isZoom && (if (horizontal) zoomOpts?.allowBackSwipeDismiss != true ||
+                                            (effectiveEdgeOnly && !startedInEdgeStrip) else zoomOpts?.allowPanDismiss != true)) break
+                                    sign = if (horizontal && rtl) -1f else 1f
+                                } else if (if (horizontal) ay >= ax else ax >= ay) break
+                                if (!gesture.start()) break
+                                claimed = true
+                                grabFraction = gesture.progress
+                                claimOrigin = change.position
+                                effectiveSpan = if (horizontal) widthPx else heightPx
+                            } else if (isZoom && zoomOpts != null) {
                                 val horizSign = if (rtl) -1f else 1f
                                 val horizDist = horizSign * delta.x
                                 val downDist = delta.y
@@ -569,7 +595,7 @@ fun Modifier.opalusSwipeBack(
                                 claimed = true
                                 claimOrigin = down.position
                                 prevZoomDragged = 0f
-                            } else if (isCardMorphBack && input != null) {
+                            } else if (isCardMorphBack) {
                                 val horizSign = if (rtl) -1f else 1f
                                 val horizDist = horizSign * delta.x
                                 if ((abs(delta.y) >= slop && abs(delta.y) >= abs(horizDist)) || horizDist <= -slop) break
@@ -578,7 +604,7 @@ fun Modifier.opalusSwipeBack(
                                 horizontal = true
                                 sign = horizSign
                                 cardMorphMode = true
-                                if (!gesture.start(NavigationEvent.EDGE_NONE)) break
+                                if (!gesture.start(GestureEdge.EDGE_NONE)) break
                                 claimed = true
                                 claimOrigin = down.position
                                 effectiveSpan = widthPx * 0.7f
@@ -595,7 +621,7 @@ fun Modifier.opalusSwipeBack(
                                 horizontal = claimH
                                 axis = if (claimH) (if (rtl) SwipeDirection.Left else SwipeDirection.Right) else SwipeDirection.Down
                                 sign = if (claimH) horizSign else 1f
-                                if (!gesture.start(NavigationEvent.EDGE_NONE)) break
+                                if (!gesture.start(GestureEdge.EDGE_NONE)) break
                                 claimed = true
                                 claimOrigin = down.position
                                 effectiveSpan = if (claimH) widthPx else heightPx
@@ -616,9 +642,9 @@ fun Modifier.opalusSwipeBack(
                                     if (towardTrailing <= panSlop || towardTrailing <= cross * 1.25f) continue
                                 }
                                 val edge = when {
-                                    !startedInEdgeStrip -> NavigationEvent.EDGE_NONE
-                                    sign > 0f -> NavigationEvent.EDGE_LEFT
-                                    else -> NavigationEvent.EDGE_RIGHT
+                                    !startedInEdgeStrip -> GestureEdge.EDGE_NONE
+                                    sign > 0f -> GestureEdge.EDGE_LEFT
+                                    else -> GestureEdge.EDGE_RIGHT
                                 }
                                 if (!gesture.start(edge)) break
                                 claimed = true
@@ -631,9 +657,9 @@ fun Modifier.opalusSwipeBack(
                                 if (distance < slop || distance <= cross * 1.25f) continue
 
                                 val edge = when {
-                                    !effectiveEdgeOnly || !horizontal -> NavigationEvent.EDGE_NONE
-                                    sign > 0f -> NavigationEvent.EDGE_LEFT
-                                    else -> NavigationEvent.EDGE_RIGHT
+                                    !effectiveEdgeOnly || !horizontal -> GestureEdge.EDGE_NONE
+                                    sign > 0f -> GestureEdge.EDGE_LEFT
+                                    else -> GestureEdge.EDGE_RIGHT
                                 }
                                 if (!gesture.start(edge)) break
                                 claimed = true
@@ -641,14 +667,18 @@ fun Modifier.opalusSwipeBack(
                                 effectiveSpan = ((if (horizontal) widthPx else heightPx) - distance).coerceAtLeast(1f)
                             }
                             if (claimed) {
-                                dispatchEvent(OpalusBackGestureEvent.Started(0f, cancelActiveGesture))
+                                dispatchEvent(OpalusBackGestureEvent.Started(grabFraction, cancelActiveGesture))
                                 if (cancelledByEvent) break
                             }
                         }
 
                         change.consume()
 
-                        if (isZoom && zoomSession != null) {
+                        if (moving != null) {
+                            val travel = primary(change.position.x - claimOrigin.x, change.position.y - claimOrigin.y)
+                            lastFraction = (grabFraction + travel / effectiveSpan).coerceIn(0f, 1f)
+                            gesture.progress(lastFraction)
+                        } else if (isZoom && zoomSession != null) {
                             if (zoomPanMode) {
                                 val curDragged = change.position.y - down.position.y
                                 if (curDragged > zoomPanDeadZonePx || prevZoomDragged > zoomPanDeadZonePx) {
@@ -687,7 +717,8 @@ fun Modifier.opalusSwipeBack(
                         } else if (isIosPush) {
                             val travel = primary(change.position.x - down.position.x, 0f)
                             val effectiveTravel = (travel - pushDeadZonePx).coerceAtLeast(0f)
-                            val frac = (effectiveTravel / widthPx).coerceIn(0f, 1f)
+                            // Normalize against the same usable span as the displacement.
+                            val frac = (effectiveTravel / (widthPx - pushDeadZonePx).coerceAtLeast(1f)).coerceIn(0f, 1f)
                             lastFraction = frac
                             gesture.progress(frac)
                         } else {
@@ -700,8 +731,7 @@ fun Modifier.opalusSwipeBack(
                         // Emit threshold-crossing / retreat events with instant cancellation hook.
                         val pastThresholdNow = when {
                             isZoom && zoomSession != null -> zoomSession.isPastDismissThreshold
-                            isIosPush -> lastFraction >= (if (startedInEdgeStrip) 0.53f else 0.42f)
-                            else -> lastFraction >= currentThreshold.value
+                            else -> lastFraction >= commitThreshold
                         }
                         if (!crossedThreshold && pastThresholdNow) {
                             crossedThreshold = true
@@ -726,84 +756,43 @@ fun Modifier.opalusSwipeBack(
                             val speedDp = primVelPx / density.density
                             val speedWidths = primVelPx / effectiveSpan
 
-                            if (isZoom && input != null) {
-                                val willCommitZoom = zoomSession?.isPastDismissThreshold == true ||
-                                    (zoomSession != null && speedWidths > 1.2f)
-                                var veto = false
-                                if (willCommitZoom) {
+                            // A detached entry can finish visually but has no navigation action to veto.
+                            val detached = input?.mustFinishExit == true
+                            var commit = when {
+                                detached -> true
+                                zoomSession != null -> zoomSession.isPastDismissThreshold || speedWidths > 1.2f
+                                cardMorphMode -> lastFraction > 0f && speedDp > -cancelVelocity
+                                else -> decide.value?.invoke(SwipeRelease(lastFraction, speedDp)) ?: when {
+                                    isIosPush -> lastFraction > 0f && lastFraction + speedWidths * 0.12f >= commitThreshold
+                                    else -> lastFraction > 0f && speedDp > -cancelVelocity &&
+                                        (lastFraction >= commitThreshold || speedDp >= flingVelocity)
+                                }
+                            }
+                            var veto = false
+                            if (!detached) {
+                                if (commit) {
                                     val ev = OpalusBackGestureEvent.WillCommit(lastFraction, speedDp) { veto = true }
                                     dispatchEvent(ev)
-                                    veto = veto || ev.vetoed
+                                    if (ev.vetoed || veto) commit = false
                                 } else {
                                     dispatchEvent(OpalusBackGestureEvent.WillCancel(lastFraction, speedDp) {})
                                 }
-                                claimed = false
-                                zoomSession = null
-                                input.endZoomSession(velocityPx = primVelPx, crossVelocityPx = crossVelPx, forceCancel = veto)
-                            } else if (cardMorphMode && input != null) {
-                                var commit = lastFraction > 0f && speedDp > -cancelVelocity
-                                if (commit) {
-                                    val ev = OpalusBackGestureEvent.WillCommit(lastFraction, speedDp) { commit = false }
-                                    dispatchEvent(ev)
-                                    if (ev.vetoed) commit = false
-                                } else {
-                                    dispatchEvent(OpalusBackGestureEvent.WillCancel(lastFraction, speedDp) {})
-                                }
-                                claimed = false
-                                input.settleCardMorphBack(commit)
-                            } else if (isIosPush && input != null) {
-                                val iosThresh = if (startedInEdgeStrip) 0.53f else 0.42f
-                                var commit = decide.value?.invoke(SwipeRelease(lastFraction, speedDp))
-                                    ?: (lastFraction > 0f && (lastFraction + speedWidths * 0.12f) >= iosThresh)
-                                if (commit) {
-                                    val ev = OpalusBackGestureEvent.WillCommit(lastFraction, speedDp) { commit = false }
-                                    dispatchEvent(ev)
-                                    if (ev.vetoed) commit = false
-                                } else {
-                                    dispatchEvent(OpalusBackGestureEvent.WillCancel(lastFraction, speedDp) {})
-                                }
-                                claimed = false
-                                if (commit) {
-                                    input.settleCommit(progressVelocity = speedWidths)
-                                } else {
-                                    input.settleCancel(progressVelocity = speedWidths)
-                                }
-                            } else if (input != null) {
-                                val thresh = currentThreshold.value
-                                var commit = decide.value?.invoke(SwipeRelease(lastFraction, speedDp))
-                                    ?: (lastFraction > 0f && speedDp > -cancelVelocity && (lastFraction >= thresh || speedDp >= flingVelocity))
-                                if (commit) {
-                                    val ev = OpalusBackGestureEvent.WillCommit(lastFraction, speedDp) { commit = false }
-                                    dispatchEvent(ev)
-                                    if (ev.vetoed) commit = false
-                                } else {
-                                    dispatchEvent(OpalusBackGestureEvent.WillCancel(lastFraction, speedDp) {})
-                                }
-                                claimed = false
-                                if (commit) {
-                                    input.settleCommit(progressVelocity = speedWidths.coerceAtLeast(0f))
-                                } else {
-                                    input.settleCancel(progressVelocity = speedWidths)
-                                }
-                            } else {
-                                claimed = false
-                                gesture.cancel()
+                            }
+                            claimed = false
+                            when {
+                                input == null -> gesture.cancel()
+                                zoomSession != null -> input.endZoomSession(primVelPx, crossVelPx, forceCancel = veto)
+                                cardMorphMode -> input.settleCardMorphBack(commit)
+                                commit -> input.settleCommit(if (isIosPush) speedWidths else speedWidths.coerceAtLeast(0f))
+                                else -> input.settleCancel(speedWidths)
                             }
                             break
                         }
                     }
                 } finally {
                     if (claimed) {
-                        if (isZoom && input != null) {
-                            zoomSession = null
-                            input.endZoomSession(velocityPx = 0f, crossVelocityPx = 0f, forceCancel = true)
-                        } else if (cardMorphMode && input != null) {
-                            input.settleCardMorphBack(commit = false)
-                        } else if (input != null) {
-                            input.settleCancel()
-                        } else {
-                            gesture.cancel()
-                        }
+                        if (cardMorphMode && input != null) input.settleCardMorphBack(commit = false)
+                        else gesture.cancel()
                     }
                 }
             }

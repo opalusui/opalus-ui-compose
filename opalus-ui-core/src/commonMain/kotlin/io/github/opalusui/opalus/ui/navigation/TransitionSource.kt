@@ -1,4 +1,4 @@
-package io.github.opalusui.opalus.ui.adapter.nav3
+package io.github.opalusui.opalus.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -23,7 +23,7 @@ import kotlin.math.abs
 
 /**
  * Snapshot of a registered matched-transition source card expressed in the host
- * [OpalusNavDisplay]'s local coordinate space.
+ * [OpalusTransitionHost]'s local coordinate space.
  */
 data class OpalusSourceAnchor(
     val id: Any,
@@ -31,7 +31,13 @@ data class OpalusSourceAnchor(
     val cornerRadiusPx: Float,
     val containerColor: Color,
     val flightContent: (@Composable () -> Unit)? = null,
-)
+) {
+    /** Visible intersection with ancestor clips, in the same space as the full source. */
+    internal var visibleBoundsInHost: Rect = boundsInHost
+}
+
+internal fun OpalusSourceAnchor.isVisibleIn(viewport: Rect): Boolean =
+    !visibleBoundsInHost.intersect(viewport).isEmpty
 
 internal class SourceRecord(
     val id: Any,
@@ -58,7 +64,7 @@ class OpalusZoomDestinationController internal constructor(
 }
 
 /**
- * CompositionLocal giving a destination inside [OpalusNavDisplay] access to its
+ * CompositionLocal giving a destination inside [OpalusTransitionHost] access to its
  * [OpalusZoomDestinationController] (dynamic landing `sourceId` and aligned artwork rect).
  */
 val LocalOpalusZoomDestination = staticCompositionLocalOf<OpalusZoomDestinationController?> { null }
@@ -119,6 +125,7 @@ class OpalusTransitionSourceRegistry {
         val existing = records[id] ?: return
         if (coordinates == null || existing.coordinates === coordinates) {
             records.remove(id)
+            positionVersions[id] = (positionVersions[id] ?: 0) + 1
         }
     }
 
@@ -141,7 +148,18 @@ class OpalusTransitionSourceRegistry {
             cornerRadiusPx = record.cornerRadiusPx,
             containerColor = record.containerColor,
             flightContent = record.flightContent,
-        )
+        ).also { anchor ->
+            anchor.visibleBoundsInHost = runCatching {
+                refCoords.localBoundingBoxOf(coords, clipBounds = true)
+            }.getOrDefault(rect)
+        }
+    }
+
+    internal fun resolveVisibleAnchor(id: Any): OpalusSourceAnchor? {
+        val anchor = resolveAnchor(id) ?: return null
+        val host = hostCoordinates?.takeIf { it.isAttached } ?: return null
+        val viewport = Rect(0f, 0f, host.size.width.toFloat(), host.size.height.toFloat())
+        return anchor.takeIf { it.isVisibleIn(viewport) }
     }
 
     fun isHidden(id: Any): Boolean = (hiddenRefCounts[id] ?: 0) > 0
@@ -161,7 +179,7 @@ internal val LocalOpalusSourceRegistry = staticCompositionLocalOf<OpalusTransiti
 /**
  * Registers this composable as a matched transition source (analogous to SwiftUI's
  * `.matchedTransitionSource(id:in:)`). When a destination opens with matching metadata
- * via [OpalusNav3Metadata.source] or [OpalusNav3Metadata.zoom], the destination expands
+ * via [OpalusTransitionEntry.sourceId], the destination expands
  * smoothly out of this view's bounds and shrinks back into it on dismissal.
  */
 fun Modifier.opalusMatchedTransitionSource(

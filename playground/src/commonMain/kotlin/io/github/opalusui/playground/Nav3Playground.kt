@@ -1,5 +1,6 @@
 package io.github.opalusui.playground
 
+import io.github.opalusui.opalus.ui.navigation.opalusTransition
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -45,11 +46,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation3.runtime.NavEntry
-import io.github.opalusui.opalus.ui.adapter.nav3.LocalOpalusBackGesture
+import io.github.opalusui.opalus.ui.navigation.LocalOpalusBackGesture
 import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
-import io.github.opalusui.opalus.ui.adapter.nav3.excludeSwipeBack
-import io.github.opalusui.opalus.ui.adapter.nav3.opalusMatchedTransitionSource
-import io.github.opalusui.opalus.ui.adapter.nav3.opalusSwipeBack
+import io.github.opalusui.opalus.ui.navigation.excludeSwipeBack
+import io.github.opalusui.opalus.ui.navigation.opalusMatchedTransitionSource
+import io.github.opalusui.opalus.ui.navigation.opalusSwipeBack
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
 import io.github.opalusui.opalus.ui.animation.SwipeDirection
@@ -92,27 +93,27 @@ internal enum class TransitionShowcaseItem(
         iconId = 0,
         accentHex = 0xff007aff,
         title = { invoke("横向侧推（仅左边缘）", "Push (Leading Edge)", "横プッシュ（左端）", "가로 푸시 (왼쪽 가장자리)") },
-        apiName = "OpalusPageTransitions.PushLeadingEdge",
+        apiName = "OpalusPageTransitions.Ios.PushLeadingEdge",
         specHint = "20dp edge strip · 53% threshold · 400ms exp",
-        transition = OpalusPageTransitions.PushLeadingEdge,
+        transition = OpalusPageTransitions.Ios.PushLeadingEdge,
     ),
     IosPush(
         category = TransitionCategory.Ios,
         iconId = 0,
         accentHex = 0xff007aff,
         title = { invoke("横向侧推（全屏任意）", "Push (Anywhere)", "横プッシュ（全域）", "가로 푸시 (전체 영역)") },
-        apiName = "OpalusPageTransitions.Push",
-        specHint = "Anywhere swipe · 42% threshold · -30% parallax",
-        transition = OpalusPageTransitions.Push,
+        apiName = "OpalusPageTransitions.Ios.Push",
+        specHint = "Anywhere swipe · adjustable threshold · -30% parallax",
+        transition = OpalusPageTransitions.Ios.Push,
     ),
     Cover(
         category = TransitionCategory.Ios,
         iconId = 6,
         accentHex = 0xff5856d6,
         title = { invoke("全屏覆盖", "Full-Screen Cover", "フルスクリーン", "전체 화면 덮기") },
-        apiName = "OpalusPageTransitions.Cover",
+        apiName = "OpalusPageTransitions.Ios.FullScreenCover",
         specHint = "420ms spring · fade 100%→0% / bg 18%",
-        transition = OpalusPageTransitions.Cover,
+        transition = OpalusPageTransitions.Ios.FullScreenCover,
     ),
 
     // ── Card Expansion ───────────────────────────────────────────────────────
@@ -120,66 +121,91 @@ internal enum class TransitionShowcaseItem(
         category = TransitionCategory.CardExpand,
         iconId = 1,
         accentHex = 0xffff9500,
-        title = { invoke("卡片抬升", "Card Lift", "カードリフト", "카드 리프트") },
-        apiName = "OpalusPageTransitions.CardLift",
+        title = { invoke("卡片展开", "Card Expansion", "カードリフト", "카드 리프트") },
+        apiName = "OpalusPageTransitions.CardExpansion",
         specHint = "Matched source · Present ζ=0.86 / Page ζ=1.0",
-        transition = OpalusPageTransitions.CardLift,
+        transition = OpalusPageTransitions.CardExpansion,
     ),
     CardZoom(
         category = TransitionCategory.CardExpand,
         iconId = 7,
         accentHex = 0xff32ade6,
-        title = { invoke("卡片缩放", "Card Zoom", "カードズーム", "카드 줌") },
-        apiName = "OpalusPageTransitions.Zoom",
+        title = { invoke("iOS 缩放", "iOS Zoom", "カードズーム", "카드 줌") },
+        apiName = "OpalusPageTransitions.Ios.Zoom",
         specHint = "k=361 · 0.914 recede · pan/swipe/carry",
-        transition = OpalusPageTransitions.Zoom,
+        transition = OpalusPageTransitions.Ios.Zoom,
     ),
     ContainerTransform(
-        category = TransitionCategory.CardExpand,
+        category = TransitionCategory.Material3,
         iconId = 11,
         accentHex = 0xff34c759,
         title = { invoke("容器变换", "Container Transform", "コンテナ変換", "컨테이너 변환") },
-        apiName = "OpalusPageTransitions.ContainerTransform",
+        apiName = "OpalusPageTransitions.Material3.ContainerTransform",
         specHint = "Matched source · 480ms critically damped",
-        transition = OpalusPageTransitions.ContainerTransform,
+        transition = OpalusPageTransitions.Material3.ContainerTransform,
     ),
 
     // ── Desktop & Expressive ─────────────────────────────────────────────────
+    CustomTilt(
+        category = TransitionCategory.DesktopAndExpressive,
+        iconId = 4,
+        accentHex = 0xff6750a4,
+        title = { invoke("自定义 · 倾斜展开", "Custom · Tilt In", "カスタム・傾斜", "사용자 지정 · 기울기") },
+        apiName = "opalusTransition { foreground { … } }",
+        specHint = "360ms in · 240ms out · 30% swipe",
+        transition = opalusTransition {
+            motion = androidx.compose.animation.core.tween(360)
+            exitMotion = androidx.compose.animation.core.tween(240)
+            gesture { threshold = 0.30f }
+            foreground {
+                val remaining = 1f - progress
+                translationY = height * 0.18f * remaining
+                rotationZ = -6f * remaining
+                scale = 1f - 0.18f * remaining
+                alpha = progress
+                cornerRadius = 28.dp * remaining
+            }
+            background {
+                scale = 1f - 0.08f * coveredProgress
+                alpha = 1f - 0.4f * coveredProgress
+            }
+        },
+    ),
     DesktopVertical(
         category = TransitionCategory.DesktopAndExpressive,
         iconId = 8,
         accentHex = 0xff007aff,
-        title = { invoke("纵向共享轴（桌面）", "Desktop Vertical", "デスクトップ縦軸", "데스크톱 수직") },
-        apiName = "OpalusPageTransitions.DesktopVertical",
+        title = { invoke("纵向错时淡化", "Vertical Fade Through", "デスクトップ縦軸", "데스크톱 수직") },
+        apiName = "OpalusPageTransitions.VerticalFadeThrough",
         specHint = "420ms spring · sequential fade + 24dp shift",
-        transition = OpalusPageTransitions.DesktopVertical,
+        transition = OpalusPageTransitions.VerticalFadeThrough,
     ),
     DepthPush(
         category = TransitionCategory.DesktopAndExpressive,
         iconId = 2,
         accentHex = 0xffaf52de,
-        title = { invoke("景深侧推", "Depth Push", "奥行きプッシュ", "깊이 푸시") },
-        apiName = "OpalusPageTransitions.DepthPush",
+        title = { invoke("横向景深推进", "Horizontal Depth Push", "奥行きプッシュ", "깊이 푸시") },
+        apiName = "OpalusPageTransitions.HorizontalDepthPush",
         specHint = "420ms · -12% parallax · 0.93x · 22/26dp",
-        transition = OpalusPageTransitions.DepthPush,
+        transition = OpalusPageTransitions.HorizontalDepthPush,
     ),
     BottomPush(
         category = TransitionCategory.DesktopAndExpressive,
         iconId = 3,
         accentHex = 0xff5856d6,
-        title = { invoke("底部上推", "Bottom Push", "ボトムプッシュ", "하단 푸시") },
-        apiName = "OpalusPageTransitions.BottomPush",
+        title = { invoke("纵向景深推进", "Vertical Depth Push", "ボトムプッシュ", "하단 푸시") },
+        apiName = "OpalusPageTransitions.VerticalDepthPush",
         specHint = "420ms · -22% parallax · 0.96x · 18/26dp",
-        transition = OpalusPageTransitions.BottomPush,
+        transition = OpalusPageTransitions.VerticalDepthPush,
     ),
     SoftFocus(
         category = TransitionCategory.DesktopAndExpressive,
         iconId = 12,
         accentHex = 0xffff2d55,
-        title = { invoke("柔焦交叉", "Soft Focus", "ソフトフォーカス", "소프트 포커스") },
-        apiName = "OpalusPageTransitions.SoftFocus",
+        title = { invoke("模糊交叉淡化", "Blur Crossfade", "ソフトフォーカス", "소프트 포커스") },
+        apiName = "OpalusPageTransitions.BlurCrossfade",
         specHint = "420ms · 14dp/12dp clamped blur · 1.025x",
-        transition = OpalusPageTransitions.SoftFocus,
+        transition = OpalusPageTransitions.BlurCrossfade,
     ),
 
     // ── Material 3 ───────────────────────────────────────────────────────────
@@ -187,46 +213,46 @@ internal enum class TransitionShowcaseItem(
         category = TransitionCategory.Material3,
         iconId = 4,
         accentHex = 0xff008b93,
-        title = { invoke("水平共享轴", "Shared Axis X", "水平共有軸", "가로 공유 축") },
-        apiName = "OpalusPageTransitions.MaterialSharedAxisX",
+        title = { invoke("共享轴（X 轴）", "Shared Axis X", "水平共有軸", "가로 공유 축") },
+        apiName = "OpalusPageTransitions.Material3.SharedAxisX",
         specHint = "460ms smooth · 36dp · smoothstep fade",
-        transition = OpalusPageTransitions.MaterialSharedAxisX,
+        transition = OpalusPageTransitions.Material3.SharedAxisX,
     ),
     MaterialSharedAxisY(
         category = TransitionCategory.Material3,
         iconId = 5,
         accentHex = 0xffff3b30,
-        title = { invoke("垂直共享轴", "Shared Axis Y", "垂直共有軸", "세로 공유 축") },
-        apiName = "OpalusPageTransitions.MaterialSharedAxisY",
+        title = { invoke("共享轴（Y 轴）", "Shared Axis Y", "垂直共有軸", "세로 공유 축") },
+        apiName = "OpalusPageTransitions.Material3.SharedAxisY",
         specHint = "460ms smooth · 36dp · smoothstep fade",
-        transition = OpalusPageTransitions.MaterialSharedAxisY,
+        transition = OpalusPageTransitions.Material3.SharedAxisY,
     ),
     MaterialSharedAxisZ(
         category = TransitionCategory.Material3,
         iconId = 13,
         accentHex = 0xff5856d6,
-        title = { invoke("纵深共享轴", "Shared Axis Z", "Z軸共有軸", "Z축 공유 축") },
-        apiName = "OpalusPageTransitions.MaterialSharedAxisZ",
+        title = { invoke("共享轴（Z 轴）", "Shared Axis Z", "Z軸共有軸", "Z축 공유 축") },
+        apiName = "OpalusPageTransitions.Material3.SharedAxisZ",
         specHint = "460ms smooth · 1.08x out / 0.90x in",
-        transition = OpalusPageTransitions.MaterialSharedAxisZ,
+        transition = OpalusPageTransitions.Material3.SharedAxisZ,
     ),
     MaterialFadeThrough(
         category = TransitionCategory.Material3,
         iconId = 10,
         accentHex = 0xff249c48,
-        title = { invoke("淡入穿透", "Fade Through", "フェードスルー", "페이드 스루") },
-        apiName = "OpalusPageTransitions.MaterialFadeThrough",
+        title = { invoke("穿透淡化", "Fade Through", "フェードスルー", "페이드 스루") },
+        apiName = "OpalusPageTransitions.Material3.FadeThrough",
         specHint = "460ms smooth · 0.96x out / 0.92x in",
-        transition = OpalusPageTransitions.MaterialFadeThrough,
+        transition = OpalusPageTransitions.Material3.FadeThrough,
     ),
     MaterialFade(
         category = TransitionCategory.Material3,
         iconId = 9,
         accentHex = 0xff8e8e93,
-        title = { invoke("淡入淡出", "Material Fade", "マテリアルフェード", "머티리얼 페이드") },
-        apiName = "OpalusPageTransitions.MaterialFade",
+        title = { invoke("淡化", "Fade", "マテリアルフェード", "머티리얼 페이드") },
+        apiName = "OpalusPageTransitions.Material3.Fade",
         specHint = "200ms in / 80ms out · 0.80→1.0x content",
-        transition = OpalusPageTransitions.MaterialFade,
+        transition = OpalusPageTransitions.Material3.Fade,
     );
 
     companion object {
@@ -250,12 +276,12 @@ internal enum class Nav3TransitionPreset(val label: String) {
     Fade("Fade");
 
     fun toTransition(): OpalusPageTransition = when (this) {
-        Push -> OpalusPageTransitions.Push
-        Depth -> OpalusPageTransitions.DepthPush
-        Cover -> OpalusPageTransitions.Cover
-        Bottom -> OpalusPageTransitions.BottomPush
-        Zoom -> OpalusPageTransitions.Zoom
-        Fade -> OpalusPageTransitions.Fade
+        Push -> OpalusPageTransitions.Ios.Push
+        Depth -> OpalusPageTransitions.HorizontalDepthPush
+        Cover -> OpalusPageTransitions.Ios.FullScreenCover
+        Bottom -> OpalusPageTransitions.VerticalDepthPush
+        Zoom -> OpalusPageTransitions.Ios.Zoom
+        Fade -> OpalusPageTransitions.Crossfade
     }
 }
 
@@ -497,7 +523,7 @@ private fun CardExpandLiquidRow(
     val colors = MaterialTheme.colorScheme
     val row = when (item) {
         TransitionShowcaseItem.CardLift -> LiquidListRow(
-            title = l("日程卡片 · 卡片抬升", "Schedule Card · Card Lift", "予定カード・リフト", "일정 카드 · 리프트"),
+            title = l("日程卡片 · 卡片展开", "Schedule Card · Card Expansion", "予定カード・リフト", "일정 카드 · 리프트"),
             subtitle = l("16:00 设计评审 · Present ζ=0.86 / Page ζ=1.0", "16:00 Design Review · Present ζ=0.86", "16:00 デザインレビュー", "16:00 디자인 리뷰"),
             leading = {
                 Column(
@@ -516,7 +542,7 @@ private fun CardExpandLiquidRow(
             onClick = onClick,
         )
         TransitionShowcaseItem.CardZoom -> LiquidListRow(
-            title = l("精选相册 · 卡片缩放", "Featured Photo · Card Zoom", "注目写真・ズーム", "추천 사진 · 줌"),
+            title = l("精选相册 · iOS 缩放", "Featured Photo · iOS Zoom", "注目写真・ズーム", "추천 사진 · 줌"),
             subtitle = l("极光山谷 · 支持下拉/右滑/双指捏合返回", "Aurora Ridge · Pan / Swipe / Pinch dismiss", "オーロラ渓谷・スワイプ/ピンチ対応", "오로라 협곡 · 팬/스와이프/핀치"),
             leading = {
                 Box(
@@ -1071,7 +1097,7 @@ internal fun Nav3VerticalScreen(
                     .semantics { contentDescription = back }
             ) { Chevron(reverse = true) }
             Text(
-                if (isBottomPush) "Bottom Push" else "Cover (↕)",
+                if (isBottomPush) "Vertical Depth Push" else "Cover (↕)",
                 Modifier.padding(horizontal = 52.dp),
                 color = colors.onSurface,
                 fontWeight = FontWeight.SemiBold,

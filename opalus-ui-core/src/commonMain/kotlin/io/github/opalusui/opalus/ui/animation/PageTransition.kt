@@ -1,5 +1,8 @@
 package io.github.opalusui.opalus.ui.animation
 
+import io.github.opalusui.opalus.ui.navigation.OpalusCustomMotion
+import io.github.opalusui.opalus.ui.navigation.OpalusGestureMode
+import io.github.opalusui.opalus.ui.navigation.OpalusGestureInterruption
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -301,6 +304,12 @@ data class OpalusPageTransition(
     val backGestureRegion: BackGestureRegion = BackGestureRegion.Anywhere,
     val zoomOptions: OpalusZoomTransitionOptions = OpalusZoomTransitionOptions(),
     val hideTransitionSource: Boolean = true,
+    /** Disable automatic scaling of the page underneath this entry in OpalusTransitionHost. */
+    val scaleCoveredPage: Boolean = true,
+    val gestureMode: OpalusGestureMode? = null,
+    val swipeThreshold: Float? = null,
+    val customMotion: OpalusCustomMotion? = null,
+    val interruption: OpalusGestureInterruption = OpalusGestureInterruption(),
 ) {
     enum class Effect {
         /** Frame-fitted iOS horizontal push (400ms exponential decay, -30% parallax, 10% dim, leading clip & shadow). */
@@ -378,6 +387,8 @@ data class OpalusPageTransition(
     init {
         require(parallax in 0f..1f) { "parallax must be in 0f..1f" }
         require(durationMillis >= 0) { "durationMillis must be >= 0" }
+        require(swipeThreshold == null || swipeThreshold in 0f..1f)
+        require(customMotion == null || effect == Effect.Slide)
         require(backgroundScale in 0.5f..1f) { "backgroundScale must be in 0.5f..1f" }
         require(backgroundAlpha in 0f..1f) { "backgroundAlpha must be in 0f..1f" }
         require(foregroundAlpha in 0f..1f) { "foregroundAlpha must be in 0f..1f" }
@@ -531,74 +542,137 @@ data class OpalusPageTransition(
  * Curated navigation transitions spanning iOS, Desktop, Card Expansion, and Material 3 motion systems.
  */
 object OpalusPageTransitions {
-    // ── iOS Transitions ──────────────────────────────────────────────────────
+    object Ios {
+        /**
+         * Native iOS horizontal push: `400ms` exponential decay (`τ = 61ms`), `-30%` covered-page
+         * parallax, `10%` black dimming overlay, leading-edge rounded clip and soft `12dp` edge shadow.
+         */
+        val Push = OpalusPageTransition(
+            direction = SwipeDirection.End,
+            parallax = 0.30f,
+            durationMillis = 400,
+            effect = OpalusPageTransition.Effect.IosPush,
+            useSpring = false,
+            bounce = 0.0,
+            backgroundAlpha = 1f,
+            cornerRadius = 28.dp,
+            scrimAlphaLight = 0.10f,
+            scrimAlphaDark = 0.10f,
+            backGestureRegion = BackGestureRegion.Anywhere,
+        )
 
-    /**
-     * Native iOS horizontal push: `400ms` exponential decay (`τ = 61ms`), `-30%` covered-page
-     * parallax, `10%` black dimming overlay, leading-edge rounded clip and soft `12dp` edge shadow.
-     */
-    val Push = OpalusPageTransition(
-        direction = SwipeDirection.End,
-        parallax = 0.30f,
-        durationMillis = 400,
-        effect = OpalusPageTransition.Effect.IosPush,
-        useSpring = false,
-        bounce = 0.0,
-        backgroundAlpha = 1f,
-        cornerRadius = 28.dp,
-        scrimAlphaLight = 0.10f,
-        scrimAlphaDark = 0.10f,
-        backGestureRegion = BackGestureRegion.Anywhere,
-    )
+        /**
+         * Native iOS horizontal push restricted to the leading edge strip (`20dp`, `53%` commit threshold).
+         */
+        val PushLeadingEdge = Push.copy(
+            backGestureRegion = BackGestureRegion.LeadingEdge,
+        )
 
-    /**
-     * Native iOS horizontal push restricted to the leading edge strip (`20dp`, `53%` commit threshold).
-     */
-    val PushLeadingEdge = Push.copy(
-        backGestureRegion = BackGestureRegion.LeadingEdge,
-    )
+        /**
+         * iOS 18+ interactive Zoom transition: expands from a matched source card (`k=361, ζ=1.0`)
+         * with `0.914` covered-page recede, `15%` dim, 2D pan-down & swipe-back dismissal with
+         * rubber-banding, momentum carry, and velocity-quickened spring landing.
+         */
+        val Zoom = OpalusPageTransition(
+            direction = SwipeDirection.Down,
+            parallax = 0f,
+            durationMillis = 360,
+            effect = OpalusPageTransition.Effect.IosZoom,
+            useSpring = true,
+            bounce = 0.0,
+            backgroundScale = 0.914f,
+            backgroundAlpha = 1f,
+            cornerRadius = 28.dp,
+            scrimAlphaLight = 0.15f,
+            scrimAlphaDark = 0.15f,
+        )
 
-    /**
-     * iOS 18+ interactive Zoom transition: expands from a matched source card (`k=361, ζ=1.0`)
-     * with `0.914` covered-page recede, `15%` dim, 2D pan-down & swipe-back dismissal with
-     * rubber-banding, momentum carry, and velocity-quickened spring landing.
-     */
-    val Zoom = OpalusPageTransition(
-        direction = SwipeDirection.Down,
-        parallax = 0f,
-        durationMillis = 360,
-        effect = OpalusPageTransition.Effect.IosZoom,
-        useSpring = true,
-        bounce = 0.0,
-        backgroundScale = 0.914f,
-        backgroundAlpha = 1f,
-        cornerRadius = 28.dp,
-        scrimAlphaLight = 0.15f,
-        scrimAlphaDark = 0.15f,
-    )
+        /** Modal vertical cover: slides up from the bottom, dismisses downward with smooth cross-fade. */
+        val FullScreenCover = OpalusPageTransition(
+            direction = SwipeDirection.Down,
+            parallax = 0f,
+            durationMillis = 420,
+            effect = OpalusPageTransition.Effect.Slide,
+            useSpring = true,
+            bounce = 0.0,
+            backgroundAlpha = 0.18f,
+            foregroundAlpha = 0f,
+        )
+    }
 
-    /** Alias of [Zoom] for card-expansion catalogs. */
-    val CardZoom: OpalusPageTransition get() = Zoom
+    object Material3 {
+        /**
+         * Material 3 Container Transform: critically-damped `480ms` source-bounds morph with smooth
+         * cross-fade and subtle scrim; falls back to `0.86x` scale + `24dp` rise without a source.
+         */
+        val ContainerTransform = OpalusPageTransition(
+            direction = SwipeDirection.Down,
+            parallax = 0f,
+            durationMillis = 480,
+            effect = OpalusPageTransition.Effect.ContainerTransform,
+            useSpring = true,
+            bounce = 0.0,
+            cornerRadius = 28.dp,
+            scrimAlphaLight = 0.13f,
+            scrimAlphaDark = 0.21f,
+        )
 
-    /** Modal vertical cover: slides up from the bottom, dismisses downward with smooth cross-fade. */
-    val Cover = OpalusPageTransition(
-        direction = SwipeDirection.Down,
-        parallax = 0f,
-        durationMillis = 420,
-        effect = OpalusPageTransition.Effect.Slide,
-        useSpring = true,
-        bounce = 0.0,
-        backgroundAlpha = 0.18f,
-        foregroundAlpha = 0f,
-    )
+        /** Material 3 Horizontal Shared Axis (`460ms` smooth spring, `36dp` travel, asymmetric smoothstep fade). */
+        val SharedAxisX = OpalusPageTransition(
+            direction = SwipeDirection.End,
+            parallax = 0f,
+            durationMillis = 460,
+            effect = OpalusPageTransition.Effect.MaterialSharedAxisX,
+            useSpring = true,
+            bounce = 0.0,
+        )
 
-    // ── Expressive & Desktop Transitions ─────────────────────────────────────
+        /** Material 3 Vertical Shared Axis (`460ms` smooth spring, `36dp` travel, asymmetric smoothstep fade). */
+        val SharedAxisY = OpalusPageTransition(
+            direction = SwipeDirection.Down,
+            parallax = 0f,
+            durationMillis = 460,
+            effect = OpalusPageTransition.Effect.MaterialSharedAxisY,
+            useSpring = true,
+            bounce = 0.0,
+        )
+
+        /** Material 3 Z-Axis Shared Axis (`460ms` smooth spring, `1.08x` outgoing / `0.90x` incoming). */
+        val SharedAxisZ = OpalusPageTransition(
+            direction = SwipeDirection.End,
+            parallax = 0f,
+            durationMillis = 460,
+            effect = OpalusPageTransition.Effect.MaterialSharedAxisZ,
+            useSpring = true,
+            bounce = 0.0,
+        )
+
+        /** Material 3 Fade Through (`460ms` smooth spring, `0.96x` outgoing / `0.92x` incoming). */
+        val FadeThrough = OpalusPageTransition(
+            direction = SwipeDirection.End,
+            parallax = 0f,
+            durationMillis = 460,
+            effect = OpalusPageTransition.Effect.MaterialFadeThrough,
+            useSpring = true,
+            bounce = 0.0,
+        )
+
+        /** Material 3 Fade (`200ms` enter / `80ms` exit, two-stage background & `0.80x -> 1.0x` content scale). */
+        val Fade = OpalusPageTransition(
+            direction = SwipeDirection.End,
+            parallax = 0f,
+            durationMillis = 200,
+            effect = OpalusPageTransition.Effect.MaterialFade,
+            useSpring = false,
+            bounce = 0.0,
+        )
+    }
 
     /**
      * Desktop vertical shared axis (`420ms` smooth spring): sequential fade with subtle `24dp`
      * vertical micro-shift suited for wide desktop and split-view navigation.
      */
-    val DesktopVertical = OpalusPageTransition(
+    val VerticalFadeThrough = OpalusPageTransition(
         direction = SwipeDirection.Down,
         parallax = 0f,
         durationMillis = 420,
@@ -611,7 +685,7 @@ object OpalusPageTransitions {
      * Deep horizontal push (`420ms` smooth spring): covered page recedes to `0.93x` scale with
      * `-12%` parallax, `22dp` corners, and depth scrim while incoming page slides in with `26dp` corners.
      */
-    val DepthPush = OpalusPageTransition(
+    val HorizontalDepthPush = OpalusPageTransition(
         direction = SwipeDirection.End,
         parallax = 0.12f,
         durationMillis = 420,
@@ -630,7 +704,7 @@ object OpalusPageTransitions {
      * Bottom-up push (`420ms` smooth spring): slides up from the bottom with `26dp` top corners
      * while pushing the covered page upward `-22%` and scaling to `0.96x` with `18dp` corners.
      */
-    val BottomPush = OpalusPageTransition(
+    val VerticalDepthPush = OpalusPageTransition(
         direction = SwipeDirection.Down,
         parallax = 0.22f,
         durationMillis = 420,
@@ -649,7 +723,7 @@ object OpalusPageTransitions {
      * Soft-focus cross-dissolve (`420ms` smooth spring): covered page blurs up to `14dp` clamped
      * while incoming page settles from `1.025x` scale and `12dp` blur to sharp focus.
      */
-    val SoftFocus = OpalusPageTransition(
+    val BlurCrossfade = OpalusPageTransition(
         direction = SwipeDirection.End,
         parallax = 0f,
         durationMillis = 420,
@@ -660,13 +734,11 @@ object OpalusPageTransitions {
         backgroundBlurRadius = 14.dp,
     )
 
-    // ── Card-Expansion Transitions ───────────────────────────────────────────
-
     /**
      * Expressive card lift: morphs from a matched source card (`420ms`, `ζ=0.86` open / `ζ=1.0` close)
      * with smooth handoff cross-fade; falls back to `56dp` vertical lift from `0.92x` without a source.
      */
-    val CardLift = OpalusPageTransition(
+    val CardExpansion = OpalusPageTransition(
         direction = SwipeDirection.Down,
         parallax = 0f,
         durationMillis = 420,
@@ -680,88 +752,12 @@ object OpalusPageTransitions {
         scrimAlphaDark = 0.23f,
     )
 
-    /**
-     * Material 3 Container Transform: critically-damped `480ms` source-bounds morph with smooth
-     * cross-fade and subtle scrim; falls back to `0.86x` scale + `24dp` rise without a source.
-     */
-    val ContainerTransform = OpalusPageTransition(
-        direction = SwipeDirection.Down,
-        parallax = 0f,
-        durationMillis = 480,
-        effect = OpalusPageTransition.Effect.ContainerTransform,
-        useSpring = true,
-        bounce = 0.0,
-        cornerRadius = 28.dp,
-        scrimAlphaLight = 0.13f,
-        scrimAlphaDark = 0.21f,
-    )
-
-    // ── Material 3 Transitions ───────────────────────────────────────────────
-
-    /** Material 3 Horizontal Shared Axis (`460ms` smooth spring, `36dp` travel, asymmetric smoothstep fade). */
-    val MaterialSharedAxisX = OpalusPageTransition(
-        direction = SwipeDirection.End,
-        parallax = 0f,
-        durationMillis = 460,
-        effect = OpalusPageTransition.Effect.MaterialSharedAxisX,
-        useSpring = true,
-        bounce = 0.0,
-    )
-
-    /** Material 3 Vertical Shared Axis (`460ms` smooth spring, `36dp` travel, asymmetric smoothstep fade). */
-    val MaterialSharedAxisY = OpalusPageTransition(
-        direction = SwipeDirection.Down,
-        parallax = 0f,
-        durationMillis = 460,
-        effect = OpalusPageTransition.Effect.MaterialSharedAxisY,
-        useSpring = true,
-        bounce = 0.0,
-    )
-
-    /** Material 3 Z-Axis Shared Axis (`460ms` smooth spring, `1.08x` outgoing / `0.90x` incoming). */
-    val MaterialSharedAxisZ = OpalusPageTransition(
-        direction = SwipeDirection.End,
-        parallax = 0f,
-        durationMillis = 460,
-        effect = OpalusPageTransition.Effect.MaterialSharedAxisZ,
-        useSpring = true,
-        bounce = 0.0,
-    )
-
-    /** Material 3 Fade Through (`460ms` smooth spring, `0.96x` outgoing / `0.92x` incoming). */
-    val MaterialFadeThrough = OpalusPageTransition(
-        direction = SwipeDirection.End,
-        parallax = 0f,
-        durationMillis = 460,
-        effect = OpalusPageTransition.Effect.MaterialFadeThrough,
-        useSpring = true,
-        bounce = 0.0,
-    )
-
-    /** Material 3 Fade (`200ms` enter / `80ms` exit, two-stage background & `0.80x -> 1.0x` content scale). */
-    val MaterialFade = OpalusPageTransition(
-        direction = SwipeDirection.End,
-        parallax = 0f,
-        durationMillis = 200,
-        effect = OpalusPageTransition.Effect.MaterialFade,
-        useSpring = false,
-        bounce = 0.0,
-    )
-
-    // ── Utility Aliases ──────────────────────────────────────────────────────
-
     /** Cross-fade transition for peer destinations without directional hierarchy. */
-    val Fade = OpalusPageTransition(
+    val Crossfade = OpalusPageTransition(
         durationMillis = 280,
         effect = OpalusPageTransition.Effect.Fade,
         useSpring = false,
     )
-
-    /** Horizontal shared axis alias pointing to [MaterialSharedAxisX]. */
-    val SharedAxisX: OpalusPageTransition get() = MaterialSharedAxisX
-
-    /** Vertical shared axis alias pointing to [MaterialSharedAxisY]. */
-    val SharedAxisY: OpalusPageTransition get() = MaterialSharedAxisY
 
     /** Instant transition with no animation. */
     val None = OpalusPageTransition(
@@ -769,6 +765,63 @@ object OpalusPageTransitions {
         effect = OpalusPageTransition.Effect.None,
         useSpring = false,
     )
+
+    @Deprecated("Use Ios.Push", ReplaceWith("OpalusPageTransitions.Ios.Push", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val Push: OpalusPageTransition get() = Ios.Push
+
+    @Deprecated("Use Ios.PushLeadingEdge", ReplaceWith("OpalusPageTransitions.Ios.PushLeadingEdge", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val PushLeadingEdge: OpalusPageTransition get() = Ios.PushLeadingEdge
+
+    @Deprecated("Use Ios.Zoom", ReplaceWith("OpalusPageTransitions.Ios.Zoom", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val Zoom: OpalusPageTransition get() = Ios.Zoom
+
+    @Deprecated("Use Ios.Zoom", ReplaceWith("OpalusPageTransitions.Ios.Zoom", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val CardZoom: OpalusPageTransition get() = Ios.Zoom
+
+    @Deprecated("Use Ios.FullScreenCover", ReplaceWith("OpalusPageTransitions.Ios.FullScreenCover", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val Cover: OpalusPageTransition get() = Ios.FullScreenCover
+
+    @Deprecated("Use VerticalFadeThrough", ReplaceWith("OpalusPageTransitions.VerticalFadeThrough", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val DesktopVertical: OpalusPageTransition get() = VerticalFadeThrough
+
+    @Deprecated("Use HorizontalDepthPush", ReplaceWith("OpalusPageTransitions.HorizontalDepthPush", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val DepthPush: OpalusPageTransition get() = HorizontalDepthPush
+
+    @Deprecated("Use VerticalDepthPush", ReplaceWith("OpalusPageTransitions.VerticalDepthPush", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val BottomPush: OpalusPageTransition get() = VerticalDepthPush
+
+    @Deprecated("Use BlurCrossfade", ReplaceWith("OpalusPageTransitions.BlurCrossfade", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val SoftFocus: OpalusPageTransition get() = BlurCrossfade
+
+    @Deprecated("Use CardExpansion", ReplaceWith("OpalusPageTransitions.CardExpansion", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val CardLift: OpalusPageTransition get() = CardExpansion
+
+    @Deprecated("Use Material3.ContainerTransform", ReplaceWith("OpalusPageTransitions.Material3.ContainerTransform", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val ContainerTransform: OpalusPageTransition get() = Material3.ContainerTransform
+
+    @Deprecated("Use Material3.SharedAxisX", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisX", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val MaterialSharedAxisX: OpalusPageTransition get() = Material3.SharedAxisX
+
+    @Deprecated("Use Material3.SharedAxisY", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisY", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val MaterialSharedAxisY: OpalusPageTransition get() = Material3.SharedAxisY
+
+    @Deprecated("Use Material3.SharedAxisZ", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisZ", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val MaterialSharedAxisZ: OpalusPageTransition get() = Material3.SharedAxisZ
+
+    @Deprecated("Use Material3.FadeThrough", ReplaceWith("OpalusPageTransitions.Material3.FadeThrough", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val MaterialFadeThrough: OpalusPageTransition get() = Material3.FadeThrough
+
+    @Deprecated("Use Material3.Fade", ReplaceWith("OpalusPageTransitions.Material3.Fade", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val MaterialFade: OpalusPageTransition get() = Material3.Fade
+
+    @Deprecated("Use Crossfade", ReplaceWith("OpalusPageTransitions.Crossfade", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val Fade: OpalusPageTransition get() = Crossfade
+
+    @Deprecated("Use Material3.SharedAxisX", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisX", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val SharedAxisX: OpalusPageTransition get() = Material3.SharedAxisX
+
+    @Deprecated("Use Material3.SharedAxisY", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisY", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
+    val SharedAxisY: OpalusPageTransition get() = Material3.SharedAxisY
 }
 
 /**

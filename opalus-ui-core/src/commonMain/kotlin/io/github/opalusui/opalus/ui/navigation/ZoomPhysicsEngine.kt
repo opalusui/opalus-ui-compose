@@ -1,4 +1,4 @@
-package io.github.opalusui.opalus.ui.adapter.nav3
+package io.github.opalusui.opalus.ui.navigation
 
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Offset
@@ -264,6 +264,18 @@ internal const val ZOOM_SHADOW_FADE_WINDOW = 0.10f
 internal const val ZOOM_PUSH_COVERED_TRAVEL = 0.30f
 internal const val ZOOM_PUSH_COVERED_DIM = 0.10f
 
+data class VirtualZoomAnchor(val x: Float, val y: Float, val scale: Float) {
+    init {
+        require(x in 0f..1f && y in 0f..1f && scale > 0f && scale <= 1f)
+    }
+
+    fun rect(host: Rect): Rect {
+        val center = Offset(host.left + host.width * x, host.top + host.height * y)
+        val half = Offset(host.width * scale / 2f, host.height * scale / 2f)
+        return Rect(center - half, center + half)
+    }
+}
+
 internal fun zoomFallbackRectFor(screen: Rect): Rect {
     val w = screen.width * (1f - 2f * ZOOM_FALLBACK_INSET)
     val h = screen.height * (1f - 2f * ZOOM_FALLBACK_INSET)
@@ -368,6 +380,20 @@ internal fun zoomDepartureFrameAt(
             toSource = false,
         )
     }
+}
+
+// Only the last part of a landing belongs inside the scroll viewport. Keep the
+// full source geometry for scaling and ease the clipped edges independently.
+internal fun zoomViewportClip(source: Rect, visible: Rect, host: Rect, progress: Float): Rect? {
+    if (progress >= 0.25f || visible.isEmpty || source == visible) return null
+    val t = (progress * 4f).coerceIn(0f, 1f)
+    val reveal = t * t * (3f - 2f * t)
+    return Rect(
+        if (visible.left > source.left + 0.5f) lerp(visible.left, host.left, reveal) else host.left,
+        if (visible.top > source.top + 0.5f) lerp(visible.top, host.top, reveal) else host.top,
+        if (visible.right < source.right - 0.5f) lerp(visible.right, host.right, reveal) else host.right,
+        if (visible.bottom < source.bottom - 0.5f) lerp(visible.bottom, host.bottom, reveal) else host.bottom,
+    )
 }
 
 internal fun zoomAlignedCentreProgress(t: Float, pushing: Boolean): Offset {

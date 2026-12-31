@@ -1,0 +1,945 @@
+package io.github.opalusui.opalus.ui.navigation
+
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.util.lerp
+import io.github.opalusui.opalus.ui.animation.BackGestureRegion
+import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
+import io.github.opalusui.opalus.ui.animation.SwipeDirection
+import kotlin.math.abs
+import kotlin.math.min
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+
+private fun zoomFrameForLayer(
+    layer: LayerRecord<*>,
+    t: Float,
+    hostRect: Rect,
+    screenCornerPx: Float,
+    departure: OpalusZoomDeparture?,
+    pushing: Boolean,
+): OpalusZoomFrame {
+    val anchor = layer.capturedAnchor
+    val scale = zoomCoveredPageScale(layer.state.coveredProgress, layer.transition.coveredScaleTarget)
+    val source = anchor?.boundsInHost?.scaleAround(hostRect.center, scale) ?: layer.fallbackRect(hostRect)
+    val corner = anchor?.cornerRadiusPx?.times(scale) ?: screenCornerPx
+    layer.zoomGrab?.let { return it.frameAt(t, source, corner, hostRect, screenCornerPx) }
+    return if (departure == null) {
+        zoomFlightFrame(
+            t = t,
+            source = source,
+            screen = hostRect,
+            sourceCornerPx = corner,
+            screenCornerPx = screenCornerPx,
+            pushing = pushing,
+        )
+    } else {
+        zoomDepartureFrameAt(
+            t = t,
+            departure = departure,
+            sourceRect = source,
+            sourceCornerPx = corner,
+            screen = hostRect,
+            screenCornerPx = screenCornerPx,
+        )
+    }
+}
+
+internal class BackInput(
+    private val currentKeys: () -> List<Any>,
+    private val discardLayer: (LayerRecord<*>) -> Unit,
+    private val canStart: () -> Boolean,
+    private val isRemoved: (LayerRecord<*>) -> Boolean,
+    private val activeTransitionProvider: () -> OpalusPageTransition,
+    private val topLayerProvider: () -> LayerRecord<*>?,
+    private val sourceRegistry: OpalusTransitionSourceRegistry,
+    private val scope: CoroutineScope,
+    private val durationScaleProvider: () -> Float,
+    private val screenCorner: (OpalusPageTransition) -> Float,
+    private val onBackCommit: () -> Unit,
+    private val onProgressChanged: (Float) -> Unit,
+    private val onGestureEvent: (OpalusBackGestureEvent) -> Unit = {},
+) : OpalusBackGesture {
+    internal val excludedPointers = mutableSetOf<PointerId>()
+    private var attached by mutableStateOf(false)
+    private var startKeys: List<Any>? = null
+    private var activeLayer by mutableStateOf<LayerRecord<*>?>(null)
+    private var gestureProgress by mutableFloatStateOf(0f)
+    private var settleJob: Job? = null
+    private var isSettling by mutableStateOf(false)
+    private var removedAtStart = false
+    private var activeZoomSession: OpalusZoomDismissSession? = null
+    private var activeZoomHostRect: Rect = Rect.Zero
+
+    internal val activeTransition: OpalusPageTransition
+        get() = activeLayer?.transition ?: activeTransitionProvider()
+
+    internal val activeEffect: OpalusPageTransition.Effect
+        get() = activeTransition.effect
+
+    override var isActive by mutableStateOf(false)
+        private set
+
+    override val activeDirection: SwipeDirection
+        get() = activeTransition.direction
+
+    override val progress: Float
+        get() = if (isActive || isSettling) gestureProgress else 0f
+
+    internal val ownsGesture: Boolean get() = isActive || isSettling
+
+    internal fun isTop(layer: LayerRecord<*>) = topLayerProvider() === layer
+
+    internal fun isTrackingLayer(layer: LayerRecord<*>): Boolean =
+        activeLayer === layer && (isActive || isSettling)
+
+    internal fun dispatchGestureEvent(event: OpalusBackGestureEvent) {
+        onGestureEvent(event)
+    }
+
+    override val isEnabled: Boolean
+        get() {
+            if (!attached || !canStart() || isActive) return false
+            val top = topLayerProvider() ?: return false
+            if (top.systemDragging || top.landedFromGesture || top.zoomCardLanded) return false
+            if (isSettling && activeLayer !== top) return false
+            return top.transition.interruption.allows(top.state.phase)
+        }
+
+    internal val movingLayer get() = topLayerProvider()?.takeIf { it.state.isRunning }
+    internal val mustFinishExit get() = removedAtStart && isActive
+
+    // Revoke ownership before cancelling. The previous spring's finally block may run
+    // after the next drag has already claimed exactly the same LayerRecord.
+    private fun takeOver(layer: LayerRecord<*>) {
+        settleJob = null
+        isSettling = false
+        layer.animJob?.cancel()
+        layer.animJob = null
+        layer.isGestureSettling = false
+        removedAtStart = isRemoved(layer)
+        layer.isExiting = removedAtStart
+        layer.isLanding = false
+        layer.isZoomPushing = false
+        layer.isDragging = true
+        if (layer.progress.value >= 1f) layer.isReversing = true
+        activeLayer = layer
+        startKeys = currentKeys()
+        isActive = true
+    }
+
+    internal fun reconcileGesture() {
+        val layer = activeLayer ?: return
+        if (!isActive) return
+        if (!stackUnchanged() || isRemoved(layer) != removedAtStart) {
+            // A stack update owns the next animation (including a reinserted entry).
+            activeZoomSession?.dispose()
+            activeZoomSession = null
+            layer.resetZoomTransient()
+            isActive = false
+            activeLayer = null
+            startKeys = null
+            gestureProgress = 0f
+            onProgressChanged(0f)
+            if (!isRemoved(layer) && !layer.isExiting) {
+                layer.isReversing = false
+                layer.animJob = scope.launch { runEnterAnimation(layer, sourceRegistry, durationScaleProvider) }
+            } else if (isRemoved(layer) && removedAtStart) {
+                layer.animJob = scope.launch {
+                    runExitAnimation(layer, sourceRegistry, durationScaleProvider)
+                    if (layer.isExiting) discardLayer(layer)
+                }
+            }
+        } else if (!canStart()) cancel()
+    }
+
+    internal fun activeZoomSessionOrNull(): OpalusZoomDismissSession? = activeZoomSession
+
+    internal fun isZoomCardDragged(): Boolean = activeZoomSession?.isDragged == true
+
+    internal fun topLayerHasSourceAnchor(): Boolean {
+        val top = topLayerProvider() ?: return false
+        return top.capturedAnchor != null &&
+            (top.transition.effect == OpalusPageTransition.Effect.CardLift ||
+                top.transition.effect == OpalusPageTransition.Effect.ContainerTransform)
+    }
+
+    internal fun updateCardMorphBack(fraction: Float, dyPx: Float) {
+        if (!isActive || !fraction.isFinite()) return
+        val layer = activeLayer ?: return cancel()
+        if (!canStart() || !stackUnchanged()) return reconcileGesture()
+        val clamped = fraction.coerceIn(0f, 1f)
+        gestureProgress = clamped
+        layer.morphBackDy = dyPx
+        onProgressChanged(clamped)
+        scope.launch {
+            if (activeLayer === layer && isActive) {
+                layer.morphBack.snapTo(clamped)
+            }
+        }
+    }
+
+    internal fun settleCardMorphBack(commit: Boolean) {
+        val layer = activeLayer
+        if (!isActive || layer == null) return
+        if (!canStart() || !stackUnchanged()) return reconcileGesture()
+        val scale = durationScaleProvider().coerceAtLeast(0f)
+        isActive = false
+        isSettling = true
+        layer.isDragging = false
+        layer.isGestureSettling = true
+        val expectedStack = startKeys
+        startKeys = null
+
+        settleJob?.cancel()
+        settleJob = scope.launch {
+            try {
+                if (commit) {
+                    layer.isExiting = true
+                    layer.isReversing = true
+                    if (scale <= 0f) {
+                        layer.progress.snapTo(0f)
+                        layer.morphMove.snapTo(0f)
+                        layer.morphClip.snapTo(0f)
+                        layer.morphBack.snapTo(0f)
+                    } else {
+                        runExitAnimation(layer, sourceRegistry) { durationScaleProvider() }
+                    }
+                    layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                    layer.hiddenSourceId = null
+                    layer.landedFromGesture = true
+                    gestureProgress = 0f
+                    onProgressChanged(0f)
+                    activeLayer = null
+                    isSettling = false
+                    layer.isGestureSettling = false
+                    finishCommit(layer, expectedStack)
+                } else {
+                    if (scale <= 0f) {
+                        layer.morphBack.snapTo(0f)
+                    } else {
+                        layer.morphBack.animateNavWallClock(
+                            targetValue = 0f,
+                            animationSpec = SourceMorphCancelSpring,
+                            durationMultiplier = scale,
+                        ) {
+                            gestureProgress = value
+                            onProgressChanged(value)
+                        }
+                    }
+                    layer.morphBackDy = 0f
+                    layer.isReversing = false
+                    gestureProgress = 0f
+                    onProgressChanged(0f)
+                    activeLayer = null
+                    isSettling = false
+                    layer.isGestureSettling = false
+                }
+            } finally {
+                if (settleJob === coroutineContext[Job] && activeLayer === layer) {
+                    layer.isGestureSettling = false
+                    activeLayer = null
+                    isSettling = false
+                    gestureProgress = 0f
+                    onProgressChanged(0f)
+                }
+            }
+        }
+        layer.animJob = settleJob
+    }
+
+    fun attach() {
+        attached = true
+    }
+
+    fun detach() {
+        activeZoomSession?.dispose()
+        activeZoomSession = null
+        settleJob?.cancel()
+        settleJob = null
+        isSettling = false
+        activeLayer = null
+        isActive = false
+        excludedPointers.clear()
+        attached = false
+    }
+
+    private suspend fun finishCommit(layer: LayerRecord<*>, expected: List<Any>?) {
+        val latest = currentKeys()
+        if (removedAtStart && isRemoved(layer)) {
+            layer.recedeJob?.join()
+            if (layer.isExiting && isRemoved(layer)) discardLayer(layer)
+            return
+        }
+        if (latest == expected && !removedAtStart) {
+            onBackCommit()
+            // An immutable entries list may not reflect the callback until recomposition.
+            // A host that declines the pop must not leave a landed layer blocking input.
+            if (currentKeys() != expected) return
+            withFrameNanos { }
+            if (currentKeys() != expected || isRemoved(layer) || !layer.landedFromGesture) return
+            layer.recedeJob?.cancel()
+            layer.landedFromGesture = false
+            layer.zoomCardLanded = false
+            layer.isExiting = false
+            layer.isLanding = false
+            layer.resetZoomTransient()
+            layer.isReversing = false
+            syncLayerHiddenSource(layer, sourceRegistry)
+            runEnterAnimation(layer, sourceRegistry, durationScaleProvider)
+            return
+        }
+        if (layer.entry.key !in latest) {
+            discardLayer(layer)
+            return
+        }
+        // A push interrupted the dismissal. A retained entry must be renderable
+        // again when the new top is popped. Removed entries are cleaned up by the host.
+        layer.isExiting = false
+        layer.isLanding = false
+        layer.isReversing = false
+        layer.zoomCardLanded = false
+        layer.landedFromGesture = false
+        layer.resetZoomTransient()
+        layer.recedeJob?.cancel()
+        layer.zoomFlightValue = 1f
+        layer.zoomFlightVelocity = 0f
+        layer.progress.snapTo(1f)
+        layer.coveredRecede.snapTo(1f)
+        layer.morphMove.snapTo(1f)
+        layer.morphClip.snapTo(1f)
+        layer.morphBack.snapTo(0f)
+        syncLayerHiddenSource(layer, sourceRegistry)
+    }
+
+    private fun stackUnchanged(): Boolean {
+        val captured = startKeys ?: return false
+        return currentKeys() == captured
+    }
+
+    override fun start(edge: Int): Boolean {
+        if (!isEnabled) return false
+        val layer = topLayerProvider() ?: return false
+        if (layer.transition.effect == OpalusPageTransition.Effect.IosZoom) {
+            val size = sourceRegistry.hostCoordinates?.takeIf { it.isAttached }?.size ?: return false
+            val host = Rect(0f, 0f, size.width.toFloat(), size.height.toFloat())
+            val p = layer.state.progress
+            val base = zoomFrameForLayer(layer, p, host, screenCorner(layer.transition), layer.zoomDeparture, !layer.isExiting)
+            val frame = base.copy(rect = base.rect.translate(layer.zoomCarry))
+            val alpha = if (layer.isExiting || layer.zoomGrab != null) layer.fallbackAlpha else p
+            layer.zoomGrab = ZoomGrab(frame, p, layer.state.coveredProgress, alpha)
+            layer.fallbackAlpha = alpha
+            layer.zoomDeparture = null
+            layer.zoomCarry = Offset.Zero
+            layer.zoomFlightVelocity = 0f
+        }
+        takeOver(layer)
+        layer.activeSourceId()?.let { id ->
+            layer.capturedAnchor = sourceRegistry.resolveVisibleAnchor(id)
+        }
+        syncLayerHiddenSource(layer, sourceRegistry)
+        gestureProgress = (1f - layer.progress.value).coerceIn(0f, 1f)
+        onProgressChanged(gestureProgress)
+        return true
+    }
+
+    internal fun startZoomSession(
+        gesture: OpalusZoomGesture,
+        grabPoint: Offset,
+        swipeRegion: BackGestureRegion,
+        hostRect: Rect,
+        screenCornerPx: Float,
+    ): OpalusZoomDismissSession? {
+        if (!isEnabled || activeZoomSession != null) return null
+        val layer = topLayerProvider() ?: return null
+        if (layer.transition.effect != OpalusPageTransition.Effect.IosZoom) return null
+        val prevDeparture = layer.zoomDeparture
+        val carry = layer.zoomCarry
+        val wasPushing = layer.isZoomPushing
+        val curT = layer.zoomFlightValue.coerceIn(0f, 1f)
+        val curVel = layer.zoomFlightVelocity.toDouble()
+        takeOver(layer)
+        activeZoomHostRect = hostRect
+
+        layer.capturedAnchor = layer.activeSourceId()?.let { sourceRegistry.resolveVisibleAnchor(it) }
+        syncLayerHiddenSource(layer, sourceRegistry)
+
+        val base = zoomFrameForLayer(
+            layer = layer,
+            t = curT,
+            hostRect = hostRect,
+            screenCornerPx = screenCornerPx,
+            departure = prevDeparture,
+            pushing = prevDeparture == null && wasPushing,
+        )
+
+        val restingFrame = if (carry == Offset.Zero) base else base.copy(rect = base.rect.translate(carry))
+        val flight = if (wasPushing && curT < 0.999f) {
+            OpalusZoomFlight(
+                spring = if (prevDeparture == null) OpalusSpringPresets.ZoomPush else OpalusSpringPresets.ZoomReturn,
+                velocity = curVel,
+                frameAt = { p ->
+                    zoomFrameForLayer(
+                        layer = layer,
+                        t = p,
+                        hostRect = hostRect,
+                        screenCornerPx = screenCornerPx,
+                        departure = prevDeparture,
+                        pushing = prevDeparture == null,
+                    )
+                },
+            )
+        } else {
+            null
+        }
+
+        layer.heldCoveredRecede = layer.coveredRecede.value
+        layer.coveredGestureHeld = true
+        layer.zoomDeparture = null
+        layer.zoomCarry = Offset.Zero
+        layer.zoomGrab = null
+        layer.liveZoomFrame = restingFrame
+        gestureProgress = (1f - curT).coerceIn(0f, 1f)
+        onProgressChanged(gestureProgress)
+
+        val session = OpalusZoomDismissSession(
+            physics = layer.transition.zoomOptions.dismissPhysics,
+            initialGesture = gesture,
+            backGestureRegion = swipeRegion,
+            initialRestingFrame = restingFrame,
+            initialRestingProgress = curT,
+            screen = hostRect,
+            sourceCornerPx = layer.capturedAnchor?.cornerRadiusPx,
+            screenCornerPx = screenCornerPx,
+            grabPoint = grabPoint,
+            flight = flight,
+            scope = scope,
+            durationScaleProvider = durationScaleProvider,
+            onPublish = { frame, p ->
+                if (activeLayer === layer && isActive) {
+                    layer.liveZoomFrame = frame
+                    layer.zoomFlightValue = p
+                    val frac = (1f - p).coerceIn(0f, 1f)
+                    gestureProgress = frac
+                    onProgressChanged(frac)
+                    scope.launch {
+                        if (activeLayer === layer && isActive) {
+                            layer.progress.snapTo(p)
+                        }
+                    }
+                }
+            },
+        )
+        activeZoomSession = session
+        return session
+    }
+
+    internal fun endZoomSession(
+        velocityPx: Float,
+        crossVelocityPx: Float = 0f,
+        forceCancel: Boolean = false,
+        forceCommit: Boolean = false,
+    ) {
+        val session = activeZoomSession ?: return
+        if (!stackUnchanged()) return reconcileGesture()
+        activeZoomSession = null
+        val layer = activeLayer
+        if (layer == null) {
+            session.dispose()
+            return
+        }
+        val result = session.end(
+            velocityPx = velocityPx,
+            crossVelocityPx = crossVelocityPx,
+            isCurrent = canStart(),
+            isActive = stackUnchanged(),
+        )
+        session.dispose()
+
+        val shouldCommit = removedAtStart || forceCommit || (result.commit && !forceCancel)
+        val departure = result.departure.copy(toSource = shouldCommit)
+        val physics = session.physics
+        val hostRect = activeZoomHostRect
+        val scaleProvider = durationScaleProvider
+
+        isActive = false
+        val expectedStack = startKeys
+        startKeys = null
+        layer.isDragging = false
+        layer.liveZoomFrame = null
+        layer.zoomDeparture = departure
+        layer.zoomFlightValue = departure.progress
+        layer.zoomCarry = Offset.Zero
+
+        if (shouldCommit) {
+            layer.capturedAnchor = layer.activeSourceId()?.let { sourceRegistry.resolveVisibleAnchor(it) }
+            syncLayerHiddenSource(layer, sourceRegistry)
+            layer.isExiting = true
+            layer.isReversing = true
+            layer.fallbackAlpha = 1f
+            layer.isLanding = true
+            layer.isGestureSettling = true
+            layer.coveredGestureHeld = false
+            isSettling = true
+
+            val sourceRect = layer.capturedAnchor?.boundsInHost ?: layer.fallbackRect(hostRect)
+            val remainingScale = (departure.frame.rect.width - sourceRect.width) / hostRect.width.coerceAtLeast(1f)
+            val releaseSeed = physics.commitVelocityFor(result.rate, remainingScale)
+            val landingSpring = OpalusSpringPresets.zoomLandingFor(physics, result.speed)
+            val landingSim = OpalusSpringSimulation(
+                params = landingSpring,
+                start = departure.progress.toDouble(),
+                end = 0.0,
+                velocity = (-releaseSeed * departure.progress).toDouble(),
+            )
+            val released = departure.velocityPx
+            val carryXSim = if (released.x != 0f) {
+                OpalusSpringSimulation(
+                    params = OpalusSpringPresets.ZoomLanding,
+                    start = 0.0,
+                    end = 0.0,
+                    velocity = released.x.toDouble(),
+                    distanceTolerance = 0.5,
+                    velocityTolerance = 10.0,
+                )
+            } else null
+            val carryYSim = if (released.y != 0f) {
+                OpalusSpringSimulation(
+                    params = OpalusSpringPresets.ZoomLanding,
+                    start = 0.0,
+                    end = 0.0,
+                    velocity = released.y.toDouble(),
+                    distanceTolerance = 0.5,
+                    velocityTolerance = 10.0,
+                )
+            } else null
+            val coveredSim = OpalusSpringSimulation(
+                params = OpalusSpringPresets.ZoomCoveredReturn,
+                start = layer.heldCoveredRecede.toDouble(),
+                end = 0.0,
+                velocity = 0.0,
+            )
+
+            settleJob?.cancel()
+            var startNanos = -1L
+            var lastElapsedSec = 0.0
+            layer.recedeJob?.cancel()
+            settleJob = scope.launch {
+                try {
+                    val scale = scaleProvider().coerceAtLeast(0f)
+                    if (scale <= 0f) {
+                        layer.zoomFlightValue = 0f
+                        layer.zoomCarry = Offset.Zero
+                        layer.progress.snapTo(0f)
+                        layer.coveredRecede.snapTo(0f)
+                        gestureProgress = 0f
+                        onProgressChanged(0f)
+                    } else {
+                        while (true) {
+                            var done = false
+                            withFrameNanos { nanos ->
+                                val s = scaleProvider().coerceAtLeast(0.01f).toDouble()
+                                if (startNanos < 0L) startNanos = nanos
+                                val t = (nanos - startNanos) / 1_000_000_000.0 / s
+                                lastElapsedSec = t
+                                layer.fallbackAlpha = fallbackFade(t, layer.transition.durationMillis)
+
+                                val x = landingSim.x(t)
+                                val dx = landingSim.dx(t)
+                                layer.zoomFlightValue = min(x, 1.0).toFloat()
+                                layer.zoomFlightVelocity = dx.toFloat()
+                                layer.zoomCarry = Offset(
+                                    x = carryXSim?.x(t)?.toFloat() ?: 0f,
+                                    y = carryYSim?.x(t)?.toFloat() ?: 0f,
+                                )
+                                val frac = (1f - x.toFloat().coerceIn(0f, 1f))
+                                gestureProgress = frac
+                                onProgressChanged(frac)
+
+                                done = (layer.capturedAnchor != null || layer.fallbackAlpha <= 0f) &&
+                                    landingSim.isDone(t) &&
+                                    (carryXSim?.isDone(t) ?: true) &&
+                                    (carryYSim?.isDone(t) ?: true)
+                            }
+                            layer.progress.snapTo(layer.zoomFlightValue.coerceIn(0f, 1f))
+                            layer.coveredRecede.snapTo(coveredSim.x(lastElapsedSec).toFloat().coerceIn(0f, 1f))
+                            if (done) break
+                        }
+                    }
+
+                    // Card has arrived at the source: hide card & unhide source immediately.
+                    layer.zoomCardLanded = true
+                    layer.zoomCarry = Offset.Zero
+                    layer.zoomFlightValue = 0f
+                    layer.zoomFlightVelocity = 0f
+                    layer.progress.snapTo(0f)
+                    layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                    layer.hiddenSourceId = null
+                    gestureProgress = 0f
+                    onProgressChanged(0f)
+
+                    // Continue covered page's independent critically-damped return if still running.
+                    if (scale > 0f && !coveredSim.isDone(lastElapsedSec)) {
+                        layer.recedeJob = scope.launch {
+                            while (true) {
+                                var covDone = false
+                                var covVal = 0f
+                                withFrameNanos { nanos ->
+                                    val s = scaleProvider().coerceAtLeast(0.01f).toDouble()
+                                    val t = (nanos - startNanos) / 1_000_000_000.0 / s
+                                    covVal = coveredSim.x(t).toFloat().coerceIn(0f, 1f)
+                                    covDone = coveredSim.isDone(t)
+                                }
+                                layer.coveredRecede.snapTo(covVal)
+                                if (covDone) break
+                            }
+                            layer.coveredRecede.snapTo(0f)
+                        }
+                    } else {
+                        layer.coveredRecede.snapTo(0f)
+                    }
+
+                    layer.landedFromGesture = true
+                    activeLayer = null
+                    isSettling = false
+                    layer.isGestureSettling = false
+                    finishCommit(layer, expectedStack)
+                } finally {
+                    if (settleJob === coroutineContext[Job] && activeLayer === layer) {
+                        layer.isGestureSettling = false
+                        activeLayer = null
+                        isSettling = false
+                        gestureProgress = 0f
+                        onProgressChanged(0f)
+                    }
+                }
+            }
+            layer.animJob = settleJob
+        } else {
+            // Cancelled dismissal: return on ZoomReturnSpring (ω=22, ζ=0.90) seeded with release rate.
+            layer.isZoomPushing = true
+            layer.isGestureSettling = true
+            layer.coveredGestureHeld = false
+            isSettling = true
+
+            val seed = physics.commitVelocityFor(result.rate, remainingScale = 1f) * result.restingProgress
+            val returnSim = OpalusSpringSimulation(
+                params = OpalusSpringPresets.ZoomReturn,
+                start = departure.progress.toDouble(),
+                end = 1.0,
+                velocity = seed.toDouble(),
+            )
+            val startRecede = layer.heldCoveredRecede
+            val startProg = departure.progress
+
+            settleJob?.cancel()
+            var startNanos = -1L
+            settleJob = scope.launch {
+                try {
+                    val scale = scaleProvider().coerceAtLeast(0f)
+                    if (scale <= 0f) {
+                        layer.zoomFlightValue = 1f
+                        layer.zoomFlightVelocity = 0f
+                        layer.progress.snapTo(1f)
+                        layer.coveredRecede.snapTo(1f)
+                    } else {
+                        while (true) {
+                            var done = false
+                            var curVal = 1f
+                            withFrameNanos { nanos ->
+                                val s = scaleProvider().coerceAtLeast(0.01f).toDouble()
+                                if (startNanos < 0L) startNanos = nanos
+                                val t = (nanos - startNanos) / 1_000_000_000.0 / s
+                                val x = returnSim.x(t)
+                                val dx = returnSim.dx(t)
+                                curVal = x.toFloat().coerceIn(0f, 1f)
+                                layer.zoomFlightValue = curVal
+                                layer.zoomFlightVelocity = dx.toFloat()
+                                val frac = (1f - curVal).coerceIn(0f, 1f)
+                                gestureProgress = frac
+                                onProgressChanged(frac)
+                                done = returnSim.isDone(t)
+                            }
+                            layer.progress.snapTo(curVal)
+                            val u = if (startProg >= 1f) 1f else ((curVal - startProg) / (1f - startProg)).coerceIn(0f, 1f)
+                            layer.coveredRecede.snapTo(lerp(startRecede, 1f, u))
+                            if (done) break
+                        }
+                        layer.zoomFlightValue = 1f
+                        layer.zoomFlightVelocity = 0f
+                        layer.progress.snapTo(1f)
+                        layer.coveredRecede.snapTo(1f)
+                    }
+                    layer.isZoomPushing = false
+                    layer.isReversing = false
+                    layer.isGestureSettling = false
+                    layer.resetZoomTransient()
+                    gestureProgress = 0f
+                    onProgressChanged(0f)
+                    activeLayer = null
+                    isSettling = false
+                } finally {
+                    if (settleJob === coroutineContext[Job] && activeLayer === layer) {
+                        layer.isGestureSettling = false
+                        layer.isZoomPushing = false
+                        layer.isReversing = false
+                        layer.resetZoomTransient()
+                        activeLayer = null
+                        isSettling = false
+                        gestureProgress = 0f
+                        onProgressChanged(0f)
+                    }
+                }
+            }
+            layer.animJob = settleJob
+        }
+    }
+
+    override fun progress(fraction: Float) {
+        if (!isActive || !fraction.isFinite()) return
+        val layer = activeLayer ?: return cancel()
+        if (!canStart() || !stackUnchanged()) return reconcileGesture()
+        val clamped = fraction.coerceIn(0f, 1f)
+        gestureProgress = clamped
+        onProgressChanged(clamped)
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            if (activeLayer !== layer || !isActive) return@launch
+            val p = 1f - clamped
+            val delta = p - layer.progress.value
+            if (layer.transition.effect == OpalusPageTransition.Effect.IosZoom) {
+                layer.zoomFlightValue = p
+                layer.zoomFlightVelocity = 0f
+                val grab = layer.zoomGrab
+                layer.coveredRecede.snapTo(grab?.interpolate(p, grab.covered) ?: p)
+                layer.fallbackAlpha = grab?.interpolate(p, grab.alpha) ?: p
+            } else if (topLayerHasSourceAnchor()) {
+                layer.morphMove.snapTo((layer.morphMove.value + delta).coerceIn(0f, 1f))
+                layer.morphClip.snapTo((layer.morphClip.value + delta).coerceIn(0f, 1f))
+                layer.morphBack.snapTo((layer.morphBack.value - delta).coerceIn(0f, 1f))
+            }
+            layer.progress.snapTo(p)
+        }
+    }
+
+    internal fun settleCommit(progressVelocity: Float = 0f) {
+        val layer = activeLayer
+        if (!isActive || layer == null) return
+        if (!stackUnchanged()) return reconcileGesture()
+        val t = layer.transition
+        val scale = durationScaleProvider().coerceAtLeast(0f)
+        val startProgress = (1f - gestureProgress).coerceIn(0f, 1f)
+
+        isActive = false
+        isSettling = true
+        layer.isDragging = false
+        layer.isGestureSettling = true
+        layer.isExiting = true
+        val expectedStack = startKeys
+        startKeys = null
+
+        settleJob?.cancel()
+        settleJob = scope.launch {
+            try {
+                if (scale <= 0f || t.durationMillis == 0) {
+                    runExitAnimation(layer, sourceRegistry, durationScaleProvider)
+                    gestureProgress = 1f
+                    onProgressChanged(1f)
+                } else if (t.supportsSourceMorph && (layer.capturedAnchor != null || t.effect == OpalusPageTransition.Effect.IosZoom)) {
+                    runExitAnimation(layer, sourceRegistry, durationScaleProvider)
+                } else if (t.effect == OpalusPageTransition.Effect.IosPush) {
+                    val sim = OpalusSpringSimulation(
+                        params = OpalusSpringPresets.PushRelease,
+                        start = startProgress.toDouble(),
+                        end = 0.0,
+                        velocity = (-progressVelocity).toDouble(),
+                    )
+                    var startNanos = -1L
+                    while (true) {
+                        var done = false
+                        var curVal = 0f
+                        withFrameNanos { nanos ->
+                            val s = durationScaleProvider().coerceAtLeast(0.01f).toDouble()
+                            if (startNanos < 0L) startNanos = nanos
+                            val elapsed = (nanos - startNanos) / 1_000_000_000.0 / s
+                            val rawX = sim.x(elapsed)
+                            curVal = rawX.toFloat().coerceIn(0f, 1f)
+                            val frac = (1f - curVal).coerceIn(0f, 1f)
+                            gestureProgress = frac
+                            onProgressChanged(frac)
+                            // Stop immediately once the page clears the trailing edge (no dead-wait tail).
+                            done = rawX <= 0.001 || sim.isDone(elapsed)
+                        }
+                        layer.progress.snapTo(curVal)
+                        if (done) break
+                    }
+                    layer.progress.snapTo(0f)
+                } else {
+                    val exitSpec = exitSpringFor(t)
+                    val initVel = (-progressVelocity).coerceIn(-20f, 0f)
+                    layer.progress.snapTo(startProgress)
+                    layer.progress.animateNavWallClock(
+                        targetValue = 0f,
+                        animationSpec = exitSpec,
+                        initialVelocity = initVel,
+                        durationMultiplier = scale,
+                    ) {
+                        val frac = (1f - value).coerceIn(0f, 1f)
+                        gestureProgress = frac
+                        onProgressChanged(frac)
+                    }
+                    layer.progress.snapTo(0f)
+                }
+                layer.landedFromGesture = true
+                gestureProgress = 0f
+                onProgressChanged(0f)
+                activeLayer = null
+                isSettling = false
+                layer.isGestureSettling = false
+                finishCommit(layer, expectedStack)
+            } finally {
+                if (settleJob === coroutineContext[Job] && activeLayer === layer) {
+                    layer.isGestureSettling = false
+                    activeLayer = null
+                    isSettling = false
+                    gestureProgress = 0f
+                    onProgressChanged(0f)
+                }
+            }
+        }
+        layer.animJob = settleJob
+    }
+
+    internal fun settleCancel(progressVelocity: Float = 0f) {
+        if (activeZoomSession != null) {
+            endZoomSession(velocityPx = 0f, forceCancel = true)
+            return
+        }
+        val layer = activeLayer
+        if (!isActive || layer == null) return
+        if (!stackUnchanged()) return reconcileGesture()
+        if (removedAtStart) return settleCommit(progressVelocity)
+        val t = layer.transition
+        val scale = durationScaleProvider().coerceAtLeast(0f)
+        val startProgress = (1f - gestureProgress).coerceIn(0f, 1f)
+
+        isActive = false
+        isSettling = true
+        layer.isDragging = false
+        layer.isGestureSettling = true
+        startKeys = null
+
+        settleJob?.cancel()
+        settleJob = scope.launch {
+            try {
+                if (t.effect == OpalusPageTransition.Effect.IosZoom || topLayerHasSourceAnchor()) {
+                    runEnterAnimation(layer, sourceRegistry, durationScaleProvider)
+                    layer.resetZoomTransient()
+                } else if (scale <= 0f || t.durationMillis == 0) {
+                    layer.progress.snapTo(1f)
+                } else if (t.effect == OpalusPageTransition.Effect.IosPush) {
+                    val sim = OpalusSpringSimulation(
+                        params = OpalusSpringPresets.PushRelease,
+                        start = startProgress.toDouble(),
+                        end = 1.0,
+                        velocity = (-progressVelocity).toDouble(),
+                    )
+                    var startNanos = -1L
+                    while (true) {
+                        var done = false
+                        var curVal = 1f
+                        withFrameNanos { nanos ->
+                            val s = durationScaleProvider().coerceAtLeast(0.01f).toDouble()
+                            if (startNanos < 0L) startNanos = nanos
+                            val elapsed = (nanos - startNanos) / 1_000_000_000.0 / s
+                            val rawX = sim.x(elapsed)
+                            curVal = rawX.toFloat().coerceIn(0f, 1f)
+                            val frac = (1f - curVal).coerceIn(0f, 1f)
+                            gestureProgress = frac
+                            onProgressChanged(frac)
+                            done = (rawX >= 0.999 && abs(sim.dx(elapsed)) < 0.08) || sim.isDone(elapsed)
+                        }
+                        layer.progress.snapTo(curVal)
+                        if (done) break
+                    }
+                    layer.progress.snapTo(1f)
+                } else {
+                    val enterSpec = enterSpringFor(t)
+                    layer.progress.snapTo(startProgress)
+                    layer.progress.animateNavWallClock(
+                        targetValue = 1f,
+                        animationSpec = enterSpec,
+                        initialVelocity = (-progressVelocity).coerceIn(-20f, 20f),
+                        durationMultiplier = scale,
+                    ) {
+                        val frac = (1f - value).coerceIn(0f, 1f)
+                        gestureProgress = frac
+                        onProgressChanged(frac)
+                    }
+                    layer.progress.snapTo(1f)
+                }
+                layer.isReversing = false
+                layer.isGestureSettling = false
+                gestureProgress = 0f
+                onProgressChanged(0f)
+                activeLayer = null
+                isSettling = false
+            } finally {
+                if (settleJob === coroutineContext[Job] && activeLayer === layer) {
+                    layer.isGestureSettling = false
+                    layer.isReversing = false
+                    activeLayer = null
+                    isSettling = false
+                    gestureProgress = 0f
+                    onProgressChanged(0f)
+                }
+            }
+        }
+        layer.animJob = settleJob
+    }
+
+    override fun commit() {
+        if (activeZoomSession != null) endZoomSession(velocityPx = 0f, forceCommit = true)
+        else settleCommit()
+    }
+
+    override fun cancel() = settleCancel()
+}
+
+internal val LocalInput = staticCompositionLocalOf<BackInput?> { null }
+
+@Stable
+internal class LayerScopedBackGesture(
+    private val delegate: BackInput,
+    private val layer: LayerRecord<*>,
+) : OpalusBackGesture {
+    override val isActive: Boolean
+        get() = delegate.isActive && delegate.isTrackingLayer(layer)
+    override val isEnabled: Boolean
+        get() = delegate.isTop(layer) && delegate.isEnabled
+    override val activeDirection: SwipeDirection
+        get() = layer.transition.direction
+    override val progress: Float
+        get() = when {
+            delegate.isTrackingLayer(layer) -> delegate.progress
+            layer.isExiting -> (1f - layer.progress.value).coerceIn(0f, 1f)
+            else -> 0f
+        }
+
+    override fun start(edge: Int): Boolean = isEnabled && delegate.start(edge)
+    override fun progress(fraction: Float) { if (isActive) delegate.progress(fraction) }
+    override fun commit() { if (isActive) delegate.commit() }
+    override fun cancel() { if (isActive) delegate.cancel() }
+}
+val LocalOpalusBackGesture = staticCompositionLocalOf<OpalusBackGesture> {
+    error("LocalOpalusBackGesture must be used on OpalusTransitionHost(modifier = ...) or inside its content.")
+}
