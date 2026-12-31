@@ -1,0 +1,865 @@
+package io.github.opalusui.opalus.ui.adapter.nav3
+
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.util.lerp
+import io.github.opalusui.opalus.ui.animation.BackGestureRegion
+import io.github.opalusui.opalus.ui.animation.OpalusZoomDismissPhysics
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.exp
+import kotlin.math.hypot
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sin
+import kotlin.math.sqrt
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+
+/**
+ * Physical spring parameters (`mass`, `stiffness`, `damping`) solved analytically per frame.
+ */
+data class OpalusSpringParams(
+    val mass: Double = 1.0,
+    val stiffness: Double,
+    val damping: Double,
+)
+
+internal object OpalusSpringPresets {
+    /** Critically-damped zoom push & programmatic pop flight spring (`ω = 19, ζ = 1.0`). */
+    val ZoomPush = OpalusSpringParams(mass = 1.0, stiffness = 361.0, damping = 38.0)
+
+    /** Covered page independent scale-return spring (`ω = 15, ζ = 1.0`). */
+    val ZoomCoveredReturn = OpalusSpringParams(mass = 1.0, stiffness = 225.0, damping = 30.0)
+
+    /** Gesture tracking spring (`ω ≈ 44.7, ζ ≈ 0.995`). */
+    val ZoomTracking = OpalusSpringParams(mass = 1.0, stiffness = 2000.0, damping = 89.0)
+
+    /** Cancelled zoom dismissal rebound spring (`ω = 22, ζ = 0.90`). */
+    val ZoomReturn = OpalusSpringParams(mass = 1.0, stiffness = 484.0, damping = 39.6)
+
+    /** Committed zoom dismissal landing & momentum carry spring (`ω = 15, ζ = 0.75`). */
+    val ZoomLanding = OpalusSpringParams(mass = 1.0, stiffness = 225.0, damping = 22.5)
+
+    /** iOS push interactive back-swipe release spring (`ω = 22, ζ = 0.85`). */
+    val PushRelease = OpalusSpringParams(mass = 1.0, stiffness = 484.0, damping = 37.4)
+
+    fun zoomLandingFor(
+        physics: OpalusZoomDismissPhysics,
+        speedInWidthsPerSec: Float,
+    ): OpalusSpringParams {
+        if (speedInWidthsPerSec <= 0f) return ZoomLanding
+        val q = 1.0 + physics.landingQuickening * min(speedInWidthsPerSec, physics.maxLandingSpeed)
+        return OpalusSpringParams(
+            mass = ZoomLanding.mass,
+            stiffness = ZoomLanding.stiffness * q * q,
+            damping = ZoomLanding.damping * q,
+        )
+    }
+}
+
+/**
+ * Closed-form damped harmonic oscillator solving `m * x'' + c * x' + k * x = 0`.
+ */
+internal class OpalusSpringSimulation(
+    params: OpalusSpringParams,
+    start: Double,
+    private val end: Double,
+    velocity: Double,
+    private val distanceTolerance: Double = 0.002,
+    private val velocityTolerance: Double = 0.025,
+) {
+    private val xFn: (Double) -> Double
+    private val dxFn: (Double) -> Double
+
+    init {
+        val m = params.mass
+        val k = params.stiffness
+        val c = params.damping
+        val x0 = start - end
+        val v0 = velocity
+        val cmk = c * c - 4.0 * m * k
+
+        when {
+            cmk > 1e-9 -> {
+                val r1 = (-c - sqrt(cmk)) / (2.0 * m)
+                val r2 = (-c + sqrt(cmk)) / (2.0 * m)
+                val c2 = (v0 - r1 * x0) / (r2 - r1)
+                val c1 = x0 - c2
+                xFn = { t -> end + c1 * exp(r1 * t) + c2 * exp(r2 * t) }
+                dxFn = { t -> c1 * r1 * exp(r1 * t) + c2 * r2 * exp(r2 * t) }
+            }
+            abs(cmk) <= 1e-9 -> {
+                val r = -c / (2.0 * m)
+                val c1 = x0
+                val c2 = v0 - r * x0
+                xFn = { t -> end + (c1 + c2 * t) * exp(r * t) }
+                dxFn = { t -> (c2 + r * (c1 + c2 * t)) * exp(r * t) }
+            }
+            else -> {
+                val w = sqrt(4.0 * m * k - c * c) / (2.0 * m)
+                val r = -c / (2.0 * m)
+                val c1 = x0
+                val c2 = (v0 - r * x0) / w
+                xFn = { t -> end + exp(r * t) * (c1 * cos(w * t) + c2 * sin(w * t)) }
+                dxFn = { t ->
+                    exp(r * t) * (
+                        (r * c1 + w * c2) * cos(w * t) +
+                            (r * c2 - w * c1) * sin(w * t)
+                        )
+                }
+            }
+        }
+    }
+
+    fun x(t: Double): Double = xFn(t)
+
+    fun dx(t: Double): Double = dxFn(t)
+
+    fun isDone(t: Double): Boolean =
+        abs(x(t) - end) < distanceTolerance && abs(dx(t)) < velocityTolerance
+}
+
+/**
+ * A scalar value chasing a moving target through an analytical spring, stepped once per frame
+ * without resetting the spring clock when retargeted.
+ */
+internal class OpalusSpringChase(
+    initialValue: Double,
+    private val tolerance: Double,
+) {
+    var value: Double = initialValue
+    var velocity: Double = 0.0
+    var target: Double = initialValue
+    var spring: OpalusSpringParams? = null
+
+    val atRest: Boolean
+        get() = spring == null ||
+            (abs(value - target) < tolerance && abs(velocity) < tolerance * 50.0)
+
+    fun step(dtSeconds: Double) {
+        val sp = spring ?: return
+        val sim = OpalusSpringSimulation(sp, value, target, velocity)
+        value = sim.x(dtSeconds)
+        velocity = sim.dx(dtSeconds)
+    }
+
+    fun settle() {
+        value = target
+        velocity = 0.0
+    }
+}
+
+/**
+ * Release velocity estimator keyed on pointer event timestamps using iOS-weighted
+ * `[0.6, 0.35, 0.05]` interval blending over the last 4 samples, returning zero if the
+ * finger has been stationary for longer than 40 ms.
+ */
+internal class OpalusReleaseVelocity {
+    private val moves = ArrayDeque<Pair<Long, Offset>>(MAX_SAMPLES)
+
+    fun reset() {
+        moves.clear()
+    }
+
+    fun add(timeMs: Long, position: Offset) {
+        moves.addLast(timeMs to position)
+        while (moves.size > MAX_SAMPLES) {
+            moves.removeFirst()
+        }
+    }
+
+    fun reported(trackerValue: Float, fallbackValue: Float): Float =
+        if (abs(trackerValue) > 0.01f) trackerValue else fallbackValue
+
+    fun at(nowMs: Long): Offset {
+        if (moves.size < 2 || nowMs - moves.last().first > STOPPED_WINDOW_MS) {
+            return Offset.Zero
+        }
+        var vx = 0.0
+        var vy = 0.0
+        var wSum = 0.0
+        val count = moves.size
+        for (i in WEIGHTS.indices) {
+            val newer = count - WEIGHTS.size + i
+            if (newer < 1) continue
+            val (t0, p0) = moves[newer - 1]
+            val (t1, p1) = moves[newer]
+            val seconds = (t1 - t0) / 1000.0
+            if (seconds > 0.0) {
+                val w = WEIGHTS[i]
+                vx += (p1.x - p0.x) / seconds * w
+                vy += (p1.y - p0.y) / seconds * w
+                wSum += w
+            }
+        }
+        return if (wSum > 0.0) Offset((vx / wSum).toFloat(), (vy / wSum).toFloat()) else Offset.Zero
+    }
+
+    companion object {
+        private const val MAX_SAMPLES = 4
+        private const val STOPPED_WINDOW_MS = 40L
+        private val WEIGHTS = doubleArrayOf(0.6, 0.35, 0.05)
+    }
+}
+
+/**
+ * Interactive dismissal gesture mode driving a Zoom transition.
+ */
+enum class OpalusZoomGesture {
+    Pan,
+    BackSwipe,
+    Pinch,
+}
+
+/**
+ * Geometry snapshot for one frame of a Zoom transition in host coordinates.
+ */
+data class OpalusZoomFrame(
+    val rect: Rect,
+    val rotationRad: Float,
+    val cornerRadiusPx: Float,
+    val sourceOpacity: Float,
+)
+
+/**
+ * Departure frame captured at the exact moment of gesture release or mid-flight interruption.
+ */
+data class OpalusZoomDeparture(
+    val frame: OpalusZoomFrame,
+    val progress: Float,
+    val toSource: Boolean,
+    val velocityPx: Offset = Offset.Zero,
+)
+
+/**
+ * Ongoing flight to full screen that continues progressing underneath a live gesture.
+ */
+internal class OpalusZoomFlight(
+    val spring: OpalusSpringParams,
+    val velocity: Double,
+    val frameAt: (Float) -> OpalusZoomFrame,
+)
+
+internal data class OpalusZoomReleaseResult(
+    val departure: OpalusZoomDeparture,
+    val commit: Boolean,
+    val rate: Float,
+    val speed: Float,
+    val restingProgress: Float,
+)
+
+internal const val ZOOM_CROSS_FADE_WINDOW = 0.55f
+internal const val ZOOM_POP_CROSS_FADE_START = 0.86f
+internal const val ZOOM_LANDING_CROSS_FADE_WINDOW = 0.45f
+internal const val ZOOM_FALLBACK_INSET = 0.05f
+internal const val ZOOM_RETURN_START = 0.02f
+internal const val ZOOM_SHADOW_ALPHA = 0.24f
+internal const val ZOOM_SHADOW_FADE_WINDOW = 0.10f
+internal const val ZOOM_PUSH_COVERED_TRAVEL = 0.30f
+internal const val ZOOM_PUSH_COVERED_DIM = 0.10f
+
+internal fun zoomFallbackRectFor(screen: Rect): Rect {
+    val w = screen.width * (1f - 2f * ZOOM_FALLBACK_INSET)
+    val h = screen.height * (1f - 2f * ZOOM_FALLBACK_INSET)
+    val cx = screen.center.x
+    val cy = screen.center.y
+    return Rect(cx - w * 0.5f, cy - h * 0.5f, cx + w * 0.5f, cy + h * 0.5f)
+}
+
+internal fun zoomCoveredPageScale(progress: Float, minScale: Float): Float {
+    val drop = 1f - minScale
+    return 1f - drop * progress.coerceIn(0f, 1f)
+}
+
+internal fun zoomVerticalProgress(t: Float, pushing: Boolean): Float {
+    val lead = if (pushing) -0.05f else 0.03f
+    return (t + lead * sin(PI.toFloat() * t)).coerceIn(0f, 1f)
+}
+
+internal fun zoomFlightFrame(
+    t: Float,
+    source: Rect,
+    screen: Rect,
+    sourceCornerPx: Float,
+    screenCornerPx: Float,
+    pushing: Boolean = false,
+): OpalusZoomFrame {
+    val clamped = t.coerceIn(0f, 1f)
+    val ty = zoomVerticalProgress(clamped, pushing = pushing)
+    val rect = Rect(
+        left = lerp(source.left, screen.left, clamped),
+        top = lerp(source.top, screen.top, ty),
+        right = lerp(source.right, screen.right, clamped),
+        bottom = lerp(source.bottom, screen.bottom, ty),
+    )
+    val opacity = if (pushing) {
+        1f - (clamped / ZOOM_CROSS_FADE_WINDOW).coerceIn(0f, 1f)
+    } else {
+        ((ZOOM_POP_CROSS_FADE_START - clamped) / ZOOM_CROSS_FADE_WINDOW).coerceIn(0f, 1f)
+    }
+    return OpalusZoomFrame(
+        rect = rect,
+        rotationRad = 0f,
+        cornerRadiusPx = lerp(sourceCornerPx, screenCornerPx, clamped),
+        sourceOpacity = opacity,
+    )
+}
+
+internal fun zoomDepartureFrame(
+    t: Float,
+    from: OpalusZoomFrame,
+    to: Rect,
+    toCornerPx: Float,
+    toSource: Boolean,
+): OpalusZoomFrame {
+    val rect = Rect(
+        left = lerp(from.rect.left, to.left, t),
+        top = lerp(from.rect.top, to.top, t),
+        right = lerp(from.rect.right, to.right, t),
+        bottom = lerp(from.rect.bottom, to.bottom, t),
+    )
+    val radii = if (t <= 1f) {
+        lerp(from.cornerRadiusPx, toCornerPx, t)
+    } else {
+        (toCornerPx * (rect.width / to.width.coerceAtLeast(1f))).coerceAtLeast(0f)
+    }
+    return OpalusZoomFrame(
+        rect = rect,
+        rotationRad = from.rotationRad * (1f - min(t, 1f)),
+        cornerRadiusPx = radii.coerceAtLeast(0f),
+        sourceOpacity = if (toSource) (t / ZOOM_LANDING_CROSS_FADE_WINDOW).coerceIn(0f, 1f) else 0f,
+    )
+}
+
+internal fun zoomDepartureFrameAt(
+    t: Float,
+    departure: OpalusZoomDeparture,
+    sourceRect: Rect?,
+    sourceCornerPx: Float?,
+    screen: Rect,
+    screenCornerPx: Float,
+): OpalusZoomFrame {
+    return if (departure.toSource) {
+        val u = if (departure.progress <= 0f) 1f else max(0f, 1f - t / departure.progress)
+        zoomDepartureFrame(
+            t = u,
+            from = departure.frame,
+            to = sourceRect ?: zoomFallbackRectFor(screen),
+            toCornerPx = sourceCornerPx ?: screenCornerPx,
+            toSource = true,
+        )
+    } else {
+        val u = if (departure.progress >= 1f) {
+            1f
+        } else {
+            ((t - departure.progress) / (1f - departure.progress)).coerceIn(0f, 1f)
+        }
+        zoomDepartureFrame(
+            t = u,
+            from = departure.frame,
+            to = screen,
+            toCornerPx = screenCornerPx,
+            toSource = false,
+        )
+    }
+}
+
+internal fun zoomAlignedCentreProgress(t: Float, pushing: Boolean): Offset {
+    if (pushing) {
+        val bump = t * (1f - t)
+        return Offset(t - 0.1f * bump, t - 0.25f * bump)
+    }
+    val behind = min(1f, 1.14f * t)
+    return Offset(behind, behind)
+}
+
+internal fun zoomAlignedPictureOpacity(t: Float): Float =
+    ((0.78f - t) / 0.50f).coerceIn(0f, 1f)
+
+internal fun zoomAlignedLandingScale(source: Rect, alignment: Rect): Float =
+    max(source.width / alignment.width, source.height / alignment.height)
+
+internal fun zoomAlignedLandingRect(
+    source: Rect,
+    alignment: Rect,
+    pageSize: Size,
+): Rect {
+    val scale = zoomAlignedLandingScale(source, alignment)
+    val left = source.left - alignment.left * scale
+    val top = source.top - alignment.top * scale
+    return Rect(left, top, left + pageSize.width * scale, top + pageSize.height * scale)
+}
+
+internal fun zoomAlignedPageRect(
+    t: Float,
+    source: Rect,
+    alignment: Rect,
+    pageSize: Size,
+    from: Rect? = null,
+    pushing: Boolean = false,
+): Rect {
+    val landing = zoomAlignedLandingRect(source, alignment, pageSize)
+    val far = from ?: Rect(0f, 0f, pageSize.width, pageSize.height)
+    val scale = lerp(landing.width, far.width, t) / pageSize.width.coerceAtLeast(1f)
+    val centre = zoomAlignedCentreProgress(t, pushing = pushing)
+
+    fun artIn(page: Rect): Offset {
+        val s = page.width / pageSize.width.coerceAtLeast(1f)
+        return Offset(
+            page.left + alignment.center.x * s,
+            page.top + alignment.center.y * s,
+        )
+    }
+    val near = artIn(landing)
+    val away = artIn(far)
+    val artX = lerp(near.x, away.x, centre.x)
+    val artY = lerp(near.y, away.y, centre.y)
+    val left = artX - alignment.center.x * scale
+    val top = artY - alignment.center.y * scale
+    return Rect(left, top, left + pageSize.width * scale, top + pageSize.height * scale)
+}
+
+internal fun zoomAlignedPictureRect(
+    pageRect: Rect,
+    alignment: Rect,
+    pageSize: Size,
+    sourceSize: Size,
+): Rect {
+    val scale = pageRect.width / pageSize.width.coerceAtLeast(1f)
+    val landing = zoomAlignedLandingScale(
+        source = Rect(0f, 0f, sourceSize.width, sourceSize.height),
+        alignment = alignment,
+    )
+    val ratio = if (landing > 0f) scale / landing else scale
+    val left = pageRect.left + alignment.left * scale
+    val top = pageRect.top + alignment.top * scale
+    return Rect(left, top, left + sourceSize.width * ratio, top + sourceSize.height * ratio)
+}
+
+internal fun Rect.expandToInclude(other: Rect): Rect = Rect(
+    left = min(left, other.left),
+    top = min(top, other.top),
+    right = max(right, other.right),
+    bottom = max(bottom, other.bottom),
+)
+
+/**
+ * Interactive dismissal session for one Zoom gesture from grab through release.
+ *
+ * Drives analytical per-frame tracking springs for horizontal offset and two-finger pinch
+ * channels while optionally allowing an interrupted push/rebound flight to continue underneath.
+ */
+internal class OpalusZoomDismissSession(
+    val physics: OpalusZoomDismissPhysics,
+    initialGesture: OpalusZoomGesture,
+    val backGestureRegion: BackGestureRegion,
+    initialRestingFrame: OpalusZoomFrame,
+    initialRestingProgress: Float,
+    val screen: Rect,
+    private val sourceCornerPx: Float?,
+    private val screenCornerPx: Float,
+    grabPoint: Offset,
+    private val flight: OpalusZoomFlight?,
+    private val scope: CoroutineScope,
+    private val durationScaleProvider: () -> Float,
+    private val onPublish: (frame: OpalusZoomFrame, progress: Float) -> Unit,
+) {
+    var gesture: OpalusZoomGesture = initialGesture
+        private set
+    var restingFrame: OpalusZoomFrame = initialRestingFrame
+        private set
+    var restingProgress: Float = initialRestingProgress
+        private set
+    var currentProgress: Float = initialRestingProgress
+        private set
+
+    private val anchor: Offset = grabPoint
+    private var travelPixels: Float = 0f
+    private var pointer: Offset = grabPoint
+    private var pointerAtOpen: Offset? = null
+    private val horizontal = OpalusSpringChase(0.0, tolerance = 0.01)
+
+    // Pinch state
+    private var pinchDistance0: Float = 1f
+    private var pinchAngle0: Float = 0f
+    private var pinchFocal0: Offset = Offset.Zero
+    private val pinchScale = OpalusSpringChase(1.0, tolerance = 0.0001)
+    private val pinchRotation = OpalusSpringChase(0.0, tolerance = 0.0001)
+    private val pinchShiftX = OpalusSpringChase(0.0, tolerance = 0.01)
+    private val pinchShiftY = OpalusSpringChase(0.0, tolerance = 0.01)
+    private var pinchFingersScale: Float = 1f
+    private val pinchSamples = ArrayDeque<Pair<Long, Float>>()
+
+    // Flight & frame loop
+    private var flightSimulation: OpalusSpringSimulation? = null
+    private var flightStartNanos: Long = -1L
+    private var lastFrameNanos: Long = -1L
+    private var tickerJob: Job? = null
+    private var released: Boolean = false
+
+    private val trackingSpring = OpalusSpringPresets.ZoomTracking
+    private val returnSpring = OpalusSpringPresets.ZoomReturn
+
+    init {
+        if (flight != null && initialRestingProgress < 0.999f) {
+            flightSimulation = OpalusSpringSimulation(
+                params = flight.spring,
+                start = initialRestingProgress.toDouble(),
+                end = 1.0,
+                velocity = flight.velocity,
+            )
+            ensureTicker()
+        }
+    }
+
+    val isDragged: Boolean
+        get() = travelPixels > 0f || gesture == OpalusZoomGesture.Pinch
+
+    /** Scale threshold below which releasing the current gesture commits dismissal. */
+    val activeDismissThresholdScale: Float
+        get() = when (gesture) {
+            OpalusZoomGesture.Pan -> physics.panDismissThreshold
+            OpalusZoomGesture.BackSwipe -> when (backGestureRegion) {
+                BackGestureRegion.LeadingEdge -> physics.edgeSwipeDismissThreshold
+                BackGestureRegion.Anywhere -> physics.anywhereSwipeDismissThreshold
+            }
+            OpalusZoomGesture.Pinch -> physics.pinchDismissThreshold
+        }
+
+    /** True once the current live drag has crossed the commit threshold. */
+    val isPastDismissThreshold: Boolean
+        get() = when (gesture) {
+            OpalusZoomGesture.Pinch -> pinchFingersScale < physics.pinchDismissThreshold
+            else -> scale < activeDismissThresholdScale
+        }
+
+    val scale: Float
+        get() = when (gesture) {
+            OpalusZoomGesture.Pan -> physics.panScaleFor(travel)
+            OpalusZoomGesture.BackSwipe -> physics.backSwipeScaleFor(travel)
+            OpalusZoomGesture.Pinch -> pinchScale.value.toFloat()
+        }
+
+    private val travel: Float
+        get() = when (gesture) {
+            OpalusZoomGesture.Pan, OpalusZoomGesture.Pinch ->
+                travelPixels / restingFrame.rect.height.coerceAtLeast(1f)
+            OpalusZoomGesture.BackSwipe ->
+                travelPixels / restingFrame.rect.width.coerceAtLeast(1f)
+        }
+
+    private val chases: List<OpalusSpringChase>
+        get() = listOf(horizontal, pinchScale, pinchRotation, pinchShiftX, pinchShiftY)
+
+    fun dragUpdate(deltaPx: Float) {
+        if (released || gesture == OpalusZoomGesture.Pinch) return
+        travelPixels += deltaPx
+        trackHorizontal()
+        publish()
+    }
+
+    fun pointerMoved(position: Offset) {
+        if (released || gesture == OpalusZoomGesture.Pinch) return
+        pointer = position
+        trackHorizontal()
+        publish()
+    }
+
+    fun beginPinch(first: Offset, second: Offset, timeMs: Long) {
+        if (released) return
+        flightSimulation = null
+        restingFrame = computeFrame()
+        restingProgress = currentProgress
+        gesture = OpalusZoomGesture.Pinch
+        retarget(horizontal, 0.0, returnSpring)
+        val dx = second.x - first.x
+        val dy = second.y - first.y
+        pinchDistance0 = max(1f, hypot(dx, dy))
+        pinchAngle0 = atan2(dy, dx)
+        pinchFocal0 = Offset((first.x + second.x) * 0.5f, (first.y + second.y) * 0.5f)
+        pinchFingersScale = 1f
+        pinchScale.settle()
+        pinchRotation.settle()
+        pinchShiftX.settle()
+        pinchShiftY.settle()
+        pinchSamples.clear()
+        pinchSamples.addLast(timeMs to pinchDistance0)
+        publish()
+    }
+
+    fun pinchUpdate(first: Offset, second: Offset, timeMs: Long) {
+        if (released || gesture != OpalusZoomGesture.Pinch) return
+        val dx = second.x - first.x
+        val dy = second.y - first.y
+        val distance = max(1f, hypot(dx, dy))
+        pinchFingersScale = (distance / pinchDistance0).coerceIn(physics.minimumScale, 1f)
+        val focalX = (first.x + second.x) * 0.5f
+        val focalY = (first.y + second.y) * 0.5f
+        var angleDelta = atan2(dy, dx) - pinchAngle0
+        while (angleDelta > PI.toFloat()) angleDelta -= (2.0 * PI).toFloat()
+        while (angleDelta < -PI.toFloat()) angleDelta += (2.0 * PI).toFloat()
+
+        retarget(pinchScale, pinchFingersScale.toDouble(), trackingSpring)
+        retarget(pinchRotation, angleDelta.toDouble(), trackingSpring)
+        retarget(pinchShiftX, (focalX - pinchFocal0.x).toDouble(), trackingSpring)
+        retarget(pinchShiftY, (focalY - pinchFocal0.y).toDouble(), trackingSpring)
+
+        pinchSamples.addLast(timeMs to distance)
+        while (pinchSamples.size > 2 && timeMs - pinchSamples[1].first > 100L) {
+            pinchSamples.removeFirst()
+        }
+        publish()
+    }
+
+    fun pinchReleaseVelocity(): Float {
+        if (pinchSamples.size < 2) return 0f
+        val (t0, d0) = pinchSamples.first()
+        val (t1, d1) = pinchSamples.last()
+        val seconds = (t1 - t0) / 1000f
+        if (seconds <= 0f) return 0f
+        return (d0 - d1) / seconds
+    }
+
+    fun end(
+        velocityPx: Float,
+        crossVelocityPx: Float = 0f,
+        isCurrent: Boolean = true,
+        isActive: Boolean = true,
+    ): OpalusZoomReleaseResult {
+        released = true
+        flightSimulation = null
+        stopTicker()
+
+        val rest = restingFrame.rect
+        val commit = if (!isCurrent) {
+            !isActive
+        } else {
+            when (gesture) {
+                OpalusZoomGesture.Pan ->
+                    physics.panScaleFor(
+                        travel + velocityPx * physics.releaseProjectionSeconds / rest.height.coerceAtLeast(1f)
+                    ) < physics.panDismissThreshold
+                OpalusZoomGesture.BackSwipe -> {
+                    val threshold = when (backGestureRegion) {
+                        BackGestureRegion.LeadingEdge -> physics.edgeSwipeDismissThreshold
+                        BackGestureRegion.Anywhere -> physics.anywhereSwipeDismissThreshold
+                    }
+                    physics.backSwipeScaleFor(
+                        travel + velocityPx * physics.releaseProjectionSeconds / rest.width.coerceAtLeast(1f)
+                    ) < threshold
+                }
+                OpalusZoomGesture.Pinch ->
+                    pinchFingersScale < physics.pinchDismissThreshold
+            }
+        }
+
+        val frame = computeFrame()
+        var releaseProgress = currentProgress
+        if (!commit && releaseProgress > 1f - ZOOM_RETURN_START) {
+            releaseProgress = 1f - ZOOM_RETURN_START
+        }
+
+        val departureVelocity = when (gesture) {
+            OpalusZoomGesture.Pan -> Offset(horizontal.velocity.toFloat(), velocityPx)
+            OpalusZoomGesture.BackSwipe -> Offset(
+                horizontal.velocity.toFloat(),
+                physics.crossAxisSlopeFor(pointer.y - anchor.y, rest.width) * crossVelocityPx,
+            )
+            OpalusZoomGesture.Pinch -> Offset.Zero
+        }
+
+        val departure = OpalusZoomDeparture(
+            frame = frame,
+            progress = releaseProgress,
+            toSource = commit,
+            velocityPx = departureVelocity,
+        )
+
+        val towardTarget = if (commit) velocityPx else -velocityPx
+        val rate = when (gesture) {
+            OpalusZoomGesture.Pan ->
+                if (commit) 0f else physics.scaleGain * towardTarget / rest.height.coerceAtLeast(1f)
+            OpalusZoomGesture.BackSwipe ->
+                physics.scaleGain * towardTarget / rest.width.coerceAtLeast(1f)
+            OpalusZoomGesture.Pinch ->
+                towardTarget / pinchDistance0.coerceAtLeast(1f)
+        }
+        val speed = when (gesture) {
+            OpalusZoomGesture.Pan -> 0f
+            OpalusZoomGesture.BackSwipe ->
+                max(0f, towardTarget) / rest.width.coerceAtLeast(1f)
+            OpalusZoomGesture.Pinch ->
+                max(0f, towardTarget) / 2f / rest.width.coerceAtLeast(1f)
+        }
+
+        return OpalusZoomReleaseResult(
+            departure = departure,
+            commit = commit,
+            rate = rate,
+            speed = speed,
+            restingProgress = restingProgress,
+        )
+    }
+
+    fun dispose() {
+        released = true
+        stopTicker()
+    }
+
+    private fun trackHorizontal() {
+        val open = when (gesture) {
+            OpalusZoomGesture.Pan -> travelPixels > 0f
+            OpalusZoomGesture.BackSwipe -> true
+            OpalusZoomGesture.Pinch -> false
+        }
+        if (!open) {
+            if (pointerAtOpen != null) {
+                pointerAtOpen = null
+                retarget(horizontal, 0.0, returnSpring)
+            }
+            return
+        }
+        val origin = pointerAtOpen ?: pointer.also { pointerAtOpen = it }
+        val rawDx = pointer.x - origin.x
+        val target = if (gesture == OpalusZoomGesture.Pan) {
+            physics.crossAxisOffsetFor(rawDx, restingFrame.rect.width)
+        } else {
+            rawDx
+        }
+        retarget(horizontal, target.toDouble(), trackingSpring)
+    }
+
+    private fun retarget(chase: OpalusSpringChase, target: Double, spring: OpalusSpringParams) {
+        chase.target = target
+        chase.spring = spring
+        if (!chase.atRest) {
+            ensureTicker()
+        }
+    }
+
+    private fun ensureTicker() {
+        if (released || tickerJob?.isActive == true) return
+        lastFrameNanos = -1L
+        tickerJob = scope.launch {
+            while (!released) {
+                withFrameNanos { frameNanos ->
+                    if (released) return@withFrameNanos
+                    val scaleFactor = durationScaleProvider().coerceAtLeast(0.01f).toDouble()
+                    val dtSec = if (lastFrameNanos < 0L) {
+                        0.0
+                    } else {
+                        ((frameNanos - lastFrameNanos) / 1_000_000_000.0 / scaleFactor).coerceIn(0.0, 0.05)
+                    }
+                    lastFrameNanos = frameNanos
+
+                    if (dtSec > 0.0) {
+                        for (chase in chases) {
+                            if (!chase.atRest) {
+                                chase.step(dtSec)
+                            }
+                        }
+                    }
+
+                    val sim = flightSimulation
+                    if (sim != null && flight != null) {
+                        if (flightStartNanos < 0L) flightStartNanos = frameNanos
+                        val elapsedSec = (frameNanos - flightStartNanos) / 1_000_000_000.0 / scaleFactor
+                        if (sim.isDone(elapsedSec)) {
+                            flightSimulation = null
+                            restingProgress = 1f
+                            restingFrame = flight.frameAt(1f)
+                        } else {
+                            val p = sim.x(elapsedSec).toFloat().coerceIn(0f, 1f)
+                            restingProgress = p
+                            restingFrame = flight.frameAt(p)
+                        }
+                    }
+
+                    publish()
+                }
+                if (flightSimulation == null && chases.all { it.atRest }) {
+                    chases.forEach { it.settle() }
+                    break
+                }
+            }
+            tickerJob = null
+        }
+    }
+
+    private fun stopTicker() {
+        tickerJob?.cancel()
+        tickerJob = null
+    }
+
+    private fun computeFrame(): OpalusZoomFrame {
+        val rest = restingFrame.rect
+        val curScale = scale
+        var rotation = restingFrame.rotationRad
+        val rect = when (gesture) {
+            OpalusZoomGesture.Pinch -> {
+                val pivot = pinchFocal0
+                val scaledCenter = Offset(
+                    pivot.x + (rest.center.x - pivot.x) * curScale,
+                    pivot.y + (rest.center.y - pivot.y) * curScale,
+                )
+                val rot = pinchRotation.value.toFloat()
+                val rel = scaledCenter - pivot
+                val c = cos(rot)
+                val s = sin(rot)
+                val spunX = pivot.x + rel.x * c - rel.y * s
+                val spunY = pivot.y + rel.x * s + rel.y * c
+                val cx = spunX + pinchShiftX.value.toFloat()
+                val cy = spunY + pinchShiftY.value.toFloat()
+                val w = rest.width * curScale
+                val h = rest.height * curScale
+                rotation += rot
+                Rect(cx - w * 0.5f, cy - h * 0.5f, cx + w * 0.5f, cy + h * 0.5f)
+            }
+            OpalusZoomGesture.Pan -> physics.dismissedRect(
+                restingRect = rest,
+                travel = travel,
+                horizontalOffset = horizontal.value.toFloat(),
+                anchor = anchor,
+            )
+            OpalusZoomGesture.BackSwipe -> {
+                val dy = pointer.y - anchor.y
+                val pivot = anchor
+                val scaled = Rect(
+                    left = pivot.x + (rest.left - pivot.x) * curScale,
+                    top = pivot.y + (rest.top - pivot.y) * curScale,
+                    right = pivot.x + (rest.right - pivot.x) * curScale,
+                    bottom = pivot.y + (rest.bottom - pivot.y) * curScale,
+                )
+                scaled.translate(
+                    horizontal.value.toFloat(),
+                    physics.crossAxisOffsetFor(dy, rest.width),
+                )
+            }
+        }
+        val progress = (restingProgress * curScale).coerceIn(0f, 1f)
+        val itemCornerPx = sourceCornerPx ?: (screenCornerPx.takeIf { it > 0f } ?: (restingFrame.rect.width * 0.04f).coerceIn(12f, 28f))
+        val threshDrop = (1f - activeDismissThresholdScale).coerceAtLeast(0.05f)
+        val preThreshT = ((1f - curScale) / threshDrop).coerceIn(0f, 1f)
+        val smoothCornerT = preThreshT * preThreshT * (3f - 2f * preThreshT)
+        val baseCornerPx = lerp(itemCornerPx, screenCornerPx, restingProgress)
+        val radii = lerp(baseCornerPx, itemCornerPx, smoothCornerT) * (if (curScale < activeDismissThresholdScale) curScale / activeDismissThresholdScale else 1f)
+        return OpalusZoomFrame(
+            rect = rect,
+            rotationRad = rotation,
+            cornerRadiusPx = radii.coerceAtLeast(0f),
+            sourceOpacity = 0f,
+        )
+    }
+
+    private fun publish() {
+        val progress = (restingProgress * scale).coerceIn(0f, 1f)
+        currentProgress = progress
+        onPublish(computeFrame(), progress)
+    }
+}
