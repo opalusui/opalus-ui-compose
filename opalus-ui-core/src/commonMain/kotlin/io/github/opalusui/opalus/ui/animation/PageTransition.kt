@@ -58,6 +58,9 @@ enum class SwipeDirection {
     }
 }
 
+/** Coordinate space used for a pointer down during an interruptible transition. */
+enum class GestureReference { Host, MovingLayer, HostOrLayer }
+
 enum class PageRole { Foreground, Background }
 
 /**
@@ -271,7 +274,7 @@ data class OpalusZoomTransitionOptions(
     val dismissPhysics: OpalusZoomDismissPhysics = OpalusZoomDismissPhysics.Default,
     val dimmingColor: Color = Color(0x26000000),
     val dimmingBlurRadius: Dp = 0.dp,
-    val coveredPageScale: Float = 0.914f,
+    val coveredPageScale: Float = 1f,
     val displayCornerRadius: Dp = 0.dp,
     val pushSpring: SpringSpec<Float> = OpalusMotionSprings.ZoomFlight,
     val hideSource: Boolean = true,
@@ -310,12 +313,15 @@ data class OpalusPageTransition(
     val swipeThreshold: Float? = null,
     val customMotion: OpalusCustomMotion? = null,
     val interruption: OpalusGestureInterruption = OpalusGestureInterruption(),
+    val gestureReference: GestureReference = GestureReference.Host,
+    /** Optional visual bounds in host pixels, sampled only on pointer down. */
+    val gestureBounds: ((progress: Float, host: androidx.compose.ui.geometry.Rect, rtl: Boolean) -> androidx.compose.ui.geometry.Rect)? = null,
 ) {
     enum class Effect {
         /** Frame-fitted iOS horizontal push (400ms exponential decay, -30% parallax, 10% dim, leading clip & shadow). */
         IosPush,
 
-        /** iOS 18+ interactive zoom transition (source-rect flight, 0.914 recede, 15% dim, 2D pan/swipe dismiss + overshoot). */
+        /** iOS 18+ interactive zoom transition (source-rect flight, stationary background, 15% dim, 2D pan/swipe dismiss + overshoot). */
         IosZoom,
 
         /** Standard directional slide transition. */
@@ -552,6 +558,7 @@ object OpalusPageTransitions {
             parallax = 0.30f,
             durationMillis = 400,
             effect = OpalusPageTransition.Effect.IosPush,
+            gestureReference = GestureReference.MovingLayer,
             useSpring = false,
             bounce = 0.0,
             backgroundAlpha = 1f,
@@ -570,7 +577,7 @@ object OpalusPageTransitions {
 
         /**
          * iOS 18+ interactive Zoom transition: expands from a matched source card (`k=361, ζ=1.0`)
-         * with `0.914` covered-page recede, `15%` dim, 2D pan-down & swipe-back dismissal with
+         * with a stationary background, `15%` dim, 2D pan-down & swipe-back dismissal with
          * rubber-banding, momentum carry, and velocity-quickened spring landing.
          */
         val Zoom = OpalusPageTransition(
@@ -580,7 +587,7 @@ object OpalusPageTransitions {
             effect = OpalusPageTransition.Effect.IosZoom,
             useSpring = true,
             bounce = 0.0,
-            backgroundScale = 0.914f,
+            backgroundScale = 1f,
             backgroundAlpha = 1f,
             cornerRadius = 28.dp,
             scrimAlphaLight = 0.15f,

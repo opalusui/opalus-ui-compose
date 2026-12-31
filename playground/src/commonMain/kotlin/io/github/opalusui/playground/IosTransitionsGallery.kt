@@ -627,128 +627,104 @@ internal fun FilmBackdropArtwork(
 }
 
 @Composable
-internal fun IosZoomGallerySection(
+internal fun IosZoomGalleryScreen(
     l: Language,
     onOpenPoster: (index: Int, sourceId: String) -> Unit,
     onOpenStill: (index: Int, sourceId: String) -> Unit,
     onOpenFilm: (index: Int, sourceId: String) -> Unit,
-    onOpenBackdropGallery: () -> Unit,
+    onBack: () -> Unit,
 ) {
-    // Scene 1: Photo Library Grid -> Fullscreen Viewer (dynamic landing)
-    Caption(l("场景 1 · 相册照片 → 全屏浏览（翻页动态落回）", "Scene 1 · Photo Library (Dynamic Landing)", "シーン1・写真ライブラリ", "장면 1 · 사진 라이브러리"))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .excludeSwipeBack()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        showcasePosters.forEachIndexed { idx, poster ->
-            val srcId = "poster_${poster.id}"
-            PosterArtwork(
-                poster = poster,
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.widthIn(max = 920.dp).fillMaxWidth().height(76.dp).padding(horizontal = 18.dp),
+            contentAlignment = Alignment.Center) {
+            LiquidIconButton(onBack, Modifier.align(Alignment.CenterStart).excludeSwipeBack()
+                .semantics { contentDescription = l("返回", "Back", "戻る", "뒤로") }) { Chevron(reverse = true) }
+            Text(l("缩放转场", "Zoom Transition", "ズーム遷移", "확대 전환"), fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+        }
+        Column(Modifier.widthIn(max = 920.dp).fillMaxWidth().weight(1f)
+            .verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
+            // Scene 1: Photo Library Grid -> Fullscreen Viewer (dynamic landing)
+            Caption(l("场景 1 · 相册照片 → 全屏浏览（动态落点）", "Scene 1 · Photo Library (Dynamic Landing)", "シーン1・写真ライブラリ", "장면 1 · 사진 라이브러리") + " · Dynamic Source Retargeting")
+            Row(
                 modifier = Modifier
-                    .width(126.dp)
-                    .height(172.dp)
-                    .opalusMatchedTransitionSource(
-                        id = srcId,
-                        cornerRadius = 16.dp,
-                        containerColor = poster.color,
-                        flightContent = { PosterArtwork(poster, Modifier.fillMaxSize()) },
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .excludeSwipeBack()
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                showcasePosters.forEachIndexed { idx, poster ->
+                    val srcId = "poster_${poster.id}"
+                    PosterArtwork(
+                        poster = poster,
+                        modifier = Modifier
+                            .width(126.dp)
+                            .height(172.dp)
+                            .opalusMatchedTransitionSource(
+                                id = srcId,
+                                cornerRadius = 16.dp,
+                                containerColor = poster.color,
+                                flightContent = { PosterArtwork(poster, Modifier.fillMaxSize()) },
+                            )
+                            .clip(RoundedCornerShape(16.dp))
+                            .opalusTransitionClickable { onOpenPoster(idx, srcId) },
                     )
-                    .clip(RoundedCornerShape(16.dp))
-                    .opalusTransitionClickable { onOpenPoster(idx, srcId) },
-            )
-        }
-    }
+                }
+            }
 
-    // Scene 2: Editorial Article Cards -> Reader View (alignmentRect)
-    Caption(l("场景 2 · 精选文章卡片 → 图文阅读（alignmentRect 对齐）", "Scene 2 · Editorial Story (Aligned Art)", "シーン2・記事カード整列", "장면 2 · 기사 카드 정렬"))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .excludeSwipeBack()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        showcasePosters.forEachIndexed { idx, poster ->
-            val srcId = "still_${poster.id}"
-            EditorialTriggerCard(
-                poster = poster,
-                sourceId = srcId,
+            // Scene 2: Editorial Article Cards -> Reader View (alignmentRect)
+            Caption(l("场景 2 · 精选文章卡片 → 图文阅读", "Scene 2 · Editorial Story (Aligned Art)", "シーン2・記事カード整列", "장면 2 · 기사 카드 정렬") + " · Alignment Rect")
+            Row(
                 modifier = Modifier
-                    .width(206.dp)
-                    .clip(RoundedCornerShape(18.dp))
-                    .opalusTransitionClickable { onOpenStill(idx, srcId) },
-            )
-        }
-    }
-
-    // Scene 3: Music Album Cards -> Now Playing Player (cover-to-waveform crossfade)
-    Caption(l("场景 3 · 音乐专辑卡片 → 正在播放（封面交叉淡化）", "Scene 3 · Music Album to Now Playing", "シーン3・アルバム再生", "장면 3 · 앨범 재생 화면"))
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .excludeSwipeBack()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        showcasePosters.forEachIndexed { idx, poster ->
-            val srcId = "film_${poster.id}"
-            MusicAlbumTriggerCard(
-                poster = poster,
-                modifier = Modifier
-                    .width(148.dp)
-                    .opalusMatchedTransitionSource(
-                        id = srcId,
-                        cornerRadius = 18.dp,
-                        containerColor = poster.color,
-                        flightContent = { MusicAlbumTriggerCard(poster, Modifier.fillMaxSize()) },
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .excludeSwipeBack()
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                showcasePosters.forEachIndexed { idx, poster ->
+                    val srcId = "still_${poster.id}"
+                    EditorialTriggerCard(
+                        poster = poster,
+                        sourceId = srcId,
+                        modifier = Modifier
+                            .width(206.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .opalusTransitionClickable { onOpenStill(idx, srcId) },
                     )
-                    .clip(RoundedCornerShape(18.dp))
-                    .opalusTransitionClickable { onOpenFilm(idx, srcId) },
-            )
-        }
-    }
+                }
+            }
 
-    // Scene 4: Immersive Weather Dashboard Trigger (0.914x covered recede)
-    Caption(l("场景 4 · 天气星云仪表盘（0.914x 底层纵深退让）", "Scene 4 · Weather Backdrop (0.914x Recede)", "シーン4・天気ダッシュボード", "장면 4 · 날씨 대시보드"))
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(
-                Brush.horizontalGradient(
-                    listOf(Color(0xFF141B3A), Color(0xFF263B70), Color(0xFF1D4E68))
-                )
-            )
-            .excludeSwipeBack()
-            .clickable { onOpenBackdropGallery() }
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    l("全球城市实况天气", "World Weather Deck", "世界の天気デッキ", "세계 날씨 대시보드"),
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
-                )
-                Spacer(Modifier.height(3.dp))
-                Text(
-                    l("打开沉浸星空画布，点击城市卡片观察底层 0.914x 退让与 15% 暗化", "Open atmospheric canvas to inspect 0.914x covered-page recede", "背景が0.914xに縮小する演出を確認", "배경 0.914x 축소 연출 확인"),
-                    color = Color.White.copy(alpha = 0.78f),
-                    fontSize = 12.sp,
-                )
+            // Scene 3: Music Album Cards -> Now Playing Player (cover-to-waveform crossfade)
+            Caption(l("场景 3 · 音乐专辑卡片 → 正在播放（封面交叉淡化）", "Scene 3 · Music Album to Now Playing", "シーン3・アルバム再生", "장면 3 · 앨범 재생 화면") + " · Crossfade")
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .excludeSwipeBack()
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                showcasePosters.forEachIndexed { idx, poster ->
+                    val srcId = "film_${poster.id}"
+                    MusicAlbumTriggerCard(
+                        poster = poster,
+                        modifier = Modifier
+                            .width(148.dp)
+                            .opalusMatchedTransitionSource(
+                                id = srcId,
+                                cornerRadius = 18.dp,
+                                containerColor = poster.color,
+                                flightContent = { MusicAlbumTriggerCard(poster, Modifier.fillMaxSize()) },
+                            )
+                            .clip(RoundedCornerShape(18.dp))
+                            .opalusTransitionClickable { onOpenFilm(idx, srcId) },
+                    )
+                }
             }
-            Spacer(Modifier.width(12.dp))
-            Column(horizontalAlignment = Alignment.End) {
-                Text("16°", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Light)
-                Text("Tokyo", color = Color(0xFF93C5FD), fontSize = 11.sp, fontWeight = FontWeight.Medium)
-            }
+            Spacer(Modifier.height(44.dp))
         }
     }
 }
@@ -802,6 +778,7 @@ internal fun IosPosterDetailScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(4f / 3f)
+                    .opalusZoomAlignmentTarget()
                     .opalusMatchedTransitionSource(
                         id = nestedSourceId,
                         cornerRadius = 20.dp,
@@ -931,6 +908,7 @@ internal fun IosStillDetailScreen(
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
                     .opalusZoomAlignmentTarget()
+                    .opalusZoomAlignmentTarget()
                     .opalusMatchedTransitionSource(
                         id = nestedSourceId,
                         cornerRadius = 16.dp,
@@ -991,6 +969,7 @@ internal fun IosFilmDetailScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
+                    .opalusZoomAlignmentTarget()
                     .opalusMatchedTransitionSource(
                         id = nestedSourceId,
                         cornerRadius = 0.dp,
@@ -1122,7 +1101,7 @@ internal fun IosBackdropGalleryScreen(
             ) {
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    l("沉浸式背景退让演示", "Covered backdrop recedes smoothly", "背景が滑らかに縮小", "배경이 부드럽게 후퇴"),
+                    l("场景 4 · 背景暗化", "Scene 4", "シーン 4", "장면 4") + " · Background Dimming",
                     color = Color.White,
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
@@ -1130,10 +1109,10 @@ internal fun IosBackdropGalleryScreen(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     l(
-                        "点击下方任意城市天气微件卡片打开详情，可清晰观察本页星空画布同步缩放至 0.914x，手势拖拽时保持冻结，落位后独立临界阻尼回弹。",
-                        "Tap any city weather card below to watch this starry canvas recede to 0.914x, hold during gestures, and return independently on commit.",
-                        "下の天気カードをタップすると背景が0.914xに縮小し、ジェスチャー中は保持されます。",
-                        "아래 날씨 카드를 눌러 배경이 0.914x로 축소되고 독립적으로 복귀하는 모습을 확인하세요."
+                        "点击下方城市卡片打开详情，再拖动返回。星空背景始终铺满页面。",
+                        "Open a city and drag back. The starry background stays full size.",
+                        "都市を開いてドラッグで戻っても、星空の大きさは変わりません。",
+                        "도시를 열고 드래그해 돌아와도 별빛 배경의 크기는 그대로입니다."
                     ),
                     color = Color.White.copy(alpha = 0.80f),
                     fontSize = 13.sp,

@@ -8,6 +8,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import io.github.opalusui.opalus.ui.animation.GestureReference
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -55,6 +57,8 @@ class OpalusGestureSpec internal constructor() {
     var direction = SwipeDirection.End
     var threshold: Float? = null
     var edgeOnly = false
+    var reference = GestureReference.Host
+    var bounds: ((progress: Float, host: Rect, rtl: Boolean) -> Rect)? = null
     var interruption = OpalusGestureInterruption()
     var mode: OpalusGestureMode? = null
 }
@@ -74,6 +78,8 @@ class OpalusTransitionBuilder internal constructor() {
     fun gesture(block: OpalusGestureSpec.() -> Unit) { gesture.apply(block) }
     internal fun build() = OpalusPageTransition(
         direction = gesture.direction,
+        gestureReference = gesture.reference,
+        gestureBounds = gesture.bounds,
         backGestureRegion = if (gesture.edgeOnly) BackGestureRegion.LeadingEdge else BackGestureRegion.Anywhere,
         gestureMode = gesture.mode,
         swipeThreshold = gesture.threshold,
@@ -145,13 +151,14 @@ private fun Modifier.applyMotion(state: OpalusTransitionState?, background: Bool
 
 @Composable
 internal fun TransitionLayers(
-    state: OpalusTransitionState,
+    layer: LayerRecord<*>,
     above: OpalusTransitionState?,
     blocked: Boolean,
     content: @Composable () -> Unit,
 ) {
+    val state = layer.state
     val semantics = if (blocked) Modifier.clearAndSetSemantics {} else Modifier
-    val modifier = semantics.applyMotion(above, true).applyMotion(state, false)
+    val modifier = semantics.handoffTransform(layer).applyMotion(above, true).applyMotion(state, false)
     val renderer = state.transition.customMotion?.renderer
     // Keep the same slot and layout node when another entry starts covering this one.
     Box(Modifier.fillMaxSize().then(modifier), propagateMinConstraints = true) {

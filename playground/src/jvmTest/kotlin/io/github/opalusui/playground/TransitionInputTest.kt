@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Density
 import androidx.navigation3.runtime.NavEntry
 import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
+import io.github.opalusui.opalus.ui.animation.GestureReference
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
 import io.github.opalusui.opalus.ui.navigation.*
 import kotlin.test.*
@@ -36,6 +37,8 @@ class TransitionInputTest {
         val stack = mutableStateListOf(0)
         val blocked = BooleanArray(2)
         val clicks = mutableListOf<Int>()
+        var acceptHandoff = false
+        var destination: HandoffTarget? = null
         var pops = 0
         var acceptPop = true
         lateinit var nav: OpalusNavigationState
@@ -46,12 +49,14 @@ class TransitionInputTest {
             OpalusNavDisplay(stack, {
                 pops++
                 if (acceptPop) stack.removeAt(stack.lastIndex)
-            }, Modifier.fillMaxSize().opalusSwipeBack(), transition = effect, durationScale = scale) { id ->
+            }, Modifier.fillMaxSize().opalusTransitionHandoff(
+                claim = { acceptHandoff }, release = { destination }
+            ).opalusSwipeBack(), transition = effect, durationScale = scale) { id ->
                 NavEntry(id) {
                     nav = checkNotNull(LocalOpalusNavigationState.current)
                     val paused = nav.isInteractionBlocked
                     if (id == 1) gesture = LocalOpalusBackGesture.current
-                    SideEffect { blocked[id] = paused }
+                    SideEffect { if (id in blocked.indices) blocked[id] = paused }
                     Box(Modifier.fillMaxSize().background(if (id == 0) Color.White else Color.Blue).clickable { clicks.add(id) })
                 }
             }
@@ -62,16 +67,16 @@ class TransitionInputTest {
                 (0 until 400).map { pixels.getColor(it, 150) shr 16 and 255 }
             }
         }
-        private fun send(type: PointerEventType, x: Int) {
+        private fun send(type: PointerEventType, x: Int, y: Int = 140) {
             val pressed = type != PointerEventType.Release
             scene.sendPointerEvent(type,
-                listOf(ComposeScenePointer(PointerId(1), Offset(x.toFloat(), 140f), pressed, PointerType.Mouse)),
+                listOf(ComposeScenePointer(PointerId(1), Offset(x.toFloat(), y.toFloat()), pressed, PointerType.Mouse)),
                 buttons = PointerButtons(isPrimaryPressed = pressed), timeMillis = frame++ * 16)
             advance(1)
         }
-        fun down(x: Int) = send(PointerEventType.Press, x)
-        fun move(x: Int) = send(PointerEventType.Move, x)
-        fun up(x: Int) = send(PointerEventType.Release, x)
+        fun down(x: Int, y: Int = 140) = send(PointerEventType.Press, x, y)
+        fun move(x: Int, y: Int = 140) = send(PointerEventType.Move, x, y)
+        fun up(x: Int, y: Int = 140) = send(PointerEventType.Release, x, y)
         fun tap(x: Int) { down(x); up(x) }
         fun grab(x: Int, direction: Int): Float {
             down(x)
@@ -88,6 +93,117 @@ class TransitionInputTest {
             val host = Host(effect, scale)
             try { host.advance(6); host.block() } finally { host.scene.close() }
         }
+    }
+
+    private val edgePush = OpalusPageTransitions.Ios.PushLeadingEdge
+
+    @Test fun edgeFollowsRenderedPageDuringEntryExitAndRebound() = checkHost(edgePush, 5f) {
+        stack.add(1)
+        advance(20)
+        fun edge(): Int = sample().indexOfFirst { it < 10 }.also { assertTrue(it in 25..360, "edge=$it") }
+        fun catchPage() {
+            val x = edge() + 8
+            grab(x, 1)
+            move(x + 63)
+            assertTrue(gesture.isActive)
+            move(40); advance(10); up(40)
+        }
+        down(4); move(45)
+        assertFalse(gesture.isActive)
+        up(45)
+        val outside = edge() + 40
+        down(outside); move(outside + 37)
+        assertFalse(gesture.isActive)
+        up(outside + 37)
+        catchPage()
+        advance(180)
+        assertEquals(TransitionPhase.Entered, top.phase)
+        gesture.start(); gesture.progress(.35f); gesture.cancel(); advance(4)
+        assertEquals(TransitionPhase.Cancelling, top.phase)
+        catchPage()
+        advance(180)
+        stack.removeAt(1); advance(16)
+        catchPage()
+    }
+
+    @Test fun customBoundsAreSampledOnlyOncePerDown() {
+        var reads = 0
+        val effect = slide.copy(
+            gestureReference = GestureReference.MovingLayer,
+            backGestureRegion = io.github.opalusui.opalus.ui.animation.BackGestureRegion.LeadingEdge,
+            gestureBounds = { progress, host, _ ->
+                reads++
+                host.translate(host.width * (1f - progress), 0f)
+            },
+        )
+        checkHost(effect, 2f) {
+            stack.add(1); advance(30)
+            assertEquals(0, reads)
+            val x = sample().indexOfFirst { it < 10 } + 5
+            grab(x, 1); move(x + 65); advance(12); up(x + 65); advance(20)
+            assertEquals(1, reads)
+        }
+    }
+
+    @Test fun hostAndCombinedPoliciesStillAcceptHostStrip() {
+        for (ref in listOf(GestureReference.Host, GestureReference.HostOrLayer)) {
+            checkHost(edgePush.copy(gestureReference = ref), 5f) {
+                stack.add(1); advance(20)
+                assertTrue(top.progress < .9f)
+                grab(6, 1); up(41)
+            }
+        }
+    }
+
+    @Test fun handoffWhileOpeningCanReturnOrLandWithoutImplicitPop() = checkHost {
+        acceptHandoff = true
+        stack.add(1)
+        advance(10)
+        down(280); move(200)
+        assertTrue(gesture.isActive)
+        val held = top.progress
+        advance(5)
+        assertEquals(held, top.progress)
+        up(200); advance(80)
+        assertEquals(TransitionPhase.Entered, top.phase)
+        assertEquals(listOf(0, 1), stack.toList())
+        stack.removeAt(1); advance(8)
+        var arrivals = 0
+        destination = HandoffTarget(HandoffPose(Offset(10f, 20f), .4f)) { key ->
+            assertEquals(1, key)
+            arrivals++
+        }
+        down(250); move(180); up(140)
+        assertEquals(0, arrivals)
+        advance(55)
+        assertEquals(1, arrivals)
+        assertEquals(0, pops)
+        assertEquals(1, nav.depth)
+    }
+
+    @Test fun replacingStackDuringFlightRevokesTheDrop() = checkHost {
+        acceptHandoff = true
+        var arrivals = 0
+        destination = HandoffTarget(HandoffPose(scale = .3f)) { arrivals++ }
+        stack.add(1); advance(10)
+        down(270); move(220); up(180); advance(3)
+        assertTrue(gesture.isActive)
+        stack.removeAt(1); advance(90)
+        assertEquals(0, arrivals)
+        assertEquals(1, nav.depth)
+        assertFalse(nav.isRunning)
+    }
+
+    @Test fun openingHandoffLetsRouterRemoveTheEntryOnce() = checkHost {
+        acceptHandoff = true
+        destination = HandoffTarget(HandoffPose(scale = .2f, alpha = 0f)) { key ->
+            assertEquals(key, stack.removeAt(1))
+        }
+        stack.add(1); advance(12)
+        down(270); move(220); up(180); advance(50)
+        assertEquals(listOf(0), stack.toList())
+        assertEquals(0, pops)
+        assertFalse(nav.isRunning)
     }
 
     @Test fun bothPagesIgnoreClicksAndHeldPressUntilIdle() = checkHost {
@@ -275,6 +391,58 @@ class TransitionInputTest {
         advance(5)
         assertFalse(gesture.start())
         advance(35)
+        assertFalse(nav.isInteractionBlocked)
+    }
+
+    @Test fun zoomExitingRegrabReturnsTo2dDragSessionAndRebounds() = checkHost(OpalusPageTransitions.Ios.Zoom, 2f) {
+        stack.add(1)
+        advance(60)
+        // First drag past pan dismiss threshold and release -> enters Exiting (landing) phase.
+        down(200, 40)
+        move(200, 80)
+        move(200, 240)
+        advance(4)
+        up(200, 240)
+        advance(6)
+        assertEquals(TransitionPhase.Exiting, top.phase)
+        assertEquals(listOf(0, 1), stack.toList())
+
+        // Re-grab during Exiting phase -> returns to 2D Zoom dismiss session (Dragging) and re-expands.
+        down(200, 140)
+        move(200, 165)
+        advance(4)
+        assertEquals(TransitionPhase.Dragging, top.phase)
+        assertFalse(top.isExiting)
+        // Holding still lets the underlying rebound flight restore progress toward full screen.
+        advance(45)
+        assertTrue(top.progress > 0.85f, "expected re-grabbed Zoom layer to re-expand toward full screen, got ${top.progress}")
+        up(200, 165)
+        advance(60)
+        assertEquals(TransitionPhase.Entered, top.phase)
+        assertEquals(0, pops)
+        assertEquals(listOf(0, 1), stack.toList())
+        assertFalse(nav.isInteractionBlocked)
+    }
+
+    @Test fun insertingEntryUnderneathPreservesTopLayerAndZOrder() = checkHost {
+        stack.add(1)
+        advance(55)
+        assertEquals(1, top.key)
+        assertEquals(TransitionPhase.Entered, top.phase)
+
+        // Simulate wide->narrow layout switch inserting a root Settings layer at index 0.
+        stack.add(0, -1)
+        advance(6)
+        assertEquals(1, top.key, "underneath insertion must not cover the active top page")
+        assertEquals(TransitionPhase.Entered, top.phase)
+        assertFalse(nav.isInteractionBlocked, "underneath insertion must not play an enter animation")
+        tap(200)
+        assertEquals(listOf(1), clicks, "top layer must remain clickable after underneath insertion")
+
+        // Removing the underneath layer while covered must also clean up silently without blocking.
+        stack.removeAt(0)
+        advance(6)
+        assertEquals(1, top.key)
         assertFalse(nav.isInteractionBlocked)
     }
 }

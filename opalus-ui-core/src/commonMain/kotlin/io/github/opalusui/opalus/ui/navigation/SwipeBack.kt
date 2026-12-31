@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import io.github.opalusui.opalus.ui.animation.GestureReference
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -460,8 +461,30 @@ fun Modifier.opalusSwipeBack(
                 val hostRect = Rect(0f, 0f, widthPx, heightPx)
                 val edgeStripPx = edgeWidth.toPx()
                 val rtl = layoutDirection.value == LayoutDirection.Rtl
-                val leadingDist = if (rtl) widthPx - down.position.x else down.position.x
-                val startedInEdgeStrip = leadingDist <= edgeStripPx
+                // Snapshot once. A finger may leave this strip while crossing slop or dragging.
+                val reference = activeTrans?.gestureReference ?: GestureReference.Host
+                val follow = moving != null && reference != GestureReference.Host && activeTrans != null
+                var hitRect = hostRect
+                val point = down.position
+                var local = point
+                if (follow) {
+                    val progress = moving.progress.value.coerceIn(0f, 1f)
+                    // The renderer resets its slide transform at .999.
+                    val slideProgress = if (progress >= .999f) 1f else progress
+                    val custom = activeTrans.gestureBounds
+                    when {
+                        custom != null -> hitRect = custom(progress, hostRect, rtl)
+                        isIosPush -> local = Offset(point.x - pushOffset(widthPx, slideProgress, if (rtl) -1f else 1f), point.y)
+                        isBottomPush -> local = Offset(point.x, point.y - pushOffset(heightPx, slideProgress, 1f))
+                        isZoom -> hitRect = input.zoomHitBounds(moving, hostRect)
+                    }
+                }
+                val inLayer = !follow || hitRect.contains(local)
+                val useHost = reference == GestureReference.HostOrLayer
+                if (!inLayer && !useHost) return@awaitEachGesture
+                val leadingDist = if (rtl) hitRect.right - local.x else local.x - hitRect.left
+                val startedInEdgeStrip = (inLayer && leadingDist <= edgeStripPx) ||
+                    (useHost && (if (rtl) widthPx - point.x else point.x) <= edgeStripPx)
                 val effectiveEdgeOnly = edgeOnly ||
                     backGestureRegion == BackGestureRegion.LeadingEdge ||
                     activeTrans?.backGestureRegion == BackGestureRegion.LeadingEdge ||
@@ -480,14 +503,23 @@ fun Modifier.opalusSwipeBack(
                 var horizontal = axis == SwipeDirection.Left || axis == SwipeDirection.Right
                 var sign = if (axis == SwipeDirection.Left || axis == SwipeDirection.Up) -1f else 1f
                 var zoomPanMode = false
+                var zoomFromMoving = false
                 var cardMorphMode = false
 
                 fun primary(x: Float, y: Float): Float = sign * if (horizontal) x else y
 
                 val span0 = if (horizontal) widthPx else heightPx
                 val startPos0 = if (horizontal) down.position.x else down.position.y
-                if (span0 <= 0f || (effectiveEdgeOnly && !isZoom && (if (sign > 0f) startPos0 else span0 - startPos0) > edgeStripPx)) {
-                    return@awaitEachGesture
+                if (span0 <= 0f) return@awaitEachGesture
+                if (effectiveEdgeOnly && !isZoom) {
+                    val near = if (horizontal) hitRect.left else hitRect.top
+                    val far = if (horizontal) hitRect.right else hitRect.bottom
+                    val axisPosition = if (horizontal) local.x else local.y
+                    val layerDistance = if (sign > 0f) axisPosition - near else far - axisPosition
+                    val hostDistance = if (sign > 0f) startPos0 else span0 - startPos0
+                    if (!(inLayer && layerDistance <= edgeStripPx || useHost && hostDistance <= edgeStripPx)) {
+                        return@awaitEachGesture
+                    }
                 }
 
                 tracker.resetTracking()
@@ -537,7 +569,54 @@ fun Modifier.opalusSwipeBack(
                             if (!change.pressed) break
                             val delta = change.position - down.position
 
-                            if (moving != null) {
+                            if (moving != null && isZoom && zoomOpts != null && !input.isLayerRemoved(moving)) {
+                                // iOS 18 Zoom: catching a page mid-flight (entering, rebounding, or landing)
+                                // returns directly to the 2D interactive Zoom session instead of a 1D track.
+                                if (!input.isTop(moving)) break
+                                val ax = abs(delta.x)
+                                val ay = abs(delta.y)
+                                if (max(ax, ay) < slop) continue
+                                val canPan = zoomOpts.allowPanDismiss
+                                val canSwipe = zoomOpts.allowBackSwipeDismiss && (!effectiveEdgeOnly || startedInEdgeStrip)
+                                val preferHoriz = ax > ay
+                                if (preferHoriz && canSwipe) {
+                                    axis = if (rtl) SwipeDirection.Left else SwipeDirection.Right
+                                    horizontal = true
+                                    sign = if (rtl) -1f else 1f
+                                    zoomPanMode = false
+                                } else if (!preferHoriz && canPan) {
+                                    axis = SwipeDirection.Down
+                                    horizontal = false
+                                    sign = 1f
+                                    zoomPanMode = true
+                                } else if (canPan) {
+                                    axis = SwipeDirection.Down
+                                    horizontal = false
+                                    sign = 1f
+                                    zoomPanMode = true
+                                } else if (canSwipe) {
+                                    axis = if (rtl) SwipeDirection.Left else SwipeDirection.Right
+                                    horizontal = true
+                                    sign = if (rtl) -1f else 1f
+                                    zoomPanMode = false
+                                } else {
+                                    break
+                                }
+                                effectiveSpan = if (zoomPanMode) heightPx else widthPx
+                                val session = input.startZoomSession(
+                                    gesture = if (zoomPanMode) OpalusZoomGesture.Pan else OpalusZoomGesture.BackSwipe,
+                                    grabPoint = change.position,
+                                    swipeRegion = swipeRegion,
+                                    hostRect = hostRect,
+                                    screenCornerPx = screenCornerPx,
+                                ) ?: break
+                                zoomSession = session
+                                zoomFromMoving = true
+                                claimed = true
+                                grabFraction = gesture.progress
+                                claimOrigin = change.position
+                                prevZoomDragged = 0f
+                            } else if (moving != null) {
                                 // A moving page can be pulled in either direction. Claim only after
                                 // slop, sampling the current frame rather than the earlier down frame.
                                 if (!input.isTop(moving)) break
@@ -674,35 +753,37 @@ fun Modifier.opalusSwipeBack(
 
                         change.consume()
 
-                        if (moving != null) {
+                        if (moving != null && zoomSession == null) {
                             val travel = primary(change.position.x - claimOrigin.x, change.position.y - claimOrigin.y)
                             lastFraction = (grabFraction + travel / effectiveSpan).coerceIn(0f, 1f)
                             gesture.progress(lastFraction)
                         } else if (isZoom && zoomSession != null) {
                             if (zoomPanMode) {
-                                val curDragged = change.position.y - down.position.y
-                                if (curDragged > zoomPanDeadZonePx || prevZoomDragged > zoomPanDeadZonePx) {
-                                    val deltaPast = max(curDragged, zoomPanDeadZonePx) - max(prevZoomDragged, zoomPanDeadZonePx)
+                                val curDragged = change.position.y - claimOrigin.y
+                                val deadZone = if (zoomFromMoving) 0f else zoomPanDeadZonePx
+                                if (curDragged > deadZone || prevZoomDragged > deadZone) {
+                                    val deltaPast = max(curDragged, deadZone) - max(prevZoomDragged, deadZone)
                                     if (deltaPast != 0f) zoomSession.dragUpdate(deltaPast)
                                 }
                                 prevZoomDragged = curDragged
                                 zoomSession.pointerMoved(change.position)
                                 lastFraction = (1f - zoomSession.scale).coerceIn(0f, 1f)
                             } else {
-                                val curDragged = primary(change.position.x - down.position.x, 0f)
-                                if (curDragged > zoomSwipeDeadZonePx) {
-                                    if (prevZoomDragged <= zoomSwipeDeadZonePx) {
+                                val curDragged = primary(change.position.x - claimOrigin.x, 0f)
+                                val deadZone = if (zoomFromMoving) 0f else zoomSwipeDeadZonePx
+                                if (curDragged > deadZone) {
+                                    if (prevZoomDragged <= deadZone) {
                                         val boundary = Offset(
-                                            down.position.x + sign * zoomSwipeDeadZonePx,
-                                            down.position.y,
+                                            claimOrigin.x + sign * deadZone,
+                                            claimOrigin.y,
                                         )
                                         zoomSession.pointerMoved(boundary)
                                     }
-                                    val deltaPast = curDragged - max(prevZoomDragged, zoomSwipeDeadZonePx)
+                                    val deltaPast = curDragged - max(prevZoomDragged, deadZone)
                                     zoomSession.dragUpdate(deltaPast)
                                     zoomSession.pointerMoved(change.position)
-                                } else if (prevZoomDragged > zoomSwipeDeadZonePx) {
-                                    zoomSession.dragUpdate(zoomSwipeDeadZonePx - prevZoomDragged)
+                                } else if (prevZoomDragged > deadZone) {
+                                    zoomSession.dragUpdate(deadZone - prevZoomDragged)
                                     zoomSession.pointerMoved(change.position)
                                 }
                                 prevZoomDragged = curDragged

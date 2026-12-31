@@ -31,7 +31,7 @@ data class OpalusSpringParams(
 )
 
 internal object OpalusSpringPresets {
-    /** Critically-damped zoom push & programmatic pop flight spring (`ω = 19, ζ = 1.0`). */
+    /** Critically-damped zoom push & interrupted push reversal spring (`ω = 19, ζ = 1.0`). */
     val ZoomPush = OpalusSpringParams(mass = 1.0, stiffness = 361.0, damping = 38.0)
 
     /** Covered page independent scale-return spring (`ω = 15, ζ = 1.0`). */

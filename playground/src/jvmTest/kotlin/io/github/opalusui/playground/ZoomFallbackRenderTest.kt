@@ -10,6 +10,12 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import io.github.opalusui.opalus.ui.navigation.LocalOpalusBackGesture
+import io.github.opalusui.opalus.ui.navigation.OpalusBackGesture
+import io.github.opalusui.opalus.ui.navigation.LocalOpalusTransition
+import io.github.opalusui.opalus.ui.navigation.OpalusTransitionState
+import io.github.opalusui.opalus.ui.navigation.opalusZoomAlignmentTarget
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -29,6 +35,67 @@ class ZoomFallbackRenderTest {
     @Test fun removedSourceDefaultsToCenter() = checkLanding(null)
 
     @Test fun centeredFallbackFadesLinearlyWithoutShadow() = checkLanding(0.5f)
+
+    @Test fun settledAlignedPopKeepsArtworkAndDropsPageChromeEarly() = checkArtwork(false)
+    @Test fun repeatedZoomPickupKeepsLandingArtworkOpaque() = checkArtwork(true)
+
+    @Test fun unalignedZoomRegrabDoesNotExposeBackgroundThroughCard() = checkArtwork(true, false)
+
+    private fun checkArtwork(regrab: Boolean, aligned: Boolean = true) {
+        java.awt.EventQueue.invokeAndWait {
+            val stack = mutableStateListOf("root")
+            var state: OpalusTransitionState? = null
+            lateinit var gesture: OpalusBackGesture
+            val metadata = OpalusNav3Metadata.zoom("art")
+            val scene = ImageComposeScene(240, 400, density = Density(1f)) {
+                OpalusNavDisplay(stack, onBack = {}, modifier = Modifier.fillMaxSize()) { key ->
+                    NavEntry(key, metadata = if (key == "root") emptyMap() else metadata) {
+                        val root = key == "root"
+                        if (!root) { state = LocalOpalusTransition.current; gesture = LocalOpalusBackGesture.current }
+                        Box(Modifier.fillMaxSize().background(if (root) Color.White else Color.Blue),
+                            contentAlignment = Alignment.Center) {
+                            val art = if (root) Modifier.size(60.dp).opalusMatchedTransitionSource(
+                                "art", flightContent = { Box(Modifier.fillMaxSize().background(Color.Red)) }
+                            ) else if (aligned) Modifier.size(180.dp).opalusZoomAlignmentTarget() else Modifier.size(180.dp)
+                            Box(art.background(Color.Red))
+                        }
+                    }
+                }
+            }
+            var tick = 0L
+            fun render() = scene.render(tick++ * 16_000_000L)
+            try {
+                repeat(8) { render().close() }
+                stack.add("detail")
+                repeat(90) { render().close() }
+                stack.removeAt(1)
+                if (regrab) {
+                    repeat(5) { render().close() }
+                    repeat(2) {
+                        assertTrue(gesture.start())
+                        gesture.progress(.60f)
+                        render().close()
+                        gesture.commit()
+                        render().close()
+                    }
+                }
+                var sampled = false
+                repeat(45) {
+                    render().use { image ->
+                        if ((state?.progress ?: -1f) in 0.30f..0.48f) {
+                            Bitmap.makeFromImage(image).use { bitmap ->
+                                assertEquals(0xffff0000.toInt(), bitmap.getColor(120, 200))
+                                val margin = bitmap.getColor(120, 120)
+                                if (aligned) assertTrue((margin and 255) - (margin shr 16 and 255) < 20, "page chrome still visible")
+                                sampled = true
+                            }
+                        }
+                    }
+                }
+                assertTrue(sampled, "expected intermediate landing frame")
+            } finally { scene.close() }
+        }
+    }
 
     private fun checkLanding(targetY: Float?) {
         java.awt.EventQueue.invokeAndWait {

@@ -22,6 +22,7 @@ internal class LayerRecord<T : Any>(
     initialProgress: Float,
     initialRecede: Float,
 ) {
+    var handoff by mutableStateOf<HandoffPose?>(null)
     var entry by mutableStateOf(initialEntry)
     var transition by mutableStateOf(initialTransition)
     val state = OpalusAboveTransition(this)
@@ -108,7 +109,16 @@ internal class ZoomGrab(
     val progress: Float,
     val covered: Float,
     val alpha: Float,
+    // The aligned page and the outer card follow different paths. Keep both at pickup.
+    val alignedPage: Rect? = null,
 ) {
+    fun pageAt(p: Float, source: Rect, alignment: Rect, host: Rect): Rect {
+        val start = alignedPage ?: return zoomAlignedPageRect(p, source, alignment, host.size)
+        if (p == progress) return start
+        return if (p < progress) zoomAlignedPageRect(p / progress, source, alignment, host.size, from = start)
+        else androidx.compose.ui.geometry.lerp(start, host, (p - progress) / (1f - progress))
+    }
+
     fun interpolate(value: Float, start: Float): Float = when {
         value == progress -> start
         value < progress -> start * (value / progress)

@@ -167,6 +167,7 @@ fun <T : Any> OpalusTransitionHost(
     val scope = rememberCoroutineScope()
 
     val sourceRegistry = remember { OpalusTransitionSourceRegistry() }
+    val density by rememberUpdatedState(LocalDensity.current)
     val layers = remember { mutableStateListOf<LayerRecord<T>>() }
 
     val incomingKeys = remember(entries.map { it.contentKey }) {
@@ -216,6 +217,7 @@ fun <T : Any> OpalusTransitionHost(
             return@LaunchedEffect
         }
 
+        val activeByKey = HashMap<LayerKey, LayerRecord<T>>(latestEntries.size)
         latestEntries.forEachIndexed { idx, entry ->
             val lk = incomingKeys[idx]
             val entryTrans = entry.transition
@@ -225,6 +227,7 @@ fun <T : Any> OpalusTransitionHost(
             if (existing != null) {
                 existing.entry = entry
                 existing.transition = entryTrans
+                activeByKey[lk] = existing
                 if (!existing.isDragging && !existing.systemDragging && !existing.isGestureSettling) {
                     if (existing.isExiting) {
                         existing.recedeJob?.cancel()
@@ -249,30 +252,52 @@ fun <T : Any> OpalusTransitionHost(
                     }
                 }
             } else {
-                val anchor = srcId?.let { sourceRegistry.resolveVisibleAnchor(it) }
+                val insertedUnderneath = idx < incomingKeys.lastIndex
+                val anchor = if (insertedUnderneath) null else srcId?.let { sourceRegistry.resolveVisibleAnchor(it) }
                 val record = LayerRecord(
                     layerKey = lk,
                     initialEntry = entry,
                     initialTransition = entryTrans,
                     sourceId = srcId,
-                    initialProgress = 0f,
-                    initialRecede = 0f,
+                    initialProgress = if (insertedUnderneath) 1f else 0f,
+                    initialRecede = if (insertedUnderneath) 1f else 0f,
                 ).apply {
                     capturedAnchor = anchor
                 }
-                if (srcId != null && anchor != null && entryTrans.shouldHideSource) {
+                if (!insertedUnderneath && srcId != null && anchor != null && entryTrans.shouldHideSource) {
                     sourceRegistry.markHidden(srcId)
                     record.hiddenSourceId = srcId
                 }
                 layers.add(record)
-                record.animJob = scope.launch {
-                    runEnterAnimation(record, sourceRegistry) { currentDurationScale }
+                activeByKey[lk] = record
+                if (!insertedUnderneath) {
+                    record.animJob = scope.launch {
+                        runEnterAnimation(record, sourceRegistry) { currentDurationScale }
+                    }
                 }
             }
         }
 
         val exitingList = layers.filter { it.layerKey !in targetSet && !it.isExiting }
         exitingList.forEach { layer ->
+            val layerIdx = layers.indexOf(layer)
+            val coveredByOpaqueActive = layerIdx >= 0 && ((layerIdx + 1) until layers.size).any { aboveIdx ->
+                val above = layers[aboveIdx]
+                above.layerKey in targetSet &&
+                    !above.isExiting &&
+                    !above.isDragging &&
+                    !above.isGestureSettling &&
+                    above.progress.value >= 0.999f &&
+                    above.transition.customMotion?.opaque != false
+            }
+            if (coveredByOpaqueActive) {
+                layer.animJob?.cancel()
+                layer.recedeJob?.cancel()
+                layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                layer.hiddenSourceId = null
+                layers.remove(layer)
+                return@forEach
+            }
             layer.isExiting = true
             layer.systemDragging = false
             layer.isReversing = true
@@ -290,6 +315,24 @@ fun <T : Any> OpalusTransitionHost(
                     layer.capturedAnchor = sourceRegistry.resolveVisibleAnchor(id)
                 }
                 syncLayerHiddenSource(layer, sourceRegistry)
+                // A settled page departs from the screen, just like a zero-speed gesture release.
+                // Do not reset an in-flight push, an interactive frame or a missing-source fade.
+                if (layer.transition.effect == OpalusPageTransition.Effect.IosZoom &&
+                    layer.capturedAnchor != null && layer.zoomFlightValue == 1f &&
+                    !layer.isZoomPushing && !layer.isDragging && !layer.isGestureSettling &&
+                    layer.liveZoomFrame == null && layer.zoomDeparture == null && layer.zoomGrab == null
+                ) {
+                    val size = sourceRegistry.hostCoordinates?.takeIf { it.isAttached }?.size
+                    if (size != null && size.width > 0 && size.height > 0) {
+                        val screen = Rect(0f, 0f, size.width.toFloat(), size.height.toFloat())
+                        val radius = with(density) { layer.transition.zoomOptions.displayCornerRadius.toPx() }
+                        layer.zoomDeparture = OpalusZoomDeparture(
+                            frame = OpalusZoomFrame(screen, 0f, radius, 0f),
+                            progress = 1f,
+                            toSource = true,
+                        )
+                    }
+                }
                 layer.animJob = scope.launch {
                     runExitAnimation(layer, sourceRegistry) { currentDurationScale }
                     layer.recedeJob?.join()
@@ -316,6 +359,23 @@ fun <T : Any> OpalusTransitionHost(
                 layers.remove(layer)
             }
         }
+
+        // Keep active layers in exact back-stack z-order, with any exiting layers above them.
+        val desiredOrder = ArrayList<LayerRecord<T>>(layers.size)
+        for (lk in incomingKeys) {
+            activeByKey[lk]?.let { desiredOrder.add(it) }
+        }
+        for (layer in layers) {
+            if (layer.layerKey !in targetSet) {
+                desiredOrder.add(layer)
+            }
+        }
+        if (desiredOrder.size == layers.size &&
+            desiredOrder.indices.any { layers[it] !== desiredOrder[it] }
+        ) {
+            layers.clear()
+            layers.addAll(desiredOrder)
+        }
     }
 
     DisposableEffect(sourceRegistry) {
@@ -329,7 +389,6 @@ fun <T : Any> OpalusTransitionHost(
 
     val policy = (entries.lastOrNull()?.transition ?: transition).gestureMode ?: gestureMode
     val systemProgress = externalBackProgress?.takeIf { policy.system && it.isFinite() && entries.size > 1 }
-    val density by rememberUpdatedState(LocalDensity.current)
     val currentEnabled by rememberUpdatedState(gesturesEnabled)
     val currentMode by rememberUpdatedState(gestureMode)
     val targetKeys by rememberUpdatedState(incomingKeys)
@@ -455,7 +514,7 @@ fun <T : Any> OpalusTransitionHost(
                         LocalOpalusTransition provides layer.state,
                         LocalOpalusAboveTransition provides layerAbove?.state,
                     ) {
-                        TransitionLayers(layer.state, layerAbove?.state, blocked) {
+                        TransitionLayers(layer, layerAbove?.state, blocked) {
                             OpalusRenderedLayer(
                                 layer = layer,
                                 layerAbove = layerAbove,

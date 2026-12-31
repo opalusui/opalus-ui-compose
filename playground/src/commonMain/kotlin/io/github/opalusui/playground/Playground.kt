@@ -232,10 +232,12 @@ internal fun Playground(
 
                     fun openNav3() {
                         val inNav3 = navStack.lastOrNull() is PlaygroundRoute.Nav3Hub ||
+                            navStack.lastOrNull() is PlaygroundRoute.HandoffLab ||
                             navStack.lastOrNull() is PlaygroundRoute.TransitionLayer ||
                             navStack.lastOrNull() is PlaygroundRoute.IosPosterDetail ||
                             navStack.lastOrNull() is PlaygroundRoute.IosStillDetail ||
                             navStack.lastOrNull() is PlaygroundRoute.IosFilmDetail ||
+                            navStack.lastOrNull() is PlaygroundRoute.IosZoomGallery ||
                             navStack.lastOrNull() is PlaygroundRoute.IosBackdropGallery
                         if (inNav3) return
                         if (currentSplit) {
@@ -278,12 +280,15 @@ internal fun Playground(
                             else -> null
                         }
                         val activeNav3 = navStack.lastOrNull() is PlaygroundRoute.Nav3Hub ||
+                            navStack.lastOrNull() is PlaygroundRoute.HandoffLab ||
                             navStack.lastOrNull() is PlaygroundRoute.TransitionLayer ||
                             navStack.lastOrNull() is PlaygroundRoute.IosPosterDetail ||
                             navStack.lastOrNull() is PlaygroundRoute.IosStillDetail ||
                             navStack.lastOrNull() is PlaygroundRoute.IosFilmDetail ||
+                            navStack.lastOrNull() is PlaygroundRoute.IosZoomGallery ||
                             navStack.lastOrNull() is PlaygroundRoute.IosBackdropGallery
-                        val rail = if (isSplit) Modifier.width(352.dp).padding(10.dp)
+                        // Keep the trailing edge flush with the navigation host so it receives edge swipes.
+                        val rail = if (isSplit) Modifier.width(342.dp).padding(start = 10.dp, top = 10.dp, bottom = 10.dp)
                             .shadow(12.dp, RoundedCornerShape(32.dp), ambientColor = Color.Black.copy(alpha = .10f),
                                 spotColor = Color.Black.copy(alpha = .09f))
                             .background(if (dark) Color(0xff131315) else Color(0xffeeeef3))
@@ -481,6 +486,13 @@ internal fun Playground(
                                             }
                                         }
 
+                                        PlaygroundRoute.HandoffLab -> NavEntry(route) {
+                                            if (navStack.lastOrNull() == route) {
+                                                Nav3BackBridge(true, popBack, predictiveBackHandler, backHandler)
+                                            }
+                                            HandoffLab(l, motionScale, popBack)
+                                        }
+
                                         PlaygroundRoute.Nav3Hub -> NavEntry(
                                             route,
                                             metadata = if (currentSplit) {
@@ -492,6 +504,9 @@ internal fun Playground(
                                                 Nav3BackBridge(canGoBack, popBack, predictiveBackHandler, backHandler)
                                             }
                                             Nav3HubScreen(
+                                                onOpenHandoff = {
+                                                    if (navStack.lastOrNull() == route) navStack.add(PlaygroundRoute.HandoffLab)
+                                                },
                                                 language = l,
                                                 motionScale = motionScale,
                                                 onMotionScaleChange = { motionScale = it },
@@ -522,24 +537,37 @@ internal fun Playground(
                                                         )
                                                     }
                                                 },
-                                                onOpenIosPoster = { index, sourceId ->
-                                                    if (navStack.lastOrNull() == route) {
-                                                        navStack.add(PlaygroundRoute.IosPosterDetail(nextLayerId++, index, "poster", sourceId))
-                                                    }
-                                                },
-                                                onOpenIosStill = { index, sourceId ->
-                                                    if (navStack.lastOrNull() == route) {
-                                                        navStack.add(PlaygroundRoute.IosStillDetail(nextLayerId++, index, sourceId))
-                                                    }
-                                                },
-                                                onOpenIosFilm = { index, sourceId ->
-                                                    if (navStack.lastOrNull() == route) {
-                                                        navStack.add(PlaygroundRoute.IosFilmDetail(nextLayerId++, index, sourceId))
-                                                    }
+                                                onOpenIosZoom = {
+                                                    if (navStack.lastOrNull() == route) navStack.add(PlaygroundRoute.IosZoomGallery)
                                                 },
                                                 onOpenIosBackdrop = {
                                                     if (navStack.lastOrNull() == route) {
                                                         navStack.add(PlaygroundRoute.IosBackdropGallery(nextLayerId++))
+                                                    }
+                                                },
+                                            )
+                                        }
+
+                                        PlaygroundRoute.IosZoomGallery -> NavEntry(route) {
+                                            if (navStack.lastOrNull() == route) {
+                                                Nav3BackBridge(true, popBack, predictiveBackHandler, backHandler)
+                                            }
+                                            IosZoomGalleryScreen(
+                                                l = l,
+                                                onBack = popBack,
+                                                onOpenPoster = { index, sourceId ->
+                                                    if (navStack.lastOrNull() == route) {
+                                                        navStack.add(PlaygroundRoute.IosPosterDetail(nextLayerId++, index, "poster", sourceId))
+                                                    }
+                                                },
+                                                onOpenStill = { index, sourceId ->
+                                                    if (navStack.lastOrNull() == route) {
+                                                        navStack.add(PlaygroundRoute.IosStillDetail(nextLayerId++, index, sourceId))
+                                                    }
+                                                },
+                                                onOpenFilm = { index, sourceId ->
+                                                    if (navStack.lastOrNull() == route) {
+                                                        navStack.add(PlaygroundRoute.IosFilmDetail(nextLayerId++, index, sourceId))
                                                     }
                                                 },
                                             )
@@ -735,7 +763,9 @@ private sealed interface PlaygroundRoute {
     data object Settings : PlaygroundRoute
     data class Category(val section: Section) : PlaygroundRoute
     data class Component(val section: Section, val sample: Sample) : PlaygroundRoute
+    data object HandoffLab : PlaygroundRoute
     data object Nav3Hub : PlaygroundRoute
+    data object IosZoomGallery : PlaygroundRoute
     data class TransitionLayer(
         val id: Int,
         val item: TransitionShowcaseItem,

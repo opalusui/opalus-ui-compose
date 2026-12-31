@@ -319,7 +319,9 @@ internal fun <T : Any> OpalusRenderedLayer(
             } else {
                 effectiveT.coerceIn(0f, 1f)
             }
-            val computedPage = zoomAlignedPageRect(
+            val computedPage = if (grab?.alignedPage != null) {
+                grab.pageAt(effectiveT, srcRect, alignment, hostRect)
+            } else zoomAlignedPageRect(
                 t = alignProgress,
                 source = srcRect,
                 alignment = alignment,
@@ -329,7 +331,10 @@ internal fun <T : Any> OpalusRenderedLayer(
             ).translate(carry)
             pageRect = computedPage
             val shown = alignProgress.coerceIn(0f, 1f)
-            pageOpacity = shown
+            // The aligned artwork has a solid backing. Fade the surrounding page early
+            // during landing, without losing the only image if no replica exists.
+            val artLanding = (landing || grab != null) && sourceAnchor?.flightContent != null
+            pageOpacity = if (artLanding) 1f - frame.sourceOpacity else shown
             val picture = zoomAlignedPictureRect(
                 pageRect = computedPage,
                 alignment = alignment,
@@ -340,7 +345,7 @@ internal fun <T : Any> OpalusRenderedLayer(
             pictureRectInCard = picture.translate(-expandedRect.left, -expandedRect.top)
             frame = frame.copy(
                 rect = expandedRect,
-                sourceOpacity = zoomAlignedPictureOpacity(shown),
+                sourceOpacity = if (artLanding) frame.sourceOpacity else zoomAlignedPictureOpacity(shown),
             )
         }
 
@@ -473,7 +478,7 @@ internal fun <T : Any> OpalusRenderedLayer(
                 cornerRadiusPx = frame.cornerRadiusPx,
                 atRest = atRest,
                 pictureRectInCard = pictureRectInCard,
-                showSolidArt = alignedActive,
+                showSolidArt = alignedActive || (!atRest && (landing || grab != null) && sourceAnchor?.flightContent != null),
                 sourceOpacity = frame.sourceOpacity,
                 pageRect = pageRect,
                 pageOpacity = pageOpacity,
@@ -642,7 +647,7 @@ internal fun <T : Any> OpalusRenderedLayer(
                 .drawBehind {
                     val curP = layer.progress.value.coerceIn(0f, 1f)
                     if (curP < 0.999f) {
-                        val pushTx = rtlSign * widthPx * (1f - curP)
+                        val pushTx = pushOffset(widthPx, curP, rtlSign)
                         if (rtlSign > 0f) {
                             drawRect(
                                 brush = pushShadowBrushLtr,

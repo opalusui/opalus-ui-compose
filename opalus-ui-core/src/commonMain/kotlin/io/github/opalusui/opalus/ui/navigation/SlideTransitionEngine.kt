@@ -323,6 +323,9 @@ internal fun computeUnderSlideTransform(
     }
 }
 
+internal fun pushOffset(width: Float, progress: Float, sign: Float): Float =
+    sign * width * (1f - progress)
+
 internal fun computeOverSlideTransform(
     selfTr: OpalusPageTransition,
     rawProgress: Float,
@@ -342,7 +345,7 @@ internal fun computeOverSlideTransform(
         }
 
         OpalusPageTransition.Effect.IosPush -> {
-            out.tx = dir * size.width * (1f - p)
+            out.tx = pushOffset(size.width, p, dir)
             if (p < 0.999f) {
                 val r = with(density) { selfTr.cornerRadius.toPx() } * (1f - opalusSmoothstep(0.75f, 1f, p))
                 if (isRtl) out.setCorners(0f, r, r, 0f) else out.setCorners(r, 0f, 0f, r)
@@ -364,7 +367,7 @@ internal fun computeOverSlideTransform(
         }
 
         OpalusPageTransition.Effect.BottomPush -> {
-            out.ty = size.height * (1f - p)
+            out.ty = pushOffset(size.height, p, 1f)
             val r = with(density) { OPALUS_PUSH_MOVING_CORNER.toPx() } * (1f - opalusSmoothstep(0.76f, 1f, p))
             out.setCorners(r, r, 0f, 0f)
         }

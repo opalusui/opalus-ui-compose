@@ -116,11 +116,18 @@ internal class BackInput(
             return top.transition.interruption.allows(top.state.phase)
         }
 
+    internal fun zoomHitBounds(layer: LayerRecord<*>, host: Rect): Rect =
+        zoomFrameForLayer(layer, layer.state.progress, host, screenCorner(layer.transition),
+            layer.zoomDeparture, !layer.isExiting).rect.translate(layer.zoomCarry)
+
     internal val movingLayer get() = topLayerProvider()?.takeIf { it.state.isRunning }
+    internal fun isLayerRemoved(layer: LayerRecord<*>): Boolean = isRemoved(layer)
     internal val mustFinishExit get() = removedAtStart && isActive
 
     // Revoke ownership before cancelling. The previous spring's finally block may run
     // after the next drag has already claimed exactly the same LayerRecord.
+    private var handoffJob: Job? = null
+
     private fun takeOver(layer: LayerRecord<*>) {
         settleJob = null
         isSettling = false
@@ -142,6 +149,11 @@ internal class BackInput(
         val layer = activeLayer ?: return
         if (!isActive) return
         if (!stackUnchanged() || isRemoved(layer) != removedAtStart) {
+            if (layer.handoff != null) {
+                handoffJob?.cancel()
+                handoffJob = null
+                layer.handoff = null
+            }
             // A stack update owns the next animation (including a reinserted entry).
             activeZoomSession?.dispose()
             activeZoomSession = null
@@ -327,21 +339,107 @@ internal class BackInput(
         return currentKeys() == captured
     }
 
+    internal fun claimHandoff(): LayerRecord<*>? {
+        if (!isEnabled) return null
+        val layer = topLayerProvider() ?: return null
+        // Freeze the existing renderer, including any zoom departure and its carry.
+        takeOver(layer)
+        gestureProgress = 1f - layer.state.progress
+        layer.handoff = HandoffPose()
+        return layer
+    }
+
+    internal fun releaseHandoff(layer: LayerRecord<*>, target: HandoffTarget?, velocity: androidx.compose.ui.unit.Velocity) {
+        if (!isActive || activeLayer !== layer) return
+        val from = layer.handoff ?: return
+        if (!stackUnchanged()) return reconcileGesture()
+        val scale = durationScaleProvider().coerceAtLeast(0f)
+        handoffJob = scope.launch {
+            val end = target?.pose ?: HandoffPose()
+            if (scale > 0f && layer.transition.durationMillis > 0) {
+                val duration = ((target?.durationMillis ?: 180) * scale).toInt()
+                val initial = if (target?.inheritVelocity == true) velocity / scale else androidx.compose.ui.unit.Velocity.Zero
+                animateHandoff(from, end, initial, duration) { layer.handoff = it }
+            }
+            if (activeLayer !== layer || !isActive) return@launch
+            if (!stackUnchanged() || !canStart()) return@launch reconcileGesture()
+            handoffJob = null
+            layer.handoff = end
+            if (target == null) {
+                layer.handoff = null
+                cancel()
+                return@launch
+            }
+            val alreadyRemoved = removedAtStart
+            isActive = false
+            activeLayer = null
+            startKeys = null
+            layer.isDragging = false
+            layer.isExiting = true
+            layer.landedFromGesture = true
+            gestureProgress = 0f
+            onProgressChanged(0f)
+            try {
+                target.onReached(layer.entry.key)
+            } finally {
+                if (alreadyRemoved) {
+                    discardLayer(layer)
+                } else {
+                    // Allow a declarative router to publish its new stack before restoring a retained page.
+                    withFrameNanos { }
+                    if (!isRemoved(layer) && layer.landedFromGesture) {
+                        layer.handoff = null
+                        layer.landedFromGesture = false
+                        layer.isExiting = false
+                        layer.isReversing = false
+                        layer.resetZoomTransient()
+                        runEnterAnimation(layer, sourceRegistry, durationScaleProvider)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun captureZoomFrame(layer: LayerRecord<*>) {
+        val size = sourceRegistry.hostCoordinates?.takeIf { it.isAttached }?.size ?: return
+        val host = Rect(0f, 0f, size.width.toFloat(), size.height.toFloat())
+        val p = layer.state.progress
+        val base = zoomFrameForLayer(layer, p, host, screenCorner(layer.transition), layer.zoomDeparture, !layer.isExiting)
+        val frame = base.copy(rect = base.rect.translate(layer.zoomCarry))
+        val alpha = if (layer.isExiting || layer.zoomGrab != null) layer.fallbackAlpha else p
+        val departure = layer.zoomDeparture
+        val alignment = layer.zoomDestination.alignmentRectInPage
+        val anchor = layer.capturedAnchor
+        val oldGrab = layer.zoomGrab
+        val alignedPage = if (anchor != null && alignment != null && alignment.width > 1f && alignment.height > 1f) {
+            val scale = zoomCoveredPageScale(layer.state.coveredProgress, layer.transition.coveredScaleTarget)
+            val source = anchor.boundsInHost.scaleAround(host.center, scale)
+            when {
+                oldGrab?.alignedPage != null -> oldGrab.pageAt(p, source, alignment, host)
+                departure?.toSource == true -> zoomAlignedPageRect(
+                    if (departure.progress <= 0f) 0f else (p / departure.progress).coerceIn(0f, 1f),
+                    source, alignment, host.size, from = departure.frame.rect,
+                ).translate(layer.zoomCarry)
+                departure != null -> frame.rect
+                else -> zoomAlignedPageRect(p, source, alignment, host.size, pushing = !layer.isExiting)
+            }
+        } else null
+        val picked = if (alignedPage != null && oldGrab == null && departure == null) {
+            frame.copy(sourceOpacity = zoomAlignedPictureOpacity(p))
+        } else frame
+        layer.zoomGrab = ZoomGrab(picked, p, layer.state.coveredProgress, alpha, alignedPage)
+        layer.fallbackAlpha = alpha
+        layer.zoomDeparture = null
+        layer.zoomCarry = Offset.Zero
+        layer.zoomFlightVelocity = 0f
+    }
+
     override fun start(edge: Int): Boolean {
         if (!isEnabled) return false
         val layer = topLayerProvider() ?: return false
         if (layer.transition.effect == OpalusPageTransition.Effect.IosZoom) {
-            val size = sourceRegistry.hostCoordinates?.takeIf { it.isAttached }?.size ?: return false
-            val host = Rect(0f, 0f, size.width.toFloat(), size.height.toFloat())
-            val p = layer.state.progress
-            val base = zoomFrameForLayer(layer, p, host, screenCorner(layer.transition), layer.zoomDeparture, !layer.isExiting)
-            val frame = base.copy(rect = base.rect.translate(layer.zoomCarry))
-            val alpha = if (layer.isExiting || layer.zoomGrab != null) layer.fallbackAlpha else p
-            layer.zoomGrab = ZoomGrab(frame, p, layer.state.coveredProgress, alpha)
-            layer.fallbackAlpha = alpha
-            layer.zoomDeparture = null
-            layer.zoomCarry = Offset.Zero
-            layer.zoomFlightVelocity = 0f
+            if (sourceRegistry.hostCoordinates?.isAttached != true) return false
+            captureZoomFrame(layer)
         }
         takeOver(layer)
         layer.activeSourceId()?.let { id ->
@@ -366,6 +464,7 @@ internal class BackInput(
         val prevDeparture = layer.zoomDeparture
         val carry = layer.zoomCarry
         val wasPushing = layer.isZoomPushing
+        val wasExiting = layer.isExiting
         val curT = layer.zoomFlightValue.coerceIn(0f, 1f)
         val curVel = layer.zoomFlightVelocity.toDouble()
         takeOver(layer)
@@ -384,8 +483,8 @@ internal class BackInput(
         )
 
         val restingFrame = if (carry == Offset.Zero) base else base.copy(rect = base.rect.translate(carry))
-        val flight = if (wasPushing && curT < 0.999f) {
-            OpalusZoomFlight(
+        val flight = when {
+            wasPushing && curT < 0.999f -> OpalusZoomFlight(
                 spring = if (prevDeparture == null) OpalusSpringPresets.ZoomPush else OpalusSpringPresets.ZoomReturn,
                 velocity = curVel,
                 frameAt = { p ->
@@ -399,8 +498,30 @@ internal class BackInput(
                     )
                 },
             )
-        } else {
-            null
+            // iOS 18 Zoom: re-grabbing a landing dismissal before it settles (while still on the stack)
+            // smoothly re-expands the resting frame back to full-screen under the live 2D drag.
+            wasExiting && !removedAtStart && curT < 0.999f -> {
+                val reboundDeparture = OpalusZoomDeparture(
+                    frame = restingFrame,
+                    progress = curT,
+                    toSource = false,
+                )
+                OpalusZoomFlight(
+                    spring = OpalusSpringPresets.ZoomReturn,
+                    velocity = curVel.coerceIn(-4.0, 20.0),
+                    frameAt = { p ->
+                        zoomDepartureFrameAt(
+                            t = p,
+                            departure = reboundDeparture,
+                            sourceRect = layer.capturedAnchor?.boundsInHost,
+                            sourceCornerPx = layer.capturedAnchor?.cornerRadiusPx,
+                            screen = hostRect,
+                            screenCornerPx = screenCornerPx,
+                        )
+                    },
+                )
+            }
+            else -> null
         }
 
         layer.heldCoveredRecede = layer.coveredRecede.value
@@ -739,6 +860,13 @@ internal class BackInput(
         val scale = durationScaleProvider().coerceAtLeast(0f)
         val startProgress = (1f - gestureProgress).coerceIn(0f, 1f)
 
+        if (t.effect == OpalusPageTransition.Effect.IosZoom && layer.zoomGrab != null && layer.capturedAnchor != null) {
+            // Rebase at release, even after dragging back past the original pickup progress.
+            // Every subsequent frame now follows the closing half of ZoomGrab.frameAt.
+            captureZoomFrame(layer)
+            layer.isLanding = true
+            layer.isReversing = true
+        }
         isActive = false
         isSettling = true
         layer.isDragging = false
@@ -912,7 +1040,14 @@ internal class BackInput(
         else settleCommit()
     }
 
-    override fun cancel() = settleCancel()
+    override fun cancel() {
+        activeLayer?.takeIf { it.handoff != null }?.let {
+            handoffJob?.cancel()
+            handoffJob = null
+            it.handoff = null
+        }
+        settleCancel()
+    }
 }
 
 internal val LocalInput = staticCompositionLocalOf<BackInput?> { null }

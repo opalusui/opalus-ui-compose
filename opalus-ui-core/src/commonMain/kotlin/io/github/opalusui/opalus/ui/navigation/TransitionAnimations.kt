@@ -158,7 +158,10 @@ internal suspend fun <T : Any> runExitAnimation(
         val initialAlpha = if (layer.zoomGrab != null) layer.fallbackAlpha else start.toFloat()
         layer.fallbackAlpha = initialAlpha
         val startRecede = layer.coveredRecede.value.toDouble().coerceIn(0.0, 1.0)
-        val cardSim = OpalusSpringSimulation(OpalusSpringPresets.ZoomPush, start, 0.0, 0.0)
+        val spring = if (layer.zoomDeparture?.toSource == true || (layer.zoomGrab != null && layer.capturedAnchor != null)) {
+            OpalusSpringPresets.zoomLandingFor(t.zoomOptions.dismissPhysics, 0f)
+        } else OpalusSpringPresets.ZoomPush
+        val cardSim = OpalusSpringSimulation(spring, start, 0.0, 0.0)
         val covSim = OpalusSpringSimulation(OpalusSpringPresets.ZoomCoveredReturn, startRecede, 0.0, 0.0)
         var startNanos = -1L
         var cardDone = false
@@ -174,8 +177,7 @@ internal suspend fun <T : Any> runExitAnimation(
                     curCard = cardSim.x(elapsed).toFloat().coerceIn(0f, 1f)
                     layer.zoomFlightValue = curCard
                     layer.zoomFlightVelocity = cardSim.dx(elapsed).toFloat()
-                    val initialAlpha = if (layer.zoomGrab != null) layer.fallbackAlpha else start.toFloat()
-        layer.fallbackAlpha = initialAlpha * fallbackFade(elapsed, t.durationMillis)
+                    layer.fallbackAlpha = initialAlpha * fallbackFade(elapsed, t.durationMillis)
                     if (cardSim.isDone(elapsed) && (layer.capturedAnchor != null || layer.fallbackAlpha <= 0f)) {
                         cardDone = true
                         layer.zoomCardLanded = true

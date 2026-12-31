@@ -132,7 +132,7 @@ internal enum class TransitionShowcaseItem(
         accentHex = 0xff32ade6,
         title = { invoke("iOS 缩放", "iOS Zoom", "カードズーム", "카드 줌") },
         apiName = "OpalusPageTransitions.Ios.Zoom",
-        specHint = "k=361 · 0.914 recede · pan/swipe/carry",
+        specHint = "k=361 · fixed background · pan/swipe/carry",
         transition = OpalusPageTransitions.Ios.Zoom,
     ),
     ContainerTransform(
@@ -290,6 +290,7 @@ internal fun nav3TransitionForPreset(index: Int): OpalusPageTransition =
 
 @Composable
 internal fun Nav3HubScreen(
+    onOpenHandoff: () -> Unit = {},
     language: Language,
     motionScale: Float,
     onMotionScaleChange: (Float) -> Unit,
@@ -301,9 +302,7 @@ internal fun Nav3HubScreen(
     onBack: () -> Unit,
     onOpenEffect: (TransitionShowcaseItem, String) -> Unit,
     onOpenRandom: (String) -> Unit,
-    onOpenIosPoster: (Int, String) -> Unit = { _, _ -> },
-    onOpenIosStill: (Int, String) -> Unit = { _, _ -> },
-    onOpenIosFilm: (Int, String) -> Unit = { _, _ -> },
+    onOpenIosZoom: () -> Unit,
     onOpenIosBackdrop: () -> Unit = {},
 ) {
     val l = language
@@ -349,6 +348,12 @@ internal fun Nav3HubScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(Modifier.widthIn(max = 920.dp).fillMaxWidth()) {
+                    Caption(l("交互实验", "Interaction lab", "操作デモ", "인터랙션 실험"))
+                    LiquidList(rows = listOf(LiquidListRow(
+                        title = l("多任务与惯性", "Multitasking & momentum", "マルチタスクと慣性", "멀티태스킹과 관성"),
+                        subtitle = l("上滑收起，轻点卡片展开", "Swipe up to minimize, tap to expand", "上にスワイプして縮小、タップして展開", "위로 밀어 축소하고 눌러서 펼치기"),
+                        showChevron = true, onClick = onOpenHandoff
+                    )))
                     // Controls bar: Motion scale (1x..20x stepped LiquidSlider) + Hide source card + Threshold selector
                     val scaleLabel = "${motionScale.roundToInt()}x"
                     LiquidGroupBox(
@@ -451,9 +456,21 @@ internal fun Nav3HubScreen(
 
                     Spacer(Modifier.height(8.dp))
 
+                    val iosExamples = listOf(
+                        LiquidListRow(
+                            title = l("缩放转场 · 场景 1–3", "Zoom · Scenes 1–3", "ズーム・シーン 1–3", "확대 전환 · 장면 1–3"),
+                            subtitle = "Zoom Transition · Matched Source",
+                            leading = { SettingsIcon(7) }, showChevron = true, onClick = onOpenIosZoom,
+                        ),
+                        LiquidListRow(
+                            title = l("天气仪表盘 · 场景 4", "Weather · Scene 4", "天気・シーン 4", "날씨 · 장면 4"),
+                            subtitle = "Zoom Transition · Background Dimming",
+                            leading = { SettingsIcon(7) }, showChevron = true, onClick = onOpenIosBackdrop,
+                        ),
+                    )
                     val leftColumn: @Composable () -> Unit = {
                         TransitionCategorySection(TransitionCategory.DesktopAndExpressive, l, onOpenEffect)
-                        TransitionCategorySection(TransitionCategory.Ios, l, onOpenEffect)
+                        TransitionCategorySection(TransitionCategory.Ios, l, onOpenEffect, iosExamples)
                     }
                     val rightColumn: @Composable () -> Unit = {
                         TransitionCardExpandSection(l, onOpenEffect)
@@ -470,19 +487,10 @@ internal fun Nav3HubScreen(
                         }
                     } else {
                         TransitionCardExpandSection(l, onOpenEffect)
-                        TransitionCategorySection(TransitionCategory.Ios, l, onOpenEffect)
+                        TransitionCategorySection(TransitionCategory.Ios, l, onOpenEffect, iosExamples)
                         TransitionCategorySection(TransitionCategory.DesktopAndExpressive, l, onOpenEffect)
                         TransitionCategorySection(TransitionCategory.Material3, l, onOpenEffect)
                     }
-
-                    Spacer(Modifier.height(10.dp))
-                    IosZoomGallerySection(
-                        l = l,
-                        onOpenPoster = onOpenIosPoster,
-                        onOpenStill = onOpenIosStill,
-                        onOpenFilm = onOpenIosFilm,
-                        onOpenBackdropGallery = onOpenIosBackdrop,
-                    )
 
                     Spacer(Modifier.height(44.dp))
                 }
@@ -496,6 +504,7 @@ private fun TransitionCategorySection(
     category: TransitionCategory,
     l: Language,
     onOpenEffect: (TransitionShowcaseItem, String) -> Unit,
+    extraRows: List<LiquidListRow> = emptyList(),
 ) {
     val items = TransitionShowcaseItem.entries.filter { it.category == category }
     Caption(category.label(l))
@@ -509,7 +518,7 @@ private fun TransitionCategorySection(
                 showChevron = true,
                 onClick = { onOpenEffect(item, "hub_${item.name}") },
             )
-        },
+        } + extraRows,
     )
 }
 
@@ -643,126 +652,93 @@ internal fun TransitionDemoScreen(
     val randSourceId = "layer_${routeId}_rand"
     val progressPct = (backGesture.progress * 100f).toInt()
 
-    Column(
-        Modifier.fillMaxSize().background(colors.background),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            Modifier.widthIn(max = 680.dp).fillMaxWidth().height(76.dp).padding(horizontal = 18.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            LiquidIconButton(
-                onBack,
-                Modifier.align(Alignment.CenterStart).excludeSwipeBack()
-                    .semantics { contentDescription = backLabel },
-            ) { Chevron(reverse = true) }
-            Text(
-                "${item.title(l)} · #$depth",
-                Modifier.padding(horizontal = 52.dp),
-                color = colors.onSurface,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 18.sp,
-            )
-        }
-
+    TransitionSurfaces(l) { surfacePanel ->
         Column(
-            Modifier.widthIn(max = 680.dp).fillMaxWidth().weight(1f)
-                .verticalScroll(rememberScrollState()).padding(horizontal = 18.dp),
+            Modifier.fillMaxSize().background(colors.background),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // Layer badge & spec header (LiquidGroupBox + LiquidBadge + LiquidProgressView)
-            LiquidGroupBox(
-                modifier = Modifier.fillMaxWidth(),
-                cornerRadius = 22.dp,
+            Box(
+                Modifier.widthIn(max = 680.dp).fillMaxWidth().height(76.dp).padding(horizontal = 18.dp),
+                contentAlignment = Alignment.Center,
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        LiquidBadge(
-                            text = if (isRandomMode) l("随机层 #$depth", "Random #$depth", "ランダム #$depth", "랜덤 #$depth")
-                            else l("第 $depth 层", "Layer $depth", "階層 $depth", "레이어 $depth"),
-                            tint = tint,
-                        )
-                        Text(item.category.label(l), color = colors.onSurfaceVariant, fontSize = 13.sp)
-                    }
-                    Text(item.apiName, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Text(item.specHint, color = colors.onSurfaceVariant, fontSize = 13.sp)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Text(
-                            l("当前返回进度 $progressPct%", "Interactive dismiss $progressPct%", "戻り進捗 $progressPct%", "뒤로 진행 $progressPct%"),
-                            color = if (backGesture.isActive) tint else colors.onSurfaceVariant.copy(alpha = 0.72f),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                        )
-                        LiquidProgressView(
-                            progress = backGesture.progress,
-                            tint = tint,
-                            trackHeight = 5.dp,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
-
-            Spacer(Modifier.height(14.dp))
-
-            // Primary matched-source stacking card (LiquidList)
-            val stackCardBody: @Composable (Modifier, (() -> Unit)?) -> Unit = { m, click ->
-                LiquidList(
-                    modifier = m,
-                    rows = listOf(
-                        LiquidListRow(
-                            title = if (isRandomMode) {
-                                l("随机效果继续叠加第 ${depth + 1} 层", "Push random layer #${depth + 1}", "ランダムで階層 #${depth + 1} を開く", "랜덤으로 레이어 #${depth + 1} 추가")
-                            } else {
-                                l("同效果继续叠加第 ${depth + 1} 层", "Stack ${item.title(l)} #${depth + 1}", "同じ効果で階層 #${depth + 1} を重ねる", "같은 효과로 레이어 #${depth + 1} 중첩")
-                            },
-                            subtitle = l("支持无限多层同时叠加与逐层跟手返回", "Unlimited layers with independent state and interactive pop", "無限に重ねて状態保持＆戻りジェスチャー", "무한 중첩 및 개별 상태 유지"),
-                            leading = {
-                                Box(
-                                    Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(tint),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Text("+", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                                }
-                            },
-                            showChevron = true,
-                            onClick = click,
-                        )
-                    ),
+                LiquidIconButton(
+                    onBack,
+                    Modifier.align(Alignment.CenterStart).excludeSwipeBack()
+                        .semantics { contentDescription = backLabel },
+                ) { Chevron(reverse = true) }
+                Text(
+                    "${item.title(l)} · #$depth",
+                    Modifier.padding(horizontal = 52.dp),
+                    color = colors.onSurface,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 18.sp,
                 )
             }
-            stackCardBody(
-                Modifier
-                    .fillMaxWidth()
-                    .opalusMatchedTransitionSource(
-                        id = sameSourceId,
-                        cornerRadius = 22.dp,
-                        containerColor = colors.surface,
-                        flightContent = { stackCardBody(Modifier.fillMaxSize(), null) },
-                    )
-                    .excludeSwipeBack(),
-            ) { onStackSameOrRandom(sameSourceId) }
 
-            Spacer(Modifier.height(10.dp))
+            Column(
+                Modifier.widthIn(max = 680.dp).fillMaxWidth().weight(1f)
+                    .verticalScroll(rememberScrollState()).padding(horizontal = 18.dp),
+            ) {
+                // Layer badge & spec header (LiquidGroupBox + LiquidBadge + LiquidProgressView)
+                LiquidGroupBox(
+                    modifier = Modifier.fillMaxWidth(),
+                    cornerRadius = 22.dp,
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            LiquidBadge(
+                                text = if (isRandomMode) l("随机层 #$depth", "Random #$depth", "ランダム #$depth", "랜덤 #$depth")
+                                else l("第 $depth 层", "Layer $depth", "階層 $depth", "레이어 $depth"),
+                                tint = tint,
+                            )
+                            Text(item.category.label(l), color = colors.onSurfaceVariant, fontSize = 13.sp)
+                        }
+                        Text(item.apiName, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(item.specHint, color = colors.onSurfaceVariant, fontSize = 13.sp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Text(
+                                l("当前返回进度 $progressPct%", "Interactive dismiss $progressPct%", "戻り進捗 $progressPct%", "뒤로 진행 $progressPct%"),
+                                color = if (backGesture.isActive) tint else colors.onSurfaceVariant.copy(alpha = 0.72f),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                            )
+                            LiquidProgressView(
+                                progress = backGesture.progress,
+                                tint = tint,
+                                trackHeight = 5.dp,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
 
-            // Secondary card: mix in a random transition from this layer (LiquidList)
-            if (!isRandomMode) {
-                val randCardBody: @Composable (Modifier, (() -> Unit)?) -> Unit = { m, click ->
+                Spacer(Modifier.height(14.dp))
+
+                surfacePanel()
+                Spacer(Modifier.height(14.dp))
+
+                // Primary matched-source stacking card (LiquidList)
+                val stackCardBody: @Composable (Modifier, (() -> Unit)?) -> Unit = { m, click ->
                     LiquidList(
                         modifier = m,
                         rows = listOf(
                             LiquidListRow(
-                                title = l("随机效果再叠一层", "Stack a random transition", "ランダム効果でさらに重ねる", "랜덤 효과로 한 층 더 열기"),
+                                title = if (isRandomMode) {
+                                    l("随机效果继续叠加第 ${depth + 1} 层", "Push random layer #${depth + 1}", "ランダムで階層 #${depth + 1} を開く", "랜덤으로 레이어 #${depth + 1} 추가")
+                                } else {
+                                    l("同效果继续叠加第 ${depth + 1} 层", "Stack ${item.title(l)} #${depth + 1}", "同じ効果で階層 #${depth + 1} を重ねる", "같은 효과로 레이어 #${depth + 1} 중첩")
+                                },
+                                subtitle = l("支持无限多层同时叠加与逐层跟手返回", "Unlimited layers with independent state and interactive pop", "無限に重ねて状態保持＆戻りジェスチャー", "무한 중첩 및 개별 상태 유지"),
                                 leading = {
                                     Box(
-                                        Modifier.size(32.dp).clip(RoundedCornerShape(9.dp))
-                                            .background(Brush.linearGradient(listOf(Color(0xff007aff), Color(0xffaf52de)))),
+                                        Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(tint),
                                         contentAlignment = Alignment.Center,
                                     ) {
-                                        Text("✦", color = Color.White, fontSize = 15.sp)
+                                        Text("+", color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Bold)
                                     }
                                 },
                                 showChevron = true,
@@ -771,104 +747,148 @@ internal fun TransitionDemoScreen(
                         ),
                     )
                 }
-                randCardBody(
+                stackCardBody(
                     Modifier
                         .fillMaxWidth()
                         .opalusMatchedTransitionSource(
-                            id = randSourceId,
+                            id = sameSourceId,
                             cornerRadius = 22.dp,
                             containerColor = colors.surface,
-                            flightContent = { randCardBody(Modifier.fillMaxSize(), null) },
+                            flightContent = { stackCardBody(Modifier.fillMaxSize(), null) },
                         )
                         .excludeSwipeBack(),
-                ) { onStackRandom(randSourceId) }
-                Spacer(Modifier.height(10.dp))
-            }
+                ) { onStackSameOrRandom(sameSourceId) }
 
-            Caption(l("本层控制与独立状态", "Layer controls & state", "階層設定と状態", "레이어 제어 및 상태"))
-            LiquidGroupBox(
-                modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
-                cornerRadius = 22.dp,
-            ) {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            l("动画时长缩放", "Animation Duration Scale", "アニメーション倍率", "애니메이션 배속"),
-                            color = colors.onSurface,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Medium,
+                Spacer(Modifier.height(10.dp))
+
+                // Secondary card: mix in a random transition from this layer (LiquidList)
+                if (!isRandomMode) {
+                    val randCardBody: @Composable (Modifier, (() -> Unit)?) -> Unit = { m, click ->
+                        LiquidList(
+                            modifier = m,
+                            rows = listOf(
+                                LiquidListRow(
+                                    title = l("随机效果再叠一层", "Stack a random transition", "ランダム効果でさらに重ねる", "랜덤 효과로 한 층 더 열기"),
+                                    leading = {
+                                        Box(
+                                            Modifier.size(32.dp).clip(RoundedCornerShape(9.dp))
+                                                .background(Brush.linearGradient(listOf(Color(0xff007aff), Color(0xffaf52de)))),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            Text("✦", color = Color.White, fontSize = 15.sp)
+                                        }
+                                    },
+                                    showChevron = true,
+                                    onClick = click,
+                                )
+                            ),
                         )
-                        LiquidBadge(text = "${motionScale.roundToInt()}x", tint = tint)
                     }
-                    LiquidSlider(
-                        value = motionScale,
-                        onValueChange = { onMotionScaleChange(it.roundToInt().coerceIn(1, 20).toFloat()) },
-                        valueRange = 1f..20f,
-                        steps = 18,
-                        tint = tint,
-                        minimumValueLabel = { Text("1x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
-                        maximumValueLabel = { Text("20x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
-                        modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
-                    )
+                    randCardBody(
+                        Modifier
+                            .fillMaxWidth()
+                            .opalusMatchedTransitionSource(
+                                id = randSourceId,
+                                cornerRadius = 22.dp,
+                                containerColor = colors.surface,
+                                flightContent = { randCardBody(Modifier.fillMaxSize(), null) },
+                            )
+                            .excludeSwipeBack(),
+                    ) { onStackRandom(randSourceId) }
+                    Spacer(Modifier.height(10.dp))
                 }
-            }
-            Spacer(Modifier.height(10.dp))
-            LiquidList(
-                modifier = Modifier.excludeSwipeBack(),
-                rows = listOf(
-                    LiquidListRow(
-                        l("轻点计数（本层独立）", "Layer counter", "階層カウント", "레이어 카운터"),
-                        valueText = count.toString(),
-                        onClick = { count++ },
+
+                Caption(l("本层控制与独立状态", "Layer controls & state", "階層設定と状態", "레이어 제어 및 상태"))
+                LiquidGroupBox(
+                    modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
+                    cornerRadius = 22.dp,
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                l("动画时长缩放", "Animation Duration Scale", "アニメーション倍率", "애니메이션 배속"),
+                                color = colors.onSurface,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Medium,
+                            )
+                            LiquidBadge(text = "${motionScale.roundToInt()}x", tint = tint)
+                        }
+                        LiquidSlider(
+                            value = motionScale,
+                            onValueChange = { onMotionScaleChange(it.roundToInt().coerceIn(1, 20).toFloat()) },
+                            valueRange = 1f..20f,
+                            steps = 18,
+                            tint = tint,
+                            minimumValueLabel = { Text("1x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
+                            maximumValueLabel = { Text("20x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
+                            modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                LiquidList(
+                    modifier = Modifier.excludeSwipeBack(),
+                    rows = listOf(
+                        LiquidListRow(
+                            l("轻点计数（本层独立）", "Layer counter", "階層カウント", "레이어 카운터"),
+                            valueText = count.toString(),
+                            onClick = { count++ },
+                        ),
                     ),
-                ),
-            )
-            Spacer(Modifier.height(12.dp))
-            LiquidTextField(
-                note,
-                { note = it },
-                Modifier.fillMaxWidth().excludeSwipeBack(),
-                placeholder = l("记录本层备注（第 $depth 层）", "Note for layer #$depth", "階層 #$depth のメモ", "레이어 #$depth 메모"),
-            )
-            Spacer(Modifier.height(16.dp))
-            LiquidButton(
-                onClick = onBack,
-                modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
-                style = LiquidButtonStyle.Secondary,
-            ) {
-                Text(l("返回上一层", "Pop layer #$depth", "前の階層へ戻る", "이전 레이어로 돌아가기"))
+                )
+                Spacer(Modifier.height(12.dp))
+                LiquidTextField(
+                    note,
+                    { note = it },
+                    Modifier.fillMaxWidth().excludeSwipeBack(),
+                    placeholder = l("记录本层备注（第 $depth 层）", "Note for layer #$depth", "階層 #$depth のメモ", "레이어 #$depth 메모"),
+                )
+                Spacer(Modifier.height(16.dp))
+                LiquidButton(
+                    onClick = onBack,
+                    modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
+                    style = LiquidButtonStyle.Secondary,
+                ) {
+                    Text(l("返回上一层", "Pop layer #$depth", "前の階層へ戻る", "이전 레이어로 돌아가기"))
+                }
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    when {
+                        item.transition.effect == OpalusPageTransition.Effect.IosZoom -> l(
+                            "提示：在空白处向下拖拽（橡胶阻尼+缩放）或向右轻拂，松手带惯性落回源卡片。",
+                            "Tip: Drag down with rubber-banding or swipe right anywhere outside buttons to fly back to source.",
+                            "ヒント：空白を下にドラッグまたは右スワイプして元のカードへ戻れます。",
+                            "팁: 빈 공간을 아래로 드래그하거나 오른쪽으로 밀어 원본 카드로 복귀하세요."
+                        )
+                        item.transition.direction == SwipeDirection.Down -> l(
+                            "提示：在任意空白区域向下拖动即可 1:1 跟手关闭，未超过阈值将反向动画回弹。",
+                            "Tip: Drag downward outside buttons to dismiss interactively; below threshold rebounds smoothly.",
+                            "ヒント：ボタン以外を下にドラッグして閉じます。閾値未満なら滑らかに戻ります。",
+                            "팁: 버튼 외 영역을 아래로 드래그해 닫기. 임계값 미만은 부드럽게 되돌아갑니다."
+                        )
+                        item.transition == OpalusPageTransitions.Ios.PushLeadingEdge -> l(
+                            "从当前页面左缘 20dp 内向右拖动。进场、退出或回弹时，也能抓住移动中的页边。",
+                            "Drag right within 20dp of the page’s left edge, even while it opens, closes or rebounds.",
+                            "ページの左端20dp以内から右へドラッグ。移動中の端もつかめます。",
+                            "페이지 왼쪽 가장자리 20dp 안에서 오른쪽으로 미세요. 이동 중에도 잡을 수 있어요."
+                        )
+                        else -> l(
+                            "提示：在任意空白区域向右拖动即可 1:1 跟手返回，未超过阈值将反向动画回弹。",
+                            "Tip: Swipe right outside buttons to pop interactively; below threshold rebounds smoothly.",
+                            "ヒント：ボタン以外を右にスワイプして戻ります。閾値未満なら滑らかに戻ります。",
+                            "팁: 버튼 외 영역을 오른쪽으로 밀어 돌아가기. 임계값 미만은 부드럽게 되돌아갑니다."
+                        )
+                    },
+                    Modifier.padding(horizontal = 8.dp),
+                    color = colors.onSurfaceVariant,
+                    fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(44.dp))
             }
-            Spacer(Modifier.height(12.dp))
-            Text(
-                when {
-                    item.transition.effect == OpalusPageTransition.Effect.IosZoom -> l(
-                        "提示：在空白处向下拖拽（橡胶阻尼+缩放）或向右轻拂，松手带惯性落回源卡片。",
-                        "Tip: Drag down with rubber-banding or swipe right anywhere outside buttons to fly back to source.",
-                        "ヒント：空白を下にドラッグまたは右スワイプして元のカードへ戻れます。",
-                        "팁: 빈 공간을 아래로 드래그하거나 오른쪽으로 밀어 원본 카드로 복귀하세요."
-                    )
-                    item.transition.direction == SwipeDirection.Down -> l(
-                        "提示：在任意空白区域向下拖动即可 1:1 跟手关闭，未超过阈值将反向动画回弹。",
-                        "Tip: Drag downward outside buttons to dismiss interactively; below threshold rebounds smoothly.",
-                        "ヒント：ボタン以外を下にドラッグして閉じます。閾値未満なら滑らかに戻ります。",
-                        "팁: 버튼 외 영역을 아래로 드래그해 닫기. 임계값 미만은 부드럽게 되돌아갑니다."
-                    )
-                    else -> l(
-                        "提示：在任意空白区域向右拖动即可 1:1 跟手返回，未超过阈值将反向动画回弹。",
-                        "Tip: Swipe right outside buttons to pop interactively; below threshold rebounds smoothly.",
-                        "ヒント：ボタン以外を右にスワイプして戻ります。閾値未満なら滑らかに戻ります。",
-                        "팁: 버튼 외 영역을 오른쪽으로 밀어 돌아가기. 임계값 미만은 부드럽게 되돌아갑니다."
-                    )
-                },
-                Modifier.padding(horizontal = 8.dp),
-                color = colors.onSurfaceVariant,
-                fontSize = 13.sp,
-            )
-            Spacer(Modifier.height(44.dp))
         }
     }
 }
