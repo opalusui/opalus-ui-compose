@@ -51,8 +51,8 @@ fun LiquidLabeledContent(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | Required | Labeldisplayedalongsidethecontrol.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | Required | Label displayed alongside the control.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Secondary text beneath the title.
 <code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Current value displayed by the control.
 <code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content at the end of the row.

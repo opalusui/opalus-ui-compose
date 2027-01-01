@@ -104,7 +104,7 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Controls whether the content is open.
 <code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles a request to close the view.
 <code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | Required | Entries displayed in order.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Content that opens the popup.
 
 ### LiquidPopover overload
@@ -140,18 +140,18 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Controls whether the content is open.
 <code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles a request to close the view.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side for the popup.
 <code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Animates opening from the trigger shape.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows the popup to switch sides when space is limited.
 <code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | Positions the popup horizontally relative to the trigger.
 <code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popup relative to its anchor.
 <code class="notranslate" translate="no">minWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">200.<wbr>dp</code> | Sets minWidth.
 <code class="notranslate" translate="no">maxWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">320.<wbr>dp</code> | Sets maxWidth.
 <code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">26.<wbr>dp</code> | Controls how rounded the corners are.
 <code class="notranslate" translate="no">contentPadding</code> | <code class="notranslate" translate="no">PaddingValues</code> | <code class="notranslate" translate="no">PaddingValues(<wbr>14.<wbr>dp)</code> | Insets between the content and its container.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 <code class="notranslate" translate="no">triggerSurfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Sets triggerSurfaceColor.
 <code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Content that opens the popup.
 <code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
@@ -234,7 +234,7 @@ BottomEnd
 
 <p>Tracks a trigger's live window coordinates and synchronized morph handoff progress for imperative [SurfaceController.showLiquidPopover] calls.</p>
 
-[LiquidPopover.kt:749](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L749)
+[LiquidPopover.kt:753](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L753)
 
 ```kotlin
 @Stable
@@ -245,7 +245,7 @@ class LiquidPopoverAnchorState
 
 <p>Binds a trigger composable to [state] so [SurfaceController.showLiquidPopover] anchors accurately to its live bounds, performs the exact same complementary fade/scale handoff when <code class="notranslate" translate="no">morphFromTrigger = true</code>, and smoothly animates closed when the anchor is disposed.</p>
 
-[LiquidPopover.kt:792](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L792)
+[LiquidPopover.kt:796](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L796)
 
 ```kotlin
 fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
@@ -259,7 +259,7 @@ Parameter | Type | Default | Description
 
 <p>Remembers a [LiquidPopoverAnchorState] to attach via [Modifier.liquidPopoverAnchor] and pass into [SurfaceController.showLiquidPopover].</p>
 
-[LiquidPopover.kt:785](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L785)
+[LiquidPopover.kt:789](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L789)
 
 ```kotlin
 @Composable
@@ -270,7 +270,7 @@ fun rememberLiquidPopoverAnchor(): LiquidPopoverAnchorState
 
 <p>Presents a [LiquidPopover] through Opalus Core's in-window <code class="notranslate" translate="no">SurfaceHost</code> / [SurfaceController] overlay stack, suspending until <code class="notranslate" translate="no">dismiss(result)</code> is called or the user taps outside. Attach [Modifier.liquidPopoverAnchor] to the trigger to enable exact anchor positioning and seamless <code class="notranslate" translate="no">morphFromTrigger = true</code> handoff animations identical to the declarative [LiquidPopover].</p>
 
-[LiquidPopover.kt:951](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L951)
+[LiquidPopover.kt:955](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L955)
 
 ```kotlin
 suspend fun <T> SurfaceController.showLiquidPopover(
@@ -300,7 +300,7 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | Reference point for popup positioning.
 <code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side for the popup.
 <code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Animates opening from the trigger shape.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows the popup to switch sides when space is limited.
 <code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | Positions the popup horizontally relative to the trigger.
 <code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | Positions the popup relative to the anchor.
 <code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popup relative to its anchor.
@@ -311,9 +311,9 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Selects defaults for dark or light surfaces.
 <code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | Palette used to resolve theme colors.
 <code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | Accessibility settings used when rendering the surface.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 <code class="notranslate" translate="no">triggerSurfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Sets triggerSurfaceColor.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Provides the background sampled for glass effects.
 <code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>T?) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ## Related types & defaults
@@ -367,7 +367,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

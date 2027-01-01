@@ -67,12 +67,12 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">visible</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Controls whether the view is shown.
 <code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles a request to close the view.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Main heading or item caption.
 <code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
 <code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Shows the sheet drag handle.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 <code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSheetDetent
@@ -123,7 +123,7 @@ Large(380.dp)
 
 <p>Presents a [LiquidSheet] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system.</p>
 
-[LiquidOverlays.kt:875](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L875)
+[LiquidOverlays.kt:885](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L885)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -143,8 +143,8 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
 <code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Shows the sheet drag handle.
 <code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Selects defaults for dark or light surfaces.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Provides the background sampled for glass effects.
 <code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ## Related types & defaults
@@ -153,7 +153,7 @@ Parameter | Type | Default | Description
 
 <p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

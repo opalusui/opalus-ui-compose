@@ -56,7 +56,7 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">count</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | Number to display in the badge.
 <code class="notranslate" translate="no">text</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Text displayed by the component.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">maxCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">99</code> | Largest count shown before switching to an overflow label.
 <code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | Accent color applied to the control.
 

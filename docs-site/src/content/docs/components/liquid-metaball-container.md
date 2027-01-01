@@ -62,8 +62,8 @@ fun LiquidMetaballContainer(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">contentAlignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>TopStart</code> | Positions content inside the container.
 <code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable BoxScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
@@ -119,7 +119,7 @@ fun Modifier.liquidMetaballHost(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | Required | Holds state across recompositions.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | Provides the background sampled for glass effects.
 
 ### LiquidMetaballGroupState
 

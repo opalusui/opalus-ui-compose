@@ -88,8 +88,8 @@ ProvideLiquidRenderQuality(LiquidRenderQuality.Frosted) {
 
 `LiquidTheme(prewarmShaders = true)` 默认在每个进程生命周期内自动执行一次 `LiquidGlassPrewarm`：
 
-- **零布局占位**：外层尺寸为 `0×0`，内层真实绘制边界 `64dp × 48dp`（外层 alpha `0.01f` / 内层 `0.95f`），确保 GPU 真实触发管线编译且不影响界面体验。
-- **3 阶段错帧预热**：依次预热（1）`Solid` 路径/裁切/阴影/文字，（2）`Regular` / `Popover` 模糊与色散着色器，（3）`CurvedCapsule` / `InnerShadow` 与 `LiquidMetaballShader`。
+- **完全不可见的真实 `alpha = 1f` 预热**：以完整 `alpha = 1f` 定位在 `(-width + 1, -height + 1)`（仅 1×1px 边角交汇视口），既防止 Skia 跳过 `alpha == 0` 的着色器编译，又保证对用户画面 100% 不可见。
+- **4 管线错帧预热**：覆盖（1）色散折射 `Liquid` 着色器、（2）非色散折射透镜着色器、（3）`LiquidGlassVariant.Frosted` 磨砂模糊管线，以及（4）Canvas 径向渐变（`Brush.radialGradient`）与 `Solid` / `CurvedCapsule` / `LiquidMetaballShader`。
 - **自动卸载**：全部阶段完成后自动从组合树中卸载，无常驻开销。
 
 <div class="compose-demo" style="height: 280px"><iframe src="../../../compose/index.html?id=LiquidGlassPrewarm&amp;lang=zh" title="LiquidGlassPrewarm" loading="lazy"></iframe></div>

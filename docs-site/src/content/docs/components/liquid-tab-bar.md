@@ -74,8 +74,8 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | Required | Entries displayed in order.
 <code class="notranslate" translate="no">selectedTabIndex</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Int</code> | Required | Index of the active tab.
 <code class="notranslate" translate="no">onTabSelected</code> | <code class="notranslate" translate="no">(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | Required | Receives the chosen tab index.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
 <code class="notranslate" translate="no">solidSurface</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Controls use of a solid container fill.
 <code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent<br>)</code> | Sets the palette for the different visual states.
@@ -126,8 +126,8 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidtabbaritem">LiquidTabBarItem</a>&gt;</code> | Required | Entries displayed in order.
 <code class="notranslate" translate="no">selectedTabIndex</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Int</code> | Required | Index of the active tab.
 <code class="notranslate" translate="no">onTabSelected</code> | <code class="notranslate" translate="no">(<wbr>index: Int) -&gt; <wbr>Unit</code> | Required | Receives the chosen tab index.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarcolors">LiquidTabBarColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidtabbardefaultscolors">LiquidTabBarDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;isDark = <a href="#liquidthemeisdark">LiquidTheme.isDark</a>, activeItemColor = <a href="#liquidthemecolorscheme">LiquidTheme.colorScheme</a>.accent<br>)</code> | Sets the palette for the different visual states.
 <code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidtabbardimensions">LiquidTabBarDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsdimensions">LiquidTabBarDefaults.<wbr>dimensions</a>(<wbr>)</code> | Sets sizes, spacing and padding.
 <code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbaroptics">LiquidTabBarOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidtabbardefaultsoptics">LiquidTabBarDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | Configures glass rendering and lighting.
@@ -158,8 +158,8 @@ fun LiquidTabItem(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Icon displayed with the content.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Labeldisplayedalongsidethecontrol.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | Label displayed alongside the control.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">spacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | Gap between adjacent elements.
 
 ### LiquidTabBarItem
@@ -204,13 +204,13 @@ fun LiquidTabBarBottomAccessory(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | Required | Main heading or item caption.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Secondary text beneath the title.
 <code class="notranslate" translate="no">leading</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content at the start of the row.
 <code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable RowScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content at the end of the row.
 <code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Runs when the user activates the item.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 
 ### LiquidTabBarState
 
@@ -1171,7 +1171,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>Convenience accessors for the current [LiquidTheme] CompositionLocals.</p>
 
-[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
+[LiquidTheme.kt:199](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L199)
 
 ```kotlin
 object LiquidTheme
@@ -1179,7 +1179,7 @@ object LiquidTheme
 
 ### LiquidTheme.renderQuality
 
-[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
+[LiquidTheme.kt:204](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L204)
 
 ```kotlin
 val renderQuality: LiquidRenderQuality
@@ -1187,7 +1187,7 @@ val renderQuality: LiquidRenderQuality
 
 ### LiquidTheme.colorScheme
 
-[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
+[LiquidTheme.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L209)
 
 ```kotlin
 val colorScheme: LiquidColorScheme
@@ -1195,7 +1195,7 @@ val colorScheme: LiquidColorScheme
 
 ### LiquidTheme.accessibility
 
-[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
+[LiquidTheme.kt:214](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L214)
 
 ```kotlin
 val accessibility: LiquidAccessibility
@@ -1203,7 +1203,7 @@ val accessibility: LiquidAccessibility
 
 ### LiquidTheme.backdrop
 
-[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
+[LiquidTheme.kt:219](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L219)
 
 ```kotlin
 val backdrop: Backdrop
@@ -1211,7 +1211,7 @@ val backdrop: Backdrop
 
 ### LiquidTheme.controlSize
 
-[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
+[LiquidTheme.kt:224](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L224)
 
 ```kotlin
 val controlSize: LiquidControlSize
@@ -1219,7 +1219,7 @@ val controlSize: LiquidControlSize
 
 ### LiquidTheme.fontFamily
 
-[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
+[LiquidTheme.kt:229](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L229)
 
 ```kotlin
 val fontFamily: FontFamily
@@ -1227,7 +1227,7 @@ val fontFamily: FontFamily
 
 ### LiquidTheme.isDark
 
-[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
+[LiquidTheme.kt:234](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L234)
 
 ```kotlin
 val isDark: Boolean
@@ -1237,7 +1237,7 @@ val isDark: Boolean
 
 <p>Provides Liquid Glass color tokens, accessibility flags, control size, sensory feedback hook, Apple SF-matched typography, optional global glass optics override, and a shared [Backdrop] to all descendant Opalus Liquid components.</p>
 
-[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
+[LiquidTheme.kt:239](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L239)
 
 ```kotlin
 @Composable
@@ -1266,7 +1266,7 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | Default font family for descendant Liquid components.
 <code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | Global override for glass refraction, blur, and rim optics.
 <code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | Callback invoked when a component emits sensory feedback.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Provides the background sampled for glass effects.
 <code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
 <code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.
 <code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | Configures native iOS UIKit Taptic Engine and Android View haptic mappings per component source.
@@ -1276,7 +1276,7 @@ Parameter | Type | Default | Description
 
 <p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

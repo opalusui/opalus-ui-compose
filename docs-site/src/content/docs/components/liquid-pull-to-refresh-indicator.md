@@ -53,8 +53,8 @@ Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">pullProgress</code> | <code class="notranslate" translate="no">Float</code> | Required | How far the user has pulled toward refresh.
 <code class="notranslate" translate="no">isRefreshing</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Shows the refresh animation while work is in progress.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 
 ## Related types & defaults
 

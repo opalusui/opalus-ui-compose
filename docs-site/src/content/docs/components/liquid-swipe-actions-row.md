@@ -56,7 +56,7 @@ fun LiquidSwipeActionsRow(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">leadingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Actions revealed at the start of the row.
 <code class="notranslate" translate="no">trailingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Actions revealed at the end of the row.
 <code class="notranslate" translate="no">actionWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">72.<wbr>dp</code> | Sets actionWidth.

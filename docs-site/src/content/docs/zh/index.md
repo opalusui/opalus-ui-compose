@@ -46,3 +46,5 @@ LiquidButton(onClick = { count++ }) {
 - [同心圆角与滚动边缘效果](./guides/layout-effects/) — `ConcentricRoundedShape` 与 `Modifier.liquidScrollEdgeEffect`。
 - [异步弹窗与 SurfaceHost](./guides/surface-dialogs/) — `SurfaceHost`、`useSurface()`、`controller.dialogs` 与 M3 插槽组件。
 - [组件文档总览](./components/buttons-and-actions/) — 浏览按功能划分的 8 大分类、共 47 个组件。
+
+- **[转场与动画系统](transitions/overview/)**：17 种内置 iOS / Material 3 / 景深 / 模糊 / 卡片展开物理转场、`opalusTransition {}` 自定义转场 DSL、交互式手势返回与 Handoff 交接，以及 Jetpack Navigation 3 桥接（`OpalusNavDisplay`）。

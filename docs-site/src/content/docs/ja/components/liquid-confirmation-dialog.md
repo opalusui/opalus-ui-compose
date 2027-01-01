@@ -103,7 +103,7 @@ data class LiquidAlertAction(
 
 <p>確認ダイアログ コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidOverlays.kt:808](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L808)
+[LiquidOverlays.kt:813](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L813)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidConfirmationDialog(
@@ -133,7 +133,7 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 
 <p>LiquidGlassStyle：関連パラメータ型・設定。</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

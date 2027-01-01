@@ -121,3 +121,27 @@ The exact same root `SurfaceHost` also powers imperative Liquid Glass presentati
 - `controller.showLiquidPopover(...)`
 
 See [Presentations Overview](../components/presentations/) for full declarative and imperative examples.
+## Bottom Drawers (`controller.drawers.custom`)
+
+In addition to `controller.dialogs`, `opalus-ui-core` provides `SurfaceController.drawers.custom` (`io.github.opalusui.opalus.ui.material3.drawer`) for slide-up bottom drawers returning a typed result `T?`:
+
+```kotlin
+val selected = controller.drawers.custom<String>(
+    options = CustomDrawerOptions(
+        dismissOnClickOutside = true,
+        maxHeight = 420.dp,
+    )
+) { close ->
+    Text("Choose an option")
+    Button(onClick = { close("confirmed") }) { Text("Confirm") }
+}
+```
+
+Parameter (`CustomDrawerOptions`) | Type | Default | Description
+---|---|---|---
+`enterTransition` | `EnterTransition` | `slideInVertically + fadeIn` (300ms) | Drawer entrance animation.
+`exitTransition` | `ExitTransition` | `slideOutVertically + fadeOut` (250ms) | Drawer exit animation.
+`scrimColor` | `Color` | `Color.Black.copy(alpha = 0.32f)` | Backdrop scrim color behind the drawer.
+`dismissOnClickOutside` | `Boolean` | `true` | Closes the drawer when tapping outside.
+`drawerHeight` | `Dp?` | `null` | Fixed drawer height (`null` wraps content).
+`maxHeight` | `Dp?` | `null` | Maximum drawer height (`null` = unconstrained).

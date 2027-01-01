@@ -46,3 +46,5 @@ iOS UIKit Taptic Engine と権限不要の Android `View.performHapticFeedback`�
 - [同心角丸とスクロール端効果](./guides/layout-effects/) — `ConcentricRoundedShape` と `Modifier.liquidScrollEdgeEffect`。
 - [非同期ダイアログと SurfaceHost](./guides/surface-dialogs/) — `SurfaceHost`・`useSurface()`・`controller.dialogs`・M3 スロットコンポーネント。
 - [コンポーネント一覧](./components/buttons-and-actions/) — 8 カテゴリ・全 47 コンポーネントを閲覧。
+
+- **[トランジション・アニメーション](transitions/overview/)**：17 種の iOS / Material 3 / 深度 / ぼかし遷移、カスタム `opalusTransition {}` DSL、インタラクティブジェスチャー、Navigation 3 ブリッジ（`OpalusNavDisplay`）。

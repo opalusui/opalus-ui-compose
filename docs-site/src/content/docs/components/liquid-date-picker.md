@@ -85,19 +85,19 @@ fun LiquidDatePicker(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | Required | Currentlyselectedcalendardate.
-<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | Required | Receivesthenewdatewhentheuserselectsaday.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | Timeshownwhentimeselectionisenabled.
-<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receiveshourorminutechanges.Omittoskipnotifications.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Labeldisplayedalongsidethecontrol.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylecompact">LiquidDatePickerStyle.<wbr>Compact</a></code> | Selectshowthecontrolispresented.
-<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | Showsthedate,hoursandminutes,orboth.
-<code class="notranslate" translate="no">popoverEdge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferredsideofthetriggerforthepopover.
-<code class="notranslate" translate="no">popoverOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shiftsthepopoverfromitsanchoredposition.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | Required | Currently selected calendar date.
+<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | Required | Receives the new date when the user selects a day.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | Time shown when time selection is enabled.
+<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receives hour or minute changes. Omit to skip notifications.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Label displayed alongside the control.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylecompact">LiquidDatePickerStyle.<wbr>Compact</a></code> | Selects how the control is presented.
+<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | Shows the date, hours and minutes, or both.
+<code class="notranslate" translate="no">popoverEdge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side of the trigger for the popover.
+<code class="notranslate" translate="no">popoverOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popover from its anchored position.
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows the popup to switch sides when space is limited.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 
 ### LiquidLocalDate
 
@@ -306,7 +306,7 @@ DateAndTime
 
 <p>Trigger-free, container-free date/time picker content supporting [LiquidDatePickerStyle.Graphical] and [LiquidDatePickerStyle.Wheel]. Embed directly inside [LiquidPopover], <code class="notranslate" translate="no">SurfaceController.showLiquidPopover</code>, or sheets without introducing a nested trigger or double glass container.</p>
 
-[LiquidDatePicker.kt:248](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L248)
+[LiquidDatePicker.kt:262](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L262)
 
 ```kotlin
 @Composable
@@ -323,19 +323,19 @@ fun LiquidDatePickerContent(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | Required | Currentlyselectedcalendardate.
-<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | Required | Receivesthenewdatewhentheuserselectsaday.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | Timeshownwhentimeselectionisenabled.
-<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receiveshourorminutechanges.Omittoskipnotifications.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | Selectshowthecontrolispresented.
-<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | Showsthedate,hoursandminutes,orboth.
+<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | Required | Currently selected calendar date.
+<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | Required | Receives the new date when the user selects a day.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | Time shown when time selection is enabled.
+<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receives hour or minute changes. Omit to skip notifications.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | Selects how the control is presented.
+<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | Shows the date, hours and minutes, or both.
 
 ### showLiquidDatePicker
 
 <p>Presents a standalone [LiquidDatePickerContent] popover directly through [SurfaceController], suspending until confirmed or dismissed.</p>
 
-[LiquidDatePicker.kt:287](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L287)
+[LiquidDatePicker.kt:301](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L301)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidDatePicker(
@@ -368,20 +368,20 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | Reference point for popup positioning.
 <code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side for the popup.
 <code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Animates opening from the trigger shape.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows the popup to switch sides when space is limited.
 <code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | Positions the popup horizontally relative to the trigger.
 <code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | Positions the popup relative to the anchor.
 <code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popup relative to its anchor.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | Selectshowthecontrolispresented.
-<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | Showsthedate,hoursandminutes,orboth.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | Selects how the control is presented.
+<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | Shows the date, hours and minutes, or both.
 <code class="notranslate" translate="no">confirmTitle</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Done"</code> | Label of the confirmation button that resolves the picker.
-<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receivesthenewdatewhentheuserselectsaday.
-<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receiveshourorminutechanges.Omittoskipnotifications.
+<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receives the new date when the user selects a day.
+<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receives hour or minute changes. Omit to skip notifications.
 <code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Selects defaults for dark or light surfaces.
 <code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | Palette used to resolve theme colors.
 <code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | Accessibility settings used when rendering the surface.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Provides the background sampled for glass effects.
 
 ## Related types & defaults
 
@@ -471,7 +471,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable
@@ -562,7 +562,7 @@ Parameter | Type | Default | Description
 
 <p>Tracks a trigger's live window coordinates and synchronized morph handoff progress for imperative [SurfaceController.showLiquidPopover] calls.</p>
 
-[LiquidPopover.kt:749](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L749)
+[LiquidPopover.kt:753](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L753)
 
 ```kotlin
 @Stable

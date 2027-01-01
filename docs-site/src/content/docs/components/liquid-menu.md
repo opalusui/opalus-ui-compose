@@ -80,7 +80,7 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Controls whether the content is open.
 <code class="notranslate" translate="no">onExpandedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | Required | Receives the requested open or closed state.
 <code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | Required | Entries displayed in order.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Content above the items.
 <code class="notranslate" translate="no">menuWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">240.<wbr>dp</code> | Sets menuWidth.
 <code class="notranslate" translate="no">menuOrder</code> | <code class="notranslate" translate="no"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | Determines the order of menu entries.
@@ -90,12 +90,12 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">triggerSize</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizemedium">LiquidButtonSize.<wbr>Medium</a></code> | Size of the menu button.
 <code class="notranslate" translate="no">triggerRole</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | Semantic role of the menu button.
 <code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 <code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Animates opening from the trigger shape.
 <code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.<wbr>TopStart</a></code> | Reference point for popup positioning.
 <code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popup relative to its anchor.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allowsthepopuptoswitchsideswhenspaceislimited.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows the popup to switch sides when space is limited.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 <code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | Required | Content that opens the popup.
 
 ### LiquidMenu overload
@@ -126,14 +126,14 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Controls whether the content is open.
 <code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles a request to close the view.
 <code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | Required | Entries displayed in order.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Content above the items.
 <code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">240.<wbr>dp</code> | Sets width.
 <code class="notranslate" translate="no">menuOrder</code> | <code class="notranslate" translate="no"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | Determines the order of menu entries.
 <code class="notranslate" translate="no">dismissBehavior</code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.<wbr>Automatic</a></code> | Controls when the menu closes.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 <code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.<wbr>TopStart</a></code> | Reference point for popup positioning.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 
 ### LiquidMenuContent
 
@@ -525,7 +525,7 @@ Confirm
 
 <p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

@@ -108,3 +108,14 @@ suspend fun pickFormat(controller: SurfaceController): ExportFormat? =
 - `controller.showLiquidPopover(...)`
 
 자세한 내용은 [대화상자 및 패널 개요](../components/presentations/)를 참고하세요.
+## 바텀 드로어 (`controller.drawers.custom`)
+
+`opalus-ui-core`는 `controller.dialogs` 외에도 타입이 지정된 결과 `T?`를 반환하는 바텀 드로어 `SurfaceController.drawers.custom` (`CustomDrawerOptions`)를 제공합니다.
+
+```kotlin
+val selected = controller.drawers.custom<String>(
+    options = CustomDrawerOptions(dismissOnClickOutside = true, maxHeight = 420.dp)
+) { close ->
+    Button(onClick = { close("confirmed") }) { Text("확인") }
+}
+```

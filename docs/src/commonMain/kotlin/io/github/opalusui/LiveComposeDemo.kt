@@ -61,6 +61,21 @@ fun LiveComposeDemo(id: String?, backgroundKey: String? = null, language: String
         mutableStateOf(LiveBackground.entries.firstOrNull { it.key == backgroundKey } ?: LiveBackground.MESH)
     }
     MaterialTheme(colorScheme = if (selected.dark) darkColorScheme() else lightColorScheme()) {
+        if (id != null && id.startsWith("transition")) {
+            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                ProvideTextStyle(MaterialTheme.typography.bodyMedium.copy(fontFamily = family)) {
+                    TransitionLiveDemo(
+                        id = id,
+                        lang = lang,
+                        isDark = selected.dark,
+                        onToggleDark = {
+                            selected = if (selected.dark) LiveBackground.LIGHT_SOLID else LiveBackground.DARK_SOLID
+                        },
+                    )
+                }
+            }
+            return@MaterialTheme
+        }
         LiquidTheme(isDark = selected.dark, renderQuality = quality, fontFamily = family) {
             LiquidBackdropBox(
                 modifier = Modifier.fillMaxSize(),

@@ -52,11 +52,11 @@ fun LiquidPasteButton(
 Parameter | Type | Default | Description
 ---|---|---|---
 <code class="notranslate" translate="no">onPaste</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Runs when the user activates Paste.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Paste"</code> | Labeldisplayedalongsidethecontrol.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyletinted">LiquidButtonStyle.<wbr>Tinted</a></code> | Selectshowthecontrolispresented.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Paste"</code> | Label displayed alongside the control.
+<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyletinted">LiquidButtonStyle.<wbr>Tinted</a></code> | Selects how the control is presented.
 <code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | Selects the size of the control.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 
 ## Related types & defaults
 

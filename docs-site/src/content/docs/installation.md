@@ -81,3 +81,8 @@ Web JS | ES2020 | Supported | JavaScript Canvas target with compatibility fallba
 - Learn the rendering pipeline in [Liquid Glass System](../guides/liquid-glass/).
 - Customize Taptic Engine and Android feedback in [Native Haptics System](../guides/haptics/).
 - Adopt coroutine-driven dialogs in [Async Dialogs & SurfaceHost](../guides/surface-dialogs/).
+
+```kotlin
+// Optional Jetpack Navigation 3 bridge (OpalusNavDisplay + predictive back)
+implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.4.3")
+```

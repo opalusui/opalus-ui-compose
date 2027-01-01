@@ -81,3 +81,8 @@ Web JS | ES2020 | 対応済み | レガシーブラウザ向け互換フォー�
 - 光学パイプラインの詳細：[リキッドガラスシステム](../guides/liquid-glass/)。
 - 触覚のカスタマイズ：[ネイティブ触覚システム](../guides/haptics/)。
 - コルーチン駆動ダイアログ：[非同期ダイアログと SurfaceHost](../guides/surface-dialogs/)。
+
+```kotlin
+// 任意：Jetpack Navigation 3 ブリッジ（OpalusNavDisplay + 予測型バック）
+implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.4.3")
+```

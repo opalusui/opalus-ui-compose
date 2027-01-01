@@ -46,3 +46,5 @@ iOS UIKit Taptic Engine 및 권한 불필요 Android `View.performHapticFeedback
 - [동심 모서리 및 스크롤 엣지 효과](./guides/layout-effects/) — `ConcentricRoundedShape` 및 `Modifier.liquidScrollEdgeEffect`.
 - [비동기 다이얼로그 및 SurfaceHost](./guides/surface-dialogs/) — `SurfaceHost`, `useSurface()`, `controller.dialogs`, M3 슬롯 컴포넌트.
 - [컴포넌트 개요](./components/buttons-and-actions/) — 8개 분류, 총 47개 컴포넌트 둘러보기.
+
+- **[트랜지션 및 애니메이션](transitions/overview/)**: 17가지 내장 iOS / Material 3 / 깊이 / 블러 전환, 커스텀 `opalusTransition {}` DSL, 인터랙티브 제스처·핸드오프 및 Navigation 3 브리지(`OpalusNavDisplay`).

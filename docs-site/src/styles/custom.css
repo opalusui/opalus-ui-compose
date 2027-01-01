@@ -290,3 +290,20 @@ pre {
 .sl-markdown-content code a:hover {
   text-decoration-style: solid;
 }
+
+/* Architecture & working-principle SVG diagrams */
+.opalus-diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-black);
+  overflow-x: auto;
+}
+.opalus-diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+  font-family: inherit;
+}

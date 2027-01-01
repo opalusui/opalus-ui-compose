@@ -123,7 +123,7 @@ Large(380.dp)
 
 <p>시트 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidOverlays.kt:875](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L875)
+[LiquidOverlays.kt:885](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L885)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -153,7 +153,7 @@ suspend fun SurfaceController.showLiquidSheet(
 
 <p>LiquidGlassStyle: 관련 매개변수 타입 및 설정.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

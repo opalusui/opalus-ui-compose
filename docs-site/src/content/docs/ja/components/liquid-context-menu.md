@@ -41,7 +41,7 @@ LiquidContextMenu(
 
 <p><code class="notranslate" translate="no">LiquidContextMenu</code> は SwiftUI <code class="notranslate" translate="no">.contextMenu</code> に準拠し、長押しや右クリックで対象を軽く持ち上げて浮遊ガラスメニューを開き、中強度の触覚を鳴らします。</p>
 
-[LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
+[LiquidPopover.kt:656](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L656)
 
 ```kotlin
 @Composable
@@ -72,7 +72,7 @@ fun LiquidContextMenu(
 
 <p>コンテキストメニュー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
+[LiquidPopover.kt:642](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L642)
 
 ```kotlin
 @Immutable
@@ -111,7 +111,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>LiquidGlassStyle：関連パラメータ型・設定。</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

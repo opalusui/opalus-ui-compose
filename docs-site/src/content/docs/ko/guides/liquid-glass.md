@@ -95,3 +95,5 @@ ProvideLiquidRenderQuality(LiquidRenderQuality.Frosted) {
 - **재귀 샘플링 금지**: 유리 표면 자체를 샘플링 대상 `Modifier.layerBackdrop(backdrop)` 안에 포함하지 마세요.
 - **콘텐츠 계층은 `Solid`**: 스크롤 목록과 카드에는 불투명 `Solid`를 사용하고 탐색/플로팅 요소에만 `Regular` / `Clear`를 적용하세요.
 - **연속 그림자 전환**: `LiquidPopover`와 `LiquidMenu`는 `CompositingStrategy.ModulateAlpha`로 애니메이션 중 사각형 그림자 잘림을 방지합니다.
+
+> **최신 구현 참고**: `LiquidGlassPrewarm`은 `alpha = 1f` 상태로 `(-width + 1, -height + 1)`(1×1px 뷰포트 모서리)에 배치되어 색수차/비색수차 렌즈, `Frosted`, Canvas 방사형 그라데이션 4개 파이프라인을 완전히 보이지 않게 사전 컴파일합니다.

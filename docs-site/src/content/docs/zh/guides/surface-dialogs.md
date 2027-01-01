@@ -121,3 +121,27 @@ suspend fun pickFormat(controller: SurfaceController): ExportFormat? =
 - `controller.showLiquidPopover(...)`
 
 完整的声明式与命令式双演示请查看 [弹窗与面板总览](../components/presentations/)。
+## 底部抽屉（`controller.drawers.custom`）
+
+除 `controller.dialogs` 外，`opalus-ui-core` 还提供 `SurfaceController.drawers.custom`（`io.github.opalusui.opalus.ui.material3.drawer`），支持以挂起函数方式弹出底部抽屉并返回强类型结果 `T?`：
+
+```kotlin
+val selected = controller.drawers.custom<String>(
+    options = CustomDrawerOptions(
+        dismissOnClickOutside = true,
+        maxHeight = 420.dp,
+    )
+) { close ->
+    Text("请选择操作")
+    Button(onClick = { close("confirmed") }) { Text("确认") }
+}
+```
+
+参数（`CustomDrawerOptions`） | 类型 | 默认值 | 说明
+---|---|---|---
+`enterTransition` | `EnterTransition` | `slideInVertically + fadeIn` (300ms) | 抽屉入场动画。
+`exitTransition` | `ExitTransition` | `slideOutVertically + fadeOut` (250ms) | 抽屉退场动画。
+`scrimColor` | `Color` | `Color.Black.copy(alpha = 0.32f)` | 底层遮罩颜色。
+`dismissOnClickOutside` | `Boolean` | `true` | 点击外部遮罩是否自动关闭。
+`drawerHeight` | `Dp?` | `null` | 固定抽屉高度（`null` 表示自适应内容）。
+`maxHeight` | `Dp?` | `null` | 最大抽屉高度（`null` 表示不限制）。

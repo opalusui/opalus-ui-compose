@@ -234,7 +234,7 @@ BottomEnd
 
 <p>ポップオーバー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPopover.kt:749](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L749)
+[LiquidPopover.kt:753](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L753)
 
 ```kotlin
 @Stable
@@ -245,7 +245,7 @@ class LiquidPopoverAnchorState
 
 <p>ポップオーバー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPopover.kt:792](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L792)
+[LiquidPopover.kt:796](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L796)
 
 ```kotlin
 fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
@@ -259,7 +259,7 @@ fun Modifier.liquidPopoverAnchor(state: LiquidPopoverAnchorState): Modifier
 
 <p>ポップオーバー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPopover.kt:785](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L785)
+[LiquidPopover.kt:789](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L789)
 
 ```kotlin
 @Composable
@@ -270,7 +270,7 @@ fun rememberLiquidPopoverAnchor(): LiquidPopoverAnchorState
 
 <p>ポップオーバー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidPopover.kt:951](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L951)
+[LiquidPopover.kt:955](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L955)
 
 ```kotlin
 suspend fun <T> SurfaceController.showLiquidPopover(
@@ -367,7 +367,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>LiquidGlassStyle：関連パラメータ型・設定。</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

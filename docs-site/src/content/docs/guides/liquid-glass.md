@@ -88,8 +88,8 @@ ProvideLiquidRenderQuality(LiquidRenderQuality.Frosted) {
 
 By default, `LiquidTheme(prewarmShaders = true)` automatically runs `LiquidGlassPrewarm` **once per process**:
 
-- **Zero layout footprint**: Outer box is `0×0` while inner draw bounds stay `64dp × 48dp` with outer alpha `0.01f` and inner alpha `0.95f` so the GPU genuinely compiles pipelines without visibly disturbing UI.
-- **3-stage staggered warmup**: Warms (1) `Solid` path/clip/shadow/text, (2) `Regular` / `Popover` blur and chromatic shaders, and (3) `CurvedCapsule` / `InnerShadow` + `LiquidMetaballShader`.
+- **Zero visible footprint (`alpha = 1f` off-corner)**: Renders at full `alpha = 1f` positioned at `(-width + 1, -height + 1)` so only a 1×1px corner intersects the viewport—preventing Skia from culling `alpha == 0` draw calls while remaining 100% invisible.
+- **4-pipeline staggered warmup**: Warms (1) Chromatic `Liquid` refraction shader, (2) Non-chromatic `Liquid` lens shader, (3) `LiquidGlassVariant.Frosted` blur/frost pipeline, and (4) Canvas radial gradient (`Brush.radialGradient`) + `Solid` / `CurvedCapsule` / `LiquidMetaballShader`.
 - **Self-unmounting**: Automatically unmounts itself once all stages complete.
 
 <div class="compose-demo" style="height: 280px"><iframe src="../../compose/index.html?id=LiquidGlassPrewarm" title="LiquidGlassPrewarm" loading="lazy"></iframe></div>

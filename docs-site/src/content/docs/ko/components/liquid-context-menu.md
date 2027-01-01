@@ -41,7 +41,7 @@ LiquidContextMenu(
 
 <p><code class="notranslate" translate="no">LiquidContextMenu</code>는 SwiftUI <code class="notranslate" translate="no">.contextMenu</code>에 대응하며 길게 누르기나 우클릭 시 대상을 부드럽게 들어 올려 유리 메뉴를 열고 중간 강도 햅틱을 발생시킵니다.</p>
 
-[LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
+[LiquidPopover.kt:656](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L656)
 
 ```kotlin
 @Composable
@@ -72,7 +72,7 @@ fun LiquidContextMenu(
 
 <p>컨텍스트 메뉴 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
+[LiquidPopover.kt:642](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L642)
 
 ```kotlin
 @Immutable
@@ -111,7 +111,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>LiquidGlassStyle: 관련 매개변수 타입 및 설정.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

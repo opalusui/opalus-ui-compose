@@ -81,3 +81,8 @@ Web JS | ES2020 | 已支持 | 提供面向传统浏览器的 JavaScript Canvas �
 - 了解光学渲染管线：[流体玻璃系统](../guides/liquid-glass/)。
 - 定制 iOS/Android 触感映射：[原生触觉马达系统](../guides/haptics/)。
 - 接入挂起函数弹窗：[异步弹窗与 SurfaceHost](../guides/surface-dialogs/)。
+
+```kotlin
+// 可选：Jetpack Navigation 3 桥接模块（OpalusNavDisplay + 系统预测性返回）
+implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.4.3")
+```

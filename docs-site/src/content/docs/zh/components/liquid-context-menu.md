@@ -41,7 +41,7 @@ LiquidContextMenu(
 
 <p><code class="notranslate" translate="no">LiquidContextMenu</code> 对齐 SwiftUI <code class="notranslate" translate="no">.contextMenu</code>，移动端长按或桌面端右键点击时轻轻抬起目标元素并弹出悬浮玻璃操作菜单，同时自动触发原版 <code class="notranslate" translate="no">ContextMenu</code>（<code class="notranslate" translate="no">Medium</code>, <code class="notranslate" translate="no">0.90f</code>）触感震动。</p>
 
-[LiquidPopover.kt:652](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L652)
+[LiquidPopover.kt:656](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L656)
 
 ```kotlin
 @Composable
@@ -72,7 +72,7 @@ fun LiquidContextMenu(
 
 <p>上下文菜单组件 API：说明组件配置与交互行为。</p>
 
-[LiquidPopover.kt:638](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L638)
+[LiquidPopover.kt:642](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L642)
 
 ```kotlin
 @Immutable
@@ -111,7 +111,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>LiquidGlassStyle：附属参数类型与配置说明。</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

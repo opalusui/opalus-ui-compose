@@ -95,3 +95,5 @@ ProvideLiquidRenderQuality(LiquidRenderQuality.Frosted) {
 - **再帰サンプリング禁止**: ガラス面自身を自身の `Modifier.layerBackdrop(backdrop)` 内に含めないでください。
 - **コンテンツ層には `Solid`**: スクロールリストや高密度カードは `Solid` を維持し、ナビゲーションやフローティング要素に `Regular` / `Clear` を使います。
 - **影の連続補間**: `LiquidPopover` と `LiquidMenu` は `CompositingStrategy.ModulateAlpha` により角のある影切れを防ぎます。
+
+> **最新実装ノート**: `LiquidGlassPrewarm` は `alpha = 1f` のまま `(-width + 1, -height + 1)`（1×1px 視口コーナー）に配置され、色収差・非色収差レンズ、`Frosted`、Canvas ラジアルグラデーションの 4 パイプラインを不可視状態で事前コンパイルします。

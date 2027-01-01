@@ -63,13 +63,13 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">sidebarItems</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | Required | Entries in the navigation sidebar.
 <code class="notranslate" translate="no">selectedId</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the current selection.
 <code class="notranslate" translate="no">onSelect</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; <wbr>Unit</code> | Required | Receives the chosen item identifier.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">sidebarHeader</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content above the navigation entries.
 <code class="notranslate" translate="no">sidebarFooter</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content below the navigation entries.
 <code class="notranslate" translate="no">sidebarWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">216.<wbr>dp</code> | Sets sidebarWidth.
 <code class="notranslate" translate="no">initialSidebarVisible</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Sets sidebar visibility on first display.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 <code class="notranslate" translate="no">detail</code> | <code class="notranslate" translate="no">@Composable (<wbr>toggleSidebar: (<wbr>) -&gt; <wbr>Unit, <wbr>isSidebarVisible: Boolean) -&gt; <wbr>Unit</code> | Required | Content for the selected entry.
 
 ### LiquidSidebar
@@ -98,12 +98,12 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsidebaritem">LiquidSidebarItem</a>&gt;</code> | Required | Entries displayed in order.
 <code class="notranslate" translate="no">selectedId</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the current selection.
 <code class="notranslate" translate="no">onSelect</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidsidebaritem">LiquidSidebarItem</a>) -&gt; <wbr>Unit</code> | Required | Receives the chosen item identifier.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controlslayout,appearanceandinputhandling.
+<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content above the items.
 <code class="notranslate" translate="no">footer</code> | <code class="notranslate" translate="no">(<wbr>@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content below the items.
 <code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">228.<wbr>dp</code> | Sets width.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Providesthebackgroundsampledforglasseffects.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overridestheglasssurfaceappearance.
+<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 
 ### LiquidSidebarItem
 
@@ -144,7 +144,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
+[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
 
 ```kotlin
 @Immutable

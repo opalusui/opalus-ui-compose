@@ -81,3 +81,8 @@ Web JS | ES2020 | 지원됨 | 구형 브라우저 호환 폴백을 제공하는 
 - 광학 렌더링 파이프라인: [리퀴드 글래스 시스템](../guides/liquid-glass/).
 - 햅틱 커스터마이징: [네이티브 햅틱 시스템](../guides/haptics/).
 - 코루틴 기반 다이얼로그: [비동기 다이얼로그 및 SurfaceHost](../guides/surface-dialogs/).
+
+```kotlin
+// 선택: Jetpack Navigation 3 브리지 (OpalusNavDisplay + 예측 뒤로가기)
+implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.4.3")
+```

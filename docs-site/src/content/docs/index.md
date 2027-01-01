@@ -46,3 +46,5 @@ Built-in iOS UIKit Taptic Engine and zero-permission Android `View.performHaptic
 - [Concentric & Scroll Edge Effects](./guides/layout-effects/) — `ConcentricRoundedShape` and `Modifier.liquidScrollEdgeEffect`.
 - [Async Dialogs & SurfaceHost](./guides/surface-dialogs/) — `SurfaceHost`, `useSurface()`, `controller.dialogs`, and M3 slot composables.
 - [Components Overview](./components/buttons-and-actions/) — Browse all 47 components across 8 functional categories.
+
+- **[Transitions & Animations](transitions/overview/)**: 17 built-in iOS, Material 3, depth, blur, and card-expansion transitions, custom `opalusTransition {}` DSL, interactive gestures & handoff, and the Jetpack Navigation 3 bridge (`OpalusNavDisplay`).

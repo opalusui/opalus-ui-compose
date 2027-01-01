@@ -41,7 +41,7 @@ class ExtractApi {
             org.jetbrains.kotlin.cli.FrontendConfigurationKeysKt.setExtensionsStorage(config,new org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar.ExtensionStorage());
             var env=KotlinCoreEnvironment.createForProduction(disposable,config,EnvironmentConfigFiles.JVM_CONFIG_FILES);
             var factory=new KtPsiFactory(env.getProject(),false);
-            for(String module:List.of("opalus-ui-core","opalus-ui-liquid")) {
+            for(String module:List.of("opalus-ui-core","opalus-ui-liquid","opalus-ui-adapter-nav3")) {
                 try(var paths=Files.walk(Path.of(module,"src/commonMain/kotlin"))) {
                     for(var path:paths.filter(p -> p.toString().endsWith(".kt")).sorted().toList()) {
                         var file=factory.createFile(path.getFileName().toString(),Files.readString(path).replace("\r\n","\n").replace("\uFEFF",""));
