@@ -629,9 +629,11 @@ internal fun FilmBackdropArtwork(
 @Composable
 internal fun IosZoomGalleryScreen(
     l: Language,
-    onOpenPoster: (index: Int, sourceId: String) -> Unit,
-    onOpenStill: (index: Int, sourceId: String) -> Unit,
-    onOpenFilm: (index: Int, sourceId: String) -> Unit,
+    motionScale: Float,
+    onMotionScaleChange: (Float) -> Unit,
+    onOpenPoster: (index: Int, sourceId: String, dismissUp: Boolean) -> Unit,
+    onOpenStill: (index: Int, sourceId: String, dismissUp: Boolean) -> Unit,
+    onOpenFilm: (index: Int, sourceId: String, dismissUp: Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
@@ -642,11 +644,22 @@ internal fun IosZoomGalleryScreen(
                 .semantics { contentDescription = l("返回", "Back", "戻る", "뒤로") }) { Chevron(reverse = true) }
             Text(l("缩放转场", "Zoom Transition", "ズーム遷移", "확대 전환"), fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+            SwipeDirectionHintPill(
+                l = l,
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push,
+                modifier = Modifier.align(Alignment.CenterEnd),
+            )
         }
         Column(Modifier.widthIn(max = 920.dp).fillMaxWidth().weight(1f)
             .verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
+            MotionScaleSliderCard(
+                l = l,
+                motionScale = motionScale,
+                onMotionScaleChange = onMotionScaleChange,
+            )
+            Spacer(Modifier.height(10.dp))
             // Scene 1: Photo Library Grid -> Fullscreen Viewer (dynamic landing)
-            Caption(l("场景 1 · 相册照片 → 全屏浏览（动态落点）", "Scene 1 · Photo Library (Dynamic Landing)", "シーン1・写真ライブラリ", "장면 1 · 사진 라이브러리") + " · Dynamic Source Retargeting")
+            Caption(l("场景 1 · 相册照片 → 全屏浏览（下拉退出 · 动态落点）", "Scene 1 · Photo Library (Pull Down)", "シーン1・写真ライブラリ（下スワイプ）", "장면 1 · 사진 라이브러리 (아래로 끌기)") + " · Dynamic Source Retargeting")
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -669,13 +682,13 @@ internal fun IosZoomGalleryScreen(
                                 flightContent = { PosterArtwork(poster, Modifier.fillMaxSize()) },
                             )
                             .clip(RoundedCornerShape(16.dp))
-                            .opalusTransitionClickable { onOpenPoster(idx, srcId) },
+                            .opalusTransitionClickable { onOpenPoster(idx, srcId, false) },
                     )
                 }
             }
 
             // Scene 2: Editorial Article Cards -> Reader View (alignmentRect)
-            Caption(l("场景 2 · 精选文章卡片 → 图文阅读", "Scene 2 · Editorial Story (Aligned Art)", "シーン2・記事カード整列", "장면 2 · 기사 카드 정렬") + " · Alignment Rect")
+            Caption(l("场景 2 · 精选文章卡片 → 图文阅读（下拉退出）", "Scene 2 · Editorial Story (Pull Down)", "シーン2・記事カード整列（下スワイプ）", "장면 2 · 기사 카드 정렬 (아래로 끌기)") + " · Alignment Rect")
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -692,13 +705,13 @@ internal fun IosZoomGalleryScreen(
                         modifier = Modifier
                             .width(206.dp)
                             .clip(RoundedCornerShape(18.dp))
-                            .opalusTransitionClickable { onOpenStill(idx, srcId) },
+                            .opalusTransitionClickable { onOpenStill(idx, srcId, false) },
                     )
                 }
             }
 
             // Scene 3: Music Album Cards -> Now Playing Player (cover-to-waveform crossfade)
-            Caption(l("场景 3 · 音乐专辑卡片 → 正在播放（封面交叉淡化）", "Scene 3 · Music Album to Now Playing", "シーン3・アルバム再生", "장면 3 · 앨범 재생 화면") + " · Crossfade")
+            Caption(l("场景 3 · 音乐专辑卡片 → 正在播放（下拉退出 · 封面交叉淡化）", "Scene 3 · Music Album (Pull Down)", "シーン3・アルバム再生（下スワイプ）", "장면 3 · 앨범 재생 화면 (아래로 끌기)") + " · Crossfade")
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -720,7 +733,87 @@ internal fun IosZoomGalleryScreen(
                                 flightContent = { MusicAlbumTriggerCard(poster, Modifier.fillMaxSize()) },
                             )
                             .clip(RoundedCornerShape(18.dp))
-                            .opalusTransitionClickable { onOpenFilm(idx, srcId) },
+                            .opalusTransitionClickable { onOpenFilm(idx, srcId, false) },
+                    )
+                }
+            }
+
+            // Scene 4: Photo Library Grid -> Fullscreen Viewer (Swipe UP to dismiss)
+            Caption(l("场景 4 · 相册照片 → 全屏浏览（↑ 上滑退出 · 动态落点）", "Scene 4 · Photo Library (↑ Swipe Up)", "シーン4・写真ライブラリ（↑ 上スワイプ）", "장면 4 · 사진 라이브러리 (↑ 위로 스와이프)") + " · Swipe Up")
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .excludeSwipeBack()
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                showcasePosters.forEachIndexed { idx, poster ->
+                    val srcId = "poster_up_${poster.id}"
+                    PosterArtwork(
+                        poster = poster,
+                        modifier = Modifier
+                            .width(126.dp)
+                            .height(172.dp)
+                            .opalusMatchedTransitionSource(
+                                id = srcId,
+                                cornerRadius = 16.dp,
+                                containerColor = poster.color,
+                                flightContent = { PosterArtwork(poster, Modifier.fillMaxSize()) },
+                            )
+                            .clip(RoundedCornerShape(16.dp))
+                            .opalusTransitionClickable { onOpenPoster(idx, srcId, true) },
+                    )
+                }
+            }
+
+            // Scene 5: Editorial Article Cards -> Reader View (Swipe UP to dismiss)
+            Caption(l("场景 5 · 精选文章卡片 → 图文阅读（↑ 上滑退出）", "Scene 5 · Editorial Story (↑ Swipe Up)", "シーン5・記事カード整列（↑ 上スワイプ）", "장면 5 · 기사 카드 정렬 (↑ 위로 스와이프)") + " · Swipe Up")
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .excludeSwipeBack()
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                showcasePosters.forEachIndexed { idx, poster ->
+                    val srcId = "still_up_${poster.id}"
+                    EditorialTriggerCard(
+                        poster = poster,
+                        sourceId = srcId,
+                        modifier = Modifier
+                            .width(206.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .opalusTransitionClickable { onOpenStill(idx, srcId, true) },
+                    )
+                }
+            }
+
+            // Scene 6: Music Album Cards -> Now Playing Player (Swipe UP to dismiss)
+            Caption(l("场景 6 · 音乐专辑卡片 → 正在播放（↑ 上滑退出 · 封面交叉淡化）", "Scene 6 · Music Album (↑ Swipe Up)", "シーン6・アルバム再生（↑ 上スワイプ）", "장면 6 · 앨범 재생 화면 (↑ 위로 스와이프)") + " · Swipe Up")
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .excludeSwipeBack()
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                showcasePosters.forEachIndexed { idx, poster ->
+                    val srcId = "film_up_${poster.id}"
+                    MusicAlbumTriggerCard(
+                        poster = poster,
+                        modifier = Modifier
+                            .width(148.dp)
+                            .opalusMatchedTransitionSource(
+                                id = srcId,
+                                cornerRadius = 18.dp,
+                                containerColor = poster.color,
+                                flightContent = { MusicAlbumTriggerCard(poster, Modifier.fillMaxSize()) },
+                            )
+                            .clip(RoundedCornerShape(18.dp))
+                            .opalusTransitionClickable { onOpenFilm(idx, srcId, true) },
                     )
                 }
             }
@@ -734,6 +827,9 @@ internal fun IosPosterDetailScreen(
     routeId: Int = 0,
     initialIndex: Int,
     sourcePrefix: String,
+    dismissUp: Boolean = false,
+    motionScale: Float,
+    onMotionScaleChange: (Float) -> Unit,
     language: Language,
     onOpenAnother: (index: Int, sourceId: String) -> Unit,
     onBack: () -> Unit,
@@ -767,6 +863,15 @@ internal fun IosPosterDetailScreen(
                 Text(poster.subtitle, color = colors.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
                 Text("${poster.location} · ${poster.cameraTag}", color = colors.onSurfaceVariant, fontSize = 11.sp)
             }
+            SwipeDirectionHintPill(
+                l = l,
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.copy(
+                    direction = if (dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
+                    else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
+                ),
+                tint = poster.color,
+                modifier = Modifier.align(Alignment.CenterEnd),
+            )
         }
         Column(
             Modifier.widthIn(max = 680.dp).fillMaxWidth().weight(1f)
@@ -843,6 +948,13 @@ internal fun IosPosterDetailScreen(
                 fontSize = 13.sp,
             )
             Spacer(Modifier.height(14.dp))
+            MotionScaleSliderCard(
+                l = l,
+                motionScale = motionScale,
+                onMotionScaleChange = onMotionScaleChange,
+                tint = poster.color,
+            )
+            Spacer(Modifier.height(14.dp))
             LiquidButton(
                 onClick = { onOpenAnother(currentIndex, nestedSourceId) },
                 modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
@@ -857,6 +969,9 @@ internal fun IosPosterDetailScreen(
 internal fun IosStillDetailScreen(
     routeId: Int = 0,
     posterIndex: Int,
+    dismissUp: Boolean = false,
+    motionScale: Float,
+    onMotionScaleChange: (Float) -> Unit,
     language: Language,
     onOpenAnother: (sourceId: String) -> Unit,
     onBack: () -> Unit,
@@ -880,6 +995,15 @@ internal fun IosStillDetailScreen(
                     .semantics { contentDescription = l("返回", "Back", "戻る", "뒤로") },
             ) { Chevron(reverse = true) }
             Text(poster.articleTag, color = colors.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+            SwipeDirectionHintPill(
+                l = l,
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.copy(
+                    direction = if (dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
+                    else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
+                ),
+                tint = poster.color,
+                modifier = Modifier.align(Alignment.CenterEnd),
+            )
         }
         Column(
             Modifier.widthIn(max = 680.dp).fillMaxWidth().weight(1f)
@@ -922,6 +1046,13 @@ internal fun IosStillDetailScreen(
                 SceneIllustrationCanvas(poster, Modifier.fillMaxSize())
             }
             Spacer(Modifier.height(16.dp))
+            MotionScaleSliderCard(
+                l = l,
+                motionScale = motionScale,
+                onMotionScaleChange = onMotionScaleChange,
+                tint = poster.color,
+            )
+            Spacer(Modifier.height(14.dp))
             LiquidButton(
                 onClick = { onOpenAnother(nestedSourceId) },
                 modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
@@ -936,6 +1067,9 @@ internal fun IosStillDetailScreen(
 internal fun IosFilmDetailScreen(
     routeId: Int = 0,
     posterIndex: Int,
+    dismissUp: Boolean = false,
+    motionScale: Float,
+    onMotionScaleChange: (Float) -> Unit,
     language: Language,
     onOpenAnother: (sourceId: String) -> Unit,
     onBack: () -> Unit,
@@ -959,6 +1093,15 @@ internal fun IosFilmDetailScreen(
                     .semantics { contentDescription = l("返回", "Back", "戻る", "뒤로") },
             ) { Chevron(reverse = true) }
             Text(l("正在播放", "Now Playing", "再生中", "지금 재생 중"), color = colors.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
+            SwipeDirectionHintPill(
+                l = l,
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.copy(
+                    direction = if (dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
+                    else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
+                ),
+                tint = poster.color,
+                modifier = Modifier.align(Alignment.CenterEnd),
+            )
         }
         Column(
             Modifier.widthIn(max = 680.dp).fillMaxWidth().weight(1f)
@@ -1018,6 +1161,12 @@ internal fun IosFilmDetailScreen(
                         ),
                     ),
                 )
+                MotionScaleSliderCard(
+                    l = l,
+                    motionScale = motionScale,
+                    onMotionScaleChange = onMotionScaleChange,
+                    tint = poster.color,
+                )
                 LiquidButton(
                     onClick = { onOpenAnother(nestedSourceId) },
                     modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
@@ -1065,6 +1214,8 @@ private fun WeatherCityWidgetCard(
 @Composable
 internal fun IosBackdropGalleryScreen(
     language: Language,
+    motionScale: Float,
+    onMotionScaleChange: (Float) -> Unit,
     onOpenPoster: (index: Int, sourceId: String) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -1093,6 +1244,12 @@ internal fun IosBackdropGalleryScreen(
                     color = Color.White,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 18.sp,
+                )
+                SwipeDirectionHintPill(
+                    l = l,
+                    transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push,
+                    onDarkBackdrop = true,
+                    modifier = Modifier.align(Alignment.CenterEnd),
                 )
             }
             Column(
@@ -1142,6 +1299,13 @@ internal fun IosBackdropGalleryScreen(
                         )
                     }
                 }
+                Spacer(Modifier.height(20.dp))
+                MotionScaleSliderCard(
+                    l = l,
+                    motionScale = motionScale,
+                    onMotionScaleChange = onMotionScaleChange,
+                    onDarkBackdrop = true,
+                )
                 Spacer(Modifier.height(48.dp))
             }
         }

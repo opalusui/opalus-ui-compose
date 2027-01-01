@@ -1,11 +1,13 @@
 package io.github.opalusui.opalus.ui.liquid.foundation
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -492,7 +494,8 @@ private fun Modifier.renderLiquidGlass(
                     val raw = m.morphedSurfaceColor(style.surfaceColor)
                     val morphedBase = if (style.dimmingScrim) raw.compositeOver(Color.Black.copy(alpha = 0.35f)) else raw
                     val morphedFill = if (style.tint != Color.Unspecified) style.tint.compositeOver(morphedBase) else morphedBase
-                    if (canBlur) morphedFill else morphedFill.copy(alpha = morphedFill.alpha.coerceAtLeast(0.78f))
+                    val wantsBlur = style.optics.blurRadius > 0.dp
+                    if (!wantsBlur || canBlur) morphedFill else morphedFill.copy(alpha = morphedFill.alpha.coerceAtLeast(0.78f))
                 }
             }
         )
@@ -815,15 +818,23 @@ fun LiquidGlassPrewarm(
         )
     }
 
-    val containerModifier = if (alpha < 0.999f) {
-        modifier.size(64.dp, 48.dp).alpha(alpha)
-    } else {
-        modifier.size(64.dp, 48.dp)
+    val popupNoChromaticStyle = remember(isDark) {
+        popupStyle.copy(optics = popupStyle.optics.copy(chromaticAberration = false))
     }
+    val frostedPrewarmStyle = remember(isDark) {
+        LiquidGlassDefaults.frosted(isDark = isDark)
+    }
+    val animRoundedShape = remember { RoundedCornerShape(16.dp) }
 
-    // Outer Layout reports 0×0 so it never shifts siblings in Column/Row/Box, while measuring
-    // the inner Box at a real 64dp × 48dp with non-empty window bounds so kyant-backdrop and
-    // Skia/Metal/HWUI never cull the shader compilation passes.
+    // Always render prewarm nodes at full alpha = 1f (never .alpha(0.01f), which forces an
+    // Offscreen saveLayer whose PSO does not match real alpha = 1f rendering and can ghost).
+    // The outer Layout places the 64×48dp surface at (-w + 1, -h + 1) so only 1×1px touches the
+    // viewport corner — preventing HWUI / Metal / Skia viewport culling while remaining 100%
+    // invisible to the user.
+    @Suppress("UNUSED_EXPRESSION")
+    alpha
+    val containerModifier = modifier.size(64.dp, 48.dp)
+
     Layout(
         content = {
             Box(modifier = containerModifier) {
@@ -839,7 +850,8 @@ fun LiquidGlassPrewarm(
                     0 -> {
                         // Stage 0:
                         // 1) Solid RoundedRectangle(24.dp) Path fill + Stroke + Shadow + Path Clip + Text
-                        //    (warms Skia Path/Clip/Shadow pipelines used in BOTH Solid and Liquid popovers)
+                        // 2) Frosted pipeline (LiquidGlassDefaults.frosted + LiquidRenderQuality.Frosted)
+                        // 3) Animated RoundedCornerShape + CompositingStrategy.ModulateAlpha + Canvas gradient
                         Box(
                             modifier = Modifier
                                 .matchParentSize()
@@ -859,8 +871,37 @@ fun LiquidGlassPrewarm(
                         ) {
                             Text("A")
                         }
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .renderLiquidGlass(
+                                    backdrop = activeBackdrop,
+                                    shape = popupShape,
+                                    style = frostedPrewarmStyle,
+                                    accessibility = accessibility,
+                                    quality = LiquidRenderQuality.Frosted,
+                                )
+                        )
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .graphicsLayer {
+                                    this.alpha = 0.92f
+                                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                                    clip = true
+                                    shape = animRoundedShape
+                                }
+                        ) {
+                            Canvas(Modifier.matchParentSize()) {
+                                drawRect(
+                                    brush = Brush.linearGradient(
+                                        listOf(Color(0xFF007AFF), Color(0xFF5856D6))
+                                    )
+                                )
+                            }
+                        }
                         if (isLiquidQuality) {
-                            // 2) Capsule regular + Popover/Menu (blur 22dp + chromatic + isolateBackdrop + shadowElevation + clip)
+                            // 4) Capsule regular + Popover/Menu (blur 22dp + chromatic & non-chromatic lens)
                             Box(
                                 modifier = Modifier
                                     .matchParentSize()
@@ -869,6 +910,17 @@ fun LiquidGlassPrewarm(
                                         shape = Capsule(),
                                         style = LiquidGlassDefaults.regular(isDark = isDark, interactive = true),
                                         accessibility = accessibility
+                                    )
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .matchParentSize()
+                                    .liquidGlass(
+                                        backdrop = activeBackdrop,
+                                        shape = popupShape,
+                                        style = popupNoChromaticStyle,
+                                        accessibility = accessibility,
+                                        drawShadow = false
                                     )
                             )
                             val popupBackdrop = rememberLayerBackdrop()
@@ -953,7 +1005,7 @@ fun LiquidGlassPrewarm(
         val h = 48.dp.roundToPx()
         val placeable = measurables.first().measure(Constraints.fixed(w, h))
         layout(0, 0) {
-            placeable.place(0, 0)
+            placeable.place(-w + 1, -h + 1)
         }
     }
 }

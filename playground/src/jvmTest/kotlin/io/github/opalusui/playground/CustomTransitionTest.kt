@@ -155,4 +155,51 @@ class CustomTransitionTest {
             } finally { scene.close() }
         }
     }
+
+    @Test fun transitionSpecRoutesPairsOnPushAndReplace() {
+        java.awt.EventQueue.invokeAndWait {
+            val stack = mutableStateListOf("A")
+            var nav: OpalusNavigationState? = null
+            val scene = ImageComposeScene(240, 320, density = Density(1f)) {
+                OpalusNavDisplay(
+                    backStack = stack,
+                    onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+                    transition = OpalusPageTransitions.Ios.Push,
+                    transitionSpec = { from, to ->
+                        when {
+                            from == "A" && to == "B" -> OpalusPageTransitions.Material3.SharedAxisX
+                            from == "A" && to == "C" -> OpalusPageTransitions.Material3.Fade
+                            from == "B" && to == "C" -> OpalusPageTransitions.Material3.Fade
+                            else -> null
+                        }
+                    },
+                ) { key ->
+                    NavEntry(key) {
+                        nav = LocalOpalusNavigationState.current
+                    }
+                }
+            }
+            var tick = 0L
+            fun advance(n: Int) = repeat(n) { scene.render(tick++ * 16_000_000L).close() }
+            try {
+                advance(6)
+                // Push A -> B uses SharedAxisX from transitionSpec.
+                stack.add("B")
+                advance(4)
+                assertEquals(OpalusPageTransitions.Material3.SharedAxisX, nav?.top?.transition)
+                advance(40)
+                assertEquals(TransitionPhase.Entered, nav?.top?.phase)
+
+                // Replace [A, B] -> [C] exits B with Fade from transitionSpec("B", "C") directly over C.
+                stack.clear()
+                stack.add("C")
+                advance(2)
+                assertEquals(TransitionPhase.Exiting, nav?.top?.phase)
+                assertEquals(OpalusPageTransitions.Material3.Fade, nav?.top?.transition)
+                advance(30)
+                assertEquals("C", nav?.top?.key)
+                assertEquals(TransitionPhase.Entered, nav?.top?.phase)
+            } finally { scene.close() }
+        }
+    }
 }

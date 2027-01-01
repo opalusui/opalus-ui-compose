@@ -445,4 +445,33 @@ class TransitionInputTest {
         assertEquals(1, top.key)
         assertFalse(nav.isInteractionBlocked)
     }
+
+    @Test fun zoomBackSwipeRetreatingLeftOfOriginReengagesImmediately() = checkHost(OpalusPageTransitions.Ios.Zoom, 1f) {
+        stack.add(1)
+        advance(40)
+        assertEquals(TransitionPhase.Entered, top.phase)
+
+        // Start a horizontal back-swipe at x=200 and shrink the page to the right.
+        down(200, 150)
+        move(250, 150)
+        move(310, 110)
+        assertEquals(TransitionPhase.Dragging, top.phase)
+        assertTrue(top.progress < 0.90f, "expected Zoom page to shrink on right swipe, got ${top.progress}")
+
+        // Retreat left past the original trigger x=200 to x=80 -> card returns to full-screen rest.
+        move(80, 110)
+        advance(12)
+        assertEquals(TransitionPhase.Dragging, top.phase)
+        assertEquals(1.0f, top.progress, 0.005f, "retreating past origin must return cleanly to full-screen scale")
+
+        // Reversing right from x=80 -> x=150 (still left of original x=200) must immediately shrink again.
+        move(150, 110)
+        assertEquals(TransitionPhase.Dragging, top.phase)
+        assertTrue(top.progress < 0.92f, "reversing right after retreating must re-engage immediately, got ${top.progress}")
+
+        up(150, 110)
+        advance(40)
+        assertEquals(TransitionPhase.Entered, top.phase)
+        assertFalse(nav.isInteractionBlocked)
+    }
 }

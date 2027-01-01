@@ -10,7 +10,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import io.github.opalusui.opalus.ui.animation.GestureReference
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
@@ -130,13 +132,25 @@ class OpalusLayerScope internal constructor(val state: OpalusTransitionState) {
         layer.translationY = translationY
         layer.scaleX = if (allowScale) scale else 1f
         layer.scaleY = layer.scaleX
-        layer.alpha = alpha.coerceIn(0f, 1f)
+        val clampedAlpha = alpha.coerceIn(0f, 1f)
+        layer.alpha = clampedAlpha
         layer.rotationX = rotationX
         layer.rotationY = rotationY
         layer.rotationZ = rotationZ
-        layer.clip = cornerRadius > 0.dp
-        if (layer.clip) layer.shape = RoundedCornerShape(cornerRadius)
-        if (blur > 0.dp) layer.renderEffect = opalusPageClampBlur(blur.value * density)
+        val hasBlur = blur > 0.dp
+        layer.compositingStrategy = if ((clampedAlpha > 0.001f && clampedAlpha < 0.999f) || hasBlur) {
+            CompositingStrategy.Offscreen
+        } else {
+            CompositingStrategy.Auto
+        }
+        if (cornerRadius > 0.dp) {
+            layer.clip = true
+            layer.shape = RoundedCornerShape(cornerRadius)
+        } else {
+            layer.clip = false
+            layer.shape = RectangleShape
+        }
+        layer.renderEffect = if (hasBlur) opalusPageClampBlur(blur.value * density) else null
     }
 }
 

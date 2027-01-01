@@ -148,6 +148,7 @@ fun <T : Any> OpalusTransitionHost(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     transition: OpalusPageTransition = OpalusPageTransitions.Ios.Push,
+    transitionSpec: ((from: T?, to: T) -> OpalusPageTransition?)? = null,
     gesturesEnabled: Boolean = true,
     durationScale: Float = 1f,
     onBackProgress: ((Float) -> Unit)? = null,
@@ -159,6 +160,7 @@ fun <T : Any> OpalusTransitionHost(
     val latestStack by rememberUpdatedState(stackSnapshot)
     val currentOnBack by rememberUpdatedState(onBack)
     val currentTransition by rememberUpdatedState(transition)
+    val currentTransitionSpec by rememberUpdatedState(transitionSpec)
     val currentDurationScale by rememberUpdatedState(durationScale)
     val currentOnBackProgress by rememberUpdatedState(onBackProgress)
     val currentOnGestureEvent by rememberUpdatedState(onGestureEvent)
@@ -187,7 +189,9 @@ fun <T : Any> OpalusTransitionHost(
             val lk = incomingKeys.getOrNull(idx) ?: return@forEachIndexed
             val existing = layers.firstOrNull { it.layerKey == lk } ?: return@forEachIndexed
             existing.entry = entry
-            val entryTrans = entry.transition
+            val prevKey = latestEntries.getOrNull(idx - 1)?.key
+            val entryTrans = currentTransitionSpec?.invoke(prevKey, entry.key)
+                ?: entry.transition
                 ?: currentTransition
             existing.transition = entryTrans
         }
@@ -200,7 +204,9 @@ fun <T : Any> OpalusTransitionHost(
         if (layers.isEmpty() && latestEntries.isNotEmpty()) {
             latestEntries.forEachIndexed { idx, entry ->
                 val lk = incomingKeys[idx]
-                val entryTrans = entry.transition
+                val prevKey = latestEntries.getOrNull(idx - 1)?.key
+                val entryTrans = currentTransitionSpec?.invoke(prevKey, entry.key)
+                    ?: entry.transition
                     ?: currentTransition
                 val srcId = entry.sourceId
                 layers.add(
@@ -217,13 +223,33 @@ fun <T : Any> OpalusTransitionHost(
             return@LaunchedEffect
         }
 
+        val prevActiveTop = layers.lastOrNull { !it.isExiting }?.entry?.key
+        val incomingTopKey = incomingKeys.lastOrNull()
+        val incomingTopIsNew = incomingTopKey != null &&
+            layers.none { it.layerKey == incomingTopKey && !it.isExiting }
+        val newTopRoute = latestEntries.lastOrNull()?.key
+        val exitingList = layers.filter { it.layerKey !in targetSet && !it.isExiting }
+        val replaceTransition = if (
+            incomingTopIsNew &&
+            newTopRoute != null &&
+            exitingList.isNotEmpty() &&
+            prevActiveTop != null
+        ) {
+            currentTransitionSpec?.invoke(prevActiveTop, newTopRoute)
+        } else {
+            null
+        }
+
         val activeByKey = HashMap<LayerKey, LayerRecord<T>>(latestEntries.size)
         latestEntries.forEachIndexed { idx, entry ->
             val lk = incomingKeys[idx]
-            val entryTrans = entry.transition
+            val existing = layers.firstOrNull { it.layerKey == lk }
+            val prevKey = latestEntries.getOrNull(idx - 1)?.key
+                ?: if (existing == null && idx == incomingKeys.lastIndex) prevActiveTop else null
+            val entryTrans = currentTransitionSpec?.invoke(prevKey, entry.key)
+                ?: entry.transition
                 ?: currentTransition
             val srcId = entry.sourceId
-            val existing = layers.firstOrNull { it.layerKey == lk }
             if (existing != null) {
                 existing.entry = entry
                 existing.transition = entryTrans
@@ -253,24 +279,26 @@ fun <T : Any> OpalusTransitionHost(
                 }
             } else {
                 val insertedUnderneath = idx < incomingKeys.lastIndex
-                val anchor = if (insertedUnderneath) null else srcId?.let { sourceRegistry.resolveVisibleAnchor(it) }
+                val revealedByReplaceExit = !insertedUnderneath && replaceTransition != null
+                val startSettled = insertedUnderneath || revealedByReplaceExit
+                val anchor = if (startSettled) null else srcId?.let { sourceRegistry.resolveVisibleAnchor(it) }
                 val record = LayerRecord(
                     layerKey = lk,
                     initialEntry = entry,
                     initialTransition = entryTrans,
                     sourceId = srcId,
-                    initialProgress = if (insertedUnderneath) 1f else 0f,
-                    initialRecede = if (insertedUnderneath) 1f else 0f,
+                    initialProgress = if (startSettled) 1f else 0f,
+                    initialRecede = if (startSettled) 1f else 0f,
                 ).apply {
                     capturedAnchor = anchor
                 }
-                if (!insertedUnderneath && srcId != null && anchor != null && entryTrans.shouldHideSource) {
+                if (!startSettled && srcId != null && anchor != null && entryTrans.shouldHideSource) {
                     sourceRegistry.markHidden(srcId)
                     record.hiddenSourceId = srcId
                 }
                 layers.add(record)
                 activeByKey[lk] = record
-                if (!insertedUnderneath) {
+                if (!startSettled) {
                     record.animJob = scope.launch {
                         runEnterAnimation(record, sourceRegistry) { currentDurationScale }
                     }
@@ -278,10 +306,26 @@ fun <T : Any> OpalusTransitionHost(
             }
         }
 
-        val exitingList = layers.filter { it.layerKey !in targetSet && !it.isExiting }
         exitingList.forEach { layer ->
+            if (replaceTransition != null) {
+                if (layer !== exitingList.last()) {
+                    layer.animJob?.cancel()
+                    layer.recedeJob?.cancel()
+                    layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                    layer.hiddenSourceId = null
+                    layers.remove(layer)
+                    return@forEach
+                }
+                layer.transition = replaceTransition
+                layer.resetZoomTransient()
+                if (!replaceTransition.shouldHideSource) {
+                    layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                    layer.hiddenSourceId = null
+                    layer.capturedAnchor = null
+                }
+            }
             val layerIdx = layers.indexOf(layer)
-            val coveredByOpaqueActive = layerIdx >= 0 && ((layerIdx + 1) until layers.size).any { aboveIdx ->
+            val coveredByOpaqueActive = replaceTransition == null && layerIdx >= 0 && ((layerIdx + 1) until layers.size).any { aboveIdx ->
                 val above = layers[aboveIdx]
                 above.layerKey in targetSet &&
                     !above.isExiting &&
@@ -336,27 +380,47 @@ fun <T : Any> OpalusTransitionHost(
                 layer.animJob = scope.launch {
                     runExitAnimation(layer, sourceRegistry) { currentDurationScale }
                     layer.recedeJob?.join()
-                    layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
-                    layer.hiddenSourceId = null
-                    if (layer.isExiting) {
+                    if (layer.isExiting && !layer.isDragging && !layer.isGestureSettling && layer.handoff == null) {
+                        layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                        layer.hiddenSourceId = null
                         layers.remove(layer)
                     }
                 }
             }
         }
 
-        // Also clean up any landedFromGesture layers removed directly during interactive pop.
-        val landedRemoved = layers.filter { it.layerKey !in targetSet && it.landedFromGesture && it.isExiting }
-        landedRemoved.forEach { layer ->
-            layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
-            layer.hiddenSourceId = null
-            if (layer.recedeJob?.isActive == true) {
-                scope.launch {
-                    layer.recedeJob?.join()
-                    if (layer.isExiting) layers.remove(layer)
+        // Also clean up any landedFromGesture layers or orphaned exiting layers whose animJob stopped.
+        val orphanedExiting = layers.filter {
+            it.layerKey !in targetSet &&
+                it.isExiting &&
+                !it.isDragging &&
+                !it.isGestureSettling &&
+                (it.landedFromGesture || (it.handoff == null && it.animJob?.isActive != true))
+        }
+        orphanedExiting.forEach { layer ->
+            if (layer.landedFromGesture || layer.progress.value <= 0.001f) {
+                layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                layer.hiddenSourceId = null
+                if (layer.recedeJob?.isActive == true) {
+                    scope.launch {
+                        layer.recedeJob?.join()
+                        if (layer.isExiting && !layer.isDragging && !layer.isGestureSettling && layer.handoff == null) {
+                            layers.remove(layer)
+                        }
+                    }
+                } else {
+                    layers.remove(layer)
                 }
             } else {
-                layers.remove(layer)
+                layer.animJob = scope.launch {
+                    runExitAnimation(layer, sourceRegistry) { currentDurationScale }
+                    layer.recedeJob?.join()
+                    if (layer.isExiting && !layer.isDragging && !layer.isGestureSettling && layer.handoff == null) {
+                        layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                        layer.hiddenSourceId = null
+                        layers.remove(layer)
+                    }
+                }
             }
         }
 
@@ -387,7 +451,11 @@ fun <T : Any> OpalusTransitionHost(
         }
     }
 
-    val policy = (entries.lastOrNull()?.transition ?: transition).gestureMode ?: gestureMode
+    val topEntry = entries.lastOrNull()
+    val prevEntry = entries.getOrNull(entries.lastIndex - 1)
+    val policy = ((topEntry?.let { transitionSpec?.invoke(prevEntry?.key, it.key) }
+        ?: topEntry?.transition
+        ?: transition).gestureMode ?: gestureMode)
     val systemProgress = externalBackProgress?.takeIf { policy.system && it.isFinite() && entries.size > 1 }
     val currentEnabled by rememberUpdatedState(gesturesEnabled)
     val currentMode by rememberUpdatedState(gestureMode)

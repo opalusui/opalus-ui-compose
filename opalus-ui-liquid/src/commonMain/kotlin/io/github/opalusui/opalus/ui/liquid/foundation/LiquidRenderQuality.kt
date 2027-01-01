@@ -33,6 +33,16 @@ internal fun LiquidGlassStyle.forQuality(quality: LiquidRenderQuality, isDark: B
     if (variant == LiquidGlassVariant.Identity || quality == LiquidRenderQuality.Liquid) return this
     if (quality == LiquidRenderQuality.Solid) return copy(optics = optics.copy(shadowRadius = 0.dp, shadowAlpha = 0f))
     if (variant == LiquidGlassVariant.Solid) return this
+    if (optics.blurRadius <= 0.dp) {
+        return copy(
+            optics = optics.copy(
+                refractionAmount = 0.dp, refractionHeight = 0.dp, depthEffect = false,
+                chromaticAberration = false, adaptiveLuminance = false, highlightAlpha = 0f,
+                shadowRadius = optics.shadowRadius.coerceAtMost(4.dp),
+                innerShadowRadius = 0.dp, innerShadowAlpha = 0f
+            )
+        )
+    }
     val thin = variant == LiquidGlassVariant.Clear
     val thick = !thin && optics.blurRadius >= 16.dp
     val film = surfaceColor.frostedFill(isDark, thin, thick)

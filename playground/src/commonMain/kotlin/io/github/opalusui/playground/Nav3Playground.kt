@@ -1,7 +1,9 @@
 package io.github.opalusui.playground
 
+import io.github.opalusui.opalus.ui.animation.BackGestureRegion
 import io.github.opalusui.opalus.ui.navigation.opalusTransition
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -167,7 +169,7 @@ internal enum class TransitionShowcaseItem(
             }
             background {
                 scale = 1f - 0.08f * coveredProgress
-                alpha = 1f - 0.4f * coveredProgress
+                translationY = -height * 0.03f * coveredProgress
             }
         },
     ),
@@ -354,37 +356,14 @@ internal fun Nav3HubScreen(
                         subtitle = l("上滑收起，轻点卡片展开", "Swipe up to minimize, tap to expand", "上にスワイプして縮小、タップして展開", "위로 밀어 축소하고 눌러서 펼치기"),
                         showChevron = true, onClick = onOpenHandoff
                     )))
-                    // Controls bar: Motion scale (1x..20x stepped LiquidSlider) + Hide source card + Threshold selector
-                    val scaleLabel = "${motionScale.roundToInt()}x"
-                    LiquidGroupBox(
-                        modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
-                        cornerRadius = 22.dp,
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Text(
-                                    l("动画时长缩放", "Animation Duration Scale", "アニメーション倍率", "애니메이션 배속"),
-                                    color = colors.onSurface,
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Medium,
-                                )
-                                LiquidBadge(text = scaleLabel, tint = colors.primary)
-                            }
-                            LiquidSlider(
-                                value = motionScale,
-                                onValueChange = { onMotionScaleChange(it.roundToInt().coerceIn(1, 20).toFloat()) },
-                                valueRange = 1f..20f,
-                                steps = 18,
-                                minimumValueLabel = { Text("1x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
-                                maximumValueLabel = { Text("20x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
-                                modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
-                            )
-                        }
-                    }
+                    Spacer(Modifier.height(10.dp))
+                    // Controls bar: Solid Motion scale (1x..20x stepped LiquidSlider) + Hide source card + Threshold selector
+                    MotionScaleSliderCard(
+                        l = l,
+                        motionScale = motionScale,
+                        onMotionScaleChange = onMotionScaleChange,
+                        tint = colors.primary,
+                    )
                     Spacer(Modifier.height(10.dp))
                     LiquidList(
                         modifier = Modifier.excludeSwipeBack(),
@@ -685,13 +664,20 @@ internal fun TransitionDemoScreen(
                     cornerRadius = 22.dp,
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            LiquidBadge(
-                                text = if (isRandomMode) l("随机层 #$depth", "Random #$depth", "ランダム #$depth", "랜덤 #$depth")
-                                else l("第 $depth 层", "Layer $depth", "階層 $depth", "레이어 $depth"),
-                                tint = tint,
-                            )
-                            Text(item.category.label(l), color = colors.onSurfaceVariant, fontSize = 13.sp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                LiquidBadge(
+                                    text = if (isRandomMode) l("随机层 #$depth", "Random #$depth", "ランダム #$depth", "랜덤 #$depth")
+                                    else l("第 $depth 层", "Layer $depth", "階層 $depth", "레이어 $depth"),
+                                    tint = tint,
+                                )
+                                Text(item.category.label(l), color = colors.onSurfaceVariant, fontSize = 13.sp)
+                            }
+                            SwipeDirectionHintPill(l = l, transition = item.transition, tint = tint)
                         }
                         Text(item.apiName, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                         Text(item.specHint, color = colors.onSurfaceVariant, fontSize = 13.sp)
@@ -799,36 +785,12 @@ internal fun TransitionDemoScreen(
                 }
 
                 Caption(l("本层控制与独立状态", "Layer controls & state", "階層設定と状態", "레이어 제어 및 상태"))
-                LiquidGroupBox(
-                    modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
-                    cornerRadius = 22.dp,
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Text(
-                                l("动画时长缩放", "Animation Duration Scale", "アニメーション倍率", "애니메이션 배속"),
-                                color = colors.onSurface,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Medium,
-                            )
-                            LiquidBadge(text = "${motionScale.roundToInt()}x", tint = tint)
-                        }
-                        LiquidSlider(
-                            value = motionScale,
-                            onValueChange = { onMotionScaleChange(it.roundToInt().coerceIn(1, 20).toFloat()) },
-                            valueRange = 1f..20f,
-                            steps = 18,
-                            tint = tint,
-                            minimumValueLabel = { Text("1x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
-                            maximumValueLabel = { Text("20x", fontSize = 11.sp, color = colors.onSurfaceVariant) },
-                            modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
-                        )
-                    }
-                }
+                MotionScaleSliderCard(
+                    l = l,
+                    motionScale = motionScale,
+                    onMotionScaleChange = onMotionScaleChange,
+                    tint = tint,
+                )
                 Spacer(Modifier.height(10.dp))
                 LiquidList(
                     modifier = Modifier.excludeSwipeBack(),
@@ -1191,5 +1153,103 @@ internal fun Nav3VerticalScreen(
                 fontSize = 13.sp
             )
         }
+    }
+}
+
+/** Solid-surface 1x..20x animation speed slider card shared across all transition demo pages. */
+@Composable
+internal fun MotionScaleSliderCard(
+    l: Language,
+    motionScale: Float,
+    onMotionScaleChange: (Float) -> Unit,
+    tint: Color = MaterialTheme.colorScheme.primary,
+    onDarkBackdrop: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
+    val isDark = LiquidTheme.isDark || onDarkBackdrop
+    val cardBg = if (onDarkBackdrop) {
+        Color(0xFF1A233D)
+    } else if (isDark) {
+        Color(0xFF1C1C1E)
+    } else {
+        Color.White
+    }
+    val borderColor = if (isDark) Color.White.copy(alpha = 0.10f) else Color.Black.copy(alpha = 0.06f)
+    val titleColor = if (onDarkBackdrop) Color.White else MaterialTheme.colorScheme.onSurface
+    val labelColor = if (onDarkBackdrop) Color.White.copy(alpha = 0.70f) else MaterialTheme.colorScheme.onSurfaceVariant
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(cardBg)
+            .border(0.5.dp, borderColor, RoundedCornerShape(22.dp))
+            .excludeSwipeBack()
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                l("动画时长缩放", "Animation Duration Scale", "アニメーション倍率", "애니메이션 배속"),
+                color = titleColor,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Medium,
+            )
+            LiquidBadge(text = "${motionScale.roundToInt()}x", tint = tint)
+        }
+        LiquidSlider(
+            value = motionScale,
+            onValueChange = { onMotionScaleChange(it.roundToInt().coerceIn(1, 20).toFloat()) },
+            valueRange = 1f..20f,
+            steps = 18,
+            tint = tint,
+            minimumValueLabel = { Text("1x", fontSize = 11.sp, color = labelColor) },
+            maximumValueLabel = { Text("20x", fontSize = 11.sp, color = labelColor) },
+            modifier = Modifier.fillMaxWidth().excludeSwipeBack(),
+        )
+    }
+}
+
+/** Compact directional swipe-back hint pill rendered near the top of each transition demo page. */
+@Composable
+internal fun SwipeDirectionHintPill(
+    l: Language,
+    transition: OpalusPageTransition,
+    tint: Color = MaterialTheme.colorScheme.primary,
+    onDarkBackdrop: Boolean = false,
+    customLabel: String? = null,
+    modifier: Modifier = Modifier,
+) {
+    val label = customLabel ?: when {
+        transition.effect == OpalusPageTransition.Effect.IosZoom && transition.direction == SwipeDirection.Up ->
+            l("↑ 上滑 / → 右滑返回", "↑ Swipe Up / → Right", "↑ 上スワイプ / → 右戻り", "↑ 위로 / → 오른쪽 스와이프")
+        transition.effect == OpalusPageTransition.Effect.IosZoom ->
+            l("↓ 下拉 / → 右滑返回", "↓ Pull Down / → Right", "↓ 下スワイプ / → 右戻り", "↓ 아래로 / → 오른쪽 스와이프")
+        transition.backGestureRegion == BackGestureRegion.LeadingEdge ->
+            l("→ 仅左边缘右滑返回", "→ Edge Swipe Right", "→ 左端から右スワイプ", "→ 왼쪽 가장자리 스와이프")
+        transition.effect == OpalusPageTransition.Effect.BottomPush ->
+            l("↓ 下拉 / → 右滑返回", "↓ Pull Down / → Right", "↓ 下スワイプ / → 右戻り", "↓ 아래로 / → 오른쪽 스와이프")
+        transition.direction == SwipeDirection.Up ->
+            l("↑ 上滑返回", "↑ Swipe Up", "↑ 上スワイプで戻る", "↑ 위로 스와이프")
+        transition.direction == SwipeDirection.Down ->
+            l("↓ 下拉返回", "↓ Pull Down", "↓ 下スワイプで戻る", "↓ 아래로 끌기")
+        transition.direction == SwipeDirection.Start || transition.direction == SwipeDirection.Left ->
+            l("← 左滑返回", "← Swipe Left", "← 左スワイプで戻る", "← 왼쪽 스와이프")
+        else ->
+            l("→ 右滑返回", "→ Swipe Right", "→ 右スワイプで戻る", "→ 오른쪽 스와이프")
+    }
+    val bg = if (onDarkBackdrop) Color.White.copy(alpha = 0.14f) else tint.copy(alpha = if (LiquidTheme.isDark) 0.22f else 0.12f)
+    val fg = if (onDarkBackdrop) Color.White.copy(alpha = 0.92f) else if (LiquidTheme.isDark) Color.White.copy(alpha = 0.90f) else tint
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(bg)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = fg, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
     }
 }

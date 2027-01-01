@@ -771,7 +771,12 @@ suspend fun SurfaceController.showLiquidAlert(
                 state.close()
             }
         }
-        LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
+        LiquidTheme(
+            colorScheme = overlayColorScheme(isDark),
+            fontFamily = io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidFontFamily.current,
+            backdrop = backdrop,
+            prewarmShaders = false,
+        ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier
@@ -839,7 +844,12 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
                 state.close()
             }
         }
-        LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
+        LiquidTheme(
+            colorScheme = overlayColorScheme(isDark),
+            fontFamily = io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidFontFamily.current,
+            backdrop = backdrop,
+            prewarmShaders = false,
+        ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier
@@ -905,7 +915,12 @@ suspend fun SurfaceController.showLiquidSheet(
                 state.close()
             }
         }
-        LiquidTheme(colorScheme = overlayColorScheme(isDark), backdrop = backdrop) {
+        LiquidTheme(
+            colorScheme = overlayColorScheme(isDark),
+            fontFamily = io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidFontFamily.current,
+            backdrop = backdrop,
+            prewarmShaders = false,
+        ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 Box(
                     modifier = Modifier

@@ -104,24 +104,19 @@ internal fun exitSpringFor(transition: OpalusPageTransition): AnimationSpec<Floa
 }
 
 /**
- * Clamps only the initial composition/layout frame delta to at most `25ms` so heavy first frames
- * never skip past the opening beat, while allowing subsequent frames to track true wall-clock time
- * without artificial slow-motion on slower displays.
+ * Protects against extreme single-frame wall-clock spikes without stalling normal 60–120Hz frames.
  */
 private class OpalusNavFrameClock(private val source: MonotonicFrameClock) : MonotonicFrameClock {
     private var last = Long.MIN_VALUE
     private var time = 0L
-    private var frameCount = 0
 
     override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R = source.withFrameNanos { now ->
         if (last == Long.MIN_VALUE) {
             time = now
         } else {
-            val maxStep = if (frameCount <= 2) OPALUS_NAV_MAX_FRAME_STEP_NANOS else 100_000_000L
-            time += (now - last).coerceIn(0L, maxStep)
+            time += (now - last).coerceIn(0L, 50_000_000L)
         }
         last = now
-        frameCount++
         onFrame(time)
     }
 }
@@ -241,6 +236,7 @@ internal fun computeUnderSlideTransform(
     when (aboveTr.effect) {
         OpalusPageTransition.Effect.DesktopVertical -> {
             out.alpha = underSequentialAlpha(cover, aboveReverse)
+            out.ty = with(density) { OPALUS_DESKTOP_VERTICAL_SHIFT.toPx() } * underSequentialShift(cover, aboveReverse)
         }
 
         OpalusPageTransition.Effect.IosPush -> {
@@ -272,23 +268,39 @@ internal fun computeUnderSlideTransform(
         OpalusPageTransition.Effect.MaterialSharedAxisX -> {
             val dist = with(density) { OPALUS_SHARED_AXIS_DISTANCE.toPx() }
             out.tx = dir * dist * opalusSmoothstep(0f, 0.56f, cover)
-            out.alpha = 1f - opalusSmoothstep(0.05f, 0.48f, cover)
+            out.alpha = if (!aboveReverse) {
+                1f - opalusSmoothstep(0.20f, 0.82f, cover)
+            } else {
+                opalusSmoothstep(0.14f, 0.76f, 1f - cover)
+            }
         }
 
         OpalusPageTransition.Effect.MaterialSharedAxisY -> {
             val dist = with(density) { OPALUS_SHARED_AXIS_DISTANCE.toPx() }
             out.ty = -dist * opalusSmoothstep(0f, 0.56f, cover)
-            out.alpha = 1f - opalusSmoothstep(0.05f, 0.48f, cover)
+            out.alpha = if (!aboveReverse) {
+                1f - opalusSmoothstep(0.20f, 0.82f, cover)
+            } else {
+                opalusSmoothstep(0.14f, 0.76f, 1f - cover)
+            }
         }
 
         OpalusPageTransition.Effect.MaterialSharedAxisZ -> {
             out.scale = lerp(1f, 1.08f, opalusSmoothstep(0f, 0.56f, cover))
-            out.alpha = 1f - opalusSmoothstep(0.05f, 0.48f, cover)
+            out.alpha = if (!aboveReverse) {
+                1f - opalusSmoothstep(0.20f, 0.82f, cover)
+            } else {
+                opalusSmoothstep(0.14f, 0.76f, 1f - cover)
+            }
         }
 
         OpalusPageTransition.Effect.MaterialFadeThrough -> {
-            out.scale = lerp(1f, 0.96f, opalusSmoothstep(0.04f, 0.48f, cover))
-            out.alpha = 1f - opalusSmoothstep(0.04f, 0.48f, cover)
+            out.scale = lerp(1f, 0.96f, opalusSmoothstep(0.04f, 0.56f, cover))
+            out.alpha = if (!aboveReverse) {
+                1f - opalusSmoothstep(0.20f, 0.82f, cover)
+            } else {
+                opalusSmoothstep(0.14f, 0.76f, 1f - cover)
+            }
         }
 
         OpalusPageTransition.Effect.ContainerTransform,
@@ -342,6 +354,7 @@ internal fun computeOverSlideTransform(
     when (selfTr.effect) {
         OpalusPageTransition.Effect.DesktopVertical -> {
             out.alpha = topSequentialAlpha(p, selfReverse)
+            out.ty = -with(density) { OPALUS_DESKTOP_VERTICAL_SHIFT.toPx() } * topSequentialShift(p, selfReverse)
         }
 
         OpalusPageTransition.Effect.IosPush -> {
@@ -381,23 +394,39 @@ internal fun computeOverSlideTransform(
         OpalusPageTransition.Effect.MaterialSharedAxisX -> {
             val dist = with(density) { OPALUS_SHARED_AXIS_DISTANCE.toPx() }
             out.tx = dir * dist * (1f - opalusSmoothstep(0.32f, 1f, p))
-            out.alpha = opalusSmoothstep(0.38f, 0.95f, p)
+            out.alpha = if (!selfReverse) {
+                opalusSmoothstep(0.14f, 0.76f, p)
+            } else {
+                1f - opalusSmoothstep(0.20f, 0.82f, 1f - p)
+            }
         }
 
         OpalusPageTransition.Effect.MaterialSharedAxisY -> {
             val dist = with(density) { OPALUS_SHARED_AXIS_DISTANCE.toPx() }
             out.ty = dist * (1f - opalusSmoothstep(0.32f, 1f, p))
-            out.alpha = opalusSmoothstep(0.38f, 0.95f, p)
+            out.alpha = if (!selfReverse) {
+                opalusSmoothstep(0.14f, 0.76f, p)
+            } else {
+                1f - opalusSmoothstep(0.20f, 0.82f, 1f - p)
+            }
         }
 
         OpalusPageTransition.Effect.MaterialSharedAxisZ -> {
             out.scale = lerp(0.90f, 1f, opalusSmoothstep(0.32f, 1f, p))
-            out.alpha = opalusSmoothstep(0.38f, 0.95f, p)
+            out.alpha = if (!selfReverse) {
+                opalusSmoothstep(0.14f, 0.76f, p)
+            } else {
+                1f - opalusSmoothstep(0.20f, 0.82f, 1f - p)
+            }
         }
 
         OpalusPageTransition.Effect.MaterialFadeThrough -> {
-            out.scale = lerp(0.92f, 1f, opalusSmoothstep(0.38f, 1f, p))
-            out.alpha = opalusSmoothstep(0.40f, 0.96f, p)
+            out.scale = lerp(0.92f, 1f, opalusSmoothstep(0.32f, 1f, p))
+            out.alpha = if (!selfReverse) {
+                opalusSmoothstep(0.14f, 0.76f, p)
+            } else {
+                1f - opalusSmoothstep(0.20f, 0.82f, 1f - p)
+            }
         }
 
         OpalusPageTransition.Effect.ContainerTransform -> {

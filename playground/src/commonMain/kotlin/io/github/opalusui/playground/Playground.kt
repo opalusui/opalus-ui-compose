@@ -1,5 +1,7 @@
 package io.github.opalusui.playground
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -27,6 +29,7 @@ import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNav3Metadata
 import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
 import io.github.opalusui.opalus.ui.navigation.excludeSwipeBack
 import io.github.opalusui.opalus.ui.navigation.opalusSwipeBack
+import io.github.opalusui.opalus.ui.navigation.opalusTransition
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
 import io.github.opalusui.opalus.ui.liquid.controls.*
 import io.github.opalusui.opalus.ui.liquid.foundation.*
@@ -230,15 +233,18 @@ internal fun Playground(
                         }
                     }
 
+                    fun PlaygroundRoute.isTransitionShowcase(): Boolean =
+                        this is PlaygroundRoute.Nav3Hub ||
+                            this is PlaygroundRoute.TransitionLayer ||
+                            this is PlaygroundRoute.HandoffLab ||
+                            this is PlaygroundRoute.IosPosterDetail ||
+                            this is PlaygroundRoute.IosStillDetail ||
+                            this is PlaygroundRoute.IosFilmDetail ||
+                            this is PlaygroundRoute.IosZoomGallery ||
+                            this is PlaygroundRoute.IosBackdropGallery
+
                     fun openNav3() {
-                        val inNav3 = navStack.lastOrNull() is PlaygroundRoute.Nav3Hub ||
-                            navStack.lastOrNull() is PlaygroundRoute.HandoffLab ||
-                            navStack.lastOrNull() is PlaygroundRoute.TransitionLayer ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosPosterDetail ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosStillDetail ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosFilmDetail ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosZoomGallery ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosBackdropGallery
+                        val inNav3 = navStack.lastOrNull()?.isTransitionShowcase() == true
                         if (inNav3) return
                         if (currentSplit) {
                             navStack.clear()
@@ -279,14 +285,7 @@ internal fun Playground(
                             is PlaygroundRoute.Component -> top.section
                             else -> null
                         }
-                        val activeNav3 = navStack.lastOrNull() is PlaygroundRoute.Nav3Hub ||
-                            navStack.lastOrNull() is PlaygroundRoute.HandoffLab ||
-                            navStack.lastOrNull() is PlaygroundRoute.TransitionLayer ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosPosterDetail ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosStillDetail ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosFilmDetail ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosZoomGallery ||
-                            navStack.lastOrNull() is PlaygroundRoute.IosBackdropGallery
+                        val activeNav3 = navStack.lastOrNull()?.isTransitionShowcase() == true
                         // Keep the trailing edge flush with the navigation host so it receives edge swipes.
                         val rail = if (isSplit) Modifier.width(342.dp).padding(start = 10.dp, top = 10.dp, bottom = 10.dp)
                             .shadow(12.dp, RoundedCornerShape(32.dp), ambientColor = Color.Black.copy(alpha = .10f),
@@ -378,12 +377,28 @@ internal fun Playground(
                     Row(Modifier.fillMaxSize()) {
                         if (split) settings()
                         Box(Modifier.weight(1f).fillMaxHeight().clipToBounds()) {
+                            val isTransitionDemoActive = navStack.any { it.isTransitionShowcase() }
+                            val showcaseExitFade = remember {
+                                opalusTransition {
+                                    motion = tween(280, easing = FastOutSlowInEasing)
+                                    exitMotion = tween(280, easing = FastOutSlowInEasing)
+                                    foreground { alpha = progress }
+                                    background { alpha = 1f }
+                                }
+                            }
                             OpalusNavDisplay(
                                 backStack = navStack,
                                 onBack = popBack,
                                 modifier = Modifier.fillMaxSize().opalusSwipeBack(threshold = swipeThreshold),
                                 transition = navMotion,
-                                durationScale = motionScale,
+                                transitionSpec = { from, to ->
+                                    if (from != null && from.isTransitionShowcase() && !to.isTransitionShowcase()) {
+                                        showcaseExitFade
+                                    } else {
+                                        null
+                                    }
+                                },
+                                durationScale = if (isTransitionDemoActive) motionScale else 1f,
                                 entryProvider = { route ->
                                     when (route) {
                                         PlaygroundRoute.Settings -> NavEntry(route) {
@@ -453,35 +468,44 @@ internal fun Playground(
                                                 Nav3BackBridge(canGoBack, popBack, predictiveBackHandler, backHandler)
                                             }
                                             val item = route.sample
-                                            Column(
-                                                Modifier.fillMaxSize().background(themeColors.background),
-                                                horizontalAlignment = Alignment.CenterHorizontally
-                                            ) {
-                                                Box(
-                                                    Modifier.widthIn(max = 680.dp).fillMaxWidth().height(76.dp).padding(horizontal = 18.dp),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    val description = l("返回", "Back", "戻る", "뒤로")
-                                                    LiquidIconButton(
-                                                        popBack,
-                                                        Modifier.align(Alignment.CenterStart).excludeSwipeBack()
-                                                            .semantics { contentDescription = description }
-                                                    ) { Chevron(reverse = true) }
-                                                    Text(
-                                                        item.title(l),
-                                                        Modifier.padding(horizontal = 52.dp),
-                                                        color = themeColors.onSurface,
-                                                        fontSize = 18.sp,
-                                                        fontWeight = FontWeight.SemiBold
-                                                    )
+                                            LiquidBackdropBox(
+                                                Modifier.fillMaxSize(),
+                                                background = {
+                                                    Box(Modifier.matchParentSize().background(themeColors.background))
                                                 }
-                                                Column(
-                                                    Modifier.widthIn(max = 680.dp).fillMaxWidth()
-                                                        .verticalScroll(rememberScrollState()).padding(18.dp)
-                                                ) {
-                                                    Caption(item.api)
-                                                    Demo(item, l, popBack)
-                                                    Spacer(Modifier.height(44.dp))
+                                            ) { backdrop ->
+                                                ProvideLiquidBackdrop(backdrop) {
+                                                    Column(
+                                                        Modifier.fillMaxSize(),
+                                                        horizontalAlignment = Alignment.CenterHorizontally
+                                                    ) {
+                                                        Box(
+                                                            Modifier.widthIn(max = 680.dp).fillMaxWidth().height(76.dp).padding(horizontal = 18.dp),
+                                                            contentAlignment = Alignment.Center
+                                                        ) {
+                                                            val description = l("返回", "Back", "戻る", "뒤로")
+                                                            LiquidIconButton(
+                                                                popBack,
+                                                                Modifier.align(Alignment.CenterStart).excludeSwipeBack()
+                                                                    .semantics { contentDescription = description }
+                                                            ) { Chevron(reverse = true) }
+                                                            Text(
+                                                                item.title(l),
+                                                                Modifier.padding(horizontal = 52.dp),
+                                                                color = themeColors.onSurface,
+                                                                fontSize = 18.sp,
+                                                                fontWeight = FontWeight.SemiBold
+                                                            )
+                                                        }
+                                                        Column(
+                                                            Modifier.widthIn(max = 680.dp).fillMaxWidth().weight(1f)
+                                                                .verticalScroll(rememberScrollState()).padding(18.dp)
+                                                        ) {
+                                                            Caption(item.api)
+                                                            Demo(item, l, popBack)
+                                                            Spacer(Modifier.height(44.dp))
+                                                        }
+                                                    }
                                                 }
                                             }
                                         }
@@ -490,7 +514,7 @@ internal fun Playground(
                                             if (navStack.lastOrNull() == route) {
                                                 Nav3BackBridge(true, popBack, predictiveBackHandler, backHandler)
                                             }
-                                            HandoffLab(l, motionScale, popBack)
+                                            HandoffLab(l, motionScale, { motionScale = it }, popBack)
                                         }
 
                                         PlaygroundRoute.Nav3Hub -> NavEntry(
@@ -554,20 +578,23 @@ internal fun Playground(
                                             }
                                             IosZoomGalleryScreen(
                                                 l = l,
+                                                motionScale = motionScale,
+                                                onMotionScaleChange = { motionScale = it },
                                                 onBack = popBack,
-                                                onOpenPoster = { index, sourceId ->
+                                                onOpenPoster = { index, sourceId, dismissUp ->
                                                     if (navStack.lastOrNull() == route) {
-                                                        navStack.add(PlaygroundRoute.IosPosterDetail(nextLayerId++, index, "poster", sourceId))
+                                                        val prefix = if (dismissUp) "poster_up" else "poster"
+                                                        navStack.add(PlaygroundRoute.IosPosterDetail(nextLayerId++, index, prefix, sourceId, dismissUp))
                                                     }
                                                 },
-                                                onOpenStill = { index, sourceId ->
+                                                onOpenStill = { index, sourceId, dismissUp ->
                                                     if (navStack.lastOrNull() == route) {
-                                                        navStack.add(PlaygroundRoute.IosStillDetail(nextLayerId++, index, sourceId))
+                                                        navStack.add(PlaygroundRoute.IosStillDetail(nextLayerId++, index, sourceId, dismissUp))
                                                     }
                                                 },
-                                                onOpenFilm = { index, sourceId ->
+                                                onOpenFilm = { index, sourceId, dismissUp ->
                                                     if (navStack.lastOrNull() == route) {
-                                                        navStack.add(PlaygroundRoute.IosFilmDetail(nextLayerId++, index, sourceId))
+                                                        navStack.add(PlaygroundRoute.IosFilmDetail(nextLayerId++, index, sourceId, dismissUp))
                                                     }
                                                 },
                                             )
@@ -575,12 +602,16 @@ internal fun Playground(
 
                                         is PlaygroundRoute.IosPosterDetail -> NavEntry(
                                             route,
-                                            metadata = OpalusNav3Metadata.zoom(
-                                                route.sourceId,
-                                                io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
-                                            ) + if (route.sourcePrefix == "backdrop") {
+                                            metadata = OpalusNav3Metadata.transition(
+                                                OpalusPageTransitions.Ios.Zoom.copy(
+                                                    direction = if (route.dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
+                                                    else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
+                                                    zoomOptions = io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
+                                                )
+                                            ) + OpalusNav3Metadata.source(route.sourceId) + if (route.sourcePrefix == "backdrop") {
                                                 OpalusNav3Metadata.zoomFallback(centerX = 0.5f, centerY = 0.5f)
-                                            } else emptyMap(),                                        ) {
+                                            } else emptyMap(),
+                                        ) {
                                             val canGoBack = navStack.size > 1
                                             if (navStack.lastOrNull() == route) {
                                                 Nav3BackBridge(canGoBack, popBack, predictiveBackHandler, backHandler)
@@ -589,6 +620,9 @@ internal fun Playground(
                                                 routeId = route.id,
                                                 initialIndex = route.index,
                                                 sourcePrefix = route.sourcePrefix,
+                                                dismissUp = route.dismissUp,
+                                                motionScale = motionScale,
+                                                onMotionScaleChange = { motionScale = it },
                                                 language = l,
                                                 onOpenAnother = { idx, nestedSourceId ->
                                                     if (navStack.lastOrNull() == route) {
@@ -598,6 +632,7 @@ internal fun Playground(
                                                                 index = idx,
                                                                 sourcePrefix = "poster_nested_${route.id}",
                                                                 sourceId = nestedSourceId,
+                                                                dismissUp = route.dismissUp,
                                                             )
                                                         )
                                                     }
@@ -608,10 +643,13 @@ internal fun Playground(
 
                                         is PlaygroundRoute.IosStillDetail -> NavEntry(
                                             route,
-                                            metadata = OpalusNav3Metadata.zoom(
-                                                route.sourceId,
-                                                io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
-                                            ),
+                                            metadata = OpalusNav3Metadata.transition(
+                                                OpalusPageTransitions.Ios.Zoom.copy(
+                                                    direction = if (route.dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
+                                                    else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
+                                                    zoomOptions = io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
+                                                )
+                                            ) + OpalusNav3Metadata.source(route.sourceId),
                                         ) {
                                             val canGoBack = navStack.size > 1
                                             if (navStack.lastOrNull() == route) {
@@ -620,6 +658,9 @@ internal fun Playground(
                                             IosStillDetailScreen(
                                                 routeId = route.id,
                                                 posterIndex = route.index,
+                                                dismissUp = route.dismissUp,
+                                                motionScale = motionScale,
+                                                onMotionScaleChange = { motionScale = it },
                                                 language = l,
                                                 onOpenAnother = { nestedSourceId ->
                                                     if (navStack.lastOrNull() == route) {
@@ -628,6 +669,7 @@ internal fun Playground(
                                                                 id = nextLayerId++,
                                                                 index = route.index,
                                                                 sourceId = nestedSourceId,
+                                                                dismissUp = route.dismissUp,
                                                             )
                                                         )
                                                     }
@@ -638,10 +680,13 @@ internal fun Playground(
 
                                         is PlaygroundRoute.IosFilmDetail -> NavEntry(
                                             route,
-                                            metadata = OpalusNav3Metadata.zoom(
-                                                route.sourceId,
-                                                io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
-                                            ),
+                                            metadata = OpalusNav3Metadata.transition(
+                                                OpalusPageTransitions.Ios.Zoom.copy(
+                                                    direction = if (route.dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
+                                                    else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
+                                                    zoomOptions = io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
+                                                )
+                                            ) + OpalusNav3Metadata.source(route.sourceId),
                                         ) {
                                             val canGoBack = navStack.size > 1
                                             if (navStack.lastOrNull() == route) {
@@ -650,6 +695,9 @@ internal fun Playground(
                                             IosFilmDetailScreen(
                                                 routeId = route.id,
                                                 posterIndex = route.index,
+                                                dismissUp = route.dismissUp,
+                                                motionScale = motionScale,
+                                                onMotionScaleChange = { motionScale = it },
                                                 language = l,
                                                 onOpenAnother = { nestedSourceId ->
                                                     if (navStack.lastOrNull() == route) {
@@ -658,6 +706,7 @@ internal fun Playground(
                                                                 id = nextLayerId++,
                                                                 index = route.index,
                                                                 sourceId = nestedSourceId,
+                                                                dismissUp = route.dismissUp,
                                                             )
                                                         )
                                                     }
@@ -676,6 +725,8 @@ internal fun Playground(
                                             }
                                             IosBackdropGalleryScreen(
                                                 language = l,
+                                                motionScale = motionScale,
+                                                onMotionScaleChange = { motionScale = it },
                                                 onOpenPoster = { index, sourceId ->
                                                     if (navStack.lastOrNull() == route) {
                                                         navStack.add(PlaygroundRoute.IosPosterDetail(nextLayerId++, index, "backdrop", sourceId))
@@ -773,9 +824,9 @@ private sealed interface PlaygroundRoute {
         val sourceId: String?,
         val isRandomMode: Boolean,
     ) : PlaygroundRoute
-    data class IosPosterDetail(val id: Int, val index: Int, val sourcePrefix: String, val sourceId: String) : PlaygroundRoute
-    data class IosStillDetail(val id: Int, val index: Int, val sourceId: String) : PlaygroundRoute
-    data class IosFilmDetail(val id: Int, val index: Int, val sourceId: String) : PlaygroundRoute
+    data class IosPosterDetail(val id: Int, val index: Int, val sourcePrefix: String, val sourceId: String, val dismissUp: Boolean = false) : PlaygroundRoute
+    data class IosStillDetail(val id: Int, val index: Int, val sourceId: String, val dismissUp: Boolean = false) : PlaygroundRoute
+    data class IosFilmDetail(val id: Int, val index: Int, val sourceId: String, val dismissUp: Boolean = false) : PlaygroundRoute
     data class IosBackdropGallery(val id: Int) : PlaygroundRoute
 }
 

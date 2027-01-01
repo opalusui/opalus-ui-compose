@@ -3,6 +3,7 @@ package io.github.opalusui.opalus.ui.material3.drawer
 import androidx.compose.animation.*
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -66,11 +68,8 @@ suspend fun <T> Drawers.custom(
     content: @Composable ColumnScope.(close: (value: T?) -> Unit) -> Unit
 ): T? {
     val surface = Surface.create { state ->
-        val visibleState = remember {
-            MutableTransitionState(false).apply {
-                targetState = true
-            }
-        }
+        val visibleState = remember { MutableTransitionState(false) }
+        var hasOpened by remember { mutableStateOf(false) }
         var result: T? by remember { mutableStateOf(null) }
 
         val closeWithAnimation: (value: T?) -> Unit = { value ->
@@ -79,17 +78,26 @@ suspend fun <T> Drawers.custom(
         }
 
         LaunchedEffect(state.visible) {
-            if (!state.visible) {
+            if (state.visible) {
+                hasOpened = true
+                visibleState.targetState = true
+            } else {
                 visibleState.targetState = false
             }
         }
 
-        LaunchedEffect(visibleState.currentState, visibleState.targetState) {
-            if (!visibleState.currentState && !visibleState.targetState) {
+        LaunchedEffect(hasOpened, visibleState.currentState, visibleState.targetState) {
+            if (hasOpened && !visibleState.currentState && !visibleState.targetState) {
                 state.close()
                 state.resolve(result)
             }
         }
+
+        val scrimProgress = animateFloatAsState(
+            targetValue = if (visibleState.targetState) 1f else 0f,
+            animationSpec = tween(durationMillis = if (visibleState.targetState) 280 else 220, easing = FastOutSlowInEasing),
+            label = "CustomDrawerScrim"
+        )
 
         Box(modifier = Modifier.fillMaxSize()) {
             // Scrim overlay (rendered first, so it's behind the drawer)
@@ -97,7 +105,12 @@ suspend fun <T> Drawers.custom(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(options.scrimColor)
+                        .drawBehind {
+                            val a = scrimProgress.value
+                            if (a > 0.001f) {
+                                drawRect(options.scrimColor.copy(alpha = options.scrimColor.alpha * a))
+                            }
+                        }
                         .then(
                             if (options.dismissOnClickOutside) {
                                 Modifier.clickable(

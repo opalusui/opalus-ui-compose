@@ -24,7 +24,12 @@ private enum class SurfaceSlot { Page, Flight, Overview }
 private val card = HandoffPose(scale = .58f)
 
 @Composable
-internal fun HandoffLab(l: Language, motionScale: Float, onBack: () -> Unit) {
+internal fun HandoffLab(
+    l: Language,
+    motionScale: Float,
+    onMotionScaleChange: (Float) -> Unit,
+    onBack: () -> Unit,
+) {
     var inertia by remember { mutableStateOf(true) }
     var pose by remember { mutableStateOf(HandoffPose()) }
     var flight by remember { mutableStateOf<Job?>(null) }
@@ -59,7 +64,16 @@ internal fun HandoffLab(l: Language, motionScale: Float, onBack: () -> Unit) {
         Row(Modifier.widthIn(max = 620.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             LiquidIconButton(onBack, Modifier.excludeSwipeBack().semantics { contentDescription = back }) { Chevron(reverse = true) }
             Spacer(Modifier.width(12.dp))
-            Text(l("多任务与惯性", "Multitasking & momentum", "マルチタスクと慣性", "멀티태스킹과 관성"), style = MaterialTheme.typography.titleLarge)
+            Text(
+                l("多任务与惯性", "Multitasking & momentum", "マルチタスクと慣性", "멀티태스킹과 관성"),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f),
+            )
+            SwipeDirectionHintPill(
+                l = l,
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push,
+                customLabel = l("↑ 上滑收起 · → 右滑返回", "↑ Minimize · → Back", "↑ 縮小 · → 右戻り", "↑ 축소 · → 뒤로"),
+            )
         }
         Box(Modifier.widthIn(max = 620.dp).fillMaxWidth().weight(1f).clip(RoundedCornerShape(26.dp))
             .background(colors.surfaceVariant).excludeSwipeBack().pointerInput(layer) {
@@ -119,6 +133,12 @@ internal fun HandoffLab(l: Language, motionScale: Float, onBack: () -> Unit) {
             }
             if (layer.host == SurfaceSlot.Overview) Text(l("轻点卡片展开", "Tap to reopen", "タップして展開", "눌러서 펼치기"), Modifier.align(Alignment.BottomCenter).padding(12.dp))
         }
+        MotionScaleSliderCard(
+            l = l,
+            motionScale = motionScale,
+            onMotionScaleChange = onMotionScaleChange,
+            modifier = Modifier.widthIn(max = 620.dp),
+        )
         Row(Modifier.widthIn(max = 620.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(end = 12.dp)) {
                 Text(l("继承松手速度", "Carry release velocity", "慣性を引き継ぐ", "놓을 때의 속도 유지"), style = MaterialTheme.typography.titleMedium)

@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -616,26 +617,30 @@ internal fun <T : Any> OpalusRenderedLayer(
     // ── Standard full-screen layer rendering (zero per-frame recomposition) ──
     val underBuf = remember { OpalusSlideTransformBuf() }
     val overBuf = remember { OpalusSlideTransformBuf() }
-    val isDesktopVertical = t.effect == OpalusPageTransition.Effect.DesktopVertical ||
-        aboveT?.effect == OpalusPageTransition.Effect.DesktopVertical
-    val desktopShiftPx = with(density) { OPALUS_DESKTOP_VERTICAL_SHIFT.toPx() }
     val pushShadowWidthPx = with(density) { 18.dp.toPx() }
     val pushShadowOffsetPx = with(density) { 6.dp.toPx() }
+    val pushShadowTotalPx = pushShadowWidthPx + pushShadowOffsetPx * 0.2f
 
-    val pushShadowBrushLtr = remember {
+    // Explicit [0f..pushShadowTotalPx] gradient bounds so translating the draw origin produces a
+    // true soft edge fade instead of sampling a flat slice of a canvas-wide gradient.
+    val pushShadowBrushLtr = remember(pushShadowTotalPx) {
         Brush.horizontalGradient(
             0f to Color.Transparent,
             0.35f to Color.Black.copy(alpha = 0.006f),
             0.70f to Color.Black.copy(alpha = 0.017f),
             1f to Color.Black.copy(alpha = 0.030f),
+            startX = 0f,
+            endX = pushShadowTotalPx,
         )
     }
-    val pushShadowBrushRtl = remember {
+    val pushShadowBrushRtl = remember(pushShadowTotalPx) {
         Brush.horizontalGradient(
             0f to Color.Black.copy(alpha = 0.030f),
             0.30f to Color.Black.copy(alpha = 0.017f),
             0.65f to Color.Black.copy(alpha = 0.006f),
             1f to Color.Transparent,
+            startX = 0f,
+            endX = pushShadowTotalPx,
         )
     }
 
@@ -649,18 +654,22 @@ internal fun <T : Any> OpalusRenderedLayer(
                     if (curP < 0.999f) {
                         val pushTx = pushOffset(widthPx, curP, rtlSign)
                         if (rtlSign > 0f) {
-                            drawRect(
-                                brush = pushShadowBrushLtr,
-                                topLeft = Offset(pushTx - pushShadowWidthPx - pushShadowOffsetPx * 0.2f, 0f),
-                                size = Size(pushShadowWidthPx + pushShadowOffsetPx * 0.2f, size.height),
-                            )
+                            translate(left = pushTx - pushShadowTotalPx) {
+                                drawRect(
+                                    brush = pushShadowBrushLtr,
+                                    topLeft = Offset.Zero,
+                                    size = Size(pushShadowTotalPx, size.height),
+                                )
+                            }
                         } else {
                             val leftEdge = size.width + pushTx
-                            drawRect(
-                                brush = pushShadowBrushRtl,
-                                topLeft = Offset(leftEdge, 0f),
-                                size = Size(pushShadowWidthPx + pushShadowOffsetPx * 0.2f, size.height),
-                            )
+                            translate(left = leftEdge) {
+                                drawRect(
+                                    brush = pushShadowBrushRtl,
+                                    topLeft = Offset.Zero,
+                                    size = Size(pushShadowTotalPx, size.height),
+                                )
+                            }
                         }
                     }
                 }
@@ -762,8 +771,20 @@ internal fun <T : Any> OpalusRenderedLayer(
                 }
                 val needOffscreen = (finalAlpha > 0.001f && finalAlpha < 0.999f) || activeBlurEffect != null
 
-                translationX = underBuf.tx + overBuf.tx
-                translationY = underBuf.ty + overBuf.ty
+                // Keep at least 1px of a freshly-entering full-screen layer inside the viewport on
+                // frame 0 so Skia/Metal/HWUI do not offscreen-cull it before its first visible frame.
+                var tx = underBuf.tx + overBuf.tx
+                var ty = underBuf.ty + overBuf.ty
+                if (curP <= 0.001f && !layer.isExiting) {
+                    if (widthPx > 1f && abs(tx) >= widthPx) {
+                        tx = if (tx > 0f) widthPx - 1f else -(widthPx - 1f)
+                    }
+                    if (heightPx > 1f && abs(ty) >= heightPx) {
+                        ty = if (ty > 0f) heightPx - 1f else -(heightPx - 1f)
+                    }
+                }
+                translationX = tx
+                translationY = ty
                 val s = (if (aboveT?.scaleCoveredPage == false) 1f else underBuf.scale) * overBuf.scale
                 scaleX = s
                 scaleY = s
@@ -811,24 +832,6 @@ internal fun <T : Any> OpalusRenderedLayer(
                     ) {
                         layer.entry.content()
                     }
-                }
-            } else if (isDesktopVertical) {
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .graphicsLayer {
-                            val curP = layer.progress.value.coerceIn(0f, 1f)
-                            val cover = layerAbove?.progress?.value?.coerceIn(0f, 1f) ?: 0f
-                            val fgY = if (t.effect == OpalusPageTransition.Effect.DesktopVertical && curP < 0.999f) {
-                                -desktopShiftPx * topSequentialShift(curP, layer.isReversing)
-                            } else 0f
-                            val bgY = if (aboveT?.effect == OpalusPageTransition.Effect.DesktopVertical && layerAbove != null && cover > 0.001f) {
-                                desktopShiftPx * underSequentialShift(cover, layerAbove.isReversing)
-                            } else 0f
-                            translationY = fgY + bgY
-                        }
-                ) {
-                    layer.entry.content()
                 }
             } else {
                 layer.entry.content()

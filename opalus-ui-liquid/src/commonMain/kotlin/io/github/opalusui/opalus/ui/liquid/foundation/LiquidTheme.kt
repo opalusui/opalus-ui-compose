@@ -186,12 +186,15 @@ val LocalLiquidGlassOpticsOverride = compositionLocalOf<LiquidGlassOptics?> { nu
  * Regular / Medium / SemiBold / Bold), visually aligned with Apple SF Pro UI proportions.
  */
 @Composable
-fun rememberLiquidAppleFontFamily(): FontFamily = FontFamily(
-    Font(Res.font.inter_regular, FontWeight.Normal),
-    Font(Res.font.inter_medium, FontWeight.Medium),
-    Font(Res.font.inter_semibold, FontWeight.SemiBold),
-    Font(Res.font.inter_bold, FontWeight.Bold)
-)
+fun rememberLiquidAppleFontFamily(): FontFamily {
+    val regular = Font(Res.font.inter_regular, FontWeight.Normal)
+    val medium = Font(Res.font.inter_medium, FontWeight.Medium)
+    val semibold = Font(Res.font.inter_semibold, FontWeight.SemiBold)
+    val bold = Font(Res.font.inter_bold, FontWeight.Bold)
+    return remember(regular, medium, semibold, bold) {
+        FontFamily(regular, medium, semibold, bold)
+    }
+}
 
 /**
  * Convenience accessors for the current [LiquidTheme] CompositionLocals.

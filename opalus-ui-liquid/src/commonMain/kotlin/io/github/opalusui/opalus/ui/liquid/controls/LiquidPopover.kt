@@ -156,15 +156,15 @@ internal val LocalLiquidPopoverLayer = staticCompositionLocalOf<LiquidPopoverLay
  */
 val LocalLiquidPopoverDismissSignal = compositionLocalOf { 0 }
 
-private class PopoverCardSizeHolder(
-    var width: Int = 0,
-    var height: Int = 0
-)
+private class PopoverCardSizeHolder {
+    var width: Int by mutableIntStateOf(0)
+    var height: Int by mutableIntStateOf(0)
+}
 
-private class PopoverAnchorHolder(
-    var rect: Rect = Rect.Zero,
-    var size: IntSize = IntSize.Zero
-)
+private class PopoverAnchorHolder {
+    var rect: Rect by mutableStateOf(Rect.Zero)
+    var size: IntSize by mutableStateOf(IntSize.Zero)
+}
 
 private class PopoverHostBoundsHolder(
     var originInRoot: Offset = Offset.Zero,
@@ -572,13 +572,17 @@ internal fun LiquidPopoverImpl(
                                     .pointerInput(Unit) {
                                         detectTapGestures { }
                                     },
-                                backdrop = backdrop,
+                                // Inside a separate Popup window, never pass a LayerBackdrop recorded
+                                // in the host window's GraphicsContext across window boundaries.
+                                // Passing emptyBackdrop() with isolateBackdrop = true records a
+                                // dedicated surfaceBackdrop inside this Popup window for child controls.
+                                backdrop = com.kyant.backdrop.backdrops.emptyBackdrop(),
                                 shape = cardShape,
                                 effectiveStyle = resolvedStyle,
                                 contentColor = scheme.onGlass,
                                 accessibility = accessibility,
                                 contentAlignment = Alignment.TopStart,
-                                isolateBackdrop = isolateBackdrop,
+                                isolateBackdrop = true,
                                 useOuterShadow = true,
                                 morph = surfaceMorph
                             ) {
@@ -1043,6 +1047,7 @@ suspend fun <T> SurfaceController.showLiquidPopover(
 
         LiquidTheme(
             colorScheme = colorScheme ?: overlayColorScheme(isDark),
+            fontFamily = io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidFontFamily.current,
             accessibility = accessibility,
             backdrop = backdrop,
             prewarmShaders = false

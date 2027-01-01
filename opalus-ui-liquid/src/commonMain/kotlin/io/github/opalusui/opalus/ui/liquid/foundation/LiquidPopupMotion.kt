@@ -285,11 +285,6 @@ fun rememberLiquidPopupMotion(
     LaunchedEffect(expanded, animateCorners) {
         state.isClosing = !expanded
         val end = if (expanded) 1f else 0f
-        // Align spring start to a clean frame after initial popup composition/layout so first-frame
-        // composition work does not consume the opening spring's initial burst and cause a jump.
-        if (expanded && state.spatial.value < 0.01f) {
-            withFrameNanos { }
-        }
         val remaining = abs(end - state.spatial.value).coerceAtMost(1f)
         val e = E.toFloat()
         val closeSpatial = if (morphFromTrigger) {

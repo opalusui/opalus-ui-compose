@@ -70,8 +70,9 @@ internal fun Modifier.frostedGlass(
     progress: (() -> Float)? = null,
     surfaceFillProvider: ((canBlur: Boolean) -> Color)? = null
 ): Modifier {
-    val canBlur = fill.alpha < 1f && backdrop !== emptyBackdrop() && isRenderEffectSupported()
-    val film = if (canBlur) fill else fill.copy(alpha = fill.alpha.coerceAtLeast(0.78f))
+    val wantsBlur = blur > 0.dp
+    val canBlur = wantsBlur && fill.alpha < 1f && backdrop !== emptyBackdrop() && isRenderEffectSupported()
+    val film = if (!wantsBlur || canBlur) fill else fill.copy(alpha = fill.alpha.coerceAtLeast(0.78f))
     val edge = if (highContrast) border else border.copy(alpha = border.alpha.coerceAtMost(0.075f))
     // A projected elevation shadow can change abruptly under tiny spring transforms.
     // Draw a local shadow mask instead, so it scales with the glass.
@@ -90,7 +91,7 @@ internal fun Modifier.frostedGlass(
         return shaded
             .then(if (canBlur) FrostedSample(backdrop, shape, blur, null) else Modifier)
             .background(film, shape)
-            .background(frostSheen, shape)
+            .then(if (wantsBlur) Modifier.background(frostSheen, shape) else Modifier)
             .then(if (borderWidth > 0.dp && edge.alpha > 0f) Modifier.border(borderWidth, edge, shape) else Modifier)
     }
     val fillPath = Path()

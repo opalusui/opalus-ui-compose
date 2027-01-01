@@ -22,16 +22,13 @@ import kotlin.math.roundToInt
 
 @Composable
 internal fun Demo(sample: Sample, l: Language, back: () -> Unit) {
-    LiquidBackdropBox(Modifier.fillMaxWidth(), background = {
-        Box(Modifier.matchParentSize().background(MaterialTheme.colorScheme.background))
-    }) { backdrop ->
-        ProvideLiquidBackdrop(backdrop) {
-            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    ComponentPreview(sample, l, back)
-                }
-            }
+    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            ComponentPreview(sample, l, back)
         }
     }
 }
@@ -172,12 +169,21 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             LiquidPicker(options, index, { i, _ -> index = i }, modifier = Modifier.blockPredictiveBack(), style = LiquidPickerStyle.Wheel)
         }
         Sample.DatePicker -> {
-            var date by remember { mutableStateOf(LiquidLocalDate(2026, 12, 26)) }
-            var time by remember { mutableStateOf(LiquidLocalTime(9, 41)) }
             LiquidDatePickerStyle.entries.forEach { style ->
-                LiquidDatePicker(date, { date = it }, modifier = Modifier.blockPredictiveBack(), time = time, onTimeChange = { time = it }, style = style,
-                    components = if (style == LiquidDatePickerStyle.Wheel) LiquidDatePickerComponents.HourAndMinute
-                        else LiquidDatePickerComponents.DateAndTime)
+                key(style) {
+                    var date by remember { mutableStateOf(LiquidLocalDate(2026, 12, 26)) }
+                    var time by remember { mutableStateOf(LiquidLocalTime(9, 41)) }
+                    LiquidDatePicker(
+                        date,
+                        { date = it },
+                        modifier = Modifier.blockPredictiveBack(),
+                        time = time,
+                        onTimeChange = { time = it },
+                        style = style,
+                        components = if (style == LiquidDatePickerStyle.Wheel) LiquidDatePickerComponents.HourAndMinute
+                        else LiquidDatePickerComponents.DateAndTime
+                    )
+                }
             }
         }
         Sample.ColorPicker -> {

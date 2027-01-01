@@ -29,11 +29,6 @@ internal suspend fun <T : Any> runEnterAnimation(
         }
         return
     }
-    // Let a brand-new layer finish its initial composition & layout frame before starting the
-    // animation clock so heavy first-frame composition never skips the opening 50–90% of motion.
-    if (layer.progress.value <= 0.001f && layer.zoomFlightValue <= 0.001f) {
-        withFrameNanos { }
-    }
     if (t.effect == OpalusPageTransition.Effect.IosZoom) {
         val start = layer.zoomFlightValue.toDouble().coerceIn(0.0, 1.0)
         val grab = layer.zoomGrab

@@ -257,7 +257,7 @@ internal data class OpalusZoomReleaseResult(
 internal const val ZOOM_CROSS_FADE_WINDOW = 0.55f
 internal const val ZOOM_POP_CROSS_FADE_START = 0.86f
 internal const val ZOOM_LANDING_CROSS_FADE_WINDOW = 0.45f
-internal const val ZOOM_FALLBACK_INSET = 0.05f
+internal const val ZOOM_FALLBACK_INSET = 0.425f
 internal const val ZOOM_RETURN_START = 0.02f
 internal const val ZOOM_SHADOW_ALPHA = 0.24f
 internal const val ZOOM_SHADOW_FADE_WINDOW = 0.10f
@@ -491,6 +491,7 @@ internal class OpalusZoomDismissSession(
     private val sourceCornerPx: Float?,
     private val screenCornerPx: Float,
     grabPoint: Offset,
+    private val panDirectionSign: Float = 1f,
     private val flight: OpalusZoomFlight?,
     private val scope: CoroutineScope,
     private val durationScaleProvider: () -> Float,
@@ -510,6 +511,7 @@ internal class OpalusZoomDismissSession(
     private var pointer: Offset = grabPoint
     private var pointerAtOpen: Offset? = null
     private val horizontal = OpalusSpringChase(0.0, tolerance = 0.01)
+    private val vertical = OpalusSpringChase(0.0, tolerance = 0.01)
 
     // Pinch state
     private var pinchDistance0: Float = 1f
@@ -575,17 +577,17 @@ internal class OpalusZoomDismissSession(
     private val travel: Float
         get() = when (gesture) {
             OpalusZoomGesture.Pan, OpalusZoomGesture.Pinch ->
-                travelPixels / restingFrame.rect.height.coerceAtLeast(1f)
+                travelPixels / screen.height.coerceAtLeast(1f)
             OpalusZoomGesture.BackSwipe ->
-                travelPixels / restingFrame.rect.width.coerceAtLeast(1f)
+                travelPixels / screen.width.coerceAtLeast(1f)
         }
 
     private val chases: List<OpalusSpringChase>
-        get() = listOf(horizontal, pinchScale, pinchRotation, pinchShiftX, pinchShiftY)
+        get() = listOf(horizontal, vertical, pinchScale, pinchRotation, pinchShiftX, pinchShiftY)
 
     fun dragUpdate(deltaPx: Float) {
         if (released || gesture == OpalusZoomGesture.Pinch) return
-        travelPixels += deltaPx
+        travelPixels = (travelPixels + deltaPx).coerceAtLeast(0f)
         trackHorizontal()
         publish()
     }
@@ -604,6 +606,7 @@ internal class OpalusZoomDismissSession(
         restingProgress = currentProgress
         gesture = OpalusZoomGesture.Pinch
         retarget(horizontal, 0.0, returnSpring)
+        retarget(vertical, 0.0, returnSpring)
         val dx = second.x - first.x
         val dy = second.y - first.y
         pinchDistance0 = max(1f, hypot(dx, dy))
@@ -692,7 +695,7 @@ internal class OpalusZoomDismissSession(
         }
 
         val departureVelocity = when (gesture) {
-            OpalusZoomGesture.Pan -> Offset(horizontal.velocity.toFloat(), velocityPx)
+            OpalusZoomGesture.Pan -> Offset(horizontal.velocity.toFloat(), panDirectionSign * velocityPx)
             OpalusZoomGesture.BackSwipe -> Offset(
                 horizontal.velocity.toFloat(),
                 physics.crossAxisSlopeFor(pointer.y - anchor.y, rest.width) * crossVelocityPx,
@@ -740,25 +743,28 @@ internal class OpalusZoomDismissSession(
 
     private fun trackHorizontal() {
         val open = when (gesture) {
-            OpalusZoomGesture.Pan -> travelPixels > 0f
-            OpalusZoomGesture.BackSwipe -> true
+            OpalusZoomGesture.Pan, OpalusZoomGesture.BackSwipe -> travelPixels > 0f
             OpalusZoomGesture.Pinch -> false
         }
         if (!open) {
             if (pointerAtOpen != null) {
                 pointerAtOpen = null
                 retarget(horizontal, 0.0, returnSpring)
+                retarget(vertical, 0.0, returnSpring)
             }
             return
         }
         val origin = pointerAtOpen ?: pointer.also { pointerAtOpen = it }
         val rawDx = pointer.x - origin.x
-        val target = if (gesture == OpalusZoomGesture.Pan) {
-            physics.crossAxisOffsetFor(rawDx, restingFrame.rect.width)
+        if (gesture == OpalusZoomGesture.Pan) {
+            val targetX = physics.crossAxisOffsetFor(rawDx, restingFrame.rect.width)
+            retarget(horizontal, targetX.toDouble(), trackingSpring)
         } else {
-            rawDx
+            val rawDy = pointer.y - origin.y
+            val targetY = physics.crossAxisOffsetFor(rawDy, restingFrame.rect.width)
+            retarget(horizontal, rawDx.toDouble(), trackingSpring)
+            retarget(vertical, targetY.toDouble(), trackingSpring)
         }
-        retarget(horizontal, target.toDouble(), trackingSpring)
     }
 
     private fun retarget(chase: OpalusSpringChase, target: Double, spring: OpalusSpringParams) {
@@ -852,9 +858,9 @@ internal class OpalusZoomDismissSession(
                 travel = travel,
                 horizontalOffset = horizontal.value.toFloat(),
                 anchor = anchor,
+                panDirectionSign = panDirectionSign,
             )
             OpalusZoomGesture.BackSwipe -> {
-                val dy = pointer.y - anchor.y
                 val pivot = anchor
                 val scaled = Rect(
                     left = pivot.x + (rest.left - pivot.x) * curScale,
@@ -864,7 +870,7 @@ internal class OpalusZoomDismissSession(
                 )
                 scaled.translate(
                     horizontal.value.toFloat(),
-                    physics.crossAxisOffsetFor(dy, rest.width),
+                    vertical.value.toFloat(),
                 )
             }
         }

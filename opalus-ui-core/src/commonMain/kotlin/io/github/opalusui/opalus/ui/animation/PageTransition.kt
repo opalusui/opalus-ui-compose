@@ -239,8 +239,10 @@ data class OpalusZoomDismissPhysics(
         travel: Float,
         horizontalOffset: Float = 0f,
         anchor: Offset? = null,
+        panDirectionSign: Float = 1f,
     ): Rect {
-        val fallY = panFallFor(travel) * restingRect.height
+        val dir = if (panDirectionSign < 0f) -1f else 1f
+        val fallY = dir * panFallFor(travel) * restingRect.height
         val fallen = restingRect.translate(0f, fallY)
         val scale = panScaleFor(travel)
         val pivot = if (anchor == null) fallen.center else Offset(anchor.x, anchor.y + fallY)
@@ -250,8 +252,13 @@ data class OpalusZoomDismissPhysics(
             right = pivot.x + (fallen.right - pivot.x) * scale,
             bottom = pivot.y + (fallen.bottom - pivot.y) * scale,
         )
-        val lift = restingRect.bottom - scaled.bottom
-        val grounded = if (lift > 0f) scaled.translate(0f, lift) else scaled
+        val grounded = if (dir >= 0f) {
+            val lift = restingRect.bottom - scaled.bottom
+            if (lift > 0f) scaled.translate(0f, lift) else scaled
+        } else {
+            val drop = restingRect.top - scaled.top
+            if (drop < 0f) scaled.translate(0f, drop) else scaled
+        }
         return grounded.translate(horizontalOffset, 0f)
     }
 
@@ -941,20 +948,20 @@ private class OpalusPageTransformNode(
                     OpalusPageTransition.Effect.MaterialSharedAxisX -> {
                         if (front) {
                             translationX = rtlSign * sharedAxisPx * (1f - opalusSmoothstep(0.32f, 1f, cover))
-                            alpha = opalusSmoothstep(0.38f, 0.95f, cover)
+                            alpha = opalusSmoothstep(0.14f, 0.76f, cover)
                         } else {
                             translationX = -rtlSign * sharedAxisPx * opalusSmoothstep(0f, 0.56f, cover)
-                            alpha = 1f - opalusSmoothstep(0.05f, 0.48f, cover)
+                            alpha = 1f - opalusSmoothstep(0.20f, 0.82f, cover)
                         }
                     }
 
                     OpalusPageTransition.Effect.MaterialSharedAxisY -> {
                         if (front) {
                             translationY = sharedAxisPx * (1f - opalusSmoothstep(0.32f, 1f, cover))
-                            alpha = opalusSmoothstep(0.38f, 0.95f, cover)
+                            alpha = opalusSmoothstep(0.14f, 0.76f, cover)
                         } else {
                             translationY = -sharedAxisPx * opalusSmoothstep(0f, 0.56f, cover)
-                            alpha = 1f - opalusSmoothstep(0.05f, 0.48f, cover)
+                            alpha = 1f - opalusSmoothstep(0.20f, 0.82f, cover)
                         }
                     }
 
@@ -963,26 +970,26 @@ private class OpalusPageTransformNode(
                             val s = 0.90f + 0.10f * opalusSmoothstep(0.32f, 1f, cover)
                             scaleX = s
                             scaleY = s
-                            alpha = opalusSmoothstep(0.38f, 0.95f, cover)
+                            alpha = opalusSmoothstep(0.14f, 0.76f, cover)
                         } else {
                             val s = 1f + 0.08f * opalusSmoothstep(0f, 0.56f, cover)
                             scaleX = s
                             scaleY = s
-                            alpha = 1f - opalusSmoothstep(0.05f, 0.48f, cover)
+                            alpha = 1f - opalusSmoothstep(0.20f, 0.82f, cover)
                         }
                     }
 
                     OpalusPageTransition.Effect.MaterialFadeThrough -> {
                         if (front) {
-                            val s = 0.92f + 0.08f * opalusSmoothstep(0.38f, 1f, cover)
+                            val s = 0.92f + 0.08f * opalusSmoothstep(0.32f, 1f, cover)
                             scaleX = s
                             scaleY = s
-                            alpha = opalusSmoothstep(0.40f, 0.96f, cover)
+                            alpha = opalusSmoothstep(0.14f, 0.76f, cover)
                         } else {
-                            val s = 1f - 0.04f * opalusSmoothstep(0.04f, 0.48f, cover)
+                            val s = 1f - 0.04f * opalusSmoothstep(0.04f, 0.56f, cover)
                             scaleX = s
                             scaleY = s
-                            alpha = 1f - opalusSmoothstep(0.04f, 0.48f, cover)
+                            alpha = 1f - opalusSmoothstep(0.20f, 0.82f, cover)
                         }
                     }
 

@@ -131,14 +131,14 @@ internal class BackInput(
     private fun takeOver(layer: LayerRecord<*>) {
         settleJob = null
         isSettling = false
+        layer.isDragging = true
+        layer.isGestureSettling = false
         layer.animJob?.cancel()
         layer.animJob = null
-        layer.isGestureSettling = false
         removedAtStart = isRemoved(layer)
         layer.isExiting = removedAtStart
         layer.isLanding = false
         layer.isZoomPushing = false
-        layer.isDragging = true
         if (layer.progress.value >= 1f) layer.isReversing = true
         activeLayer = layer
         startKeys = currentKeys()
@@ -166,10 +166,15 @@ internal class BackInput(
             if (!isRemoved(layer) && !layer.isExiting) {
                 layer.isReversing = false
                 layer.animJob = scope.launch { runEnterAnimation(layer, sourceRegistry, durationScaleProvider) }
-            } else if (isRemoved(layer) && removedAtStart) {
+            } else if (isRemoved(layer)) {
+                layer.isExiting = true
+                layer.isReversing = true
                 layer.animJob = scope.launch {
                     runExitAnimation(layer, sourceRegistry, durationScaleProvider)
-                    if (layer.isExiting) discardLayer(layer)
+                    layer.recedeJob?.join()
+                    if (layer.isExiting && !layer.isDragging && !layer.isGestureSettling && layer.handoff == null) {
+                        discardLayer(layer)
+                    }
                 }
             }
         } else if (!canStart()) cancel()
@@ -465,6 +470,7 @@ internal class BackInput(
         val carry = layer.zoomCarry
         val wasPushing = layer.isZoomPushing
         val wasExiting = layer.isExiting
+        val prevGrab = layer.zoomGrab
         val curT = layer.zoomFlightValue.coerceIn(0f, 1f)
         val curVel = layer.zoomFlightVelocity.toDouble()
         takeOver(layer)
@@ -473,20 +479,43 @@ internal class BackInput(
         layer.capturedAnchor = layer.activeSourceId()?.let { sourceRegistry.resolveVisibleAnchor(it) }
         syncLayerHiddenSource(layer, sourceRegistry)
 
-        val base = zoomFrameForLayer(
-            layer = layer,
-            t = curT,
-            hostRect = hostRect,
-            screenCornerPx = screenCornerPx,
-            departure = prevDeparture,
-            pushing = prevDeparture == null && wasPushing,
-        )
+        val covScale = zoomCoveredPageScale(layer.coveredRecede.value, layer.transition.coveredScaleTarget)
+        val liveAnchor = layer.capturedAnchor
+        val scaledSourceRect = liveAnchor?.boundsInHost?.scaleAround(hostRect.center, covScale)
+        val scaledSourceCorner = liveAnchor?.cornerRadiusPx?.times(covScale)
+        val base = if (prevGrab != null && prevDeparture == null) {
+            zoomDepartureFrame(
+                t = curT,
+                from = prevGrab.frame,
+                to = hostRect,
+                toCornerPx = screenCornerPx,
+                toSource = false,
+            )
+        } else if (prevDeparture != null) {
+            zoomDepartureFrameAt(
+                t = curT,
+                departure = prevDeparture,
+                sourceRect = scaledSourceRect,
+                sourceCornerPx = scaledSourceCorner,
+                screen = hostRect,
+                screenCornerPx = screenCornerPx,
+            )
+        } else {
+            zoomFlightFrame(
+                t = curT,
+                source = scaledSourceRect ?: zoomFallbackRectFor(hostRect),
+                screen = hostRect,
+                sourceCornerPx = scaledSourceCorner ?: screenCornerPx,
+                screenCornerPx = screenCornerPx,
+                pushing = wasPushing,
+            )
+        }
 
         val restingFrame = if (carry == Offset.Zero) base else base.copy(rect = base.rect.translate(carry))
         val flight = when {
-            wasPushing && curT < 0.999f -> OpalusZoomFlight(
+            wasPushing && !wasExiting && curT < 0.999f -> OpalusZoomFlight(
                 spring = if (prevDeparture == null) OpalusSpringPresets.ZoomPush else OpalusSpringPresets.ZoomReturn,
-                velocity = curVel,
+                velocity = curVel.coerceAtLeast(0.0),
                 frameAt = { p ->
                     zoomFrameForLayer(
                         layer = layer,
@@ -498,8 +527,8 @@ internal class BackInput(
                     )
                 },
             )
-            // iOS 18 Zoom: re-grabbing a landing dismissal before it settles (while still on the stack)
-            // smoothly re-expands the resting frame back to full-screen under the live 2D drag.
+            // Re-grabbing a landing dismissal while still on the stack smoothly re-expands the
+            // resting frame toward full screen with non-negative initial velocity (no backward twitch).
             wasExiting && !removedAtStart && curT < 0.999f -> {
                 val reboundDeparture = OpalusZoomDeparture(
                     frame = restingFrame,
@@ -508,13 +537,13 @@ internal class BackInput(
                 )
                 OpalusZoomFlight(
                     spring = OpalusSpringPresets.ZoomReturn,
-                    velocity = curVel.coerceIn(-4.0, 20.0),
+                    velocity = curVel.coerceIn(0.0, 20.0),
                     frameAt = { p ->
                         zoomDepartureFrameAt(
                             t = p,
                             departure = reboundDeparture,
-                            sourceRect = layer.capturedAnchor?.boundsInHost,
-                            sourceCornerPx = layer.capturedAnchor?.cornerRadiusPx,
+                            sourceRect = scaledSourceRect,
+                            sourceCornerPx = scaledSourceCorner,
                             screen = hostRect,
                             screenCornerPx = screenCornerPx,
                         )
@@ -543,6 +572,7 @@ internal class BackInput(
             sourceCornerPx = layer.capturedAnchor?.cornerRadiusPx,
             screenCornerPx = screenCornerPx,
             grabPoint = grabPoint,
+            panDirectionSign = if (layer.transition.direction == SwipeDirection.Up) -1f else 1f,
             flight = flight,
             scope = scope,
             durationScaleProvider = durationScaleProvider,

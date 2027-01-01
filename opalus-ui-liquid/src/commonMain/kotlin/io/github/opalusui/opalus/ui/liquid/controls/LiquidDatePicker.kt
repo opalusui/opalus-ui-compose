@@ -217,7 +217,14 @@ fun LiquidDatePicker(
                     backdrop = backdrop
                 ) {
                     if (showDate) {
-                        Text(date.formatShort(), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text(
+                            text = date.formatShort(),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.widthIn(min = 82.dp)
+                        )
                     }
                     if (showDate && showTime) {
                         Box(
@@ -228,7 +235,14 @@ fun LiquidDatePicker(
                         )
                     }
                     if (showTime) {
-                        Text(time.format24h(), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                        Text(
+                            text = time.format24h(),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum"),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.widthIn(min = 42.dp)
+                        )
                     }
                 }
             }
