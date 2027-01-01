@@ -128,6 +128,44 @@ enum class LiquidDatePickerComponents {
 }
 
 /**
+ * Customizable Composable label slots for [LiquidDatePicker], [LiquidDatePickerContent],
+ * and [SurfaceController.showLiquidDatePicker]. Defaults match English iOS typography.
+ */
+@Immutable
+data class LiquidDatePickerLabels(
+    val monthHeader: @Composable (year: Int, month: Int) -> Unit = { year, month ->
+        Text(
+            text = "${LiquidLocalDate.monthName(month)} $year",
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    },
+    val weekdayHeader: @Composable (dayOfWeek: Int) -> Unit = { dayOfWeek ->
+        Text(
+            text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlassSecondary,
+            textAlign = TextAlign.Center
+        )
+    },
+    val timeLabel: @Composable () -> Unit = {
+        Text(
+            text = "Time",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    }
+) {
+    companion object {
+        private val DefaultWeekdaySymbols = listOf("S", "M", "T", "W", "T", "F", "S")
+        val Default = LiquidDatePickerLabels()
+    }
+}
+
+/**
  * iOS 26/27 Liquid Glass date & time picker aligned with SwiftUI `DatePicker`.
  *
  * Reuses [LiquidPopover], [LiquidButton], [LiquidIconButton], and [LiquidStepper] directly.
@@ -146,7 +184,8 @@ fun LiquidDatePicker(
     popoverOffset: DpOffset = DpOffset.Zero,
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
+    surfaceStyle: LiquidGlassStyle? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 ) {
     val scheme = LocalLiquidColorScheme.current
 
@@ -159,6 +198,7 @@ fun LiquidDatePicker(
             components = components,
             backdrop = backdrop,
             surfaceStyle = surfaceStyle,
+            labels = labels,
             modifier = modifier
         )
         return
@@ -253,7 +293,8 @@ fun LiquidDatePicker(
                 time = time,
                 onTimeChange = onTimeChange,
                 style = LiquidDatePickerStyle.Graphical,
-                components = components
+                components = components,
+                labels = labels
             )
         }
     }
@@ -274,7 +315,8 @@ fun LiquidDatePickerContent(
     time: LiquidLocalTime = LiquidLocalTime(9, 41),
     onTimeChange: ((LiquidLocalTime) -> Unit)? = null,
     style: LiquidDatePickerStyle = LiquidDatePickerStyle.Graphical,
-    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date
+    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 ) {
     if (style == LiquidDatePickerStyle.Wheel) {
         LiquidWheelDatePickerContent(
@@ -292,7 +334,8 @@ fun LiquidDatePickerContent(
                 onDateChange = onDateChange,
                 time = time,
                 onTimeChange = onTimeChange,
-                components = components
+                components = components,
+                labels = labels
             )
         }
     }
@@ -321,7 +364,8 @@ suspend fun SurfaceController.showLiquidDatePicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null
+    backdrop: Backdrop? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 ): LiquidLocalDate? = showLiquidPopover<LiquidLocalDate>(
     anchor = anchor,
     edge = edge,
@@ -358,7 +402,8 @@ suspend fun SurfaceController.showLiquidDatePicker(
             null
         },
         style = if (style == LiquidDatePickerStyle.Compact) LiquidDatePickerStyle.Graphical else style,
-        components = components
+        components = components,
+        labels = labels
     )
     LiquidButton(
         onClick = { dismiss(currentDate) },
@@ -605,6 +650,7 @@ private fun LiquidGraphicalDatePicker(
     components: LiquidDatePickerComponents,
     backdrop: Backdrop,
     surfaceStyle: LiquidGlassStyle?,
+    labels: LiquidDatePickerLabels,
     modifier: Modifier = Modifier
 ) {
     val isDark = LiquidTheme.isDark
@@ -628,7 +674,8 @@ private fun LiquidGraphicalDatePicker(
             time = time,
             onTimeChange = onTimeChange,
             style = LiquidDatePickerStyle.Graphical,
-            components = components
+            components = components,
+            labels = labels
         )
     }
 }
@@ -639,7 +686,8 @@ private fun LiquidGraphicalDatePickerContent(
     onDateChange: (LiquidLocalDate) -> Unit,
     time: LiquidLocalTime,
     onTimeChange: ((LiquidLocalTime) -> Unit)?,
-    components: LiquidDatePickerComponents
+    components: LiquidDatePickerComponents,
+    labels: LiquidDatePickerLabels
 ) {
     val scheme = LocalLiquidColorScheme.current
     val haptics = LocalLiquidHapticsController.current
@@ -662,12 +710,9 @@ private fun LiquidGraphicalDatePickerContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = "${LiquidLocalDate.monthName(displayMonth)} $displayYear",
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = scheme.onGlass
-                )
+                Box(contentAlignment = Alignment.CenterStart) {
+                    labels.monthHeader(displayYear, displayMonth)
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     LiquidIconButton(
                         onClick = { shiftMonth(-1) },
@@ -686,17 +731,14 @@ private fun LiquidGraphicalDatePickerContent(
                 }
             }
 
-            val weekdays = listOf("S", "M", "T", "W", "T", "F", "S")
             Row(modifier = Modifier.fillMaxWidth()) {
-                weekdays.forEach { dayName ->
-                    Text(
-                        text = dayName,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = scheme.onGlassSecondary,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f)
-                    )
+                for (dayOfWeek in 0..6) {
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        labels.weekdayHeader(dayOfWeek)
+                    }
                 }
             }
 
@@ -765,12 +807,9 @@ private fun LiquidGraphicalDatePickerContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(
-                    text = "Time",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = scheme.onGlass
-                )
+                Box(contentAlignment = Alignment.CenterStart) {
+                    labels.timeLabel()
+                }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)

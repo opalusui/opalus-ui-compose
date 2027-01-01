@@ -255,12 +255,7 @@ fun LiquidToggle(
     )
 
     val quality = LocalLiquidRenderQuality.current
-    val needsTrack by remember(quality, accessibility.reduceTransparency) {
-        derivedStateOf {
-            !accessibility.reduceTransparency && (quality == LiquidRenderQuality.Liquid ||
-                (quality == LiquidRenderQuality.Frosted && pressAnim.value > 0.001f))
-        }
-    }
+    val needsTrack = !accessibility.reduceTransparency && quality.usesBackdrop
     val trackBackdrop = if (needsTrack) rememberLayerBackdrop() else null
     val thumbShape = remember { Capsule() }
 
@@ -537,17 +532,26 @@ fun LiquidToggle(
                         )
                 )
             } else if (quality == LiquidRenderQuality.Frosted) {
+                val thumbBorderColor = if (accessibility.increaseContrast) Color.Black else Color.Black.copy(alpha = 0.08f)
+                val thumbBorderWidth = if (accessibility.increaseContrast) 1.dp else 0.5.dp
                 Box(
                     thumbModifier.graphicsLayer(thumbMotion)
                         .frostedGlass(
-                            rememberCombinedBackdrop(backdrop, trackBackdrop), thumbShape,
-                            colors.thumbColor.copy(alpha = 0.55f), colors.thumbBorderColor, blur = 8.dp,
-                            highContrast = accessibility.increaseContrast
+                            backdrop = rememberCombinedBackdrop(backdrop, trackBackdrop),
+                            shape = thumbShape,
+                            fill = colors.thumbColor.copy(alpha = 0.55f),
+                            border = colors.thumbBorderColor,
+                            blur = 8.dp,
+                            shadow = 2.dp,
+                            shadowAlpha = 0.12f,
+                            highContrast = accessibility.increaseContrast,
+                            progress = { pressAnim.value.coerceIn(0f, 1f) },
+                            surfaceFillProvider = {
+                                val p = pressAnim.value.coerceIn(0f, 1f)
+                                colors.thumbColor.copy(alpha = lerp(1f, 0.55f, p))
+                            }
                         )
-                        .drawBehind {
-                            drawRoundRect(colors.thumbColor, cornerRadius = CornerRadius(size.height / 2f),
-                                alpha = 1f - pressAnim.value.coerceIn(0f, 1f))
-                        }
+                        .border(width = thumbBorderWidth, color = thumbBorderColor, shape = thumbShape)
                 )
             } else {
                 val gloss = remember { ThumbGloss() }

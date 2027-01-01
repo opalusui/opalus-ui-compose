@@ -62,7 +62,7 @@ LiquidButton(onClick = {
 
 <p><code class="notranslate" translate="no">LiquidDatePicker</code> は <code class="notranslate" translate="no">Compact</code>・<code class="notranslate" translate="no">Graphical</code>・<code class="notranslate" translate="no">Wheel</code> に対応。<code class="notranslate" translate="no">Graphical</code> は最大幅 <code class="notranslate" translate="no">340.dp</code>・固定 6 週グリッドで月切替時の高さ変化を排除し、日付選択・月移動に <code class="notranslate" translate="no">Selection</code> 触覚を鳴らします。</p>
 
-[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
+[LiquidDatePicker.kt:168](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L168)
 
 ```kotlin
 @Composable
@@ -79,7 +79,8 @@ fun LiquidDatePicker(
     popoverOffset: DpOffset = DpOffset.Zero,
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
+    surfaceStyle: LiquidGlassStyle? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 )
 ```
 
@@ -98,6 +99,7 @@ fun LiquidDatePicker(
 <code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空きが足りない場合に反対側へ表示します。
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 差し替え可能な Composable ラベルスロット（既定は英語）。
 
 ### LiquidLocalDate
 
@@ -306,7 +308,7 @@ DateAndTime
 
 <p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:262](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L262)
+[LiquidDatePicker.kt:303](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L303)
 
 ```kotlin
 @Composable
@@ -317,7 +319,8 @@ fun LiquidDatePickerContent(
     time: LiquidLocalTime = LiquidLocalTime(9, 41),
     onTimeChange: ((LiquidLocalTime) -> Unit)? = null,
     style: LiquidDatePickerStyle = LiquidDatePickerStyle.Graphical,
-    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date
+    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 )
 ```
 
@@ -330,12 +333,13 @@ fun LiquidDatePickerContent(
 <code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 時または分の変更時に新しい時刻を受け取ります。
 <code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 表示スタイルを選びます。
 <code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 日付、時分、または両方を表示します。
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 差し替え可能な Composable ラベルスロット（既定は英語）。
 
 ### showLiquidDatePicker
 
 <p>日付ピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidDatePicker.kt:301](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L301)
+[LiquidDatePicker.kt:344](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L344)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidDatePicker(
@@ -357,7 +361,8 @@ suspend fun SurfaceController.showLiquidDatePicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null
+    backdrop: Backdrop? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 ): LiquidLocalDate?
 ```
 
@@ -382,6 +387,7 @@ suspend fun SurfaceController.showLiquidDatePicker(
 <code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | アクセシビリティ設定
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 差し替え可能な Composable ラベルスロット（既定は英語）。
 
 ## 関連型・デフォルト設定
 
@@ -497,6 +503,65 @@ data class LiquidGlassStyle(
 <code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
 <code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
 <code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
+
+### LiquidDatePickerLabels
+
+<p>LiquidDatePickerLabels：関連パラメータ型・設定。</p>
+
+[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
+
+```kotlin
+@Immutable
+data class LiquidDatePickerLabels(
+    val monthHeader: @Composable (year: Int, month: Int) -> Unit = { year, month ->
+        Text(
+            text = "${LiquidLocalDate.monthName(month)} $year",
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    },
+    val weekdayHeader: @Composable (dayOfWeek: Int) -> Unit = { dayOfWeek ->
+        Text(
+            text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlassSecondary,
+            textAlign = TextAlign.Center
+        )
+    },
+    val timeLabel: @Composable () -> Unit = {
+        Text(
+            text = "Time",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    }
+)
+```
+
+引数 | 型 | 既定値 | 説明
+---|---|---|---
+<code class="notranslate" translate="no">monthHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>year: Int, <wbr>month: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ year, month -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "${<a href="#liquidlocaldate">LiquidLocalDate</a>.monthName(month)} $year",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 15.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | カレンダー上部の年月ヘッダー用 Composable。
+<code class="notranslate" translate="no">weekdayHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>dayOfWeek: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ dayOfWeek -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 11.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlassSecondary,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textAlign = TextAlign.Center<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 曜日ヘッダー用 Composable（0 = 日 .. 6 = 土）。
+<code class="notranslate" translate="no">timeLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "Time",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 14.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.Medium,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 時刻行のラベル用 Composable。
+
+### LiquidDatePickerLabels.Companion
+
+[LiquidDatePicker.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L163)
+
+```kotlin
+companion object
+```
+
+### LiquidDatePickerLabels.Companion.Default
+
+[LiquidDatePicker.kt:165](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L165)
+
+```kotlin
+val Default = LiquidDatePickerLabels()
+```
 
 ### SurfaceController
 

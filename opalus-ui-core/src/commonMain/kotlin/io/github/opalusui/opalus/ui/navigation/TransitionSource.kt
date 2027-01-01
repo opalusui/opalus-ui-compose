@@ -11,9 +11,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -34,6 +37,9 @@ data class OpalusSourceAnchor(
 ) {
     /** Visible intersection with ancestor clips, in the same space as the full source. */
     internal var visibleBoundsInHost: Rect = boundsInHost
+
+    /** Captured GPU snapshot of the source composable when no explicit [flightContent] is provided. */
+    internal var sourceLayer: GraphicsLayer? = null
 }
 
 internal fun OpalusSourceAnchor.isVisibleIn(viewport: Rect): Boolean =
@@ -46,6 +52,7 @@ internal class SourceRecord(
     var cornerRadiusPx: Float,
     var containerColor: Color,
     var flightContent: (@Composable () -> Unit)? = null,
+    var sourceLayer: GraphicsLayer? = null,
     var lastResolvedRect: Rect? = null,
 )
 
@@ -89,6 +96,7 @@ class OpalusTransitionSourceRegistry {
         cornerRadiusPx: Float,
         containerColor: Color,
         flightContent: (@Composable () -> Unit)? = null,
+        sourceLayer: GraphicsLayer? = null,
     ) {
         val existing = records[id]
         val rec = if (existing != null) {
@@ -97,10 +105,18 @@ class OpalusTransitionSourceRegistry {
             existing.cornerRadiusPx = cornerRadiusPx
             existing.containerColor = containerColor
             existing.flightContent = flightContent
+            existing.sourceLayer = sourceLayer
             existing
         } else {
-            SourceRecord(id, coordinates, pageCoordinatesProvider, cornerRadiusPx, containerColor, flightContent)
-                .also { records[id] = it }
+            SourceRecord(
+                id = id,
+                coordinates = coordinates,
+                pageCoordinatesProvider = pageCoordinatesProvider,
+                cornerRadiusPx = cornerRadiusPx,
+                containerColor = containerColor,
+                flightContent = flightContent,
+                sourceLayer = sourceLayer,
+            ).also { records[id] = it }
         }
         val pageCoords = pageCoordinatesProvider?.invoke()?.takeIf { it.isAttached }
         val refCoords = pageCoords ?: hostCoordinates?.takeIf { it.isAttached }
@@ -124,6 +140,7 @@ class OpalusTransitionSourceRegistry {
     internal fun unregister(id: Any, coordinates: LayoutCoordinates?) {
         val existing = records[id] ?: return
         if (coordinates == null || existing.coordinates === coordinates) {
+            existing.sourceLayer = null
             records.remove(id)
             positionVersions[id] = (positionVersions[id] ?: 0) + 1
         }
@@ -152,6 +169,7 @@ class OpalusTransitionSourceRegistry {
             anchor.visibleBoundsInHost = runCatching {
                 refCoords.localBoundingBoxOf(coords, clipBounds = true)
             }.getOrDefault(rect)
+            anchor.sourceLayer = record.sourceLayer?.takeIf { !it.isReleased }
         }
     }
 
@@ -191,6 +209,7 @@ fun Modifier.opalusMatchedTransitionSource(
     val registry = LocalOpalusSourceRegistry.current ?: return@composed this
     val dest = LocalOpalusZoomDestination.current
     val cornerPx = with(LocalDensity.current) { cornerRadius.toPx() }
+    val captureLayer = if (flightContent == null) rememberGraphicsLayer() else null
     var lastCoords: LayoutCoordinates? = null
     DisposableEffect(registry, id) {
         onDispose {
@@ -207,10 +226,19 @@ fun Modifier.opalusMatchedTransitionSource(
                 cornerRadiusPx = cornerPx,
                 containerColor = containerColor,
                 flightContent = flightContent,
+                sourceLayer = captureLayer,
             )
         }
-        .graphicsLayer {
-            alpha = if (registry.isHidden(id)) 0f else 1f
+        .drawWithContent {
+            val hidden = registry.isHidden(id)
+            if (captureLayer != null && !hidden && !captureLayer.isReleased && size.width > 1f && size.height > 1f) {
+                captureLayer.record {
+                    this@drawWithContent.drawContent()
+                }
+                drawLayer(captureLayer)
+            } else if (!hidden) {
+                drawContent()
+            }
         }
 }
 

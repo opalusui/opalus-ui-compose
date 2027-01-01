@@ -62,7 +62,7 @@ LiquidButton(onClick = {
 
 <p><code class="notranslate" translate="no">LiquidDatePicker</code> 对齐 SwiftUI <code class="notranslate" translate="no">DatePicker</code>，支持 <code class="notranslate" translate="no">Compact</code>、<code class="notranslate" translate="no">Graphical</code> 与 <code class="notranslate" translate="no">Wheel</code> 三种样式。<code class="notranslate" translate="no">Graphical</code> 日历面板最大宽度限制为 <code class="notranslate" translate="no">340.dp</code> 并始终保持 6 周固定网格（42 格），切换月份表面高度零突变，点选日期与切月箭头均带 <code class="notranslate" translate="no">AppleNative</code> 触感。</p>
 
-[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
+[LiquidDatePicker.kt:168](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L168)
 
 ```kotlin
 @Composable
@@ -79,7 +79,8 @@ fun LiquidDatePicker(
     popoverOffset: DpOffset = DpOffset.Zero,
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
+    surfaceStyle: LiquidGlassStyle? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 )
 ```
 
@@ -98,6 +99,7 @@ fun LiquidDatePicker(
 <code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空间不足时允许弹层翻转到另一侧。
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 可自定义替换的 Composable 文案插槽（默认使用英文系统文案）。
 
 ### LiquidLocalDate
 
@@ -306,7 +308,7 @@ DateAndTime
 
 <p>日期选择器组件 API：说明组件配置与交互行为。</p>
 
-[LiquidDatePicker.kt:262](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L262)
+[LiquidDatePicker.kt:303](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L303)
 
 ```kotlin
 @Composable
@@ -317,7 +319,8 @@ fun LiquidDatePickerContent(
     time: LiquidLocalTime = LiquidLocalTime(9, 41),
     onTimeChange: ((LiquidLocalTime) -> Unit)? = null,
     style: LiquidDatePickerStyle = LiquidDatePickerStyle.Graphical,
-    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date
+    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 )
 ```
 
@@ -330,12 +333,13 @@ fun LiquidDatePickerContent(
 <code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 小时或分钟变化时回传新时间，省略则不通知。
 <code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 选择控件的展示样式。
 <code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 选择仅日期、仅时分或同时显示日期和时间。
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 可自定义替换的 Composable 文案插槽（默认使用英文系统文案）。
 
 ### showLiquidDatePicker
 
 <p>日期选择器组件 API：说明组件配置与交互行为。</p>
 
-[LiquidDatePicker.kt:301](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L301)
+[LiquidDatePicker.kt:344](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L344)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidDatePicker(
@@ -357,7 +361,8 @@ suspend fun SurfaceController.showLiquidDatePicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null
+    backdrop: Backdrop? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 ): LiquidLocalDate?
 ```
 
@@ -382,6 +387,7 @@ suspend fun SurfaceController.showLiquidDatePicker(
 <code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | 辅助功能设置
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 可自定义替换的 Composable 文案插槽（默认使用英文系统文案）。
 
 ## 附属类型与默认配置
 
@@ -497,6 +503,65 @@ data class LiquidGlassStyle(
 <code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
 <code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
 <code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
+
+### LiquidDatePickerLabels
+
+<p>LiquidDatePickerLabels：附属参数类型与配置说明。</p>
+
+[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
+
+```kotlin
+@Immutable
+data class LiquidDatePickerLabels(
+    val monthHeader: @Composable (year: Int, month: Int) -> Unit = { year, month ->
+        Text(
+            text = "${LiquidLocalDate.monthName(month)} $year",
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    },
+    val weekdayHeader: @Composable (dayOfWeek: Int) -> Unit = { dayOfWeek ->
+        Text(
+            text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlassSecondary,
+            textAlign = TextAlign.Center
+        )
+    },
+    val timeLabel: @Composable () -> Unit = {
+        Text(
+            text = "Time",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    }
+)
+```
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+<code class="notranslate" translate="no">monthHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>year: Int, <wbr>month: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ year, month -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "${<a href="#liquidlocaldate">LiquidLocalDate</a>.monthName(month)} $year",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 15.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 自定义日历顶部的年月标题 Composable。
+<code class="notranslate" translate="no">weekdayHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>dayOfWeek: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ dayOfWeek -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 11.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlassSecondary,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textAlign = TextAlign.Center<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 自定义星期栏标题 Composable（0 = 周日 .. 6 = 周六）。
+<code class="notranslate" translate="no">timeLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "Time",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 14.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.Medium,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 自定义时间行左侧标签 Composable。
+
+### LiquidDatePickerLabels.Companion
+
+[LiquidDatePicker.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L163)
+
+```kotlin
+companion object
+```
+
+### LiquidDatePickerLabels.Companion.Default
+
+[LiquidDatePicker.kt:165](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L165)
+
+```kotlin
+val Default = LiquidDatePickerLabels()
+```
 
 ### SurfaceController
 

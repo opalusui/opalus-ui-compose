@@ -62,7 +62,7 @@ LiquidButton(onClick = {
 
 <p><code class="notranslate" translate="no">LiquidDatePicker</code>는 <code class="notranslate" translate="no">Compact</code>, <code class="notranslate" translate="no">Graphical</code>, <code class="notranslate" translate="no">Wheel</code> 스타일을 지원합니다. <code class="notranslate" translate="no">Graphical</code> 모드는 최대 너비 <code class="notranslate" translate="no">340.dp</code>와 고정 6주 격자로 월 이동 시 높이 점프를 없애고 날짜/월 변경 시 <code class="notranslate" translate="no">Selection</code> 햅틱을 발생시킵니다.</p>
 
-[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
+[LiquidDatePicker.kt:168](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L168)
 
 ```kotlin
 @Composable
@@ -79,7 +79,8 @@ fun LiquidDatePicker(
     popoverOffset: DpOffset = DpOffset.Zero,
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
+    surfaceStyle: LiquidGlassStyle? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 )
 ```
 
@@ -98,6 +99,7 @@ fun LiquidDatePicker(
 <code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 공간이 부족하면 반대편에 표시합니다.
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 교체 가능한 Composable 레이블 슬롯(기본값은 영어).
 
 ### LiquidLocalDate
 
@@ -306,7 +308,7 @@ DateAndTime
 
 <p>날짜 선택기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidDatePicker.kt:262](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L262)
+[LiquidDatePicker.kt:303](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L303)
 
 ```kotlin
 @Composable
@@ -317,7 +319,8 @@ fun LiquidDatePickerContent(
     time: LiquidLocalTime = LiquidLocalTime(9, 41),
     onTimeChange: ((LiquidLocalTime) -> Unit)? = null,
     style: LiquidDatePickerStyle = LiquidDatePickerStyle.Graphical,
-    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date
+    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 )
 ```
 
@@ -330,12 +333,13 @@ fun LiquidDatePickerContent(
 <code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
 <code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 표시 스타일을 선택합니다.
 <code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 날짜, 시와 분 또는 둘 다 표시합니다.
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 교체 가능한 Composable 레이블 슬롯(기본값은 영어).
 
 ### showLiquidDatePicker
 
 <p>날짜 선택기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidDatePicker.kt:301](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L301)
+[LiquidDatePicker.kt:344](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L344)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidDatePicker(
@@ -357,7 +361,8 @@ suspend fun SurfaceController.showLiquidDatePicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null
+    backdrop: Backdrop? = null,
+    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
 ): LiquidLocalDate?
 ```
 
@@ -382,6 +387,7 @@ suspend fun SurfaceController.showLiquidDatePicker(
 <code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | 접근성 설정
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 교체 가능한 Composable 레이블 슬롯(기본값은 영어).
 
 ## 관련 타입 및 기본값
 
@@ -497,6 +503,65 @@ data class LiquidGlassStyle(
 <code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
 <code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
 <code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
+
+### LiquidDatePickerLabels
+
+<p>LiquidDatePickerLabels: 관련 매개변수 타입 및 설정.</p>
+
+[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
+
+```kotlin
+@Immutable
+data class LiquidDatePickerLabels(
+    val monthHeader: @Composable (year: Int, month: Int) -> Unit = { year, month ->
+        Text(
+            text = "${LiquidLocalDate.monthName(month)} $year",
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    },
+    val weekdayHeader: @Composable (dayOfWeek: Int) -> Unit = { dayOfWeek ->
+        Text(
+            text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = LocalLiquidColorScheme.current.onGlassSecondary,
+            textAlign = TextAlign.Center
+        )
+    },
+    val timeLabel: @Composable () -> Unit = {
+        Text(
+            text = "Time",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            color = LocalLiquidColorScheme.current.onGlass
+        )
+    }
+)
+```
+
+매개변수 | 타입 | 기본값 | 설명
+---|---|---|---
+<code class="notranslate" translate="no">monthHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>year: Int, <wbr>month: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ year, month -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "${<a href="#liquidlocaldate">LiquidLocalDate</a>.monthName(month)} $year",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 15.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 달력 상단의 연/월 헤더 Composable입니다.
+<code class="notranslate" translate="no">weekdayHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>dayOfWeek: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ dayOfWeek -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 11.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlassSecondary,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textAlign = TextAlign.Center<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 요일 헤더 Composable(0 = 일 .. 6 = 토)입니다.
+<code class="notranslate" translate="no">timeLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "Time",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 14.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.Medium,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 시간 행 레이블 Composable입니다.
+
+### LiquidDatePickerLabels.Companion
+
+[LiquidDatePicker.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L163)
+
+```kotlin
+companion object
+```
+
+### LiquidDatePickerLabels.Companion.Default
+
+[LiquidDatePicker.kt:165](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L165)
+
+```kotlin
+val Default = LiquidDatePickerLabels()
+```
 
 ### SurfaceController
 

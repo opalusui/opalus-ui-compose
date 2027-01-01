@@ -11,7 +11,7 @@ Compose Multiplatform 프로젝트(**Kotlin `2.5.0` · Compose Multiplatform `1.
 
 ```toml
 [versions]
-opalusUi = "0.4.3"
+opalusUi = "0.5.0"
 kyant-backdrop = "2.0.1"
 kyant-shapes = "1.2.1"
 
@@ -84,5 +84,5 @@ Web JS | ES2020 | 지원됨 | 구형 브라우저 호환 폴백을 제공하는 
 
 ```kotlin
 // 선택: Jetpack Navigation 3 브리지 (OpalusNavDisplay + 예측 뒤로가기)
-implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.4.3")
+implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.5.0")
 ```

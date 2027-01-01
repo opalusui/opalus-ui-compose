@@ -11,7 +11,7 @@ description: 在 Kotlin 2.5.0 / Compose Multiplatform 1.13.0 项目中配置 Opa
 
 ```toml
 [versions]
-opalusUi = "0.4.3"
+opalusUi = "0.5.0"
 kyant-backdrop = "2.0.1"
 kyant-shapes = "1.2.1"
 
@@ -84,5 +84,5 @@ Web JS | ES2020 | 已支持 | 提供面向传统浏览器的 JavaScript Canvas �
 
 ```kotlin
 // 可选：Jetpack Navigation 3 桥接模块（OpalusNavDisplay + 系统预测性返回）
-implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.4.3")
+implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.5.0")
 ```

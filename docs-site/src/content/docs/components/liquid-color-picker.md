@@ -55,7 +55,7 @@ LiquidButton(onClick = {
 
 ### LiquidColorPicker
 
-[LiquidColorPicker.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L132)
+[LiquidColorPicker.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L175)
 
 ```kotlin
 @Composable
@@ -71,7 +71,8 @@ fun LiquidColorPicker(
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null,
-    style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact
+    style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact,
+    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
 )
 ```
 
@@ -89,12 +90,13 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 <code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerstyle">LiquidColorPickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerstylecompact">LiquidColorPickerStyle.<wbr>Compact</a></code> | Selects how the control is presented.
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | Customizable Composable label slots (defaults to English system labels).
 
 ### LiquidColorPickerStyle
 
 <p>Presentation style for [LiquidColorPicker].</p>
 
-[LiquidColorPicker.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L123)
+[LiquidColorPicker.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L124)
 
 ```kotlin
 enum class LiquidColorPickerStyle
@@ -104,7 +106,7 @@ enum class LiquidColorPickerStyle
 
 <p>Rainbow-ring swatch trigger that opens a [LiquidPopover] containing [LiquidColorPickerContent].</p>
 
-[LiquidColorPicker.kt:126](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L126)
+[LiquidColorPicker.kt:127](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L127)
 
 ```kotlin
 Compact,
@@ -114,7 +116,7 @@ Compact,
 
 <p>Inline glass card displaying [LiquidColorPickerContent] directly without a trigger.</p>
 
-[LiquidColorPicker.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L129)
+[LiquidColorPicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L130)
 
 ```kotlin
 Inline
@@ -124,7 +126,7 @@ Inline
 
 <p>Trigger-free, container-free color picker content panel (Grid, Spectrum, Sliders, and hex preview). Embed directly inside [LiquidPopover], <code class="notranslate" translate="no">SurfaceController.showLiquidPopover</code>, or sheets without introducing a nested trigger or double glass container.</p>
 
-[LiquidColorPicker.kt:237](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L237)
+[LiquidColorPicker.kt:283](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L283)
 
 ```kotlin
 @Composable
@@ -133,7 +135,8 @@ fun LiquidColorPickerContent(
     onColorChange: (Color) -> Unit,
     modifier: Modifier = Modifier,
     supportsAlpha: Boolean = true,
-    presets: List<Color> = LiquidColorPresets
+    presets: List<Color> = LiquidColorPresets,
+    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
 )
 ```
 
@@ -144,10 +147,11 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
 <code class="notranslate" translate="no">supportsAlpha</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Enables opacity adjustment.
 <code class="notranslate" translate="no">presets</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | Colors offered for quick selection.
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | Customizable Composable label slots (defaults to English system labels).
 
 ### LiquidColorPresets
 
-[LiquidColorPicker.kt:112](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L112)
+[LiquidColorPicker.kt:113](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L113)
 
 ```kotlin
 val LiquidColorPresets: List<Color>
@@ -157,7 +161,7 @@ val LiquidColorPresets: List<Color>
 
 <p>Presents a standalone [LiquidColorPickerContent] popover directly through [SurfaceController], suspending until confirmed or dismissed.</p>
 
-[LiquidColorPicker.kt:439](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L439)
+[LiquidColorPicker.kt:492](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L492)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidColorPicker(
@@ -177,7 +181,8 @@ suspend fun SurfaceController.showLiquidColorPicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null
+    backdrop: Backdrop? = null,
+    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
 ): Color?
 ```
 
@@ -200,6 +205,7 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | Accessibility settings used when rendering the surface.
 <code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
 <code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | Customizable Composable label slots (defaults to English system labels).
 
 ## Related types & defaults
 
@@ -315,6 +321,53 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
 <code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
 <code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
+
+### LiquidColorPickerLabels
+
+<p>Customizable Composable label slots for [LiquidColorPicker], [LiquidColorPickerContent], and [SurfaceController.showLiquidColorPicker]. Defaults match English iOS labels.</p>
+
+[LiquidColorPicker.kt:133](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L133)
+
+```kotlin
+@Immutable
+data class LiquidColorPickerLabels(
+    val gridTab: @Composable () -> Unit = { DefaultColorPickerTabText("Grid") },
+    val spectrumTab: @Composable () -> Unit = { DefaultColorPickerTabText("Spectrum") },
+    val slidersTab: @Composable () -> Unit = { DefaultColorPickerTabText("Sliders") },
+    val brightnessLabel: @Composable () -> Unit = { DefaultColorChannelLabel("Brightness") },
+    val redLabel: @Composable () -> Unit = { DefaultColorChannelLabel("R") },
+    val greenLabel: @Composable () -> Unit = { DefaultColorChannelLabel("G") },
+    val blueLabel: @Composable () -> Unit = { DefaultColorChannelLabel("B") },
+    val alphaLabel: @Composable () -> Unit = { DefaultColorChannelLabel("A") }
+)
+```
+
+Parameter | Type | Default | Description
+---|---|---|---
+<code class="notranslate" translate="no">gridTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Grid") }</code> | Composable label for the Grid tab.
+<code class="notranslate" translate="no">spectrumTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Spectrum") }</code> | Composable label for the Spectrum tab.
+<code class="notranslate" translate="no">slidersTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Sliders") }</code> | Composable label for the Sliders tab.
+<code class="notranslate" translate="no">brightnessLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"Brightness") }</code> | Composable label for the brightness slider in Spectrum mode.
+<code class="notranslate" translate="no">redLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"R") }</code> | Composable label for the red channel slider.
+<code class="notranslate" translate="no">greenLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"G") }</code> | Composable label for the green channel slider.
+<code class="notranslate" translate="no">blueLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"B") }</code> | Composable label for the blue channel slider.
+<code class="notranslate" translate="no">alphaLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"A") }</code> | Composable label for the opacity/alpha channel slider.
+
+### LiquidColorPickerLabels.Companion
+
+[LiquidColorPicker.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L149)
+
+```kotlin
+companion object
+```
+
+### LiquidColorPickerLabels.Companion.Default
+
+[LiquidColorPicker.kt:150](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L150)
+
+```kotlin
+val Default = LiquidColorPickerLabels()
+```
 
 ### SurfaceController
 

@@ -11,7 +11,7 @@ Add the dependencies to `gradle/libs.versions.toml`:
 
 ```toml
 [versions]
-opalusUi = "0.4.3"
+opalusUi = "0.5.0"
 kyant-backdrop = "2.0.1"
 kyant-shapes = "1.2.1"
 
@@ -84,5 +84,5 @@ Web JS | ES2020 | Supported | JavaScript Canvas target with compatibility fallba
 
 ```kotlin
 // Optional Jetpack Navigation 3 bridge (OpalusNavDisplay + predictive back)
-implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.4.3")
+implementation("io.github.opalusui:opalus-ui-adapter-nav3:0.5.0")
 ```
