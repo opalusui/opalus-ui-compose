@@ -1248,7 +1248,6 @@ fun LiquidTheme(
     controlSize: LiquidControlSize = LocalLiquidControlSize.current,
     fontFamily: FontFamily? = null,
     glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
-    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
     backdrop: Backdrop? = null,
     renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
     prewarmShaders: Boolean = true,
@@ -1265,7 +1264,6 @@ Parameter | Type | Default | Description
 <code class="notranslate" translate="no" dir="ltr">controlSize</code> | <code class="notranslate" translate="no" dir="ltr">LiquidControlSize</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | Default control size token applied to descendant components.
 <code class="notranslate" translate="no" dir="ltr">fontFamily</code> | <code class="notranslate" translate="no" dir="ltr">FontFamily?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Default font family for descendant Liquid components.
 <code class="notranslate" translate="no" dir="ltr">glassOpticsOverride</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidGlassOpticsOverride.<wbr>current</code> | Global override for glass refraction, blur, and rim optics.
-<code class="notranslate" translate="no" dir="ltr">onSensoryFeedback</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no" dir="ltr">LocalRawSensoryFeedbackObserver.<wbr>current</code> | Callback invoked when a component emits sensory feedback.
 <code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Provides the background sampled for glass effects.
 <code class="notranslate" translate="no" dir="ltr">renderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LiquidRenderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidRenderQuality.<wbr>current</code> | Rendering quality preset (Liquid, Frosted, or Solid).
 <code class="notranslate" translate="no" dir="ltr">prewarmShaders</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Automatically runs the zero-footprint 3-stage LiquidGlassPrewarm once per process.

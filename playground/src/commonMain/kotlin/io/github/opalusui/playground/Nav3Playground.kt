@@ -97,7 +97,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("横向侧推（仅左边缘）", "Push (Leading Edge)", "横プッシュ（左端）", "가로 푸시 (왼쪽 가장자리)") },
         apiName = "OpalusPageTransitions.Ios.PushLeadingEdge",
         specHint = "20dp edge strip · 53% threshold · 400ms exp",
-        transition = OpalusPageTransitions.Ios.PushLeadingEdge,
+        transition = OpalusPageTransitions.Ios.PushLeadingEdge.withPlaygroundInterruption(),
     ),
     IosPush(
         category = TransitionCategory.Ios,
@@ -106,7 +106,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("横向侧推（全屏任意）", "Push (Anywhere)", "横プッシュ（全域）", "가로 푸시 (전체 영역)") },
         apiName = "OpalusPageTransitions.Ios.Push",
         specHint = "Anywhere swipe · adjustable threshold · -30% parallax",
-        transition = OpalusPageTransitions.Ios.Push,
+        transition = OpalusPageTransitions.Ios.Push.withPlaygroundInterruption(),
     ),
     Cover(
         category = TransitionCategory.Ios,
@@ -115,7 +115,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("全屏覆盖", "Full-Screen Cover", "フルスクリーン", "전체 화면 덮기") },
         apiName = "OpalusPageTransitions.Ios.FullScreenCover",
         specHint = "420ms spring · fade 100%→0% / bg 18%",
-        transition = OpalusPageTransitions.Ios.FullScreenCover,
+        transition = OpalusPageTransitions.Ios.FullScreenCover.withPlaygroundInterruption(),
     ),
 
     // ── Card Expansion ───────────────────────────────────────────────────────
@@ -126,7 +126,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("卡片展开", "Card Expansion", "カードリフト", "카드 리프트") },
         apiName = "OpalusPageTransitions.CardExpansion",
         specHint = "Matched source · Present ζ=0.86 / Page ζ=1.0",
-        transition = OpalusPageTransitions.CardExpansion,
+        transition = OpalusPageTransitions.CardExpansion.withPlaygroundInterruption(),
     ),
     CardZoom(
         category = TransitionCategory.CardExpand,
@@ -135,7 +135,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("iOS 缩放", "iOS Zoom", "カードズーム", "카드 줌") },
         apiName = "OpalusPageTransitions.Ios.Zoom",
         specHint = "k=361 · fixed background · pan/swipe/carry",
-        transition = OpalusPageTransitions.Ios.Zoom,
+        transition = OpalusPageTransitions.Ios.Zoom.withPlaygroundInterruption(),
     ),
     ContainerTransform(
         category = TransitionCategory.Material3,
@@ -144,7 +144,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("容器变换", "Container Transform", "コンテナ変換", "컨테이너 변환") },
         apiName = "OpalusPageTransitions.Material3.ContainerTransform",
         specHint = "Matched source · 480ms critically damped",
-        transition = OpalusPageTransitions.Material3.ContainerTransform,
+        transition = OpalusPageTransitions.Material3.ContainerTransform.withPlaygroundInterruption(),
     ),
 
     // ── Desktop & Expressive ─────────────────────────────────────────────────
@@ -158,7 +158,7 @@ internal enum class TransitionShowcaseItem(
         transition = opalusTransition {
             motion = androidx.compose.animation.core.tween(360)
             exitMotion = androidx.compose.animation.core.tween(240)
-            gesture { threshold = 0.30f }
+            gesture { threshold = 0.30f; interruption = PlaygroundExitTailBlockedInterruption }
             foreground {
                 val remaining = 1f - progress
                 translationY = height * 0.18f * remaining
@@ -180,7 +180,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("纵向错时淡化", "Vertical Fade Through", "デスクトップ縦軸", "데스크톱 수직") },
         apiName = "OpalusPageTransitions.VerticalFadeThrough",
         specHint = "420ms spring · sequential fade + 24dp shift",
-        transition = OpalusPageTransitions.VerticalFadeThrough,
+        transition = OpalusPageTransitions.VerticalFadeThrough.withPlaygroundInterruption(),
     ),
     DepthPush(
         category = TransitionCategory.DesktopAndExpressive,
@@ -189,7 +189,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("横向景深推进", "Horizontal Depth Push", "奥行きプッシュ", "깊이 푸시") },
         apiName = "OpalusPageTransitions.HorizontalDepthPush",
         specHint = "420ms · -12% parallax · 0.93x · 22/26dp",
-        transition = OpalusPageTransitions.HorizontalDepthPush,
+        transition = OpalusPageTransitions.HorizontalDepthPush.withPlaygroundInterruption(),
     ),
     BottomPush(
         category = TransitionCategory.DesktopAndExpressive,
@@ -198,7 +198,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("纵向景深推进", "Vertical Depth Push", "ボトムプッシュ", "하단 푸시") },
         apiName = "OpalusPageTransitions.VerticalDepthPush",
         specHint = "420ms · -22% parallax · 0.96x · 18/26dp",
-        transition = OpalusPageTransitions.VerticalDepthPush,
+        transition = OpalusPageTransitions.VerticalDepthPush.withPlaygroundInterruption(),
     ),
     SoftFocus(
         category = TransitionCategory.DesktopAndExpressive,
@@ -207,7 +207,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("模糊交叉淡化", "Blur Crossfade", "ソフトフォーカス", "소프트 포커스") },
         apiName = "OpalusPageTransitions.BlurCrossfade",
         specHint = "420ms · 14dp/12dp clamped blur · 1.025x",
-        transition = OpalusPageTransitions.BlurCrossfade,
+        transition = OpalusPageTransitions.BlurCrossfade.withPlaygroundInterruption(),
     ),
 
     // ── Material 3 ───────────────────────────────────────────────────────────
@@ -218,7 +218,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("共享轴（X 轴）", "Shared Axis X", "水平共有軸", "가로 공유 축") },
         apiName = "OpalusPageTransitions.Material3.SharedAxisX",
         specHint = "460ms smooth · 36dp · smoothstep fade",
-        transition = OpalusPageTransitions.Material3.SharedAxisX,
+        transition = OpalusPageTransitions.Material3.SharedAxisX.withPlaygroundInterruption(),
     ),
     MaterialSharedAxisY(
         category = TransitionCategory.Material3,
@@ -227,7 +227,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("共享轴（Y 轴）", "Shared Axis Y", "垂直共有軸", "세로 공유 축") },
         apiName = "OpalusPageTransitions.Material3.SharedAxisY",
         specHint = "460ms smooth · 36dp · smoothstep fade",
-        transition = OpalusPageTransitions.Material3.SharedAxisY,
+        transition = OpalusPageTransitions.Material3.SharedAxisY.withPlaygroundInterruption(),
     ),
     MaterialSharedAxisZ(
         category = TransitionCategory.Material3,
@@ -236,7 +236,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("共享轴（Z 轴）", "Shared Axis Z", "Z軸共有軸", "Z축 공유 축") },
         apiName = "OpalusPageTransitions.Material3.SharedAxisZ",
         specHint = "460ms smooth · 1.08x out / 0.90x in",
-        transition = OpalusPageTransitions.Material3.SharedAxisZ,
+        transition = OpalusPageTransitions.Material3.SharedAxisZ.withPlaygroundInterruption(),
     ),
     MaterialFadeThrough(
         category = TransitionCategory.Material3,
@@ -245,7 +245,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("穿透淡化", "Fade Through", "フェードスルー", "페이드 스루") },
         apiName = "OpalusPageTransitions.Material3.FadeThrough",
         specHint = "460ms smooth · 0.96x out / 0.92x in",
-        transition = OpalusPageTransitions.Material3.FadeThrough,
+        transition = OpalusPageTransitions.Material3.FadeThrough.withPlaygroundInterruption(),
     ),
     MaterialFade(
         category = TransitionCategory.Material3,
@@ -254,7 +254,7 @@ internal enum class TransitionShowcaseItem(
         title = { invoke("淡化", "Fade", "マテリアルフェード", "머티리얼 페이드") },
         apiName = "OpalusPageTransitions.Material3.Fade",
         specHint = "200ms in / 80ms out · 0.80→1.0x content",
-        transition = OpalusPageTransitions.Material3.Fade,
+        transition = OpalusPageTransitions.Material3.Fade.withPlaygroundInterruption(),
     );
 
     companion object {
@@ -284,7 +284,7 @@ internal enum class Nav3TransitionPreset(val label: String) {
         Bottom -> OpalusPageTransitions.VerticalDepthPush
         Zoom -> OpalusPageTransitions.Ios.Zoom
         Fade -> OpalusPageTransitions.Crossfade
-    }
+    }.withPlaygroundInterruption()
 }
 
 internal fun nav3TransitionForPreset(index: Int): OpalusPageTransition =
@@ -741,8 +741,7 @@ internal fun TransitionDemoScreen(
                             cornerRadius = 22.dp,
                             containerColor = colors.surface,
                             flightContent = { stackCardBody(Modifier.fillMaxSize(), null) },
-                        )
-                        .excludeSwipeBack(),
+                        ),
                 ) { onStackSameOrRandom(sameSourceId) }
 
                 Spacer(Modifier.height(10.dp))
@@ -778,8 +777,7 @@ internal fun TransitionDemoScreen(
                                 cornerRadius = 22.dp,
                                 containerColor = colors.surface,
                                 flightContent = { randCardBody(Modifier.fillMaxSize(), null) },
-                            )
-                            .excludeSwipeBack(),
+                            ),
                     ) { onStackRandom(randSourceId) }
                     Spacer(Modifier.height(10.dp))
                 }
@@ -793,7 +791,6 @@ internal fun TransitionDemoScreen(
                 )
                 Spacer(Modifier.height(10.dp))
                 LiquidList(
-                    modifier = Modifier.excludeSwipeBack(),
                     rows = listOf(
                         LiquidListRow(
                             l("轻点计数（本层独立）", "Layer counter", "階層カウント", "레이어 카운터"),
@@ -832,7 +829,7 @@ internal fun TransitionDemoScreen(
                             "ヒント：ボタン以外を下にドラッグして閉じます。閾値未満なら滑らかに戻ります。",
                             "팁: 버튼 외 영역을 아래로 드래그해 닫기. 임계값 미만은 부드럽게 되돌아갑니다."
                         )
-                        item.transition == OpalusPageTransitions.Ios.PushLeadingEdge -> l(
+                        (item.transition.effect == OpalusPageTransition.Effect.IosPush && item.transition.backGestureRegion == BackGestureRegion.LeadingEdge) -> l(
                             "从当前页面左缘 20dp 内向右拖动。进场、退出或回弹时，也能抓住移动中的页边。",
                             "Drag right within 20dp of the page’s left edge, even while it opens, closes or rebounds.",
                             "ページの左端20dp以内から右へドラッグ。移動中の端もつかめます。",

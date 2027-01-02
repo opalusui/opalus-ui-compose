@@ -105,7 +105,7 @@ class CustomTransitionTest {
                 advance(5)
                 external.value = 0.95f
                 advance(50)
-                assertFalse(next.isInteractive)
+                assertFalse(next.isDragging)
                 assertEquals(1f, next.progress)
                 external.value = null
                 advance(5)
@@ -198,6 +198,138 @@ class CustomTransitionTest {
                 assertEquals(OpalusPageTransitions.Material3.Fade, nav?.top?.transition)
                 advance(30)
                 assertEquals("C", nav?.top?.key)
+                assertEquals(TransitionPhase.Entered, nav?.top?.phase)
+            } finally { scene.close() }
+        }
+    }
+
+    @Test fun stackReplaceFromDetailToPeerRootUsesSingleCleanCrossfadeWithoutPushCollision() {
+        java.awt.EventQueue.invokeAndWait {
+            val stack = mutableStateListOf("CategoryA")
+            var nav: OpalusNavigationState? = null
+            val scene = ImageComposeScene(240, 320, density = Density(1f)) {
+                OpalusNavDisplay(
+                    backStack = stack,
+                    onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+                    transition = OpalusPageTransitions.Ios.Push,
+                ) { key ->
+                    val meta = if (key.startsWith("Category")) {
+                        OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade)
+                    } else {
+                        emptyMap()
+                    }
+                    NavEntry(key, metadata = meta) {
+                        nav = LocalOpalusNavigationState.current
+                    }
+                }
+            }
+            var tick = 0L
+            fun advance(n: Int) = repeat(n) { scene.render(tick++ * 16_000_000L).close() }
+            try {
+                advance(6)
+                // Push detail page (Ios.Push) onto CategoryA (Crossfade).
+                stack.add("DetailX")
+                advance(40)
+                assertEquals("DetailX", nav?.top?.key)
+                assertEquals(TransitionPhase.Entered, nav?.top?.phase)
+
+                // Simulate sidebar click: atomically replace [CategoryA, DetailX] -> [CategoryB].
+                stack.clear()
+                stack.add("CategoryB")
+                advance(3)
+                assertEquals(2, nav?.depth, "intermediate CategoryA must be purged immediately; only DetailX underlay + CategoryB")
+                assertEquals("DetailX", nav?.get(0)?.key)
+                assertEquals(TransitionPhase.Entered, nav?.get(0)?.phase, "DetailX must stay stationary as underlay instead of running Ios.Push exit")
+                assertEquals("CategoryB", nav?.top?.key)
+                assertEquals(TransitionPhase.Entering, nav?.top?.phase)
+                assertEquals(OpalusPageTransitions.Crossfade, nav?.top?.transition)
+
+                // Settle cleanly with zero leftover underlay layers.
+                advance(35)
+                assertEquals(1, nav?.depth)
+                assertEquals("CategoryB", nav?.top?.key)
+                assertEquals(TransitionPhase.Entered, nav?.top?.phase)
+                assertFalse(nav?.isInteractionBlocked ?: true)
+
+                // Rapid back-and-forth sidebar switches mid-transition must not accumulate layers or collide.
+                stack.clear()
+                stack.add("CategoryC")
+                advance(4)
+                assertEquals(2, nav?.depth)
+                assertEquals("CategoryC", nav?.top?.key)
+                stack.clear()
+                stack.add("CategoryB")
+                advance(4)
+                assertEquals(2, nav?.depth)
+                assertEquals("CategoryB", nav?.top?.key)
+                assertEquals(TransitionPhase.Entering, nav?.top?.phase)
+                advance(35)
+                assertEquals(1, nav?.depth)
+                assertEquals("CategoryB", nav?.top?.key)
+                assertEquals(TransitionPhase.Entered, nav?.top?.phase)
+                assertFalse(nav?.isInteractionBlocked ?: true)
+            } finally { scene.close() }
+        }
+    }
+
+    @Test fun crossCategoryDetailReplaceAndMultiPopPurgeHiddenLayers() {
+        java.awt.EventQueue.invokeAndWait {
+            val stack = mutableStateListOf("CategoryA")
+            var nav: OpalusNavigationState? = null
+            val scene = ImageComposeScene(240, 320, density = Density(1f)) {
+                OpalusNavDisplay(
+                    backStack = stack,
+                    onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+                    transition = OpalusPageTransitions.Ios.Push,
+                ) { key ->
+                    val meta = if (key.startsWith("Category")) {
+                        OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade)
+                    } else {
+                        emptyMap()
+                    }
+                    NavEntry(key, metadata = meta) {
+                        nav = LocalOpalusNavigationState.current
+                    }
+                }
+            }
+            var tick = 0L
+            fun advance(n: Int) = repeat(n) { scene.render(tick++ * 16_000_000L).close() }
+            try {
+                advance(6)
+                stack.add("DetailX")
+                advance(40)
+
+                // Cross-category jump: [CategoryA, DetailX] -> [CategoryB, DetailY].
+                stack.clear()
+                stack.add("CategoryB")
+                stack.add("DetailY")
+                advance(3)
+                assertEquals(3, nav?.depth, "expected [CategoryB, DetailX underlay, DetailY entering]")
+                assertEquals("CategoryB", nav?.get(0)?.key)
+                assertEquals("DetailX", nav?.get(1)?.key)
+                assertEquals(TransitionPhase.Entered, nav?.get(1)?.phase)
+                assertEquals("DetailY", nav?.top?.key)
+                assertEquals(TransitionPhase.Entering, nav?.top?.phase)
+                assertEquals(OpalusPageTransitions.Ios.Push, nav?.top?.transition)
+
+                advance(45)
+                assertEquals(2, nav?.depth)
+                assertEquals("DetailY", nav?.top?.key)
+                assertEquals(TransitionPhase.Entered, nav?.top?.phase)
+
+                // Multi-level pop: [CategoryB, DetailY, DetailZ] -> [CategoryB] purges hidden DetailY immediately.
+                stack.add("DetailZ")
+                advance(45)
+                assertEquals(3, nav?.depth)
+                while (stack.size > 1) stack.removeAt(stack.lastIndex)
+                advance(3)
+                assertEquals(2, nav?.depth, "hidden intermediate DetailY must not animate during multi-pop")
+                assertEquals("CategoryB", nav?.get(0)?.key)
+                assertEquals("DetailZ", nav?.top?.key)
+                assertEquals(TransitionPhase.Exiting, nav?.top?.phase)
+                advance(45)
+                assertEquals(1, nav?.depth)
+                assertEquals("CategoryB", nav?.top?.key)
                 assertEquals(TransitionPhase.Entered, nav?.top?.phase)
             } finally { scene.close() }
         }

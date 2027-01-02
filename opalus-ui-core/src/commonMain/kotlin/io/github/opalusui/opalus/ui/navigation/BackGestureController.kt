@@ -10,11 +10,14 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.util.lerp
 import io.github.opalusui.opalus.ui.animation.BackGestureRegion
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
+import io.github.opalusui.opalus.ui.animation.OpalusScrollHandoff
 import io.github.opalusui.opalus.ui.animation.SwipeDirection
 import kotlin.math.abs
+import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -69,8 +72,79 @@ internal class BackInput(
     private val onBackCommit: () -> Unit,
     private val onProgressChanged: (Float) -> Unit,
     private val onGestureEvent: (OpalusBackGestureEvent) -> Unit = {},
+    private val activeGestureModeProvider: () -> OpalusGestureMode = { OpalusGestureMode.Hybrid },
 ) : OpalusBackGesture {
-    internal val excludedPointers = mutableSetOf<PointerId>()
+    internal class PointerClaimToken<T>(val value: T)
+
+    internal val excludedPointers = mutableMapOf<PointerId, MutableList<PointerClaimToken<Set<SwipeDirection>?>>>()
+    internal val handlePointers = mutableMapOf<PointerId, MutableList<PointerClaimToken<Set<SwipeDirection>?>>>()
+    internal val scrollHandoffPointers = mutableMapOf<PointerId, MutableList<PointerClaimToken<OpalusScrollHandoff>>>()
+
+    internal fun addExclusion(id: PointerId, directions: Set<SwipeDirection>?): PointerClaimToken<Set<SwipeDirection>?> {
+        val token = PointerClaimToken(directions)
+        excludedPointers.getOrPut(id) { mutableListOf() }.add(token)
+        return token
+    }
+
+    internal fun removeExclusion(id: PointerId, token: PointerClaimToken<Set<SwipeDirection>?>) {
+        val list = excludedPointers[id] ?: return
+        list.remove(token)
+        if (list.isEmpty()) excludedPointers.remove(id)
+    }
+
+    internal fun addHandle(id: PointerId, directions: Set<SwipeDirection>?): PointerClaimToken<Set<SwipeDirection>?> {
+        val token = PointerClaimToken(directions)
+        handlePointers.getOrPut(id) { mutableListOf() }.add(token)
+        return token
+    }
+
+    internal fun removeHandle(id: PointerId, token: PointerClaimToken<Set<SwipeDirection>?>) {
+        val list = handlePointers[id] ?: return
+        list.remove(token)
+        if (list.isEmpty()) handlePointers.remove(id)
+    }
+
+    internal fun addScrollHandoff(id: PointerId, policy: OpalusScrollHandoff): PointerClaimToken<OpalusScrollHandoff> {
+        val token = PointerClaimToken(policy)
+        scrollHandoffPointers.getOrPut(id) { mutableListOf() }.add(token)
+        return token
+    }
+
+    internal fun removeScrollHandoff(id: PointerId, token: PointerClaimToken<OpalusScrollHandoff>) {
+        val list = scrollHandoffPointers[id] ?: return
+        list.remove(token)
+        if (list.isEmpty()) scrollHandoffPointers.remove(id)
+    }
+
+    internal fun isPointerExcludedAll(id: PointerId): Boolean =
+        excludedPointers[id]?.any { it.value == null } == true
+
+    internal fun isPointerExcluded(
+        id: PointerId,
+        resolvedAxis: SwipeDirection,
+        layoutDirection: LayoutDirection,
+    ): Boolean {
+        val entries = excludedPointers[id] ?: return false
+        return entries.any { token ->
+            val dirs = token.value
+            dirs == null || dirs.any { it.resolve(layoutDirection) == resolvedAxis }
+        }
+    }
+
+    internal fun isPointerInHandle(
+        id: PointerId,
+        resolvedAxis: SwipeDirection,
+        layoutDirection: LayoutDirection,
+    ): Boolean {
+        val entries = handlePointers[id] ?: return false
+        return entries.any { token ->
+            val dirs = token.value
+            dirs == null || dirs.any { it.resolve(layoutDirection) == resolvedAxis }
+        }
+    }
+
+    internal fun scrollHandoffOverrideFor(id: PointerId): OpalusScrollHandoff? =
+        scrollHandoffPointers[id]?.lastOrNull()?.value
     private var attached by mutableStateOf(false)
     private var startKeys: List<Any>? = null
     private var activeLayer by mutableStateOf<LayerRecord<*>?>(null)
@@ -86,6 +160,9 @@ internal class BackInput(
 
     internal val activeEffect: OpalusPageTransition.Effect
         get() = activeTransition.effect
+
+    internal val activeGestureMode: OpalusGestureMode
+        get() = activeGestureModeProvider()
 
     override var isActive by mutableStateOf(false)
         private set
@@ -107,13 +184,18 @@ internal class BackInput(
         onGestureEvent(event)
     }
 
+    internal val canInterruptTop: Boolean
+        get() {
+            val top = topLayerProvider() ?: return true
+            if (top.systemDragging || top.landedFromGesture || top.zoomCardLanded) return false
+            if (isSettling && activeLayer !== top) return false
+            return top.transition.interruption.allows(top.state)
+        }
+
     override val isEnabled: Boolean
         get() {
             if (!attached || !canStart() || isActive) return false
-            val top = topLayerProvider() ?: return false
-            if (top.systemDragging || top.landedFromGesture || top.zoomCardLanded) return false
-            if (isSettling && activeLayer !== top) return false
-            return top.transition.interruption.allows(top.state.phase)
+            return canInterruptTop
         }
 
     internal fun zoomHitBounds(layer: LayerRecord<*>, host: Rect): Rect =
@@ -141,6 +223,7 @@ internal class BackInput(
         layer.isExiting = removedAtStart
         layer.isLanding = false
         layer.isZoomPushing = false
+        layer.resetAnimationTiming()
         if (layer.progress.value >= 1f) layer.isReversing = true
         startKeys = currentKeys()
     }
@@ -824,6 +907,11 @@ internal class BackInput(
             var startNanos = -1L
             var lastElapsedSec = 0.0
             layer.recedeJob?.cancel()
+            val landingBaseMs = (max(
+                landingSim.estimatedSettlingSeconds(),
+                if (layer.capturedAnchor == null) layer.transition.durationMillis / 1000.0 else 0.0,
+            ) * 1000.0).toFloat()
+            layer.beginAnimationTiming(departure.progress, landingBaseMs, scaleProvider().coerceAtLeast(0f))
             settleJob = scope.launch {
                 try {
                     val scale = scaleProvider().coerceAtLeast(0f)
@@ -843,6 +931,7 @@ internal class BackInput(
                                 val t = (nanos - startNanos) / 1_000_000_000.0 / s
                                 lastElapsedSec = t
                                 layer.fallbackAlpha = fallbackFade(t, layer.transition.durationMillis)
+                                layer.updateAnimationTiming((t * 1000.0).toFloat(), s.toFloat())
 
                                 val x = landingSim.positionAt(t)
                                 val dx = landingSim.velocityAt(t)
@@ -942,6 +1031,8 @@ internal class BackInput(
             )
             val startRecede = layer.heldCoveredRecede
             val startProg = departure.progress
+            val returnBaseMs = (returnSim.estimatedSettlingSeconds() * 1000.0).toFloat()
+            layer.beginAnimationTiming(startProg, returnBaseMs, scaleProvider().coerceAtLeast(0f))
 
             settleJob?.cancel()
             var startNanos = -1L
@@ -961,6 +1052,7 @@ internal class BackInput(
                                 val s = scaleProvider().coerceAtLeast(0.01f).toDouble()
                                 if (startNanos < 0L) startNanos = nanos
                                 val t = (nanos - startNanos) / 1_000_000_000.0 / s
+                                layer.updateAnimationTiming((t * 1000.0).toFloat(), s.toFloat())
                                 val x = returnSim.positionAt(t)
                                 val dx = returnSim.velocityAt(t)
                                 curVal = x.toFloat().coerceIn(0f, 1f)
@@ -1077,6 +1169,7 @@ internal class BackInput(
                         target = 0.0,
                         initialVelocity = (-progressVelocity).toDouble(),
                     )
+                    layer.beginAnimationTiming(startProgress, (sim.estimatedSettlingSeconds() * 1000.0).toFloat(), scale)
                     var startNanos = -1L
                     while (true) {
                         var done = false
@@ -1085,6 +1178,7 @@ internal class BackInput(
                             val s = durationScaleProvider().coerceAtLeast(0.01f).toDouble()
                             if (startNanos < 0L) startNanos = nanos
                             val elapsed = (nanos - startNanos) / 1_000_000_000.0 / s
+                            layer.updateAnimationTiming((elapsed * 1000.0).toFloat(), s.toFloat())
                             val rawX = sim.positionAt(elapsed)
                             curVal = rawX.toFloat().coerceIn(0f, 1f)
                             val frac = (1f - curVal).coerceIn(0f, 1f)
@@ -1106,6 +1200,8 @@ internal class BackInput(
                         animationSpec = exitSpec,
                         initialVelocity = initVel,
                         durationMultiplier = scale,
+                        onTimingStart = { baseMs, effScale -> layer.beginAnimationTiming(startProgress, baseMs, effScale) },
+                        onTimingFrame = { logicalElapsedMs, effScale -> layer.updateAnimationTiming(logicalElapsedMs, effScale) },
                     ) {
                         val frac = (1f - value).coerceIn(0f, 1f)
                         gestureProgress = frac
@@ -1178,6 +1274,7 @@ internal class BackInput(
                         target = 1.0,
                         initialVelocity = (-progressVelocity).toDouble(),
                     )
+                    layer.beginAnimationTiming(startProgress, (sim.estimatedSettlingSeconds() * 1000.0).toFloat(), scale)
                     var startNanos = -1L
                     while (true) {
                         var done = false
@@ -1186,6 +1283,7 @@ internal class BackInput(
                             val s = durationScaleProvider().coerceAtLeast(0.01f).toDouble()
                             if (startNanos < 0L) startNanos = nanos
                             val elapsed = (nanos - startNanos) / 1_000_000_000.0 / s
+                            layer.updateAnimationTiming((elapsed * 1000.0).toFloat(), s.toFloat())
                             val rawX = sim.positionAt(elapsed)
                             curVal = rawX.toFloat().coerceIn(0f, 1f)
                             val frac = (1f - curVal).coerceIn(0f, 1f)
@@ -1205,6 +1303,8 @@ internal class BackInput(
                         animationSpec = enterSpec,
                         initialVelocity = (-progressVelocity).coerceIn(-20f, 20f),
                         durationMultiplier = scale,
+                        onTimingStart = { baseMs, effScale -> layer.beginAnimationTiming(startProgress, baseMs, effScale) },
+                        onTimingFrame = { logicalElapsedMs, effScale -> layer.updateAnimationTiming(logicalElapsedMs, effScale) },
                     ) {
                         val frac = (1f - value).coerceIn(0f, 1f)
                         gestureProgress = frac

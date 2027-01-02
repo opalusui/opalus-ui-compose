@@ -26,7 +26,6 @@ description: צינור העיבוד האופטי, LiquidTheme, גרסאות ח�
 `controlSize` | `LiquidControlSize` | `Regular` | דרגת גודל התואמת ל-`.controlSize(_:)` של SwiftUI: `Mini`, `Small`, `Regular`, `Large`, `ExtraLarge`.
 `fontFamily` | `FontFamily?` | `null` | ברירת המחדל היא `rememberLiquidAppleFontFamily()` עם הגופן הפתוח **Inter v4.1** (רישיון SIL OFL 1.1) בפרופורציות SF Pro.
 `glassOpticsOverride` | `LiquidGlassOptics?` | `null` | עקיפה גלובלית אופציונלית של אופטיקת הזכוכית בתת-העץ.
-`onSensoryFeedback` | `(LiquidSensoryFeedback) -> Unit` | `{}` | קריאה חוזרת משלימה המופעלת לצד מנוע ההפטיקה הטבעי.
 `backdrop` | `Backdrop?` | `null` | `Backdrop` משותף אופציונלי; מסופק לרוב אוטומטית על ידי `LiquidBackdropBox`.
 `renderQuality` | `LiquidRenderQuality` | ירושה (`Liquid`) | בחירת רמת עיבוד אופטית: `Liquid`, `Frosted` או `Solid`.
 `prewarmShaders` | `Boolean` | `true` | מפעיל אוטומטית את `LiquidGlassPrewarm` פעם אחת לתהליך ללא טביעת פריסה.

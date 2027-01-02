@@ -185,13 +185,11 @@ class LiquidHapticsTest {
     }
 
     @Test
-    fun controllerInvokesEngineAndLegacyHookWithoutDoubleFiring() {
+    fun controllerInvokesEngineAccordingToPolicy() {
         val engine = RecordingHapticsEngine()
-        val legacyCalls = mutableListOf<LiquidSensoryFeedback>()
         val controller = LiquidHapticsController(
             policy = LiquidHapticsPolicy.AppleNative,
             engine = engine,
-            onLegacyFeedback = { legacyCalls += it }
         )
 
         controller.prepare(LiquidHapticSource.Toggle, LiquidSensoryFeedback.Selection)
@@ -205,11 +203,6 @@ class LiquidHapticsTest {
         assertEquals<List<Pair<LiquidHapticEffect, Boolean?>>>(
             listOf(LiquidHapticEffect.ImpactWeight(LiquidImpactWeight.Light, 0.75f) to true),
             engine.performed
-        )
-        // Legacy callback receives both events; engine stays silent for Button under AppleNative
-        assertEquals(
-            listOf(LiquidSensoryFeedback.Selection, LiquidSensoryFeedback.Impact),
-            legacyCalls
         )
     }
 

@@ -59,7 +59,7 @@ Opalus UI Compose は `LiquidTheme` にネイティブ触覚システムを標�
 `IconButton` | 無音 | `Impact(Soft, 0.55f)`
 `Popover` | 無音 | `Impact(Soft, 0.55f)`
 `SearchBar` | 無音 | `Selection`
-`Custom` | `LiquidHapticEffect.fromLegacy(feedback)` | 同左
+`Custom` | `Mapped `LiquidHapticEffect`` | 同左
 
 ## 3 つのカスタマイズ層
 

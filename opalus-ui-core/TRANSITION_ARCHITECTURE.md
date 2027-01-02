@@ -91,7 +91,7 @@ Playground → 页面切换 → 多任务与惯性：`HandoffLab.kt` 使用页�
 
 ```kotlin
 gesture {
-    edgeOnly = true
+    region = BackGestureRegion.LeadingEdge
     reference = GestureReference.MovingLayer
     bounds = { progress, host, rtl ->
         host.translate((if (rtl) -1f else 1f) * host.width * (1f - progress), 0f)

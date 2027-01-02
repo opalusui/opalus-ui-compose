@@ -15,15 +15,27 @@ description: "מדריך מלא ומסמך API עבור opalusSwipeBack, exclude
 ---|---|---|---
 `enabled` | `Boolean` | `true` | מפעיל או משבית מעקב אחר מחוות החלקה חזרה.
 `direction` | `SwipeDirection?` | `null` | עוקף את ציר ההחלקה של ברירת המחדל של המעבר הפעיל כאשר אינו null.
-`edgeOnly` | `Boolean` | `false` | מחייב את המחווה להתחיל בתוך `edgeWidth` מהקצה המוביל.
-`edgeWidth` | `Dp` | `20.dp` | רוחב רצועת המגע הפעילה בקצה כאשר `edgeOnly` או `LeadingEdge` פעילים.
+`edgeWidth` | `Dp` | `20.dp` | רוחב רצועת המגע הפעילה בקצה כאשר `BackGestureRegion.LeadingEdge` פעיל.
 `threshold` | `Float?` | `null` | שבר אישור מותאם אישית בטווח `0f..1f`.
 `flingVelocity` | `Float` | `450f` | מהירות (dp/s) שמאשרת סגירה גם מתחת ל-`threshold`.
 `cancelVelocity` | `Float` | `150f` | מהירות הפוכה (dp/s) שמבטלת סגירה גם מעבר ל-`threshold`.
-`backGestureRegion` | `BackGestureRegion` | `Anywhere` | אזור גיבוי (`Anywhere` או `LeadingEdge`).
-`acceptStart` | `(Offset, IntSize, PointerType) -> Boolean` | `{ _, _, _ -> true }` | פרדיקט התחלה מותאם המקבל מיקום לחיצה, גודל המארח וסוג המצביע (Touch/Mouse/Stylus).
+`backGestureRegion` | `BackGestureRegion` | `Anywhere` | אזור גיבוי (`Anywhere`, `LeadingEdge` או `HandleOnly`).
+`canStartGesture` | `((Offset, IntSize, SwipeDirection, PointerType) -> Boolean)?` | `null` | פרדיקט התחלה מותאם המקבל מיקום לחיצה, גודל המארח, כיוון ההחלקה וסוג המצביע (Touch/Mouse/Stylus).
 `shouldCommit` | `((SwipeRelease) -> Boolean)?` | `null` | פרדיקט אישור בשחרור מותאם המקבל `SwipeRelease(fraction, velocityDpPerSecond)`.
 `onGestureEvent` | `((OpalusBackGestureEvent) -> Unit)?` | `null` | קריאת חזרה למחזור חיי המחווה לכל modifier (`Started`, `ThresholdReached`, `ThresholdRetreated`, `WillCommit`, `WillCancel`).
+`scrollHandoff` | `OpalusScrollHandoff?` | `null` | עוקף את מדיניות העברת הגלילה האנכית (`AtRestOnly`, `Continuous` או `Disabled`).
+`canStartGesture` | `((Offset, IntSize, SwipeDirection) -> Boolean)?` | `null` | פונקציית תנאי לפי מיקום, גודל וכיוון המוחלת על גרירה ישירה ועל העברת גלילה.
+
+### בקרת אזורים והעברת גלילה (`excludeSwipeBack`, `swipeBackHandle`, `opalusScrollHandoff`)
+
+מודיפייר / טיפוס | חתימה / ערכים | תיאור
+---|---|---
+`Modifier.excludeSwipeBack` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | מחריג אזור מגע ממחוות חזרה. ניתן להעביר `directions` לחסימת כיוונים מסוימים בלבד. תמיד גובר על `swipeBackHandle`.
+`Modifier.swipeBackHandle` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | מסמן ידית גרירה מפורשת. חובה במצב `BackGestureRegion.HandleOnly` ומאפשר גרירה מחוץ לקצה גם במצב `LeadingEdge`.
+`Modifier.opalusScrollHandoff` | `(policy: OpalusScrollHandoff)` | עוקף את מדיניות העברת הגלילה עבור מכל גלילה ספציפי (הפנימי ביותר גובר).
+`OpalusScrollHandoff` | `AtRestOnly` · `Continuous` · `Disabled` | `AtRestOnly` (ברירת מחדל): מעביר רק אם הגרירה התחילה בקצה הרשימה; `Continuous`: מעביר ברצף ברגע שהגלילה מגיעה לקצה ומחזיר לגלילה בחזרה ל-`0`; `Disabled`: חוסם כניסה לאנימציה מתוך הרשימה.
+
+> `OpalusNavStack` חושף גם הוא את `backGestureRegion`, `scrollHandoff` ו-`canStartGesture` ומעביר אותם ל-`Modifier.opalusSwipeBack`.
 
 ## 2. העברת מעבר (`opalusTransitionHandoff` ו-`rememberOpalusMovableLayer`)
 

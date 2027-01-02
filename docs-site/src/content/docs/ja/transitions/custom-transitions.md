@@ -111,12 +111,13 @@ val tiltReveal = opalusTransition {
 gesture {
     direction = SwipeDirection.Down       // End, Start, Down, Up
     threshold = 0.28f                     // commit when dragged past 28% (null = engine default)
-    edgeOnly = false                      // true = leading-edge only (like iOS edge swipe)
+    region = BackGestureRegion.Anywhere   // Anywhere, LeadingEdge, or HandleOnly
     reference = GestureReference.Host     // Host (fixed viewport) or MovingLayer (tracks layer)
     interruption = OpalusGestureInterruption(
-        entering = true,                  // allow catching the page mid-push
-        exiting = true,                   // allow re-grabbing the page mid-pop
-        rebounding = true,                // allow re-grabbing during cancel rebound
+        enteringRange = 0f..1f,           // null disables mid-push takeover
+        exitingRange = 0f..0.8f,          // block takeover in final 20% of exit
+        reboundingRange = 0f..1f,         // null disables cancel-rebound takeover
+        progressBasis = OpalusInterruptionProgressBasis.Time,
     )
     mode = OpalusGestureMode.Hybrid       // optional per-transition override
 }
@@ -269,11 +270,14 @@ val BlurCurtainTransition = opalusTransition {
 ---|---|---|---
 `direction` | `SwipeDirection` | `SwipeDirection.End` | スワイプ方向。
 `threshold` | `Float?` | `null` | 確定に必要な進捗閾値。
-`edgeOnly` | `Boolean` | `false` | `true` で端のみ開始。
+`region` | `BackGestureRegion` | `Anywhere` | ジェスチャー開始領域（`Anywhere` / `LeadingEdge` / `HandleOnly`）。
+`scrollHandoff` | `OpalusScrollHandoff` | `AtRestOnly` | 縦スクロール境界の引き継ぎポリシー（`AtRestOnly` / `Continuous` / `Disabled`）。
 `reference` | `GestureReference` | `GestureReference.Host` | `Host` は固定ビューポート基準、`MovingLayer` は移動レイヤー追従。
 `bounds` | `((Float, Rect, Boolean) -> Rect)?` | `null` | 動的なヒット領域指定。
-`interruption` | `OpalusGestureInterruption` | `(true, true, true)` | `entering` / `exiting` / `rebounding` 各段階での割り込み可否。
+`interruption` | `OpalusGestureInterruption` | `Always`（`0f..1f`） | 各段階の許可範囲（`enteringRange` / `exitingRange` / `reboundingRange`、`null` で無効化）、`progressBasis`（既定 `OpalusInterruptionProgressBasis.Time` または `Visual`）、`blockMargins(...)`、カスタム判定 `shouldAllow`（`OpalusGestureInterruption.custom { ... }`）でジェスチャーおよび Android 予測型バックの割り込みを制御します。
 `mode` | `OpalusGestureMode?` | `null` | 遷移単位のジェスチャーモード上書き。
+
+すべての組み込みプリセットおよび `opalusTransition` は、`OpalusTransitionState` と `OpalusInterruptionContext` に時間進捗（`timeProgress`、`elapsedDurationMillis`、`totalDurationMillis`、`durationScale`）と段階正規化済みの視覚進捗（`visualProgress`、`0f..1f`）の両方を公開します。`OpalusGestureInterruption.blockMargins(exitEnd = 0.2f, basis = OpalusInterruptionProgressBasis.Visual)` で終了アニメ末尾 20% の割り込みを拒否でき、Android でも `OpalusNavDisplay` / `OpalusTransitionHostState.shouldConsumeSystemBack()` によりアプリ終了を起こさず安全に消費されます。
 
 ### Physics Helpers: `opalusSpring`, `OpalusMotionCurves`, `OpalusMotionSprings`
 

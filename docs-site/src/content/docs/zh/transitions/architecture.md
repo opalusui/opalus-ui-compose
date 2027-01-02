@@ -264,7 +264,7 @@ OpalusNavDisplay(
     },
     contentKey = { it.key },
     entryMetadata = { route ->
-        if (route is Route.Detail) OpalusNav3Metadata.zoom(sourceId = route.sourceId)
+        if (route is Route.Detail) OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom) + OpalusNav3Metadata.source(route.sourceId)
         else emptyMap()
     },
 ) { route ->
@@ -284,7 +284,7 @@ OpalusNavDisplay(
 `disableGesturesWhenCovered` | `Boolean` | `true` | 自动读取 `LocalOpalusAboveTransition.current == null`，在嵌套宿主被上层页面覆盖时自动禁用本层手势。
 `onDismissRequest` | `((top: T, proceed: () -> Unit) -> Unit)?` | `null` | 统一拦截系统返回与 `WillCommit` 侧滑提交；确认放行时调用 `proceed()`。
 `contentKey` | `(T) -> Any` | `{ it }` | 映射每个路由对应的 `NavEntry.contentKey`。
-`entryMetadata` | `(T) -> Map<String, Any>` | `{ emptyMap() }` | 按路由返回 `NavEntry.metadata`（如 `OpalusNav3Metadata.zoom(...)`）。
+`entryMetadata` | `(T) -> Map<String, Any>` | `{ emptyMap() }` | 按路由返回 `NavEntry.metadata`（如 `OpalusNav3Metadata.transition(...) + OpalusNav3Metadata.source(...)`）。
 `content` | `@Composable (T) -> Unit` | 必填 | 尾随页面内容渲染 lambda，自动包裹为 `NavEntry`。
 
 ## 5. 核心 API 与完整参数表
@@ -355,7 +355,8 @@ fun <T : Any> OpalusTransitionHost(
 ### `OpalusNav3Metadata` & `LocalOpalus*` CompositionLocals
 
 - `OpalusNav3Metadata.transition(transition: OpalusPageTransition, sourceId: Any? = null, fallback: VirtualZoomAnchor? = null): Map<String, Any>` — 为 Nav3 `NavEntry` 附加转场配置及可选源锚点元数据。
-- `LocalOpalusTransition` (`OpalusTransitionState?`) — 当前页面的可观察转场状态（`progress`、`coveredProgress`、`gestureProgress`、`phase`、`isExiting`、`isDragging`、`isRunning`、`velocity`、`sourceBounds`）。
-- `LocalOpalusAboveTransition` (`OpalusAboveTransition?`) — 直接覆盖在当前页面之上的上层页面状态（未被覆盖时为 `null`）。
-- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — 整栈状态（`top`、`depth`、`isRunning`、`isInteractionBlocked`、`get(index)`）。
+- `LocalOpalusTransition` (`OpalusTransitionState?`) — 当前页面的可观察转场状态（`progress`、`coveredProgress`、`gestureProgress`、`visualProgress`、`timeProgress`、`elapsedDurationMillis`、`totalDurationMillis`、`durationScale`、`phase`、`isExiting`、`isDragging`、`isRunning`、`velocity`、`sourceBounds`、`toInterruptionContext()`）。
+- `LocalOpalusAboveTransition` (`OpalusTransitionState?`) — 直接覆盖在当前页面之上的上层页面状态（未被覆盖时为 `null`）。
+- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — 整栈状态（`top`、`depth`、`isRunning`、`isInteractionBlocked`、`canInterruptTop`、`get(index)`）。
+- `OpalusTransitionHostState` / `rememberOpalusTransitionHostState()` — 可选宿主状态句柄，提供 `navigation`、`topTransition`、`canInterruptTop` 与 `shouldConsumeSystemBack()`，供 `OpalusNavDisplay` 及自定义宿主在 Android 系统返回提交时统一执行 `OpalusGestureInterruption` 拦截且不退出应用。
 - `Modifier.opalusTransitionClickable(onClick: () -> Unit)` — 防重入点击修饰符：在转场进行中或页面被上层覆盖时自动屏蔽误触，同时避免桌面端鼠标点击触发意外焦点滚动。

@@ -15,15 +15,27 @@ Parameter | Type | Default | Description
 ---|---|---|---
 `enabled` | `Boolean` | `true` | Enables or disables swipe-back tracking.
 `direction` | `SwipeDirection?` | `null` | Overrides the active transition's default swipe axis when non-null.
-`edgeOnly` | `Boolean` | `false` | Requires gestures to start within `edgeWidth` of the leading edge.
-`edgeWidth` | `Dp` | `20.dp` | Active edge hit strip width when `edgeOnly` or `LeadingEdge` is active.
+`edgeWidth` | `Dp` | `20.dp` | Active edge hit strip width when `BackGestureRegion.LeadingEdge` is active.
 `threshold` | `Float?` | `null` | Custom commit fraction in `0f..1f`.
 `flingVelocity` | `Float` | `450f` | Velocity (dp/s) that commits dismissal even below `threshold`.
 `cancelVelocity` | `Float` | `150f` | Opposite velocity (dp/s) that cancels dismissal even past `threshold`.
-`backGestureRegion` | `BackGestureRegion` | `Anywhere` | Fallback region (`Anywhere` or `LeadingEdge`).
-`acceptStart` | `(Offset, IntSize, PointerType) -> Boolean` | `{ _, _, _ -> true }` | Custom start predicate receiving down position, host size, and pointer type (Touch/Mouse/Stylus).
+`backGestureRegion` | `BackGestureRegion` | `Anywhere` | Fallback region (`Anywhere`, `LeadingEdge`, or `HandleOnly`).
+`canStartGesture` | `((Offset, IntSize, SwipeDirection, PointerType) -> Boolean)?` | `null` | Custom start predicate receiving down position, host size, resolved swipe direction, and pointer type (Touch/Mouse/Stylus).
 `shouldCommit` | `((SwipeRelease) -> Boolean)?` | `null` | Custom release commit predicate receiving `SwipeRelease(fraction, velocityDpPerSecond)`.
 `onGestureEvent` | `((OpalusBackGestureEvent) -> Unit)?` | `null` | Per-modifier gesture lifecycle callback (`Started`, `ThresholdReached`, `ThresholdRetreated`, `WillCommit`, `WillCancel`).
+`scrollHandoff` | `OpalusScrollHandoff?` | `null` | Overrides the active transition's nested vertical scroll handoff policy (`AtRestOnly`, `Continuous`, or `Disabled`).
+`canStartGesture` | `((Offset, IntSize, SwipeDirection) -> Boolean)?` | `null` | Direction-aware start predicate evaluated for both direct drags and nested scroll handoffs.
+
+### Region Control & Nested Scroll Handoff (`excludeSwipeBack`, `swipeBackHandle`, `opalusScrollHandoff`)
+
+Modifier / Type | Signature / Values | Description
+---|---|---
+`Modifier.excludeSwipeBack` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | Excludes this composable's hit area from starting swipe-back. Pass `directions` to block only specific axes (e.g., horizontal carousels while keeping vertical dismiss). Always wins over `swipeBackHandle`.
+`Modifier.swipeBackHandle` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | Marks a composable as an explicit swipe-back handle. Required under `BackGestureRegion.HandleOnly`, and also opens an additional drag handle outside the edge strip under `LeadingEdge`.
+`Modifier.opalusScrollHandoff` | `(policy: OpalusScrollHandoff)` | Overrides vertical scroll handoff on a specific scrollable container (innermost modifier wins).
+`OpalusScrollHandoff` | `AtRestOnly` · `Continuous` · `Disabled` | `AtRestOnly` (default) hands off only when the drag starts at the top/bottom boundary; `Continuous` hands off mid-scroll upon hitting the boundary and returns scroll control if reversed back to `0`; `Disabled` keeps boundary drags inside the scrollable (ideal for pull-to-refresh or handle-only sheets).
+
+> `OpalusNavStack` also exposes `backGestureRegion`, `scrollHandoff`, and `canStartGesture` directly and forwards them to `Modifier.opalusSwipeBack`.
 
 ## 2. Transition Handoff (`opalusTransitionHandoff` & `rememberOpalusMovableLayer`)
 

@@ -2,14 +2,14 @@ package io.github.opalusui.opalus.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.takeWhile
+import kotlinx.coroutines.launch
 
 // Capture one owner per system gesture. A stack change must never apply the
 // old gesture's progress or cancellation to the newly visible entry.
@@ -22,6 +22,7 @@ internal fun <T : Any> ObserveSystemBack(
     registry: OpalusTransitionSourceRegistry,
     durationScale: Float,
     onProgress: ((Float) -> Unit)?,
+    hostState: OpalusTransitionHostState? = null,
 ) {
     val latest by rememberUpdatedState(progress)
     val scale by rememberUpdatedState(durationScale)
@@ -29,12 +30,28 @@ internal fun <T : Any> ObserveSystemBack(
     val scope = rememberCoroutineScope()
     val latestKey by rememberUpdatedState(topKey)
     LaunchedEffect(progress != null) {
-        if (progress == null || input.ownsGesture) return@LaunchedEffect
+        if (progress == null) {
+            hostState?.clearRejectedSystemBack()
+            return@LaunchedEffect
+        }
+        if (input.ownsGesture) return@LaunchedEffect
+        // Check the visible top layer first (including an exiting top layer) against interruption rules.
+        val visibleTop = layers.lastOrNull()
+        if (visibleTop != null && !visibleTop.transition.interruption.allows(visibleTop.state)) {
+            hostState?.markSystemBackRejected()
+            return@LaunchedEffect
+        }
         val layer = layers.lastOrNull { it.layerKey == topKey && !it.isExiting } ?: return@LaunchedEffect
+        if (!layer.transition.interruption.allows(layer.state)) {
+            hostState?.markSystemBackRejected()
+            return@LaunchedEffect
+        }
+        hostState?.clearRejectedSystemBack()
         layer.animJob?.cancel()
         layer.isGestureSettling = false
         layer.systemDragging = true
         layer.isReversing = true
+        layer.resetAnimationTiming()
         try {
             snapshotFlow { if (latestKey == topKey) latest else null }
             .takeWhile { it != null }

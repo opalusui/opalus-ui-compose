@@ -25,7 +25,7 @@ internal class LayerRecord<T : Any>(
     var handoff by mutableStateOf<HandoffPose?>(null)
     var entry by mutableStateOf(initialEntry)
     var transition by mutableStateOf(initialTransition)
-    val state = OpalusAboveTransition(this)
+    val state = OpalusTransitionState(this)
     var systemDragging by mutableStateOf(false)
     val progress = Animatable(initialProgress)
     val coveredRecede = Animatable(initialRecede)
@@ -50,6 +50,8 @@ internal class LayerRecord<T : Any>(
     var coveredGestureHeld by mutableStateOf(false)
 
     var isExiting by mutableStateOf(false)
+    var isReplacedUnderlay by mutableStateOf(false)
+    var replacedBy: LayerRecord<T>? = null
     var isReversing by mutableStateOf(false)
     var isDragging by mutableStateOf(false)
     var isGestureSettling by mutableStateOf(false)
@@ -64,9 +66,44 @@ internal class LayerRecord<T : Any>(
 
     fun activeSourceId(): Any? = zoomDestination.sourceId ?: sourceId
 
+    // Per-segment timing telemetry (drives OpalusTransitionState timeProgress & interruption windows).
+    var segmentStartProgress by mutableFloatStateOf(initialProgress)
+    var segmentBaseDurationMillis by mutableFloatStateOf(0f)
+    var segmentLogicalElapsedMillis by mutableFloatStateOf(0f)
+    var segmentDurationScale by mutableFloatStateOf(1f)
+
     var capturedAnchor by mutableStateOf<OpalusSourceAnchor?>(null)
     var animJob: Job? = null
     var recedeJob: Job? = null
+
+    fun beginAnimationTiming(
+        startProgress: Float,
+        baseDurationMillis: Float,
+        durationScale: Float,
+    ) {
+        segmentStartProgress = startProgress.coerceIn(0f, 1f)
+        segmentBaseDurationMillis = baseDurationMillis.takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 0f
+        segmentLogicalElapsedMillis = 0f
+        segmentDurationScale = durationScale.takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 1f
+    }
+
+    fun updateAnimationTiming(
+        logicalElapsedMillis: Float,
+        durationScale: Float,
+    ) {
+        segmentLogicalElapsedMillis = logicalElapsedMillis.takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 0f
+        segmentDurationScale = durationScale.takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 1f
+    }
+
+    fun finishAnimationTiming() {
+        segmentLogicalElapsedMillis = segmentBaseDurationMillis
+    }
+
+    fun resetAnimationTiming() {
+        segmentStartProgress = progress.value.coerceIn(0f, 1f)
+        segmentBaseDurationMillis = 0f
+        segmentLogicalElapsedMillis = 0f
+    }
 
     fun resetZoomTransient() {
         isDragging = false

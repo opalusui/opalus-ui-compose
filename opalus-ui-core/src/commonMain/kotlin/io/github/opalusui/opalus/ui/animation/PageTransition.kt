@@ -67,11 +67,29 @@ enum class PageRole { Foreground, Background }
  * Region from which an interactive back-swipe gesture may start.
  */
 enum class BackGestureRegion {
-    /** Only starts inside the leading edge strip (20.dp / safe inset). */
+    /** Only starts inside the leading edge strip (20.dp / safe inset), plus any explicit swipe-back handles. */
     LeadingEdge,
 
-    /** Starts anywhere across the page content while yielding to horizontal scrollables. */
+    /** Starts anywhere across the page content while yielding to scrollables and excluded areas. */
     Anywhere,
+
+    /** Only starts inside composables explicitly marked as swipe-back handles (`Modifier.swipeBackHandle`). */
+    HandleOnly,
+}
+
+/**
+ * Controls how a nested vertical scrollable container hands off boundary drags
+ * to a vertical back-swipe transition.
+ */
+enum class OpalusScrollHandoff {
+    /** Only hands off when the scrollable is already at the boundary (top/bottom) when the drag begins. */
+    AtRestOnly,
+
+    /** Seamlessly hands off mid-gesture as soon as the scrollable reaches its boundary, and returns scroll control if reversed back to 0. */
+    Continuous,
+
+    /** Never hands off boundary drags from nested scrollables to the transition. */
+    Disabled,
 }
 
 /**
@@ -277,14 +295,12 @@ data class OpalusZoomTransitionOptions(
     val allowPanDismiss: Boolean = true,
     val allowBackSwipeDismiss: Boolean = true,
     val allowPinchDismiss: Boolean = true,
-    val backGestureRegion: BackGestureRegion = BackGestureRegion.Anywhere,
     val dismissPhysics: OpalusZoomDismissPhysics = OpalusZoomDismissPhysics.Default,
     val dimmingColor: Color = Color(0x26000000),
     val dimmingBlurRadius: Dp = 0.dp,
     val coveredPageScale: Float = 1f,
     val displayCornerRadius: Dp = 0.dp,
     val pushSpring: SpringSpec<Float> = OpalusMotionSprings.ZoomFlight,
-    val hideSource: Boolean = true,
 )
 
 /**
@@ -323,6 +339,8 @@ data class OpalusPageTransition(
     val gestureReference: GestureReference = GestureReference.Host,
     /** Optional visual bounds in host pixels, sampled only on pointer down. */
     val gestureBounds: ((progress: Float, host: androidx.compose.ui.geometry.Rect, rtl: Boolean) -> androidx.compose.ui.geometry.Rect)? = null,
+    /** Controls how nested vertical scrollables hand off boundary drags to vertical dismiss transitions. */
+    val scrollHandoff: OpalusScrollHandoff = OpalusScrollHandoff.AtRestOnly,
 ) {
     enum class Effect {
         /** Frame-fitted iOS horizontal push (400ms exponential decay, -30% parallax, 10% dim, leading clip & shadow). */
@@ -386,8 +404,7 @@ data class OpalusPageTransition(
 
     /** Whether the matched source view should hide (preserving its layout slot) while this destination is open/animating. */
     val shouldHideSource: Boolean
-        get() = supportsSourceMorph && hideTransitionSource &&
-            (effect != Effect.IosZoom || zoomOptions.hideSource)
+        get() = supportsSourceMorph && hideTransitionSource
 
     /** Whether the underlying page recesses into a darkened canvas depth. */
     val recessesUnderlying: Boolean
@@ -780,62 +797,6 @@ object OpalusPageTransitions {
         useSpring = false,
     )
 
-    @Deprecated("Use Ios.Push", ReplaceWith("OpalusPageTransitions.Ios.Push", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val Push: OpalusPageTransition get() = Ios.Push
-
-    @Deprecated("Use Ios.PushLeadingEdge", ReplaceWith("OpalusPageTransitions.Ios.PushLeadingEdge", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val PushLeadingEdge: OpalusPageTransition get() = Ios.PushLeadingEdge
-
-    @Deprecated("Use Ios.Zoom", ReplaceWith("OpalusPageTransitions.Ios.Zoom", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val Zoom: OpalusPageTransition get() = Ios.Zoom
-
-    @Deprecated("Use Ios.Zoom", ReplaceWith("OpalusPageTransitions.Ios.Zoom", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val CardZoom: OpalusPageTransition get() = Ios.Zoom
-
-    @Deprecated("Use Ios.FullScreenCover", ReplaceWith("OpalusPageTransitions.Ios.FullScreenCover", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val Cover: OpalusPageTransition get() = Ios.FullScreenCover
-
-    @Deprecated("Use VerticalFadeThrough", ReplaceWith("OpalusPageTransitions.VerticalFadeThrough", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val DesktopVertical: OpalusPageTransition get() = VerticalFadeThrough
-
-    @Deprecated("Use HorizontalDepthPush", ReplaceWith("OpalusPageTransitions.HorizontalDepthPush", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val DepthPush: OpalusPageTransition get() = HorizontalDepthPush
-
-    @Deprecated("Use VerticalDepthPush", ReplaceWith("OpalusPageTransitions.VerticalDepthPush", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val BottomPush: OpalusPageTransition get() = VerticalDepthPush
-
-    @Deprecated("Use BlurCrossfade", ReplaceWith("OpalusPageTransitions.BlurCrossfade", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val SoftFocus: OpalusPageTransition get() = BlurCrossfade
-
-    @Deprecated("Use CardExpansion", ReplaceWith("OpalusPageTransitions.CardExpansion", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val CardLift: OpalusPageTransition get() = CardExpansion
-
-    @Deprecated("Use Material3.ContainerTransform", ReplaceWith("OpalusPageTransitions.Material3.ContainerTransform", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val ContainerTransform: OpalusPageTransition get() = Material3.ContainerTransform
-
-    @Deprecated("Use Material3.SharedAxisX", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisX", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val MaterialSharedAxisX: OpalusPageTransition get() = Material3.SharedAxisX
-
-    @Deprecated("Use Material3.SharedAxisY", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisY", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val MaterialSharedAxisY: OpalusPageTransition get() = Material3.SharedAxisY
-
-    @Deprecated("Use Material3.SharedAxisZ", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisZ", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val MaterialSharedAxisZ: OpalusPageTransition get() = Material3.SharedAxisZ
-
-    @Deprecated("Use Material3.FadeThrough", ReplaceWith("OpalusPageTransitions.Material3.FadeThrough", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val MaterialFadeThrough: OpalusPageTransition get() = Material3.FadeThrough
-
-    @Deprecated("Use Material3.Fade", ReplaceWith("OpalusPageTransitions.Material3.Fade", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val MaterialFade: OpalusPageTransition get() = Material3.Fade
-
-    @Deprecated("Use Crossfade", ReplaceWith("OpalusPageTransitions.Crossfade", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val Fade: OpalusPageTransition get() = Crossfade
-
-    @Deprecated("Use Material3.SharedAxisX", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisX", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val SharedAxisX: OpalusPageTransition get() = Material3.SharedAxisX
-
-    @Deprecated("Use Material3.SharedAxisY", ReplaceWith("OpalusPageTransitions.Material3.SharedAxisY", "io.github.opalusui.opalus.ui.animation.OpalusPageTransitions"))
-    val SharedAxisY: OpalusPageTransition get() = Material3.SharedAxisY
 }
 
 /**

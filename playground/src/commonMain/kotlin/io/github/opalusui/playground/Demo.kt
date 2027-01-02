@@ -1,5 +1,7 @@
 package io.github.opalusui.playground
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -94,7 +96,9 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
                 }
             }
         }
-        Sample.TabBarBottomAccessory -> LiquidTabBarBottomAccessory("Midnight Waves", subtitle = "Opalus Soundscapes",
+        Sample.TabBarBottomAccessory -> LiquidTabBarBottomAccessory(
+            l("午夜海浪", "Midnight Waves", "ミッドナイト・ウェーブ", "미드나잇 웨이브"),
+            subtitle = l("Opalus 声景", "Opalus Soundscapes", "Opalus サウンドスケープ", "Opalus 사운드스케이프"),
             modifier = Modifier.blockPredictiveBack(),
             leading = { Text("♪", fontSize = 20.sp) },
             trailing = {
@@ -125,7 +129,21 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
         }
         Sample.Link -> LiquidLink("Opalus", modifier = Modifier.blockPredictiveBack(), onOpen = { index++ })
         Sample.ShareLink -> LiquidShareLink(label = title, modifier = Modifier.blockPredictiveBack(), onShare = { index++ })
-        Sample.EditButton -> LiquidEditButton(visible, { visible = it }, modifier = Modifier.blockPredictiveBack())
+        Sample.EditButton -> LiquidEditButton(
+            isEditing = visible,
+            onToggle = { visible = it },
+            modifier = Modifier.blockPredictiveBack(),
+            content = { editing ->
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (editing) CheckIcon(LocalContentColor.current)
+                    Text(
+                        text = if (editing) done else l("编辑", "Edit", "編集", "편집"),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+        )
         Sample.PasteButton -> LiquidPasteButton({ index++ }, modifier = Modifier.blockPredictiveBack(), label = title)
         Sample.Toggle -> {
             var enabled by remember { mutableStateOf(true) }
@@ -153,14 +171,49 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             var period by remember { mutableIntStateOf(1) }
             var media by remember { mutableIntStateOf(0) }
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                LiquidSegmentedControl(listOf("Day", "Week", "Month", "Year"), period,
-                    onSelectedIndexChange = { period = it }, modifier = Modifier.blockPredictiveBack())
-                LiquidSegmentedControl(listOf("Photos", "Videos"), media,
-                    onSelectedIndexChange = { media = it }, modifier = Modifier.blockPredictiveBack())
+                LiquidSegmentedControl(
+                    listOf(l("日", "Day", "日", "일"), l("周", "Week", "週", "주"), l("月", "Month", "月", "월"), l("年", "Year", "年", "년")),
+                    period,
+                    onSelectedIndexChange = { period = it },
+                    modifier = Modifier.blockPredictiveBack()
+                )
+                LiquidSegmentedControl(
+                    listOf(l("照片", "Photos", "写真", "사진"), l("视频", "Videos", "ビデオ", "비디오")),
+                    media,
+                    onSelectedIndexChange = { media = it },
+                    modifier = Modifier.blockPredictiveBack()
+                )
             }
         }
-        Sample.TextField -> LiquidTextField(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = "name@icloud.com", label = "Apple ID")
-        Sample.SecureField -> LiquidSecureField(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = title)
+        Sample.TextField -> LiquidTextField(
+            text,
+            { text = it },
+            modifier = Modifier.blockPredictiveBack(),
+            placeholder = l("name@example.com", "name@icloud.com", "name@icloud.com", "name@icloud.com"),
+            label = l("账号", "Account", "アカウント", "계정")
+        )
+        Sample.SecureField -> {
+            val scheme = LocalLiquidColorScheme.current
+            LiquidSecureField(
+                value = text,
+                onValueChange = { text = it },
+                modifier = Modifier.blockPredictiveBack(),
+                placeholder = title,
+                revealToggle = { revealed, onToggle ->
+                    Text(
+                        text = if (revealed) l("隐藏", "Hide", "隠す", "숨기기") else l("显示", "Show", "表示", "보기"),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onGlassSecondary,
+                        modifier = Modifier.clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onToggle
+                        )
+                    )
+                }
+            )
+        }
         Sample.TextEditor -> LiquidTextEditor(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = title, characterLimit = 180)
         Sample.SearchBar -> LiquidSearchBar(text, { text = it }, modifier = Modifier.blockPredictiveBack(), placeholder = search, cancelText = cancel)
         Sample.Picker -> {
@@ -169,6 +222,16 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             LiquidPicker(options, index, { i, _ -> index = i }, modifier = Modifier.blockPredictiveBack(), style = LiquidPickerStyle.Wheel)
         }
         Sample.DatePicker -> {
+            val scheme = LocalLiquidColorScheme.current
+            val weekdays = listOf(
+                l("日", "S", "日", "일"),
+                l("一", "M", "月", "월"),
+                l("二", "T", "火", "화"),
+                l("三", "W", "水", "수"),
+                l("四", "T", "木", "목"),
+                l("五", "F", "金", "금"),
+                l("六", "S", "土", "토")
+            )
             LiquidDatePickerStyle.entries.forEach { style ->
                 key(style) {
                     var date by remember { mutableStateOf(LiquidLocalDate(2026, 12, 26)) }
@@ -181,14 +244,76 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
                         onTimeChange = { time = it },
                         style = style,
                         components = if (style == LiquidDatePickerStyle.Wheel) LiquidDatePickerComponents.HourAndMinute
-                        else LiquidDatePickerComponents.DateAndTime
+                        else LiquidDatePickerComponents.DateAndTime,
+                        monthYearHeader = { year, month ->
+                            Text(
+                                text = l(
+                                    "${year}年${month}月",
+                                    "${LiquidLocalDate.monthName(month)} $year",
+                                    "${year}年${month}月",
+                                    "${year}년 ${month}월"
+                                ),
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = scheme.onGlass
+                            )
+                        },
+                        weekdayHeader = { dayOfWeek ->
+                            Text(
+                                text = weekdays.getOrElse(dayOfWeek) { "" },
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = scheme.onGlassSecondary
+                            )
+                        },
+                        timeLabel = {
+                            Text(
+                                text = l("时间", "Time", "時刻", "시간"),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = scheme.onGlass
+                            )
+                        }
                     )
                 }
             }
         }
         Sample.ColorPicker -> {
+            val scheme = LocalLiquidColorScheme.current
             var color by remember(accent) { mutableStateOf(accent) }
-            LiquidColorPicker(color, { color = it }, modifier = Modifier.blockPredictiveBack(), label = l("主题色", "Accent", "テーマ色", "테마 색상"))
+            LiquidColorPicker(
+                selectedColor = color,
+                onColorChange = { color = it },
+                modifier = Modifier.blockPredictiveBack(),
+                label = l("主题色", "Accent", "テーマ色", "테마 색상"),
+                tabLabel = { mode, selected ->
+                    Text(
+                        text = when (mode) {
+                            LiquidColorPickerMode.Grid -> l("网格", "Grid", "グリッド", "격자")
+                            LiquidColorPickerMode.Spectrum -> l("光谱", "Spectrum", "スペクトル", "스펙트럼")
+                            LiquidColorPickerMode.Sliders -> l("滑块", "Sliders", "スライダ", "슬라이더")
+                        },
+                        fontSize = 13.sp,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                        maxLines = 1
+                    )
+                },
+                channelLabel = { channel ->
+                    Text(
+                        text = when (channel) {
+                            LiquidColorChannel.Brightness -> l("亮度", "Brightness", "明度", "밝기")
+                            LiquidColorChannel.Red -> l("红", "R", "赤", "R")
+                            LiquidColorChannel.Green -> l("绿", "G", "緑", "G")
+                            LiquidColorChannel.Blue -> l("蓝", "B", "青", "B")
+                            LiquidColorChannel.Alpha -> l("透明度", "A", "不透明度", "투명도")
+                        },
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onGlassSecondary,
+                        modifier = Modifier.padding(end = 2.dp)
+                    )
+                }
+            )
         }
 
         Sample.List -> LiquidList(rows = labels.mapIndexed { i, label ->
@@ -206,7 +331,7 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
         ) { Text("$title   $index", Modifier.fillMaxWidth().padding(16.dp)) }
         Sample.Table -> LiquidTable(labels, listOf(
             LiquidTableColumn(title, sortKey = { it }) { Text(it) },
-            LiquidTableColumn("ID") { Text("0${labels.indexOf(it) + 1}") }
+            LiquidTableColumn(l("编号", "ID", "番号", "번호")) { Text("0${labels.indexOf(it) + 1}") }
         ), modifier = Modifier.blockPredictiveBack(), selectedIndex = index, onRowClick = { i, _ -> index = i })
         Sample.ContentUnavailableView -> LiquidContentUnavailableView(
             l("没有结果", "No results", "結果なし", "결과 없음"), description = title)
@@ -215,7 +340,7 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
                 LiquidGauge(.65f, gradientColors = listOf(Color(0xFF34C759), Color(0xFFFFCC00), Color(0xFFFF3B30)),
                     label = { Text("CPU", fontSize = 10.sp) })
                 LiquidGauge(.65f, style = LiquidGaugeStyle.AccessoryCircularCapacity, tint = accent,
-                    label = { Text("BAT", fontSize = 10.sp) })
+                    label = { Text(l("电量", "BAT", "電池", "배터리"), fontSize = 10.sp) })
             }
             LiquidGauge(.65f, style = LiquidGaugeStyle.LinearCapacity,
                 gradientColors = listOf(Color(0xFF32ADE6), accent, Color(0xFFAF52DE)), currentValueLabel = { Text("65%") })

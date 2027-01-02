@@ -646,7 +646,7 @@ internal fun IosZoomGalleryScreen(
                 fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             SwipeDirectionHintPill(
                 l = l,
-                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push,
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push.withPlaygroundInterruption(),
                 modifier = Modifier.align(Alignment.CenterEnd),
             )
         }
@@ -865,7 +865,7 @@ internal fun IosPosterDetailScreen(
             }
             SwipeDirectionHintPill(
                 l = l,
-                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.copy(
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.withPlaygroundInterruption().copy(
                     direction = if (dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
                     else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
                 ),
@@ -997,7 +997,7 @@ internal fun IosStillDetailScreen(
             Text(poster.articleTag, color = colors.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
             SwipeDirectionHintPill(
                 l = l,
-                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.copy(
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.withPlaygroundInterruption().copy(
                     direction = if (dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
                     else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
                 ),
@@ -1095,7 +1095,7 @@ internal fun IosFilmDetailScreen(
             Text(l("正在播放", "Now Playing", "再生中", "지금 재생 중"), color = colors.onSurface, fontWeight = FontWeight.SemiBold, fontSize = 17.sp)
             SwipeDirectionHintPill(
                 l = l,
-                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.copy(
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Zoom.withPlaygroundInterruption().copy(
                     direction = if (dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
                     else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
                 ),
@@ -1247,7 +1247,7 @@ internal fun IosBackdropGalleryScreen(
                 )
                 SwipeDirectionHintPill(
                     l = l,
-                    transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push,
+                    transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push.withPlaygroundInterruption(),
                     onDarkBackdrop = true,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )

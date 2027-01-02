@@ -176,7 +176,6 @@ val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefault
 val LocalLiquidAccessibility = staticCompositionLocalOf { LiquidAccessibility() }
 val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 val LocalLiquidControlSize = staticCompositionLocalOf { LiquidControlSize.Regular }
-internal val LocalRawSensoryFeedbackObserver = staticCompositionLocalOf<(LiquidSensoryFeedback) -> Unit> { {} }
 val LocalLiquidSensoryFeedback = staticCompositionLocalOf<(LiquidSensoryFeedback) -> Unit> { {} }
 val LocalLiquidFontFamily = staticCompositionLocalOf<FontFamily> { FontFamily.SansSerif }
 val LocalLiquidGlassOpticsOverride = compositionLocalOf<LiquidGlassOptics?> { null }
@@ -249,7 +248,6 @@ fun LiquidTheme(
     controlSize: LiquidControlSize = LocalLiquidControlSize.current,
     fontFamily: FontFamily? = null,
     glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
-    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
     backdrop: Backdrop? = null,
     renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
     prewarmShaders: Boolean = true,
@@ -259,8 +257,8 @@ fun LiquidTheme(
     val resolvedBackdrop = backdrop ?: LocalLiquidBackdrop.current
     val resolvedFont = fontFamily ?: rememberLiquidAppleFontFamily()
     val platformHapticsEngine = rememberPlatformHapticsEngine()
-    val hapticsController = remember(hapticsPolicy, platformHapticsEngine, onSensoryFeedback) {
-        LiquidHapticsController(hapticsPolicy, platformHapticsEngine, onSensoryFeedback)
+    val hapticsController = remember(hapticsPolicy, platformHapticsEngine) {
+        LiquidHapticsController(hapticsPolicy, platformHapticsEngine)
     }
     val bridgedSensoryFeedback: (LiquidSensoryFeedback) -> Unit = remember(hapticsController) {
         { feedback -> hapticsController.perform(LiquidHapticSource.Custom, feedback) }
@@ -274,7 +272,6 @@ fun LiquidTheme(
         LocalLiquidGlassOpticsOverride provides glassOpticsOverride,
         LocalLiquidHapticsPolicy provides hapticsPolicy,
         LocalLiquidHapticsController provides hapticsController,
-        LocalRawSensoryFeedbackObserver provides onSensoryFeedback,
         LocalLiquidSensoryFeedback provides bridgedSensoryFeedback,
         LocalLiquidBackdrop provides resolvedBackdrop
     ) {

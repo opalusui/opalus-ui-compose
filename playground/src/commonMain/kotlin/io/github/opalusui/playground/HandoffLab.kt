@@ -71,7 +71,7 @@ internal fun HandoffLab(
             )
             SwipeDirectionHintPill(
                 l = l,
-                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push,
+                transition = io.github.opalusui.opalus.ui.animation.OpalusPageTransitions.Ios.Push.withPlaygroundInterruption(),
                 customLabel = l("↑ 上滑收起 · → 右滑返回", "↑ Minimize · → Back", "↑ 縮小 · → 右戻り", "↑ 축소 · → 뒤로"),
             )
         }

@@ -49,6 +49,6 @@ fun DialogHeader(
 
 @Composable
 fun DialogHeader(
-    icon: (@Composable () -> Unit) = {},
+    icon: (@Composable () -> Unit)? = null,
     title: String,
 ) = DialogHeader(icon, { Text(text = title) })

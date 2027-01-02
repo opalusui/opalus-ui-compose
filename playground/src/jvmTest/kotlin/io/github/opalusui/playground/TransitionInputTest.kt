@@ -9,7 +9,10 @@ import org.jetbrains.skia.Bitmap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.InternalComposeUiApi
@@ -375,7 +378,7 @@ class TransitionInputTest {
 
     @Test fun interruptionPolicyDoesNotDisableIdleSwipes() = checkHost(opalusTransition {
         motion = tween(480)
-        gesture { interruption = OpalusGestureInterruption(false, false, false) }
+        gesture { interruption = OpalusGestureInterruption.Never }
     }) {
         stack.add(1)
         advance(10)
@@ -473,5 +476,204 @@ class TransitionInputTest {
         advance(40)
         assertEquals(TransitionPhase.Entered, top.phase)
         assertFalse(nav.isInteractionBlocked)
+    }
+
+    @Test fun exitFinal20PercentVisualProgressBlocksTakeoverWhileEarlierExitAllowsIt() = checkHost(
+        slide.copy(
+            interruption = OpalusGestureInterruption.blockMargins(
+                exitEnd = 0.2f,
+                basis = OpalusInterruptionProgressBasis.Visual,
+            ),
+        ),
+    ) {
+        stack.add(1)
+        advance(48)
+        assertEquals(TransitionPhase.Entered, top.phase)
+
+        // Start programmatic exit (640ms linear = 40 frames at 16ms).
+        stack.removeAt(1)
+        advance(16) // ~40% visual exit progress -> allowed (< 80%)
+        assertEquals(TransitionPhase.Exiting, top.phase)
+        assertTrue(top.visualProgress in 0.2f..0.75f, "expected mid-exit visualProgress, got ${top.visualProgress}")
+        assertTrue(gesture.start(), "expected mid-exit takeover to be allowed before final 20%")
+        assertEquals(TransitionPhase.Dragging, top.phase)
+        // Release/cancel on removed layer commits the remaining exit.
+        gesture.cancel()
+
+        // Advance until inside the final 20% visual exit tail (visualProgress >= 0.8f).
+        var reachedTail = false
+        for (i in 0 until 60) {
+            advance(1)
+            if (top.phase == TransitionPhase.Exiting && top.visualProgress >= 0.8f) {
+                reachedTail = true
+                assertFalse(
+                    gesture.start(),
+                    "expected exit takeover to be rejected in final 20% visual tail (visualProgress=${top.visualProgress})",
+                )
+                assertEquals(TransitionPhase.Exiting, top.phase)
+                break
+            }
+        }
+        assertTrue(reachedTail, "expected exit animation to pass through visualProgress >= 0.8f")
+        advance(25)
+        assertEquals(0, top.key)
+        assertFalse(nav.isInteractionBlocked)
+    }
+
+    @Test fun timeBasedInterruptionMarginsAndTelemetryRespectDurationScaleOnDefaultPresets() {
+        // Test both tween-based Ios.Push and spring-based Ios.Zoom default presets with durationScale = 2f.
+        val pushTransition = OpalusPageTransitions.Ios.Push.copy(
+            interruption = OpalusGestureInterruption.blockMargins(
+                enterStart = 0.25f,
+                enterEnd = 0.25f,
+                basis = OpalusInterruptionProgressBasis.Time,
+            ),
+        )
+        checkHost(pushTransition, scale = 2f) {
+            stack.add(1)
+            advance(4) // ~64ms out of 800ms (8% timeProgress < 25%)
+            assertEquals(TransitionPhase.Entering, top.phase)
+            assertTrue(top.totalDurationMillis > 600f, "expected scaled totalDurationMillis > 600ms, got ${top.totalDurationMillis}")
+            assertEquals(2f, top.durationScale, 0.01f)
+            assertTrue(top.timeProgress < 0.25f, "expected timeProgress < 0.25f, got ${top.timeProgress}")
+            assertFalse(gesture.start(), "expected enter takeover rejected in first 25% of time")
+
+            advance(18) // ~352ms out of 800ms (~44% timeProgress in 25%..75%)
+            assertEquals(TransitionPhase.Entering, top.phase)
+            assertTrue(top.timeProgress in 0.25f..0.75f, "expected mid timeProgress, got ${top.timeProgress}")
+            assertTrue(gesture.start(), "expected enter takeover allowed in middle time window")
+            gesture.cancel()
+            advance(60)
+            assertEquals(TransitionPhase.Entered, top.phase)
+        }
+
+        val zoomTransition = OpalusPageTransitions.Ios.Zoom.copy(
+            interruption = OpalusGestureInterruption.blockMargins(
+                enterStart = 0.20f,
+                basis = OpalusInterruptionProgressBasis.Time,
+            ),
+        )
+        checkHost(zoomTransition, scale = 1.5f) {
+            stack.add(1)
+            advance(3)
+            assertEquals(TransitionPhase.Entering, top.phase)
+            assertTrue(top.totalDurationMillis > 200f, "expected Zoom spring settling totalDurationMillis > 200ms, got ${top.totalDurationMillis}")
+            assertTrue(top.timeProgress < 0.20f, "expected Zoom early timeProgress < 0.20f, got ${top.timeProgress}")
+            assertFalse(gesture.start(), "expected Zoom enter takeover rejected in first 20% of time")
+
+            advance(15)
+            assertTrue(top.timeProgress >= 0.20f || top.phase == TransitionPhase.Entered)
+            assertTrue(gesture.start(), "expected Zoom takeover allowed after 20% time margin")
+            gesture.cancel()
+            advance(60)
+            assertEquals(TransitionPhase.Entered, top.phase)
+        }
+    }
+
+    @Test fun customComparisonPredicateReceivesTimeAndVisualProgress() {
+        var observedContext: OpalusInterruptionContext? = null
+        val customPolicy = OpalusGestureInterruption.custom { ctx ->
+            observedContext = ctx
+            when (ctx.phase) {
+                TransitionPhase.Entering -> ctx.timeProgress > 0.30f && ctx.visualProgress < 0.90f
+                TransitionPhase.Exiting -> ctx.visualProgress < 0.80f
+                else -> true
+            }
+        }
+        checkHost(slide.copy(interruption = customPolicy)) {
+            stack.add(1)
+            advance(5) // ~80ms / 640ms = 12.5% -> rejected by timeProgress > 0.30f
+            assertFalse(gesture.start())
+            val early = checkNotNull(observedContext)
+            assertEquals(TransitionPhase.Entering, early.phase)
+            assertTrue(early.timeProgress <= 0.30f)
+            assertTrue(early.elapsedDurationMillis > 0f)
+            assertTrue(early.totalDurationMillis >= 600f)
+
+            advance(15) // ~320ms / 640ms = 50% -> allowed
+            assertTrue(gesture.start())
+            val mid = checkNotNull(observedContext)
+            assertTrue(mid.timeProgress > 0.30f && mid.visualProgress < 0.90f)
+            gesture.cancel()
+            advance(50)
+            assertEquals(TransitionPhase.Entered, top.phase)
+        }
+    }
+
+    @Test fun androidSystemPredictiveBackRespectsInterruptionAndConsumesBlockedCommit() {
+        val stack = mutableStateListOf(0)
+        var externalProgress by mutableStateOf<Float?>(null)
+        lateinit var hostState: OpalusTransitionHostState
+        var frame = 0L
+        val transition = slide.copy(
+            interruption = OpalusGestureInterruption.blockMargins(
+                enterStart = 0.50f,
+                basis = OpalusInterruptionProgressBasis.Time,
+            ),
+        )
+        val scene = ImageComposeScene(400, 300, density = Density(1f)) {
+            hostState = rememberOpalusTransitionHostState()
+            OpalusTransitionHost(
+                entries = stack.map { id -> OpalusTransitionEntry(key = id) { Box(Modifier.fillMaxSize()) } },
+                onBack = { if (stack.size > 1) stack.removeAt(stack.lastIndex) },
+                transition = transition,
+                externalBackProgress = externalProgress,
+                hostState = hostState,
+            )
+        }
+        fun advance(n: Int) = repeat(n) { scene.render(frame++ * 16_000_000L).close() }
+        try {
+            advance(4)
+            stack.add(1)
+            advance(5) // ~80ms / 640ms (blocked enterStart = 0.50f)
+            assertEquals(TransitionPhase.Entering, hostState.topTransition?.phase)
+            assertFalse(hostState.canInterruptTop)
+
+            // Simulate Android Predictive Back starting during blocked window.
+            externalProgress = 0.25f
+            advance(3)
+            assertEquals(TransitionPhase.Entering, hostState.topTransition?.phase, "blocked predictive back must not interrupt Entering animation")
+            assertTrue(hostState.shouldConsumeSystemBack(), "blocked predictive back commit must be consumed without popping")
+
+            // End blocked gesture and wait until animation finishes (Entered).
+            externalProgress = null
+            advance(50)
+            assertEquals(TransitionPhase.Entered, hostState.topTransition?.phase)
+            assertTrue(hostState.canInterruptTop)
+
+            // Now start a valid Android Predictive Back while idle -> takes over and allows commit.
+            externalProgress = 0.35f
+            advance(3)
+            assertEquals(TransitionPhase.Dragging, hostState.topTransition?.phase)
+            assertFalse(hostState.shouldConsumeSystemBack(), "accepted predictive back drag must be allowed to commit")
+        } finally {
+            scene.close()
+        }
+    }
+
+    @Test fun playgroundTransitionsAllEnforceExitFinal20PercentVisualBlock() {
+        for (item in TransitionShowcaseItem.entries) {
+            assertEquals(
+                PlaygroundExitTailBlockedInterruption,
+                item.transition.interruption,
+                "Expected ${item.name} in TransitionShowcaseItem to apply PlaygroundExitTailBlockedInterruption",
+            )
+        }
+        for (preset in Nav3TransitionPreset.entries) {
+            assertEquals(
+                PlaygroundExitTailBlockedInterruption,
+                preset.toTransition().interruption,
+                "Expected ${preset.name} in Nav3TransitionPreset to apply PlaygroundExitTailBlockedInterruption",
+            )
+        }
+        assertEquals(OpalusInterruptionProgressBasis.Visual, PlaygroundExitTailBlockedInterruption.progressBasis)
+        assertEquals(0f..0.8f, PlaygroundExitTailBlockedInterruption.exitingRange)
+        assertEquals(
+            OpalusGestureInterruption.Never,
+            OpalusGestureInterruption.blockMargins(enterStart = 1f, exitStart = 1f, reboundStart = 1f),
+        )
+        val exitDisabled = OpalusGestureInterruption(exitingRange = null)
+        assertFalse(exitDisabled.allows(OpalusInterruptionContext(TransitionPhase.Exiting, 0.2f, 0.2f, 0.8f, 60f, 300f, 1f)))
+        assertTrue(exitDisabled.allows(OpalusInterruptionContext(TransitionPhase.Entering, 0.2f, 0.2f, 0.2f, 60f, 300f, 1f)))
     }
 }

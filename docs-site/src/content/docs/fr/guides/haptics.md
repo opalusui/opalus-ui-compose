@@ -63,7 +63,7 @@ Source | Défaut `AppleNative` | Défaut `Expressive`
 `IconButton` | Silencieux | `Impact(Soft, 0.55f)`
 `Popover` | Silencieux | `Impact(Soft, 0.55f)`
 `SearchBar` | Silencieux | `Selection`
-`Custom` | `LiquidHapticEffect.fromLegacy(feedback)` | Identique
+`Custom` | `Mapped `LiquidHapticEffect`` | Identique
 
 ## Trois niveaux de personnalisation
 

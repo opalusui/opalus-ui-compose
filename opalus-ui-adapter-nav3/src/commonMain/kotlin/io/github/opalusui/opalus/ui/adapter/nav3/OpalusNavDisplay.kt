@@ -3,12 +3,16 @@ package io.github.opalusui.opalus.ui.adapter.nav3
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
@@ -25,6 +29,7 @@ import io.github.opalusui.opalus.ui.navigation.LocalOpalusAboveTransition
 import io.github.opalusui.opalus.ui.navigation.OpalusGestureMode
 import io.github.opalusui.opalus.ui.navigation.OpalusTransitionEntry
 import io.github.opalusui.opalus.ui.navigation.OpalusTransitionHost
+import io.github.opalusui.opalus.ui.navigation.rememberOpalusTransitionHostState
 import io.github.opalusui.opalus.ui.navigation.VirtualZoomAnchor
 import io.github.opalusui.opalus.ui.navigation.OpalusBackGestureEvent
 import io.github.opalusui.opalus.ui.navigation.opalusSwipeBack
@@ -32,8 +37,10 @@ import androidx.navigationevent.NavigationEvent
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
+import io.github.opalusui.opalus.ui.animation.BackGestureRegion
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
+import io.github.opalusui.opalus.ui.animation.OpalusScrollHandoff
 import io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions
 import io.github.opalusui.opalus.ui.animation.SwipeDirection
 
@@ -132,15 +139,6 @@ object OpalusNav3Metadata {
     /** Associates a destination entry with a source card registered via [Modifier.opalusMatchedTransitionSource]. */
     fun source(sourceId: Any): Map<String, Any> = mapOf(SourceIdKey to sourceId)
 
-    /** Configures an iOS 18+ interactive zoom transition linked to [sourceId]. */
-    fun zoom(
-        sourceId: Any,
-        options: OpalusZoomTransitionOptions = OpalusZoomTransitionOptions(),
-        layout: LayoutDirection = LayoutDirection.Ltr,
-    ): Map<String, Any> = transition(
-        OpalusPageTransitions.Ios.Zoom.copy(zoomOptions = options),
-        layout,
-    ) + source(sourceId)
 }
 
 /**
@@ -168,11 +166,20 @@ fun <T : Any> OpalusNavDisplay(
         val entries = rememberDecoratedNavEntries(backStack, entryDecorators) { key ->
             currentEntryProvider(key)
         }
-        val scenes = rememberSceneState(entries, sceneStrategies = sceneStrategies, onBack = onBack)
+        val hostState = rememberOpalusTransitionHostState()
+        val guardedOnBack: () -> Unit = {
+            if (!hostState.shouldConsumeSystemBack()) {
+                onBack()
+            }
+        }
+        val scenes = rememberSceneState(entries, sceneStrategies = sceneStrategies, onBack = guardedOnBack)
         val events = rememberNavigationEventState(scenes)
-        NavigationBackHandler(scenes, events, onBackCompleted = onBack)
+        NavigationBackHandler(scenes, events, onBackCompleted = guardedOnBack)
 
         val external = events.transitionState as? NavigationEventTransitionState.InProgress
+        LaunchedEffect(external == null) {
+            if (external == null) hostState.clearRejectedSystemBack()
+        }
         OpalusTransitionHost(
             entries = remember(entries, backStack.toList()) {
                 entries.mapIndexed { index, entry ->
@@ -196,6 +203,7 @@ fun <T : Any> OpalusNavDisplay(
             onGestureEvent = onGestureEvent,
             externalBackProgress = external?.latestEvent?.progress,
             stackSnapshot = { backStack.toList() },
+            hostState = hostState,
         )
     }
 }
@@ -227,6 +235,9 @@ fun <T : Any> OpalusNavStack(
     gestureMode: OpalusGestureMode = OpalusGestureMode.Hybrid,
     attachSwipeBack: Boolean = true,
     disableGesturesWhenCovered: Boolean = true,
+    backGestureRegion: BackGestureRegion = BackGestureRegion.Anywhere,
+    scrollHandoff: OpalusScrollHandoff? = null,
+    canStartGesture: ((offset: Offset, size: IntSize, direction: SwipeDirection, pointerType: PointerType) -> Boolean)? = null,
     onDismissRequest: ((top: T, proceed: () -> Unit) -> Unit)? = null,
     contentKey: (T) -> Any = { it },
     entryMetadata: (T) -> Map<String, Any> = { emptyMap() },
@@ -280,7 +291,12 @@ fun <T : Any> OpalusNavStack(
 
     val allowsOpalusGesture = gestureMode == OpalusGestureMode.OpalusOnly || gestureMode == OpalusGestureMode.Hybrid
     val hostModifier = if (attachSwipeBack && allowsOpalusGesture) {
-        modifier.opalusSwipeBack(enabled = effectiveGesturesEnabled)
+        modifier.opalusSwipeBack(
+            enabled = effectiveGesturesEnabled,
+            backGestureRegion = backGestureRegion,
+            scrollHandoff = scrollHandoff,
+            canStartGesture = canStartGesture,
+        )
     } else {
         modifier
     }

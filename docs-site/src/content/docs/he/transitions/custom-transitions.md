@@ -61,12 +61,14 @@ val tiltReveal = opalusTransition {
 gesture {
     direction = SwipeDirection.Down       // End, Start, Down, Up
     threshold = 0.28f                     // מאשר סגירה מעבר ל-28%
-    edgeOnly = false                      // true = מקצה המסך בלבד
+    region = BackGestureRegion.Anywhere   // Anywhere / LeadingEdge / HandleOnly
+    scrollHandoff = OpalusScrollHandoff.AtRestOnly // AtRestOnly / Continuous / Disabled
     reference = GestureReference.Host     // Host או MovingLayer
     interruption = OpalusGestureInterruption(
-        entering = true,
-        exiting = true,
-        rebounding = true,
+        enteringRange = 0f..1f,
+        exitingRange = 0f..0.8f,
+        reboundingRange = 0f..1f,
+        progressBasis = OpalusInterruptionProgressBasis.Time,
     )
     mode = OpalusGestureMode.Hybrid
 }
@@ -179,3 +181,7 @@ val BlurCurtainTransition = opalusTransition {
 `alpha` | `Float` | `0f..1f` | שקיפות השכבה (מפעיל `Offscreen` אוטומטית).
 `rotationX` / `Y` / `Z` | `Float` | מעלות | סיבוב תלת-ממדי X/Y או דו-ממדי Z.
 `cornerRadius` / `blur` | `Dp` | `>= 0.dp` | רדיוס פינות דינמי וטשטוש GPU ב-`RenderEffect`.
+
+### `OpalusGestureInterruption` והתקדמות זמן מול חזותית
+
+כל המעברים המובנים ו-`opalusTransition` מספקים ב-`OpalusTransitionState` וב-`OpalusInterruptionContext` גם התקדמות זמן (`timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale`) וגם התקדמות חזותית מנורמלת לשלב (`visualProgress` בטווח `0f..1f`). `OpalusGestureInterruption` תומך בטווחי התקדמות ניתנים לאיפוס לכל שלב (`enteringRange`, `exitingRange`, `reboundingRange`; ערך `null` משבית את השלב), בחירת `progressBasis` (`OpalusInterruptionProgressBasis.Time` כברירת מחדל או `Visual`), קיצור `OpalusGestureInterruption.blockMargins(...)`, ופונקציית תנאי מותאמת `shouldAllow` (`OpalusGestureInterruption.custom { ... }`). ב-Android, `OpalusNavDisplay` ו-`OpalusTransitionHostState.shouldConsumeSystemBack()` סופגים חזרה חסומה בבטחה מבלי להשבית את מאזין החזרה.

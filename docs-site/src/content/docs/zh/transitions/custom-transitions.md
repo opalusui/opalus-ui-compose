@@ -111,12 +111,13 @@ val tiltReveal = opalusTransition {
 gesture {
     direction = SwipeDirection.Down       // End, Start, Down, Up
     threshold = 0.28f                     // commit when dragged past 28% (null = engine default)
-    edgeOnly = false                      // true = leading-edge only (like iOS edge swipe)
+    region = BackGestureRegion.Anywhere   // Anywhere, LeadingEdge, or HandleOnly
     reference = GestureReference.Host     // Host (fixed viewport) or MovingLayer (tracks layer)
     interruption = OpalusGestureInterruption(
-        entering = true,                  // allow catching the page mid-push
-        exiting = true,                   // allow re-grabbing the page mid-pop
-        rebounding = true,                // allow re-grabbing during cancel rebound
+        enteringRange = 0f..1f,           // null disables mid-push takeover
+        exitingRange = 0f..0.8f,          // block takeover in final 20% of exit
+        reboundingRange = 0f..1f,         // null disables cancel-rebound takeover
+        progressBasis = OpalusInterruptionProgressBasis.Time,
     )
     mode = OpalusGestureMode.Hybrid       // optional per-transition override
 }
@@ -269,11 +270,14 @@ val BlurCurtainTransition = opalusTransition {
 ---|---|---|---
 `direction` | `SwipeDirection` | `SwipeDirection.End` | 手势返回方向：`End` / `Start` / `Down` / `Up`。
 `threshold` | `Float?` | `null` | 松手提交返回所需的进度阈值（`0f..1f`）。
-`edgeOnly` | `Boolean` | `false` | 为 `true` 时仅允许边缘起手（`LeadingEdge`），否则全屏任意位置（`Anywhere`）。
+`region` | `BackGestureRegion` | `Anywhere` | 手势起手区域（`Anywhere`、`LeadingEdge` 或 `HandleOnly`）。
+`scrollHandoff` | `OpalusScrollHandoff` | `AtRestOnly` | 纵向列表触顶/触底接管策略（`AtRestOnly`、`Continuous` 或 `Disabled`）。
 `reference` | `GestureReference` | `GestureReference.Host` | `Host` 相对固定视口测距；`MovingLayer` 跟随移动图层测距。
 `bounds` | `((Float, Rect, Boolean) -> Rect)?` | `null` | 可选动态手势命中热区回调 `(progress, hostRect, isRtl) -> Rect`。
-`interruption` | `OpalusGestureInterruption` | `(true, true, true)` | 分别控制是否允许在 `entering` / `exiting` / `rebounding` 阶段中途打断接管。
+`interruption` | `OpalusGestureInterruption` | `Always`（`0f..1f`） | 控制手势与 Android 预测性返回的中途打断策略：支持各阶段可空允许区间（`enteringRange` / `exitingRange` / `reboundingRange`，传 `null` 即禁止该阶段）、进度基准 `progressBasis`（默认 `OpalusInterruptionProgressBasis.Time`，可选 `Visual`）、快捷边界工厂 `blockMargins(...)` 以及自定义比较回调 `shouldAllow: ((OpalusInterruptionContext) -> Boolean)?`（`OpalusGestureInterruption.custom { ... }`）。
 `mode` | `OpalusGestureMode?` | `null` | 可选单转场手势模式覆写。
+
+所有内置预设与自定义 `opalusTransition` 都会在 `OpalusTransitionState` 与 `OpalusInterruptionContext` 上同时提供**时间进度遥测**（`timeProgress`、`elapsedDurationMillis`、`totalDurationMillis`、`durationScale`，并遵循系统 `MotionDurationScale`）与按当前阶段归一化到 `0f..1f` 的**视觉进度**（`visualProgress`）。例如使用 `OpalusGestureInterruption.blockMargins(exitEnd = 0.2f, basis = OpalusInterruptionProgressBasis.Visual)` 即可在关闭动画视觉进度尾部 20% 拒绝手势拉动返回，或通过 `OpalusGestureInterruption.custom { ctx -> ... }` 自由比较各维度进度。在 Android 端，被拦截的预测性返回与系统返回提交会由 `OpalusNavDisplay` / `OpalusTransitionHostState.shouldConsumeSystemBack()` 安全吞掉，不会误退到桌面。
 
 ### Physics Helpers: `opalusSpring`, `OpalusMotionCurves`, `OpalusMotionSprings`
 

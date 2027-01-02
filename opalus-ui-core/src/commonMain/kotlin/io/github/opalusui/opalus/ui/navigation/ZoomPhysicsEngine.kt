@@ -130,6 +130,32 @@ internal class OpalusDampedSpringSolver(
         if (!pos.isFinite() || !vel.isFinite()) return true
         return abs(pos - target) < distanceTolerance && abs(vel) < velocityTolerance
     }
+
+    /**
+     * Computes the unscaled settling duration in seconds where this oscillator remains settled.
+     * Runs a coarse scan with multi-sample verification (to avoid stopping on an underdamped
+     * zero-crossing) followed by bisection to sub-millisecond accuracy.
+     */
+    fun estimatedSettlingSeconds(): Double {
+        if (isSettled(0.0) && isSettled(0.02) && isSettled(0.05)) return 0.0
+        var low = 0.0
+        var high = 0.05
+        while (high < 8.0) {
+            if (isSettled(high) && isSettled(high + 0.02) && isSettled(high + 0.05)) break
+            low = high
+            high += 0.05
+        }
+        if (high >= 8.0) return 8.0
+        repeat(10) {
+            val mid = (low + high) * 0.5
+            if (isSettled(mid) && isSettled(mid + 0.02) && isSettled(mid + 0.05)) {
+                high = mid
+            } else {
+                low = mid
+            }
+        }
+        return high
+    }
 }
 
 /**
@@ -515,6 +541,7 @@ internal class OpalusZoomDismissSession(
 
     private val anchor: Offset = grabPoint
     private var travelPixels: Float = 0f
+    internal val currentTravelPx: Float get() = travelPixels
     private var pointer: Offset = grabPoint
     private var pointerAtOpen: Offset? = null
     private val horizontal = OpalusSpringFollower(0.0, tolerance = 0.01)
@@ -562,7 +589,7 @@ internal class OpalusZoomDismissSession(
             OpalusZoomGesture.Pan -> physics.panDismissThreshold
             OpalusZoomGesture.BackSwipe -> when (backGestureRegion) {
                 BackGestureRegion.LeadingEdge -> physics.edgeSwipeDismissThreshold
-                BackGestureRegion.Anywhere -> physics.anywhereSwipeDismissThreshold
+                BackGestureRegion.Anywhere, BackGestureRegion.HandleOnly -> physics.anywhereSwipeDismissThreshold
             }
             OpalusZoomGesture.Pinch -> physics.pinchDismissThreshold
         }
@@ -684,7 +711,7 @@ internal class OpalusZoomDismissSession(
                 OpalusZoomGesture.BackSwipe -> {
                     val threshold = when (backGestureRegion) {
                         BackGestureRegion.LeadingEdge -> physics.edgeSwipeDismissThreshold
-                        BackGestureRegion.Anywhere -> physics.anywhereSwipeDismissThreshold
+                        BackGestureRegion.Anywhere, BackGestureRegion.HandleOnly -> physics.anywhereSwipeDismissThreshold
                     }
                     physics.backSwipeScaleFor(
                         travel + velocityPx * physics.releaseProjectionSeconds / rest.width.coerceAtLeast(1f)

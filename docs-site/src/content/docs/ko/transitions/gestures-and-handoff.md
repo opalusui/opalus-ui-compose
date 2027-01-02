@@ -15,15 +15,27 @@ description: "opalusSwipeBack, excludeSwipeBack, OpalusBackGestureEvent 거부, 
 ---|---|---|---
 `enabled` | `Boolean` | `true` | 스와이프 뒤로가기 활성화.
 `direction` | `SwipeDirection?` | `null` | 현재 전환의 기본 방향 재정의.
-`edgeOnly` | `Boolean` | `false` | `edgeWidth` 내 가장자리에서만 시작.
 `edgeWidth` | `Dp` | `20.dp` | 가장자리 트리거 영역 너비.
 `threshold` | `Float?` | `null` | 확정 진행률 임계값.
 `flingVelocity` | `Float` | `450f` | 임계값 미만에서도 확정되는 플링 속도(dp/s).
 `cancelVelocity` | `Float` | `150f` | 임계값을 넘겨도 취소되는 역방향 속도(dp/s).
-`backGestureRegion` | `BackGestureRegion` | `Anywhere` | 기본 제스처 시작 영역.
-`acceptStart` | `(Offset, IntSize, PointerType) -> Boolean` | `{ _, _, _ -> true }` | 시작 좌표, 호스트 크기, 포인터 타입 기반 커스텀 필터.
+`backGestureRegion` | `BackGestureRegion` | `Anywhere` | 기본 제스처 시작 영역(`Anywhere`, `LeadingEdge`, `HandleOnly`).
+`canStartGesture` | `((Offset, IntSize, SwipeDirection, PointerType) -> Boolean)?` | `null` | 시작 좌표, 호스트 크기, 해석된 스와이프 방향, 포인터 타입 기반 커스텀 필터.
 `shouldCommit` | `((SwipeRelease) -> Boolean)?` | `null` | 릴리스 시 커스텀 확정 판정.
 `onGestureEvent` | `((OpalusBackGestureEvent) -> Unit)?` | `null` | 제스처 라이프사이클 이벤트 콜백.
+`scrollHandoff` | `OpalusScrollHandoff?` | `null` | 중첩 세로 스크롤의 핸드오프 정책(`AtRestOnly`, `Continuous`, `Disabled`)을 재정의합니다.
+`canStartGesture` | `((Offset, IntSize, SwipeDirection) -> Boolean)?` | `null` | 좌표·크기·방향 기반 시작 허용 콜백(직접 드래그와 스크롤 핸드오프 모두에 적용).
+
+### 영역 제어 및 스크롤 핸드오프 (`excludeSwipeBack`, `swipeBackHandle`, `opalusScrollHandoff`)
+
+수정자 / 타입 | 시그니처 / 값 | 설명
+---|---|---
+`Modifier.excludeSwipeBack` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | 뒤로 스와이프 제외 영역을 지정합니다. `directions`로 특정 방향만 차단할 수 있으며, 항상 `swipeBackHandle`보다 우선합니다.
+`Modifier.swipeBackHandle` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | 명시적 드래그 핸들 영역을 지정합니다. `BackGestureRegion.HandleOnly`에서는 핸들 내부만 동작하고, `LeadingEdge`에서는 가장자리 밖 핸들도 허용합니다.
+`Modifier.opalusScrollHandoff` | `(policy: OpalusScrollHandoff)` | 개별 스크롤 컨테이너 단위로 세로 경계 핸드오프 정책을 재정의합니다(가장 안쪽 우선).
+`OpalusScrollHandoff` | `AtRestOnly` · `Continuous` · `Disabled` | `AtRestOnly`(기본값): 드래그 시작 시 이미 경계에 있을 때만 전환 진입; `Continuous`: 스크롤 중 경계 도달 시 끊김 없이 전환 진입(0으로 되돌리면 스크롤로 반환); `Disabled`: 리스트 경계에서는 전환 애니메이션을 시작하지 않음.
+
+> `OpalusNavStack`에서도 `backGestureRegion`, `scrollHandoff`, `canStartGesture`를 직접 전달할 수 있습니다.
 
 ## 2. 트랜지션 핸드오프 (`opalusTransitionHandoff`)
 

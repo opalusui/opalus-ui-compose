@@ -63,7 +63,7 @@ Opalus UI Compose כולל מערכת הפטיקה חוצת-פלטפורמות �
 `IconButton` | שקט | `Impact(Soft, 0.55f)`
 `Popover` | שקט | `Impact(Soft, 0.55f)`
 `SearchBar` | שקט | `Selection`
-`Custom` | `LiquidHapticEffect.fromLegacy(feedback)` | זהה
+`Custom` | `Mapped `LiquidHapticEffect`` | זהה
 
 ## שלוש שכבות התאמה אישית
 

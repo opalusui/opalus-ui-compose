@@ -15,15 +15,27 @@ Paramètre | Type | Défaut | Description
 ---|---|---|---
 `enabled` | `Boolean` | `true` | Active ou désactive le suivi du geste de retour par glissement.
 `direction` | `SwipeDirection?` | `null` | Remplace l'axe de glissement par défaut de la transition active lorsqu'il est non nul.
-`edgeOnly` | `Boolean` | `false` | Exige que le geste démarre dans la bande `edgeWidth` du bord initial.
-`edgeWidth` | `Dp` | `20.dp` | Largeur active de la bande de bord lorsque `edgeOnly` ou `LeadingEdge` est actif.
+`edgeWidth` | `Dp` | `20.dp` | Largeur active de la bande de bord lorsque `BackGestureRegion.LeadingEdge` est actif.
 `threshold` | `Float?` | `null` | Fraction de validation personnalisée dans `0f..1f`.
 `flingVelocity` | `Float` | `450f` | Vitesse (dp/s) validant la fermeture même sous `threshold`.
 `cancelVelocity` | `Float` | `150f` | Vitesse opposée (dp/s) annulant la fermeture même au-delà de `threshold`.
-`backGestureRegion` | `BackGestureRegion` | `Anywhere` | Zone de repli (`Anywhere` ou `LeadingEdge`).
-`acceptStart` | `(Offset, IntSize, PointerType) -> Boolean` | `{ _, _, _ -> true }` | Prédicat personnalisé de démarrage recevant la position d'appui, la taille de l'hôte et le type de pointeur (Touch/Mouse/Stylus).
+`backGestureRegion` | `BackGestureRegion` | `Anywhere` | Zone de repli (`Anywhere`, `LeadingEdge` ou `HandleOnly`).
+`canStartGesture` | `((Offset, IntSize, SwipeDirection, PointerType) -> Boolean)?` | `null` | Prédicat personnalisé de démarrage recevant la position d'appui, la taille de l'hôte, la direction résolue et le type de pointeur (Touch/Mouse/Stylus).
 `shouldCommit` | `((SwipeRelease) -> Boolean)?` | `null` | Prédicat personnalisé de validation au relâchement recevant `SwipeRelease(fraction, velocityDpPerSecond)`.
 `onGestureEvent` | `((OpalusBackGestureEvent) -> Unit)?` | `null` | Rappel de cycle de vie du geste par modificateur (`Started`, `ThresholdReached`, `ThresholdRetreated`, `WillCommit`, `WillCancel`).
+`scrollHandoff` | `OpalusScrollHandoff?` | `null` | Remplace la politique de relais de défilement vertical (`AtRestOnly`, `Continuous` ou `Disabled`).
+`canStartGesture` | `((Offset, IntSize, SwipeDirection) -> Boolean)?` | `null` | Prédicat de démarrage sensible à la direction, appliqué aux glissements directs et au relais de défilement.
+
+### Contrôle de zones & relais de défilement (`excludeSwipeBack`, `swipeBackHandle`, `opalusScrollHandoff`)
+
+Modificateur / Type | Signature / Valeurs | Description
+---|---|---
+`Modifier.excludeSwipeBack` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | Exclut la zone tactile du retour gestuel. `directions` permet de bloquer uniquement certains axes. Toujours prioritaire sur `swipeBackHandle`.
+`Modifier.swipeBackHandle` | `(enabled: Boolean = true, directions: Set<SwipeDirection>? = null)` | Définit une poignée explicite. Requis sous `BackGestureRegion.HandleOnly` et autorisé hors bordure sous `LeadingEdge`.
+`Modifier.opalusScrollHandoff` | `(policy: OpalusScrollHandoff)` | Remplace la politique de relais sur un conteneur défilant précis (le plus interne l'emporte).
+`OpalusScrollHandoff` | `AtRestOnly` · `Continuous` · `Disabled` | `AtRestOnly` (par défaut) : relais uniquement si le défilement démarre au bord ; `Continuous` : relais fluide dès que le bord est atteint et retour au défilement si ramené à `0` ; `Disabled` : aucun relais depuis la liste.
+
+> `OpalusNavStack` expose également `backGestureRegion`, `scrollHandoff` et `canStartGesture` et les transmet à `Modifier.opalusSwipeBack`.
 
 ## 2. Transfert de transition (`opalusTransitionHandoff` & `rememberOpalusMovableLayer`)
 

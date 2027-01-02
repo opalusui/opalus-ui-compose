@@ -10,19 +10,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -39,34 +45,122 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-@Composable
-private fun OpalusZoomCardLayout(
-    cardRect: Rect,
-    hostSize: Size,
-    rotationRad: Float,
-    cornerRadiusPx: Float,
-    atRest: Boolean,
-    pictureRectInCard: Rect?,
-    showSolidArt: Boolean,
-    sourceOpacity: Float,
-    pageRect: Rect?,
-    pageOpacity: Float,
-    flightContent: (@Composable () -> Unit)?,
-    fallbackColor: Color,
-    sourceSize: Size?,
-    pageModifier: Modifier,
-    pageContent: @Composable () -> Unit,
-) {
-    val density = LocalDensity.current
-    val hostW = hostSize.width.roundToInt().coerceAtLeast(1)
-    val hostH = hostSize.height.roundToInt().coerceAtLeast(1)
-    val cardW = if (atRest) hostW else cardRect.width.roundToInt().coerceAtLeast(1)
-    val cardH = if (atRest) hostH else cardRect.height.roundToInt().coerceAtLeast(1)
-    val cardLeft = if (atRest) 0f else cardRect.left
-    val cardTop = if (atRest) 0f else cardRect.top
-    val cornerDp = with(density) { cornerRadiusPx.coerceAtLeast(0f).toDp() }
-    val shape = RoundedCornerShape(cornerDp)
+private class ZoomFrameBuf {
+    var atRest: Boolean = true
+    var cardRect: Rect = Rect.Zero
+    var cornerRadiusPx: Float = 0f
+    var rotationRad: Float = 0f
+    var pageScale: Float = 1f
+    var pageShiftX: Float = 0f
+    var pageShiftY: Float = 0f
+    var pageOpacity: Float = 1f
+    var picRectInHost: Rect = Rect.Zero
+    var hasSeparatePicClip: Boolean = false
+    var showSolidArt: Boolean = false
+    var sourceOpacity: Float = 0f
+    var dimAlpha: Float = 0f
+    var shadowFade: Float = 0f
+    var outerAlpha: Float = 1f
+    var viewportClip: Rect? = null
+}
 
+private fun <T : Any> computeZoomFrameBuf(
+    layer: LayerRecord<T>,
+    t: OpalusPageTransition,
+    hostRect: Rect,
+    screenCornerPx: Float,
+    sourceAnchor: OpalusSourceAnchor?,
+    fallbackRect: Rect,
+    out: ZoomFrameBuf,
+): ZoomFrameBuf {
+    val held = layer.liveZoomFrame
+    val departure = layer.zoomDeparture
+    val grab = layer.zoomGrab
+    val rawT = layer.zoomFlightValue
+    val effectiveT = if (departure?.toSource == true) min(rawT, 1f) else rawT.coerceIn(0f, 1f)
+    val atRest = held == null && !layer.isExiting && !layer.isLanding && departure == null && rawT >= 0.999f
+    val carry = if (departure != null && !atRest) layer.zoomCarry else Offset.Zero
+
+    val selfRecede = if (layer.coveredGestureHeld) {
+        layer.heldCoveredRecede.coerceIn(0f, 1f)
+    } else {
+        layer.coveredRecede.value.coerceIn(0f, 1f)
+    }
+    val covScale = zoomCoveredPageScale(selfRecede, t.coveredScaleTarget)
+    val rawSrcRect = sourceAnchor?.boundsInHost
+    val srcRect = rawSrcRect?.scaleAround(hostRect.center, covScale)
+    val srcCornerPx = sourceAnchor?.cornerRadiusPx?.times(covScale)
+    var frame = when {
+        held != null -> held
+        grab != null -> grab.frameAt(effectiveT, srcRect ?: fallbackRect, srcCornerPx ?: screenCornerPx, hostRect, screenCornerPx)
+        departure != null && !atRest -> {
+            val onLine = zoomDepartureFrameAt(
+                t = effectiveT,
+                departure = departure,
+                sourceRect = srcRect ?: fallbackRect,
+                sourceCornerPx = srcCornerPx,
+                screen = hostRect,
+                screenCornerPx = screenCornerPx,
+            )
+            if (carry == Offset.Zero) onLine
+            else onLine.copy(rect = onLine.rect.translate(carry))
+        }
+        else -> zoomFlightFrame(
+            t = effectiveT.coerceIn(0f, 1f),
+            source = srcRect ?: fallbackRect,
+            screen = hostRect,
+            sourceCornerPx = srcCornerPx ?: screenCornerPx,
+            screenCornerPx = screenCornerPx,
+            pushing = !layer.isExiting,
+        )
+    }
+
+    val alignment = if (srcRect != null) {
+        layer.zoomDestination.alignmentRectInPage?.takeIf { it.width > 1f && it.height > 1f }
+    } else null
+    var pageRect: Rect? = null
+    var pictureRectInCard: Rect? = null
+    val hasSourceVisual = sourceAnchor?.flightContent != null ||
+        (sourceAnchor != null && sourceAnchor.containerColor != Color.Unspecified)
+    var pageOpacity = if (!atRest && hasSourceVisual) (1f - frame.sourceOpacity).coerceIn(0f, 1f) else 1f
+    val landing = departure != null && departure.toSource
+    val alignedActive = srcRect != null && alignment != null && held == null && !atRest && (departure == null || landing)
+    if (alignedActive) {
+        val alignProgress = if (landing) {
+            if (departure.progress <= 0f) 0f else min(1f, effectiveT / departure.progress)
+        } else {
+            effectiveT.coerceIn(0f, 1f)
+        }
+        val computedPage = if (grab?.alignedPage != null) {
+            grab.pageAt(effectiveT, srcRect, alignment, hostRect)
+        } else zoomAlignedPageRect(
+            t = alignProgress,
+            source = srcRect,
+            alignment = alignment,
+            pageSize = hostRect.size,
+            from = if (landing) departure.frame.rect else null,
+            pushing = !layer.isExiting,
+        ).translate(carry)
+        pageRect = computedPage
+        val shown = alignProgress.coerceIn(0f, 1f)
+        val artLanding = (landing || grab != null) && sourceAnchor.flightContent != null
+        pageOpacity = if (artLanding) 1f - frame.sourceOpacity else shown
+        val picture = zoomAlignedPictureRect(
+            pageRect = computedPage,
+            alignment = alignment,
+            pageSize = hostRect.size,
+            sourceSize = srcRect.size,
+        )
+        val expandedRect = frame.rect.expandToInclude(picture)
+        pictureRectInCard = picture.translate(-expandedRect.left, -expandedRect.top)
+        frame = frame.copy(
+            rect = expandedRect,
+            sourceOpacity = if (artLanding) frame.sourceOpacity else zoomAlignedPictureOpacity(shown),
+        )
+    }
+
+    val cardRect = if (atRest) hostRect else frame.rect
+    val hostSize = hostRect.size
     val pageScale = if (atRest) {
         1f
     } else if (pageRect != null && hostSize.width > 1f) {
@@ -89,131 +183,129 @@ private fun OpalusZoomCardLayout(
         0f
     }
 
-    val picRect = pictureRectInCard ?: Rect(0f, 0f, cardRect.width, cardRect.height)
-
-    Layout(
-        content = {
-            // Child 0: Card container holding solidArtCopy, pageSlot, overlaySourceCopy
-            Box(
-                modifier = Modifier
-                    .graphicsLayer {
-                        if (!atRest) {
-                            translationX = cardLeft
-                            translationY = cardTop
-                            rotationZ = rotationRad * (180f / PI.toFloat())
-                            clip = true
-                            this.shape = shape
-                        }
-                    }
-            ) {
-                Layout(
-                    content = {
-                        // Slot 0: Solid art backing (under aligned fading page)
-                        ZoomSourcePicture(
-                            shown = showSolidArt,
-                            opacity = 1f,
-                            flightContent = flightContent,
-                            fallbackColor = fallbackColor,
-                            sourceSize = sourceSize,
-                            targetSize = picRect.size,
-                        )
-                        // Slot 1: Full-size page scaled smoothly without reflow
-                        Box(
-                            modifier = Modifier.graphicsLayer {
-                                if (!atRest) {
-                                    transformOrigin = TransformOrigin(0f, 0f)
-                                    scaleX = pageScale
-                                    scaleY = pageScale
-                                    translationX = pageShiftX
-                                    translationY = pageShiftY
-                                    alpha = pageOpacity
-                                }
-                            }.then(pageModifier)
-                        ) {
-                            pageContent()
-                        }
-                        // Slot 2: Source picture overlay (cross-fades on push/pop/landing)
-                        ZoomSourcePicture(
-                            shown = sourceOpacity > 0.004f && !atRest,
-                            opacity = sourceOpacity,
-                            flightContent = flightContent,
-                            fallbackColor = fallbackColor,
-                            sourceSize = sourceSize,
-                            targetSize = picRect.size,
-                        )
-                    }
-                ) { measurables, _ ->
-                    val picW = picRect.width.roundToInt().coerceAtLeast(1)
-                    val picH = picRect.height.roundToInt().coerceAtLeast(1)
-                    val solidPlaceable = measurables[0].measure(Constraints.fixed(picW, picH))
-                    val pagePlaceable = measurables[1].measure(Constraints.fixed(hostW, hostH))
-                    val overPlaceable = measurables[2].measure(Constraints.fixed(picW, picH))
-                    layout(cardW, cardH) {
-                        val px = picRect.left.roundToInt()
-                        val py = picRect.top.roundToInt()
-                        solidPlaceable.place(px, py)
-                        pagePlaceable.place(0, 0)
-                        overPlaceable.place(px, py)
-                    }
-                }
-            }
-        }
-    ) { measurables, _ ->
-        val cardPlaceable = measurables[0].measure(Constraints.fixed(cardW, cardH))
-        layout(hostW, hostH) {
-            cardPlaceable.place(0, 0)
+    out.atRest = atRest
+    out.cardRect = cardRect
+    out.cornerRadiusPx = if (atRest) 0f else frame.cornerRadiusPx
+    out.rotationRad = if (atRest) 0f else frame.rotationRad
+    out.pageScale = pageScale
+    out.pageShiftX = pageShiftX
+    out.pageShiftY = pageShiftY
+    out.pageOpacity = pageOpacity
+    if (pictureRectInCard != null) {
+        out.picRectInHost = pictureRectInCard.translate(cardRect.left, cardRect.top)
+        out.hasSeparatePicClip = true
+    } else {
+        out.picRectInHost = cardRect
+        out.hasSeparatePicClip = false
+    }
+    out.showSolidArt = alignedActive || (!atRest && (landing || grab != null) && sourceAnchor?.flightContent != null)
+    out.sourceOpacity = frame.sourceOpacity
+    out.dimAlpha = t.zoomOptions.dimmingColor.alpha * effectiveT.coerceIn(0f, 1f)
+    out.shadowFade = if (atRest || srcRect == null) 0f else {
+        if (hostRect.width - srcRect.width <= 0f) {
+            pageOpacity
+        } else {
+            ((cardRect.width - srcRect.width) / (hostRect.width - srcRect.width) / ZOOM_SHADOW_FADE_WINDOW)
+                .coerceIn(0f, 1f) * pageOpacity
         }
     }
+    out.outerAlpha = when {
+        srcRect != null || held != null -> 1f
+        layer.isExiting || grab != null -> layer.fallbackAlpha
+        else -> effectiveT.coerceIn(0f, 1f)
+    }
+    out.viewportClip = if (srcRect != null && held == null &&
+        !atRest && (departure == null || landing)
+    ) {
+        val progress = if (landing && departure.progress > 0f) effectiveT / departure.progress else effectiveT
+        zoomViewportClip(srcRect, sourceAnchor.visibleBoundsInHost.scaleAround(hostRect.center, covScale), hostRect, progress)
+    } else null
+    return out
 }
 
 @Composable
-private fun ZoomSourcePicture(
-    shown: Boolean,
-    opacity: Float,
+private fun ZoomSourceSlot(
+    isSolidBacking: Boolean,
+    frameProvider: () -> ZoomFrameBuf,
     flightContent: (@Composable () -> Unit)?,
     fallbackColor: Color,
     sourceSize: Size?,
-    targetSize: Size,
 ) {
-    if (!shown) {
-        Box(Modifier)
-        return
-    }
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .graphicsLayer {
-                alpha = opacity
-                clip = true
-            }
-    ) {
-        if (flightContent != null && sourceSize != null && sourceSize.width > 1f && sourceSize.height > 1f) {
-            val scale = max(targetSize.width / sourceSize.width, targetSize.height / sourceSize.height)
-            val srcW = sourceSize.width.roundToInt().coerceAtLeast(1)
-            val srcH = sourceSize.height.roundToInt().coerceAtLeast(1)
-            val shiftX = (targetSize.width - sourceSize.width * scale) * 0.5f
+    if (flightContent != null && sourceSize != null && sourceSize.width > 1f && sourceSize.height > 1f) {
+        val srcW = sourceSize.width.roundToInt().coerceAtLeast(1)
+        val srcH = sourceSize.height.roundToInt().coerceAtLeast(1)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .drawWithContent {
+                    val s = frameProvider()
+                    val visible = if (isSolidBacking) {
+                        s.showSolidArt && !s.atRest
+                    } else {
+                        !s.showSolidArt && !s.atRest && s.sourceOpacity > 0.004f
+                    }
+                    if (!visible) return@drawWithContent
+                    if (s.hasSeparatePicClip) {
+                        val pic = s.picRectInHost
+                        clipRect(pic.left, pic.top, pic.right, pic.bottom) {
+                            this@drawWithContent.drawContent()
+                        }
+                    } else {
+                        drawContent()
+                    }
+                }
+        ) {
             Layout(
                 content = {
                     Box(
                         Modifier.graphicsLayer {
-                            transformOrigin = TransformOrigin(0f, 0f)
-                            scaleX = scale
-                            scaleY = scale
-                            translationX = shiftX
+                            val s = frameProvider()
+                            val a = if (isSolidBacking) {
+                                if (s.showSolidArt && !s.atRest) 1f else 0f
+                            } else {
+                                if (!s.showSolidArt && !s.atRest && s.sourceOpacity > 0.004f) s.sourceOpacity else 0f
+                            }
+                            alpha = a
+                            if (a > 0f) {
+                                val pic = s.picRectInHost
+                                val scale = max(pic.width / sourceSize.width, pic.height / sourceSize.height)
+                                transformOrigin = TransformOrigin(0f, 0f)
+                                scaleX = scale
+                                scaleY = scale
+                                translationX = pic.left + (pic.width - sourceSize.width * scale) * 0.5f
+                                translationY = pic.top
+                            }
                         }
                     ) {
                         flightContent()
                     }
                 }
-            ) { measurables, _ ->
+            ) { measurables, constraints ->
                 val p = measurables[0].measure(Constraints.fixed(srcW, srcH))
-                layout(targetSize.width.roundToInt().coerceAtLeast(1), targetSize.height.roundToInt().coerceAtLeast(1)) {
+                layout(constraints.maxWidth, constraints.maxHeight) {
                     p.place(0, 0)
                 }
             }
-        } else if (fallbackColor != Color.Unspecified) {
-            Box(Modifier.fillMaxSize().background(fallbackColor))
         }
+    } else if (fallbackColor != Color.Unspecified) {
+        Spacer(
+            Modifier.fillMaxSize().drawBehind {
+                val s = frameProvider()
+                val a = if (isSolidBacking) {
+                    if (s.showSolidArt && !s.atRest) 1f else 0f
+                } else {
+                    if (!s.showSolidArt && !s.atRest && s.sourceOpacity > 0.004f) s.sourceOpacity else 0f
+                }
+                if (a > 0f) {
+                    val pic = s.picRectInHost
+                    drawRect(
+                        color = fallbackColor.copy(alpha = fallbackColor.alpha * a),
+                        topLeft = pic.topLeft,
+                        size = pic.size,
+                    )
+                }
+            }
+        )
     }
 }
 
@@ -234,9 +326,17 @@ internal fun <T : Any> OpalusRenderedLayer(
     val destBg = MaterialTheme.colorScheme.background
     val sourceRegistry = LocalOpalusSourceRegistry.current
     val sourceId = layer.activeSourceId()
-    val sourceAnchor = if (sourceRegistry != null && sourceId != null && t.supportsSourceMorph &&
-        (layer.isExiting || layer.isDragging || layer.isGestureSettling || layer.progress.value < 1f)
-    ) {
+    val isMorphingActive by remember(layer) {
+        derivedStateOf {
+            layer.isExiting ||
+                layer.isDragging ||
+                layer.isGestureSettling ||
+                layer.progress.value < 0.999f ||
+                layer.liveZoomFrame != null ||
+                layer.zoomDeparture != null
+        }
+    }
+    val sourceAnchor = if (sourceRegistry != null && sourceId != null && t.supportsSourceMorph && isMorphingActive) {
         sourceRegistry.positionVersion(sourceId)
         sourceRegistry.resolveVisibleAnchor(sourceId)
     } else layer.capturedAnchor
@@ -259,160 +359,106 @@ internal fun <T : Any> OpalusRenderedLayer(
         if (layer.zoomCardLanded) return
 
         val screenCornerPx = with(density) { t.zoomOptions.displayCornerRadius.toPx() }
-        val held = layer.liveZoomFrame
-        val departure = layer.zoomDeparture
-        val grab = layer.zoomGrab
-        val rawT = layer.zoomFlightValue
-        val effectiveT = if (departure?.toSource == true) min(rawT, 1f) else rawT.coerceIn(0f, 1f)
-        val atRest = held == null && !layer.isExiting && !layer.isLanding && departure == null && rawT >= 0.999f
-        val carry = if (departure != null && !atRest) layer.zoomCarry else Offset.Zero
-
-        // Project the resting source rect through the covered page's live scale so the landing
-        // card is 100% pixel-coincident with the real source item when the source unhides.
-        val selfRecede = if (layer.coveredGestureHeld) {
-            layer.heldCoveredRecede.coerceIn(0f, 1f)
-        } else {
-            layer.coveredRecede.value.coerceIn(0f, 1f)
-        }
-        val covScale = zoomCoveredPageScale(selfRecede, t.coveredScaleTarget)
-        val rawSrcRect = sourceAnchor?.boundsInHost
-        val srcRect = rawSrcRect?.scaleAround(hostRect.center, covScale)
-        val srcCornerPx = sourceAnchor?.cornerRadiusPx?.times(covScale)
         val fallbackRect = layer.fallbackRect(hostRect)
-        var frame = when {
-            held != null -> held
-            grab != null -> grab.frameAt(effectiveT, srcRect ?: fallbackRect, srcCornerPx ?: screenCornerPx, hostRect, screenCornerPx)
-            departure != null && !atRest -> {
-                val onLine = zoomDepartureFrameAt(
-                    t = effectiveT,
-                    departure = departure,
-                    sourceRect = srcRect ?: fallbackRect,
-                    sourceCornerPx = srcCornerPx,
-                    screen = hostRect,
-                    screenCornerPx = screenCornerPx,
-                )
-                if (carry == Offset.Zero) onLine
-                else onLine.copy(rect = onLine.rect.translate(carry))
-            }
-            else -> zoomFlightFrame(
-                t = effectiveT.coerceIn(0f, 1f),
-                source = srcRect ?: fallbackRect,
-                screen = hostRect,
-                sourceCornerPx = srcCornerPx ?: screenCornerPx,
-                screenCornerPx = screenCornerPx,
-                pushing = !layer.isExiting,
-            )
-        }
-
-        val alignment = if (srcRect != null) {
-            layer.zoomDestination.alignmentRectInPage?.takeIf { it.width > 1f && it.height > 1f }
-        } else null
-        var pageRect: Rect? = null
-        var pictureRectInCard: Rect? = null
+        val rawSrcRect = sourceAnchor?.boundsInHost
         val hasSourceVisual = sourceAnchor?.flightContent != null ||
             (sourceAnchor != null && sourceAnchor.containerColor != Color.Unspecified)
-        var pageOpacity = if (!atRest && hasSourceVisual) (1f - frame.sourceOpacity).coerceIn(0f, 1f) else 1f
-        val landing = departure != null && departure.toSource
-        val alignedActive = srcRect != null && alignment != null && held == null && !atRest && (departure == null || landing)
-        if (alignedActive) {
-            val alignProgress = if (landing) {
-                if (departure.progress <= 0f) 0f else min(1f, effectiveT / departure.progress)
-            } else {
-                effectiveT.coerceIn(0f, 1f)
-            }
-            val computedPage = if (grab?.alignedPage != null) {
-                grab.pageAt(effectiveT, srcRect, alignment, hostRect)
-            } else zoomAlignedPageRect(
-                t = alignProgress,
-                source = srcRect,
-                alignment = alignment,
-                pageSize = hostRect.size,
-                from = if (landing) departure.frame.rect else null,
-                pushing = !layer.isExiting,
-            ).translate(carry)
-            pageRect = computedPage
-            val shown = alignProgress.coerceIn(0f, 1f)
-            // The aligned artwork has a solid backing. Fade the surrounding page early
-            // during landing, without losing the only image if no replica exists.
-            val artLanding = (landing || grab != null) && sourceAnchor.flightContent != null
-            pageOpacity = if (artLanding) 1f - frame.sourceOpacity else shown
-            val picture = zoomAlignedPictureRect(
-                pageRect = computedPage,
-                alignment = alignment,
-                pageSize = hostRect.size,
-                sourceSize = srcRect.size,
-            )
-            val expandedRect = frame.rect.expandToInclude(picture)
-            pictureRectInCard = picture.translate(-expandedRect.left, -expandedRect.top)
-            frame = frame.copy(
-                rect = expandedRect,
-                sourceOpacity = if (artLanding) frame.sourceOpacity else zoomAlignedPictureOpacity(shown),
-            )
-        }
-
-        // Covered dimming overlay (tracks drag 1:1)
-        val dimAlpha = t.zoomOptions.dimmingColor.alpha * effectiveT.coerceIn(0f, 1f)
-        if (dimAlpha > 0.001f && !atRest) {
-            Box(Modifier.fillMaxSize().background(t.zoomOptions.dimmingColor.copy(alpha = dimAlpha)))
-        }
-
-        // Card shadow fading out cleanly over the last 10% of width
-        val shadowFade = if (atRest || srcRect == null) 0f else {
-            if (hostRect.width - srcRect.width <= 0f) {
-                pageOpacity
-            } else {
-                ((frame.rect.width - srcRect.width) / (hostRect.width - srcRect.width) / ZOOM_SHADOW_FADE_WINDOW)
-                    .coerceIn(0f, 1f) * pageOpacity
-            }
-        }
-        if (shadowFade > 0.005f) {
-            val shadowRect = frame.rect
-            val shadowCorner = frame.cornerRadiusPx
-            val shadowRotDeg = frame.rotationRad * (180f / PI.toFloat())
-            val alpha = ZOOM_SHADOW_ALPHA * shadowFade
-            Canvas(Modifier.fillMaxSize().graphicsLayer {
-                if (abs(shadowRotDeg) > 0.01f) {
-                    transformOrigin = TransformOrigin(
-                        pivotFractionX = shadowRect.center.x / widthPx.coerceAtLeast(1f),
-                        pivotFractionY = shadowRect.center.y / heightPx.coerceAtLeast(1f),
-                    )
-                    rotationZ = shadowRotDeg
-                }
-            }) {
-                val offsetY = 4.dp.toPx()
-                val layers = 4
-                val maxPad = 24.dp.toPx()
-                for (k in layers downTo 1) {
-                    val frac = k / layers.toFloat()
-                    val pad = maxPad * frac
-                    val layerAlpha = alpha * (1f - frac * 0.65f) / layers * 1.4f
-                    drawRoundRect(
-                        color = Color.Black.copy(alpha = layerAlpha),
-                        topLeft = Offset(shadowRect.left - pad, shadowRect.top + offsetY - pad * 0.7f),
-                        size = Size(shadowRect.width + pad * 2f, shadowRect.height + pad * 1.7f),
-                        cornerRadius = CornerRadius(shadowCorner + pad * 0.6f),
-                    )
-                }
-            }
-        }
-
-        val outerAlpha = when {
-            srcRect != null || held != null -> 1f
-            layer.isExiting || grab != null -> layer.fallbackAlpha
-            else -> effectiveT.coerceIn(0f, 1f)
-        }
-        val viewportClip = if (srcRect != null && held == null &&
-            !atRest && (departure == null || landing)
-        ) {
-            val progress = if (landing && departure.progress > 0f) effectiveT / departure.progress else effectiveT
-            zoomViewportClip(srcRect, sourceAnchor.visibleBoundsInHost.scaleAround(hostRect.center, covScale), hostRect, progress)
-        } else null
+        val zoomBuf = remember { ZoomFrameBuf() }
+        val clipPath = remember { Path() }
         val zoomUnderBuf = remember { OpalusSlideTransformBuf() }
+        val computeFrame: () -> ZoomFrameBuf = {
+            computeZoomFrameBuf(
+                layer = layer,
+                t = t,
+                hostRect = hostRect,
+                screenCornerPx = screenCornerPx,
+                sourceAnchor = sourceAnchor,
+                fallbackRect = fallbackRect,
+                out = zoomBuf,
+            )
+        }
+        val isZoomAnimating by remember(layer) {
+            derivedStateOf {
+                layer.liveZoomFrame != null ||
+                    layer.isExiting ||
+                    layer.isLanding ||
+                    layer.zoomDeparture != null ||
+                    layer.zoomFlightValue < 0.999f
+            }
+        }
+        val showSolidArtSlot by remember(layer, sourceAnchor) {
+            derivedStateOf {
+                val held = layer.liveZoomFrame
+                val dep = layer.zoomDeparture
+                val landing = dep != null && dep.toSource
+                val align = if (sourceAnchor?.boundsInHost != null) {
+                    layer.zoomDestination.alignmentRectInPage?.takeIf { it.width > 1f && it.height > 1f }
+                } else null
+                val alignedActive = align != null && held == null && (dep == null || landing)
+                alignedActive || ((landing || layer.zoomGrab != null) && sourceAnchor?.flightContent != null)
+            }
+        }
+
+        // Covered dimming overlay (tracks drag & flight 1:1 in draw phase, zero recomposition)
+        Spacer(
+            Modifier.fillMaxSize().drawBehind {
+                val s = computeFrame()
+                if (s.dimAlpha > 0.001f && !s.atRest) {
+                    drawRect(t.zoomOptions.dimmingColor.copy(alpha = s.dimAlpha))
+                }
+            }
+        )
+
+        // Card drop shadow fading out cleanly over the last 10% of width (draw phase, zero recomposition).
+        // Uses 14 quadratically spaced feather rings with Gaussian-like falloff so there is no visible
+        // stair-step banding on light surfaces and zero full-screen offscreen blur overhead.
+        Spacer(
+            Modifier.fillMaxSize().drawBehind {
+                val s = computeFrame()
+                if (s.shadowFade <= 0.005f) return@drawBehind
+                val shadowRect = s.cardRect
+                val shadowCorner = s.cornerRadiusPx
+                val shadowRotDeg = s.rotationRad * (180f / PI.toFloat())
+                val targetAlpha = (if (isDark) ZOOM_SHADOW_ALPHA else ZOOM_SHADOW_ALPHA * 0.50f) * s.shadowFade
+                val offsetY = 6.dp.toPx()
+                val layers = 14
+                val maxPad = 20.dp.toPx()
+                // Precomputed sum of ((1 - k / 14)^2 + 0.04) for k = 1..14
+                val weightSum = 4.419643f
+                val drawShadows: () -> Unit = {
+                    for (k in layers downTo 1) {
+                        val frac = k / layers.toFloat()
+                        val pad = maxPad * frac * frac
+                        val dy = offsetY * frac
+                        val inv = 1f - frac
+                        val weight = inv * inv + 0.04f
+                        val layerAlpha = (targetAlpha * (weight / weightSum)).coerceIn(0f, 1f)
+                        if (layerAlpha > 0.0005f) {
+                            drawRoundRect(
+                                color = Color.Black.copy(alpha = layerAlpha),
+                                topLeft = Offset(shadowRect.left - pad, shadowRect.top + dy - pad * 0.65f),
+                                size = Size(shadowRect.width + pad * 2f, shadowRect.height + pad * 1.65f),
+                                cornerRadius = CornerRadius(shadowCorner + pad * 0.6f),
+                            )
+                        }
+                    }
+                }
+                if (abs(shadowRotDeg) > 0.01f) {
+                    withTransform({ rotate(shadowRotDeg, pivot = shadowRect.center) }) {
+                        drawShadows()
+                    }
+                } else {
+                    drawShadows()
+                }
+            }
+        )
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
-                    if (atRest && layerAbove != null && aboveT != null) {
+                    val s = computeFrame()
+                    if (s.atRest && layerAbove != null && aboveT != null) {
                         val aboveCover = layerAbove.progress.value.coerceIn(0f, 1f)
                         val aboveRecede = if (aboveT.effect == OpalusPageTransition.Effect.IosZoom) {
                             if (layerAbove.coveredGestureHeld) layerAbove.heldCoveredRecede.coerceIn(0f, 1f)
@@ -434,9 +480,9 @@ internal fun <T : Any> OpalusRenderedLayer(
                             return@graphicsLayer
                         }
                         if (aboveT.effect == OpalusPageTransition.Effect.IosZoom) {
-                            val s = zoomCoveredPageScale(aboveRecede, aboveT.coveredScaleTarget)
-                            scaleX = s
-                            scaleY = s
+                            val sc = zoomCoveredPageScale(aboveRecede, aboveT.coveredScaleTarget)
+                            scaleX = sc
+                            scaleY = sc
                             translationX = 0f
                             translationY = 0f
                             alpha = 1f
@@ -456,45 +502,101 @@ internal fun <T : Any> OpalusRenderedLayer(
                             scaleY = scaleX
                             alpha = zoomUnderBuf.alpha
                         } else {
-                            alpha = outerAlpha
+                            alpha = s.outerAlpha
                         }
                     } else {
-                        alpha = outerAlpha
+                        alpha = s.outerAlpha
                     }
                 }
                 .drawWithContent {
-                    val clip = viewportClip
+                    val s = computeFrame()
+                    val clip = s.viewportClip
                     if (clip == null) drawContent()
                     else clipRect(clip.left, clip.top, clip.right, clip.bottom) {
                         this@drawWithContent.drawContent()
                     }
                 }
         ) {
-            OpalusZoomCardLayout(
-                // Measure artwork in full-size page coordinates, inside the animated card and page transforms.
-                pageModifier = Modifier.onGloballyPositioned { layer.zoomDestination.pageCoordinates = it },
-                cardRect = frame.rect,
-                hostSize = hostRect.size,
-                rotationRad = frame.rotationRad,
-                cornerRadiusPx = frame.cornerRadiusPx,
-                atRest = atRest,
-                pictureRectInCard = pictureRectInCard,
-                showSolidArt = alignedActive || (!atRest && (landing || grab != null) && sourceAnchor?.flightContent != null),
-                sourceOpacity = frame.sourceOpacity,
-                pageRect = pageRect,
-                pageOpacity = pageOpacity,
-                flightContent = sourceAnchor?.flightContent,
-                fallbackColor = sourceAnchor?.containerColor ?: Color.Unspecified,
-                sourceSize = rawSrcRect?.size,
-                pageContent = {
+            // Card clip & rotation container (pure draw-phase clipping, zero per-frame layout passes)
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .drawWithContent {
+                        val s = computeFrame()
+                        if (s.atRest) {
+                            drawContent()
+                        } else {
+                            val r = s.cardRect
+                            val deg = s.rotationRad * (180f / PI.toFloat())
+                            val cr = s.cornerRadiusPx.coerceAtLeast(0f)
+                            clipPath.rewind()
+                            clipPath.addRoundRect(RoundRect(r, CornerRadius(cr, cr)))
+                            if (abs(deg) > 0.01f) {
+                                withTransform({
+                                    rotate(deg, pivot = r.center)
+                                    clipPath(clipPath)
+                                }) {
+                                    this@drawWithContent.drawContent()
+                                }
+                            } else {
+                                clipPath(clipPath) {
+                                    this@drawWithContent.drawContent()
+                                }
+                            }
+                        }
+                    }
+            ) {
+                // Slot 0: Solid art backing (under aligned/landing fading page)
+                if (isZoomAnimating && hasSourceVisual && showSolidArtSlot) {
+                    ZoomSourceSlot(
+                        isSolidBacking = true,
+                        frameProvider = computeFrame,
+                        flightContent = sourceAnchor.flightContent,
+                        fallbackColor = sourceAnchor.containerColor,
+                        sourceSize = rawSrcRect?.size,
+                    )
+                }
+                // Slot 1: Full-size page scaled smoothly in graphicsLayer with zero reflow/re-measure
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            val s = computeFrame()
+                            if (s.atRest) {
+                                scaleX = 1f
+                                scaleY = 1f
+                                translationX = 0f
+                                translationY = 0f
+                                alpha = 1f
+                            } else {
+                                transformOrigin = TransformOrigin(0f, 0f)
+                                scaleX = s.pageScale
+                                scaleY = s.pageScale
+                                translationX = s.cardRect.left + s.pageShiftX
+                                translationY = s.cardRect.top + s.pageShiftY
+                                alpha = s.pageOpacity
+                            }
+                        }
+                        .onGloballyPositioned { layer.zoomDestination.pageCoordinates = it }
+                ) {
                     CompositionLocalProvider(
                         LocalOpalusZoomDestination provides layer.zoomDestination,
                         LocalOpalusBackGesture provides layerBackGesture,
                     ) {
                         layer.entry.content()
                     }
-                },
-            )
+                }
+                // Slot 2: Source picture overlay (only when solid backing is not active)
+                if (isZoomAnimating && hasSourceVisual && !showSolidArtSlot) {
+                    ZoomSourceSlot(
+                        isSolidBacking = false,
+                        frameProvider = computeFrame,
+                        flightContent = sourceAnchor.flightContent,
+                        fallbackColor = sourceAnchor.containerColor,
+                        sourceSize = rawSrcRect?.size,
+                    )
+                }
+            }
         }
         return
     }

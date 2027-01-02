@@ -71,7 +71,7 @@ sealed interface LiquidHapticEffect {
             intensity: Float = 1f
         ): LiquidHapticEffect = ImpactFlexibility(flexibility, intensity.coerceIn(0f, 1f))
 
-        fun fromLegacy(feedback: LiquidSensoryFeedback): LiquidHapticEffect = when (feedback) {
+        internal fun fromFeedback(feedback: LiquidSensoryFeedback): LiquidHapticEffect = when (feedback) {
             LiquidSensoryFeedback.Selection -> Selection
             LiquidSensoryFeedback.Impact -> Impact
             LiquidSensoryFeedback.Increase -> Increase
@@ -230,7 +230,7 @@ data class LiquidHapticsPolicy(
             LiquidHapticSource.IconButton,
             LiquidHapticSource.Popover,
             LiquidHapticSource.SearchBar -> null
-            LiquidHapticSource.Custom -> LiquidHapticEffect.fromLegacy(event.feedback)
+            LiquidHapticSource.Custom -> LiquidHapticEffect.fromFeedback(event.feedback)
         }
         if (preset == LiquidHapticsPreset.AppleNative) return appleNative
         return when (event.source) {
@@ -277,13 +277,12 @@ internal object NoOpLiquidPlatformHapticsEngine : LiquidPlatformHapticsEngine {
 internal expect fun rememberPlatformHapticsEngine(): LiquidPlatformHapticsEngine
 
 /**
- * Coordinates policy resolution, native platform haptic execution, and legacy callback bridging.
+ * Coordinates policy resolution and native platform haptic execution.
  */
 @Stable
 class LiquidHapticsController(
     val policy: LiquidHapticsPolicy,
     private val engine: LiquidPlatformHapticsEngine,
-    private val onLegacyFeedback: (LiquidSensoryFeedback) -> Unit = {}
 ) {
     fun prepare(
         source: LiquidHapticSource,
@@ -298,18 +297,11 @@ class LiquidHapticsController(
         feedback: LiquidSensoryFeedback,
         toggleState: Boolean? = null
     ) {
-        onLegacyFeedback(feedback)
         val effect = policy.resolve(LiquidHapticEvent(source, feedback, toggleState)) ?: return
         engine.perform(effect, toggleState)
     }
 
-    fun performDirect(
-        effect: LiquidHapticEffect,
-        legacyFeedback: LiquidSensoryFeedback? = null
-    ) {
-        if (legacyFeedback != null) {
-            onLegacyFeedback(legacyFeedback)
-        }
+    fun performDirect(effect: LiquidHapticEffect) {
         if (!policy.enabled || policy.preset == LiquidHapticsPreset.Disabled || effect === LiquidHapticEffect.None) {
             return
         }
@@ -327,8 +319,7 @@ val LocalLiquidHapticsController = staticCompositionLocalOf {
 }
 
 /**
- * Overrides the [LiquidHapticsPolicy] for the enclosed subtree while reusing the platform engine
- * and preserving the legacy sensory feedback observer.
+ * Overrides the [LiquidHapticsPolicy] for the enclosed subtree while reusing the platform engine.
  */
 @Composable
 fun ProvideLiquidHaptics(
@@ -336,9 +327,8 @@ fun ProvideLiquidHaptics(
     content: @Composable () -> Unit
 ) {
     val engine = rememberPlatformHapticsEngine()
-    val rawObserver = LocalRawSensoryFeedbackObserver.current
-    val controller = remember(policy, engine, rawObserver) {
-        LiquidHapticsController(policy, engine, rawObserver)
+    val controller = remember(policy, engine) {
+        LiquidHapticsController(policy, engine)
     }
     val bridged: (LiquidSensoryFeedback) -> Unit = remember(controller) {
         { feedback -> controller.perform(LiquidHapticSource.Custom, feedback) }

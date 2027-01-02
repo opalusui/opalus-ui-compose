@@ -63,7 +63,7 @@ Opalus UI Compose 在 `LiquidTheme` 中内置了原生跨平台触觉马达系�
 `IconButton` | 静默 | `Impact(Soft, 0.55f)`
 `Popover` | 静默 | `Impact(Soft, 0.55f)`
 `SearchBar` | 静默 | `Selection`
-`Custom` | `LiquidHapticEffect.fromLegacy(feedback)` | 同左
+`Custom` | `Mapped `LiquidHapticEffect`` | 同左
 
 ## 三层自定义方式
 

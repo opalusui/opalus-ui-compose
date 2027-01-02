@@ -59,7 +59,7 @@ Opalus UI Compose는 `LiquidTheme`에 네이티브 크로스플랫폼 햅틱 시
 `IconButton` | 무음 | `Impact(Soft, 0.55f)`
 `Popover` | 무음 | `Impact(Soft, 0.55f)`
 `SearchBar` | 무음 | `Selection`
-`Custom` | `LiquidHapticEffect.fromLegacy(feedback)` | 동일
+`Custom` | `Mapped `LiquidHapticEffect`` | 동일
 
 ## 3단계 커스터마이징
 

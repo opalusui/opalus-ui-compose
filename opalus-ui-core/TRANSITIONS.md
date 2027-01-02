@@ -17,7 +17,7 @@ val tilt = opalusTransition {
         direction = SwipeDirection.End
         threshold = 0.30f
         mode = OpalusGestureMode.Hybrid
-        interruption = OpalusGestureInterruption(entering = true, exiting = true, rebounding = true)
+        interruption = OpalusGestureInterruption.Always
     }
     foreground {
         val remaining = 1f - progress
@@ -38,7 +38,7 @@ val tilt = opalusTransition {
 
 ## 进度与渲染器
 
-当前页读取 `LocalOpalusTransition.current`，底层读取 `LocalOpalusAboveTransition.current`，没有覆盖页时后者为 null。`LocalOpalusNavigationState.current` 表示渲染栈，含尚未清理的退场页，不能当作业务路由栈。`progress` 在打开时从 0 到 1，返回时反向；`coveredProgress` 可独立追踪 Zoom 的底层回弹。`scaleCoveredPage = false` 关闭自动缩放但仍发布进度。`isExiting` 表示退出已提交，`isInteractive` 表示手势正在驱动动画。
+当前页读取 `LocalOpalusTransition.current`，底层读取 `LocalOpalusAboveTransition.current`，没有覆盖页时后者为 null。`LocalOpalusNavigationState.current` 表示渲染栈，含尚未清理的退场页，不能当作业务路由栈。`progress` 在打开时从 0 到 1，返回时反向；`coveredProgress` 可独立追踪 Zoom 的底层回弹。`scaleCoveredPage = false` 关闭自动缩放但仍发布进度。`isExiting` 表示退出已提交，`isDragging` 表示手势正在驱动动画。
 
 在 `opalusTransition` 内可指定 `renderer` 来包装前景内容。只调用一次 `content()`，将逐帧读取放在绘制层，避免让页面组合订阅每一帧。例如：
 
@@ -63,9 +63,9 @@ renderer = object : OpalusTransitionRenderer {
 
 ## 转场中的输入与接管
 
-上下页都能通过 `LocalOpalusNavigationState.current?.isInteractionBlocked == true` 判断宿主是否暂停页面交互。进入、拖动、收回、取消回弹和 Zoom 底层独立回弹期间，宿主拦住新点击和滚动，保留宿主上的 `opalusSwipeBack()`。普通 `clickable` 无需改动；转场时按下、结束后才松开也不会补触发。宿主以外的快捷键、弹窗和业务回调可自行读取这个状态。旧的 `opalusTransitionClickable(resumeAt, ...)` 不再提前放行。
+上下页都能通过 `LocalOpalusNavigationState.current?.isInteractionBlocked == true` 判断宿主是否暂停页面交互。进入、拖动、收回、取消回弹和 Zoom 底层独立回弹期间，宿主拦住新点击和滚动，保留宿主上的 `opalusSwipeBack()`。普通 `clickable` 无需改动；转场时按下、结束后才松开也不会补触发。宿主以外的快捷键、弹窗和业务回调可自行读取这个状态。
 
-三个接管开关默认全开。内置预设可用 `OpalusPageTransitions.HorizontalDepthPush.copy(interruption = OpalusGestureInterruption(exiting = false))` 单独关闭某个阶段。自定义转场在 `gesture { ... }` 中设置同一配置。边缘区域、方向和手势模式仍有效。拖动超过触摸阈值后才接管，支持沿轴反向拖回；轻点不会停住动画。系统预测返回正在跟手时由系统独占，取消后的回弹可以再次接管。
+三个阶段默认全程允许接管（`0f..1f`）。内置预设可用 `OpalusPageTransitions.HorizontalDepthPush.copy(interruption = OpalusGestureInterruption(exitingRange = null))` 单独关闭某个阶段（或用 `OpalusGestureInterruption.Never` 全部禁止），或使用 `OpalusGestureInterruption.blockMargins(enterStart = ..., exitEnd = 0.2f, basis = OpalusInterruptionProgressBasis.Visual)` 按时间进度（默认，结合 `elapsedDurationMillis`、`totalDurationMillis` 与 `durationScale`）或视觉进度（`visualProgress`，已按当前阶段归一化到 `0f..1f`）封禁头尾窗口，也可以通过 `OpalusGestureInterruption.custom { ctx -> ... }` 或 `shouldAllow` 自由比较 `timeProgress` / `visualProgress` / `elapsedDurationMillis` / `totalDurationMillis` / `durationScale`。自定义转场在 `gesture { ... }` 中设置同一配置。边缘区域、方向和手势模式仍有效。拖动超过触摸阈值后才接管，支持沿轴反向拖回；轻点不会停住动画。Android 预测性返回与系统返回键同样受该策略约束：处于拒绝窗口时宿主通过 `OpalusTransitionHostState.shouldConsumeSystemBack()` 拦截本次返回并保持 BackHandler 启用，不会误退到桌面；已接管的预测性返回拖动松手后正常提交，取消后的回弹可以再次接管。
 
 自定义输入可从 `LocalOpalusBackGesture.current` 取得控制器。`start()` 成功后记下 `val start = gesture.progress`，每次移动调用 `gesture.progress(start + signedDistancePx / extentPx)`，其中向返回方向移动为正，距离从接管点累计。松手用 `commit()` 收回或 `cancel()` 回弹，两者的动画都可以再次接管。`progress` 是返回比例，和页面展示比例方向相反。
 

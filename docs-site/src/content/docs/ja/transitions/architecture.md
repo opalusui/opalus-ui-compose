@@ -336,7 +336,8 @@ fun <T : Any> OpalusTransitionHost(
 ### `OpalusNav3Metadata` & `LocalOpalus*` CompositionLocals
 
 - `OpalusNav3Metadata.transition(transition: OpalusPageTransition, sourceId: Any? = null, fallback: VirtualZoomAnchor? = null): Map<String, Any>` — Nav3 `NavEntry` に遷移・ソースメタデータを付与します。
-- `LocalOpalusTransition` (`OpalusTransitionState?`) — 現在ページの遷移状態。
-- `LocalOpalusAboveTransition` (`OpalusAboveTransition?`) — 直上に重なっているページの遷移状態。
-- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — スタック全体の状態。
+- `LocalOpalusTransition` (`OpalusTransitionState?`) — 現在ページの遷移状態（`visualProgress`、`timeProgress`、`elapsedDurationMillis`、`totalDurationMillis`、`durationScale`、`toInterruptionContext()` を含む）。
+- `LocalOpalusAboveTransition` (`OpalusTransitionState?`) — 直上に重なっているページの遷移状態。
+- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — スタック全体の状態（`canInterruptTop` を含む）。
+- `OpalusTransitionHostState` / `rememberOpalusTransitionHostState()` — `navigation`、`topTransition`、`canInterruptTop`、`shouldConsumeSystemBack()` を公開する任意のホスト状態ハンドル。Android の予測型バックおよびシステム戻る確定時に `OpalusGestureInterruption` を安全に適用できます。
 - `Modifier.opalusTransitionClickable(onClick: () -> Unit)` — 遷移中・被覆中の二重タップを防ぎ、デスクトップの不要なフォーカススクロールも抑制するクリック修飾子。

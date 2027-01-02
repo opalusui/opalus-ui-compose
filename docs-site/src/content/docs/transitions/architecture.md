@@ -264,7 +264,7 @@ OpalusNavDisplay(
     },
     contentKey = { it.key },
     entryMetadata = { route ->
-        if (route is Route.Detail) OpalusNav3Metadata.zoom(sourceId = route.sourceId)
+        if (route is Route.Detail) OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom) + OpalusNav3Metadata.source(route.sourceId)
         else emptyMap()
     },
 ) { route ->
@@ -284,7 +284,7 @@ Parameter | Type | Default | Description
 `disableGesturesWhenCovered` | `Boolean` | `true` | Auto-disables gestures when `LocalOpalusAboveTransition.current != null` in nested hosts.
 `onDismissRequest` | `((top: T, proceed: () -> Unit) -> Unit)?` | `null` | Unified guard for both system back and swipe-back `WillCommit`; call `proceed()` to confirm pop.
 `contentKey` | `(T) -> Any` | `{ it }` | Maps each route to `NavEntry.contentKey`.
-`entryMetadata` | `(T) -> Map<String, Any>` | `{ emptyMap() }` | Provides per-route `NavEntry.metadata` (e.g., `OpalusNav3Metadata.zoom(...)`).
+`entryMetadata` | `(T) -> Map<String, Any>` | `{ emptyMap() }` | Provides per-route `NavEntry.metadata` (e.g., `OpalusNav3Metadata.transition(...) + OpalusNav3Metadata.source(...)`).
 `content` | `@Composable (T) -> Unit` | Required | Trailing screen composable automatically wrapped into `NavEntry`.
 
 ## 5. Complete API Reference
@@ -355,7 +355,8 @@ Parameter | Type | Default | Description
 ### `OpalusNav3Metadata` & `LocalOpalus*` CompositionLocals
 
 - `OpalusNav3Metadata.transition(transition: OpalusPageTransition, sourceId: Any? = null, fallback: VirtualZoomAnchor? = null): Map<String, Any>` — Attaches transition and optional source morph anchor metadata to a Nav3 `NavEntry`.
-- `LocalOpalusTransition` (`OpalusTransitionState?`) — Observable state of the **current** page (`progress`, `coveredProgress`, `gestureProgress`, `phase`, `isExiting`, `isDragging`, `isRunning`, `velocity`, `sourceBounds`).
-- `LocalOpalusAboveTransition` (`OpalusAboveTransition?`) — Observable state of the **covering** page directly above this entry, or `null` when uncovered.
-- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — Whole-stack state (`top`, `depth`, `isRunning`, `isInteractionBlocked`, `get(index)`).
+- `LocalOpalusTransition` (`OpalusTransitionState?`) — Observable state of the **current** page (`progress`, `coveredProgress`, `gestureProgress`, `visualProgress`, `timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale`, `phase`, `isExiting`, `isDragging`, `isRunning`, `velocity`, `sourceBounds`, `toInterruptionContext()`).
+- `LocalOpalusAboveTransition` (`OpalusTransitionState?`) — Observable state of the **covering** page directly above this entry, or `null` when uncovered.
+- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — Whole-stack state (`top`, `depth`, `isRunning`, `isInteractionBlocked`, `canInterruptTop`, `get(index)`).
+- `OpalusTransitionHostState` / `rememberOpalusTransitionHostState()` — Optional host state handle exposing `navigation`, `topTransition`, `canInterruptTop`, and `shouldConsumeSystemBack()` so custom hosts (including `OpalusNavDisplay` on Android) can enforce `OpalusGestureInterruption` on system back commits without disabling their back handler.
 - `Modifier.opalusTransitionClickable(onClick: () -> Unit)` — Re-entry-safe click modifier that automatically ignores taps while `isInteractionBlocked` is true or when covered by an upper layer, and suppresses unwanted desktop focus scrolling on mouse clicks.

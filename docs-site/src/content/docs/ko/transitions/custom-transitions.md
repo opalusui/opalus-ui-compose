@@ -111,12 +111,13 @@ val tiltReveal = opalusTransition {
 gesture {
     direction = SwipeDirection.Down       // End, Start, Down, Up
     threshold = 0.28f                     // commit when dragged past 28% (null = engine default)
-    edgeOnly = false                      // true = leading-edge only (like iOS edge swipe)
+    region = BackGestureRegion.Anywhere   // Anywhere, LeadingEdge, or HandleOnly
     reference = GestureReference.Host     // Host (fixed viewport) or MovingLayer (tracks layer)
     interruption = OpalusGestureInterruption(
-        entering = true,                  // allow catching the page mid-push
-        exiting = true,                   // allow re-grabbing the page mid-pop
-        rebounding = true,                // allow re-grabbing during cancel rebound
+        enteringRange = 0f..1f,           // null disables mid-push takeover
+        exitingRange = 0f..0.8f,          // block takeover in final 20% of exit
+        reboundingRange = 0f..1f,         // null disables cancel-rebound takeover
+        progressBasis = OpalusInterruptionProgressBasis.Time,
     )
     mode = OpalusGestureMode.Hybrid       // optional per-transition override
 }
@@ -269,11 +270,14 @@ val BlurCurtainTransition = opalusTransition {
 ---|---|---|---
 `direction` | `SwipeDirection` | `SwipeDirection.End` | 스와이프 방향.
 `threshold` | `Float?` | `null` | 확정에 필요한 진행률 임계값.
-`edgeOnly` | `Boolean` | `false` | `true` 시 가장자리에서만 시작.
+`region` | `BackGestureRegion` | `Anywhere` | 제스처 시작 영역(`Anywhere`, `LeadingEdge`, `HandleOnly`).
+`scrollHandoff` | `OpalusScrollHandoff` | `AtRestOnly` | 세로 스크롤 경계 핸드오프 정책(`AtRestOnly`, `Continuous`, `Disabled`).
 `reference` | `GestureReference` | `GestureReference.Host` | `Host`는 고정 뷰포트 기준, `MovingLayer`는 이동 레이어 추적.
 `bounds` | `((Float, Rect, Boolean) -> Rect)?` | `null` | 동적 히트 테스트 영역 지정.
-`interruption` | `OpalusGestureInterruption` | `(true, true, true)` | `entering` / `exiting` / `rebounding` 단계별 가로채기 허용 여부.
+`interruption` | `OpalusGestureInterruption` | `Always`(`0f..1f`) | 단계별 허용 구간(`enteringRange`/`exitingRange`/`reboundingRange`, `null` 시 비활성화), `progressBasis`(기본 `OpalusInterruptionProgressBasis.Time` 또는 `Visual`), `blockMargins(...)`, 사용자 정의 비교 콜백 `shouldAllow`(`OpalusGestureInterruption.custom { ... }`)로 제스처 및 Android 예측형 뒤로가기 가로채기를 제어합니다.
 `mode` | `OpalusGestureMode?` | `null` | 전환별 제스처 모드 재정의.
+
+모든 기본 프리셋과 `opalusTransition`은 `OpalusTransitionState` 및 `OpalusInterruptionContext`에서 시간 진행률(`timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale`)과 단계 정규화된 시각 진행률(`visualProgress`, `0f..1f`)을 모두 제공합니다. `OpalusGestureInterruption.blockMargins(exitEnd = 0.2f, basis = OpalusInterruptionProgressBasis.Visual)`로 닫힘 애니메이션 마지막 20% 구간의 가로채기를 차단할 수 있으며, Android에서도 `OpalusNavDisplay` / `OpalusTransitionHostState.shouldConsumeSystemBack()`가 앱 종료 없이 차단된 뒤로가기를 안전하게 소비합니다.
 
 ### Physics Helpers: `opalusSpring`, `OpalusMotionCurves`, `OpalusMotionSprings`
 

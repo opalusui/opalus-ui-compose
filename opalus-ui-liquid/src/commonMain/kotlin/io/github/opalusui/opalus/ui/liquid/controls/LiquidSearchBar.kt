@@ -1,8 +1,10 @@
 package io.github.opalusui.opalus.ui.liquid.controls
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -47,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -223,11 +226,31 @@ fun LiquidSearchBar(
     // Smooth, critically damped-leaning spring with linear shrink mapping and zero velocity
     // stretch so the leading/trailing edges never jitter horizontally on expand or collapse,
     // while still dwelling visibly inside the 0..18dp metaball bridge zone in both directions.
+    val isSolidMode = surfaceStyle?.variant == LiquidGlassVariant.Solid
+    val isLiquidQuality = LiquidTheme.renderQuality == LiquidRenderQuality.Liquid && !isSolidMode
     val splitProgressState = animateFloatAsState(
         targetValue = if (cancelExpanded) 1f else 0f,
-        animationSpec = spring(dampingRatio = 0.86f, stiffness = 135f, visibilityThreshold = 0.0005f),
+        animationSpec = if (isLiquidQuality) {
+            spring(dampingRatio = 0.86f, stiffness = 135f, visibilityThreshold = 0.0005f)
+        } else if (cancelExpanded) {
+            tween(durationMillis = 360, easing = FastOutSlowInEasing)
+        } else {
+            // Delay field expansion slightly on close so the Cancel pill clearly fades out
+            // in place instead of being wiped over by the opaque Frosted/Solid search field.
+            tween(durationMillis = 360, delayMillis = 100, easing = FastOutSlowInEasing)
+        },
         label = "LiquidSearchDropletSplit"
     )
+    val frostedCancelAlphaState = animateFloatAsState(
+        targetValue = if (cancelExpanded) 1f else 0f,
+        animationSpec = if (cancelExpanded) {
+            tween(durationMillis = 300, delayMillis = 90, easing = FastOutSlowInEasing)
+        } else {
+            tween(durationMillis = 260, easing = FastOutSlowInEasing)
+        },
+        label = "FrostedSolidSearchCancelFade"
+    )
+    val frostedCancelAlpha = frostedCancelAlphaState.value.coerceIn(0f, 1f)
     val clampedP = splitProgressState.value.coerceIn(0f, 1f)
     val shrinkP = clampedP
 
@@ -241,7 +264,6 @@ fun LiquidSearchBar(
     val finalGap = 20.dp
     val metaballSpacing = 18.dp // connectGap ≈ 14.8dp, breakGap = 18dp; finalGap = 20dp snaps cleanly apart
 
-    val isSolidMode = surfaceStyle?.variant == LiquidGlassVariant.Solid
     val glassStyle = surfaceStyle ?: defaultSearchGlassStyle(isDark)
 
     val opticsOverride = LocalLiquidGlassOpticsOverride.current
@@ -296,7 +318,6 @@ fun LiquidSearchBar(
     }
     val showSuggestions = isSearching && suggestions.isNotEmpty()
 
-    val isLiquidQuality = LiquidTheme.renderQuality == LiquidRenderQuality.Liquid && !isSolidMode
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -379,7 +400,16 @@ fun LiquidSearchBar(
                                 Modifier
                             }
                         )
-                        .alpha(if (isLiquidQuality) cancelMetaballAlpha else cancelRevealAlpha)
+                        .graphicsLayer {
+                            if (isLiquidQuality) {
+                                alpha = cancelMetaballAlpha
+                            } else {
+                                alpha = frostedCancelAlpha
+                                val sc = 0.88f + 0.12f * frostedCancelAlpha
+                                scaleX = sc
+                                scaleY = sc
+                            }
+                        }
                 ) {
                     val baseColor = LocalContentColor.current
                     val fadedColor = if (isLiquidQuality) baseColor.copy(alpha = baseColor.alpha * cancelRevealAlpha) else baseColor

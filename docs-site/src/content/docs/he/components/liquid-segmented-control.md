@@ -407,7 +407,6 @@ fun LiquidTheme(
     controlSize: LiquidControlSize = LocalLiquidControlSize.current,
     fontFamily: FontFamily? = null,
     glassOpticsOverride: LiquidGlassOptics? = LocalLiquidGlassOpticsOverride.current,
-    onSensoryFeedback: (LiquidSensoryFeedback) -> Unit = LocalRawSensoryFeedbackObserver.current,
     backdrop: Backdrop? = null,
     renderQuality: LiquidRenderQuality = LocalLiquidRenderQuality.current,
     prewarmShaders: Boolean = true,
@@ -424,7 +423,6 @@ fun LiquidTheme(
 <code class="notranslate" translate="no" dir="ltr">controlSize</code> | <code class="notranslate" translate="no" dir="ltr">LiquidControlSize</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | גודל הפקד כברירת מחדל לרכיבי בן.
 <code class="notranslate" translate="no" dir="ltr">fontFamily</code> | <code class="notranslate" translate="no" dir="ltr">FontFamily?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | משפחת הגופנים כברירת מחדל לרכיבי Liquid.
 <code class="notranslate" translate="no" dir="ltr">glassOpticsOverride</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidGlassOpticsOverride.<wbr>current</code> | עקיפה גלובלית של פרמטרי האופטיקה של הזכוכית.
-<code class="notranslate" translate="no" dir="ltr">onSensoryFeedback</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no" dir="ltr">LocalRawSensoryFeedbackObserver.<wbr>current</code> | פונקציית קריאה חוזרת בעת הפעלת משוב חושי.
 <code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | הרקע שנדגם עבור אפקטי הזכוכית.
 <code class="notranslate" translate="no" dir="ltr">renderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LiquidRenderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidRenderQuality.<wbr>current</code> | רמת איכות העיבוד (Liquid, Frosted או Solid).
 <code class="notranslate" translate="no" dir="ltr">prewarmShaders</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | מריץ אוטומטית את החימום המוקדם LiquidGlassPrewarm פעם אחת לתהליך.

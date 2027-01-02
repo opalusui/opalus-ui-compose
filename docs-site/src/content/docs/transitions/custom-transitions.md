@@ -111,12 +111,13 @@ Match the gesture direction to your visual travel! If your page enters from the 
 gesture {
     direction = SwipeDirection.Down       // End, Start, Down, Up
     threshold = 0.28f                     // commit when dragged past 28% (null = engine default)
-    edgeOnly = false                      // true = leading-edge only (like iOS edge swipe)
+    region = BackGestureRegion.Anywhere   // Anywhere, LeadingEdge, or HandleOnly
     reference = GestureReference.Host     // Host (fixed viewport) or MovingLayer (tracks layer)
     interruption = OpalusGestureInterruption(
-        entering = true,                  // allow catching the page mid-push
-        exiting = true,                   // allow re-grabbing the page mid-pop
-        rebounding = true,                // allow re-grabbing during cancel rebound
+        enteringRange = 0f..1f,           // null disables mid-push takeover
+        exitingRange = 0f..0.8f,          // block takeover in final 20% of exit
+        reboundingRange = 0f..1f,         // null disables cancel-rebound takeover
+        progressBasis = OpalusInterruptionProgressBasis.Time,
     )
     mode = OpalusGestureMode.Hybrid       // optional per-transition override
 }
@@ -269,11 +270,14 @@ Property | Type | Default | Description
 ---|---|---|---
 `direction` | `SwipeDirection` | `SwipeDirection.End` | Dismiss gesture axis: `End`, `Start`, `Down`, or `Up`.
 `threshold` | `Float?` | `null` | Fraction (`0f..1f`) required to commit dismissal on release.
-`edgeOnly` | `Boolean` | `false` | Maps to `BackGestureRegion.LeadingEdge` when `true`, `Anywhere` when `false`.
+`region` | `BackGestureRegion` | `Anywhere` | Gesture start region (`Anywhere`, `LeadingEdge`, or `HandleOnly`).
+`scrollHandoff` | `OpalusScrollHandoff` | `AtRestOnly` | Vertical nested-scroll handoff policy (`AtRestOnly`, `Continuous`, or `Disabled`).
 `reference` | `GestureReference` | `GestureReference.Host` | `Host` measures travel against the fixed viewport; `MovingLayer` tracks the moving page.
 `bounds` | `((Float, Rect, Boolean) -> Rect)?` | `null` | Optional dynamic hit-test rect `(progress, hostRect, isRtl) -> Rect`.
-`interruption` | `OpalusGestureInterruption` | `(true, true, true)` | Controls whether gestures can interrupt `entering`, `exiting`, and `rebounding` phases.
+`interruption` | `OpalusGestureInterruption` | `Always` (`0f..1f`) | Controls mid-flight gesture and Android Predictive Back interruption via nullable per-phase allowed ranges (`enteringRange`, `exitingRange`, `reboundingRange`; `null` disables that phase), `progressBasis` (`OpalusInterruptionProgressBasis.Time` default or `Visual`), `blockMargins(...)`, or custom predicate `shouldAllow: ((OpalusInterruptionContext) -> Boolean)?` (`OpalusGestureInterruption.custom { ... }`).
 `mode` | `OpalusGestureMode?` | `null` | Optional per-transition gesture mode override (`Hybrid`, `SystemOnly`, `OpalusOnly`, `Disabled`).
+
+Every built-in preset and custom `opalusTransition` reports both **time telemetry** (`timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale` including system `MotionDurationScale`) and phase-normalized **visual progress** (`visualProgress` in `0f..1f`) on `OpalusTransitionState` and `OpalusInterruptionContext`. Use `OpalusGestureInterruption.blockMargins(exitEnd = 0.2f, basis = OpalusInterruptionProgressBasis.Visual)` to reject handoff in the final 20% of a closing transition, or `OpalusGestureInterruption.custom { ctx -> ctx.visualProgress < 0.8f && ctx.timeProgress > 0.1f }` for custom comparisons. On Android, blocked Predictive Back gestures and back commits are consumed safely by `OpalusNavDisplay` / `OpalusTransitionHostState.shouldConsumeSystemBack()` without exiting the app.
 
 ### Physics Helpers: `opalusSpring`, `OpalusMotionCurves`, `OpalusMotionSprings`
 

@@ -26,7 +26,6 @@ description: 光学パイプライン、LiquidTheme、マテリアル変種、3 
 `controlSize` | `LiquidControlSize` | `Regular` | SwiftUI `.controlSize(_:)` 準拠の `Mini`〜`ExtraLarge`。
 `fontFamily` | `FontFamily?` | `null` | 既定は同梱のオープンソース **Inter v4.1**（SIL OFL 1.1、`rememberLiquidAppleFontFamily()`）。
 `glassOpticsOverride` | `LiquidGlassOptics?` | `null` | サブツリー全体の光学パラメータを上書きします。
-`onSensoryFeedback` | `(LiquidSensoryFeedback) -> Unit` | `{}` | ネイティブ触覚エンジンと併用される従来コールバック。
 `backdrop` | `Backdrop?` | `null` | 共有 `Backdrop`（通常は `LiquidBackdropBox` が自動供給）。
 `renderQuality` | `LiquidRenderQuality` | 継承（`Liquid`） | `Liquid` / `Frosted` / `Solid` の画質段階を選択。
 `prewarmShaders` | `Boolean` | `true` | プロセスごとに 1 回、ゼロ占有の 3 段階 `LiquidGlassPrewarm` を自動実行。

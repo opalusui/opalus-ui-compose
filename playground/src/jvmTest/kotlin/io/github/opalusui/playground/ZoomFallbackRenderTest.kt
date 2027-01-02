@@ -41,12 +41,60 @@ class ZoomFallbackRenderTest {
 
     @Test fun unalignedZoomRegrabDoesNotExposeBackgroundThroughCard() = checkArtwork(true, false)
 
+    @Test fun zoomDismissDoesNotRecomposePageOrFlightContentPerFrame() {
+        java.awt.EventQueue.invokeAndWait {
+            val stack = mutableStateListOf("root")
+            var detailRecompositions = 0
+            var flightRecompositions = 0
+            val metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom) + OpalusNav3Metadata.source("art")
+            val scene = ImageComposeScene(240, 400, density = Density(1f)) {
+                OpalusNavDisplay(stack, onBack = {}, modifier = Modifier.fillMaxSize()) { key ->
+                    NavEntry(key, metadata = if (key == "root") emptyMap() else metadata) {
+                        if (key == "root") {
+                            Box(Modifier.fillMaxSize().background(Color.White), contentAlignment = Alignment.Center) {
+                                Box(
+                                    Modifier.size(60.dp).opalusMatchedTransitionSource(
+                                        id = "art",
+                                        flightContent = {
+                                            flightRecompositions++
+                                            Box(Modifier.fillMaxSize().background(Color.Red))
+                                        },
+                                    ).background(Color.Red)
+                                )
+                            }
+                        } else {
+                            detailRecompositions++
+                            Box(Modifier.fillMaxSize().background(Color.Blue), contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(180.dp).opalusZoomAlignmentTarget().background(Color.Red))
+                            }
+                        }
+                    }
+                }
+            }
+            var tick = 0L
+            fun render() = scene.render(tick++ * 16_000_000L).close()
+            try {
+                repeat(8) { render() }
+                stack.add("detail")
+                repeat(90) { render() }
+                val detailBeforeDismiss = detailRecompositions
+                val flightBeforeDismiss = flightRecompositions
+                stack.removeAt(1)
+                repeat(60) { render() }
+                val detailDelta = detailRecompositions - detailBeforeDismiss
+                val flightDelta = flightRecompositions - flightBeforeDismiss
+                assertTrue(detailDelta <= 2, "Detail page must not recompose per frame during zoom dismiss (got $detailDelta)")
+                assertTrue(flightDelta <= 2, "flightContent must not recompose per frame during zoom dismiss (got $flightDelta)")
+            } finally { scene.close() }
+        }
+    }
+
     private fun checkArtwork(regrab: Boolean, aligned: Boolean = true) {
         java.awt.EventQueue.invokeAndWait {
             val stack = mutableStateListOf("root")
             var state: OpalusTransitionState? = null
             lateinit var gesture: OpalusBackGesture
-            val metadata = OpalusNav3Metadata.zoom("art")
+            val metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom) + OpalusNav3Metadata.source("art")
             val scene = ImageComposeScene(240, 400, density = Density(1f)) {
                 OpalusNavDisplay(stack, onBack = {}, modifier = Modifier.fillMaxSize()) { key ->
                     NavEntry(key, metadata = if (key == "root") emptyMap() else metadata) {
@@ -101,7 +149,7 @@ class ZoomFallbackRenderTest {
         java.awt.EventQueue.invokeAndWait {
             val stack = mutableStateListOf("root")
             val present = mutableStateOf(true)
-            val metadata = OpalusNav3Metadata.zoom("city") + if (targetY != null) {
+            val metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom) + OpalusNav3Metadata.source("city") + if (targetY != null) {
                 OpalusNav3Metadata.zoomFallback(0.5f, targetY)
             } else emptyMap()
             val scene = ImageComposeScene(240, 400, density = Density(1f)) {

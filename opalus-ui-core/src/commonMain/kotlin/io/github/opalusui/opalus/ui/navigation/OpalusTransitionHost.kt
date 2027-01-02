@@ -9,6 +9,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -139,6 +142,60 @@ interface OpalusBackGesture {
     fun cancel()
 }
 
+/**
+ * External state holder for [OpalusTransitionHost] that exposes the live [navigation] stack
+ * state and coordinates Android Predictive Back / system back-button interruption gating.
+ */
+@Stable
+class OpalusTransitionHostState {
+    /** Live navigation state of the attached [OpalusTransitionHost], or null before first composition. */
+    var navigation by mutableStateOf<OpalusNavigationState?>(null)
+        internal set
+
+    internal var canInterruptTopProvider: () -> Boolean = { true }
+    internal var isSystemDraggingTopProvider: () -> Boolean = { false }
+    internal var systemBackRejected: Boolean = false
+
+    /** Current top layer transition state, including time and visual progress telemetry. */
+    val topTransition: OpalusTransitionState?
+        get() = navigation?.top
+
+    /** Whether the top layer's current transition phase & progress allow gesture or system-back takeover. */
+    val canInterruptTop: Boolean
+        get() = canInterruptTopProvider()
+
+    internal fun markSystemBackRejected() {
+        systemBackRejected = true
+    }
+
+    /** Clears any latched system-back rejection once the system gesture ends or cancels. */
+    fun clearRejectedSystemBack() {
+        systemBackRejected = false
+    }
+
+    /**
+     * Evaluates whether an incoming Android system back commit (`onBackCompleted` / `BackHandler`)
+     * should be consumed without popping the back stack because the active transition's
+     * [OpalusGestureInterruption] policy rejected takeover.
+     *
+     * Keep the platform back handler enabled so Android never exits the Activity to desktop
+     * during a blocked transition window; invoke this helper inside `onBackCompleted` and
+     * only pop when it returns `false`.
+     */
+    fun shouldConsumeSystemBack(): Boolean {
+        if (systemBackRejected) {
+            systemBackRejected = false
+            return true
+        }
+        // An accepted predictive-back drag that owns the top layer must always be allowed to commit.
+        if (isSystemDraggingTopProvider()) return false
+        return !canInterruptTop
+    }
+}
+
+@Composable
+fun rememberOpalusTransitionHostState(): OpalusTransitionHostState = remember { OpalusTransitionHostState() }
+
 /** Navigation-independent compositor. Entries are ordered from root to top.
  * [externalBackProgress] is null outside a system gesture. [stackSnapshot] must
  * return the latest stack keys, including changes before the next recomposition.
@@ -157,6 +214,7 @@ fun <T : Any> OpalusTransitionHost(
     externalBackProgress: Float? = null,
     gestureMode: OpalusGestureMode = OpalusGestureMode.Hybrid,
     stackSnapshot: () -> List<Any> = { entries.map { it.key } },
+    hostState: OpalusTransitionHostState? = null,
 ) {
     val latestStack by rememberUpdatedState(stackSnapshot)
     val currentOnBack by rememberUpdatedState(onBack)
@@ -212,6 +270,7 @@ fun <T : Any> OpalusTransitionHost(
             onBackCommit = { currentOnBack() },
             onProgressChanged = { currentOnBackProgress?.invoke(it) },
             onGestureEvent = { currentOnGestureEvent?.invoke(it) },
+            activeGestureModeProvider = { layers.lastOrNull()?.transition?.gestureMode ?: currentMode },
         )
     }
 
@@ -272,21 +331,43 @@ fun <T : Any> OpalusTransitionHost(
             return@LaunchedEffect
         }
 
-        val prevActiveTop = layers.lastOrNull { !it.isExiting }?.entry?.key
+        fun purgeLayer(layer: LayerRecord<T>) {
+            layer.animJob?.cancel()
+            layer.recedeJob?.cancel()
+            layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+            layer.hiddenSourceId = null
+            layer.isReplacedUnderlay = false
+            layer.replacedBy = null
+            layers.remove(layer)
+        }
+
+        val prevActiveTop = layers.lastOrNull { !it.isExiting && !it.isReplacedUnderlay }?.entry?.key
         val incomingTopKey = incomingKeys.lastOrNull()
         val incomingTopIsNew = incomingTopKey != null &&
-            layers.none { it.layerKey == incomingTopKey && !it.isExiting }
+            layers.none { it.layerKey == incomingTopKey && !it.isExiting && !it.isReplacedUnderlay }
         val newTopRoute = latestEntries.lastOrNull()?.key
-        val exitingList = layers.filter { it.layerKey !in targetSet && !it.isExiting }
-        val replaceTransition = if (
-            incomingTopIsNew &&
+        val exitingList = layers.filter {
+            it.layerKey !in targetSet && !it.isExiting && !it.isReplacedUnderlay
+        }
+        val isStackReplace = incomingTopIsNew &&
             newTopRoute != null &&
             exitingList.isNotEmpty() &&
             prevActiveTop != null
-        ) {
+        val replaceTransition = if (isStackReplace) {
             currentTransitionSpec?.invoke(prevActiveTop, newTopRoute)
         } else {
             null
+        }
+        val isForwardReplace = isStackReplace && replaceTransition == null
+
+        if (isStackReplace) {
+            // Clear any leftover exiting/underlay layers from an interrupted transition before starting the new replace.
+            layers.filter {
+                it.layerKey !in targetSet &&
+                    (it.isExiting || it.isReplacedUnderlay) &&
+                    !input.isTrackingLayer(it) &&
+                    !it.systemDragging
+            }.forEach { purgeLayer(it) }
         }
 
         val activeByKey = HashMap<LayerKey, LayerRecord<T>>(latestEntries.size)
@@ -294,7 +375,7 @@ fun <T : Any> OpalusTransitionHost(
             val lk = incomingKeys[idx]
             val existing = layers.firstOrNull { it.layerKey == lk }
             val prevKey = latestEntries.getOrNull(idx - 1)?.key
-                ?: if (existing == null && idx == incomingKeys.lastIndex) prevActiveTop else null
+                ?: if ((existing == null || existing.isReplacedUnderlay) && idx == incomingKeys.lastIndex) prevActiveTop else null
             val entryTrans = currentTransitionSpec?.invoke(prevKey, entry.key)
                 ?: entry.transition
                 ?: currentTransition
@@ -309,7 +390,10 @@ fun <T : Any> OpalusTransitionHost(
                     existing.isZoomPushing = false
                 }
                 if (!existing.isDragging && !existing.systemDragging && !existing.isGestureSettling) {
-                    if (existing.isExiting) {
+                    if (existing.isExiting || existing.isReplacedUnderlay) {
+                        val wasUnderlay = existing.isReplacedUnderlay
+                        existing.isReplacedUnderlay = false
+                        existing.replacedBy = null
                         existing.recedeJob?.cancel()
                         existing.zoomCardLanded = false
                         existing.landedFromGesture = false
@@ -318,8 +402,24 @@ fun <T : Any> OpalusTransitionHost(
                         existing.isReversing = false
                         existing.isLanding = false
                         existing.animJob?.cancel()
-                        existing.animJob = scope.launch {
-                            runEnterAnimation(existing, sourceRegistry) { currentDurationScale }
+                        val insertedUnderneath = idx < incomingKeys.lastIndex
+                        val revealedByReplaceExit = !insertedUnderneath && replaceTransition != null
+                        val startSettled = insertedUnderneath || revealedByReplaceExit
+                        if (startSettled) {
+                            existing.progress.snapTo(1f)
+                            existing.zoomFlightValue = 1f
+                        } else {
+                            if (wasUnderlay) {
+                                existing.progress.snapTo(0f)
+                                existing.zoomFlightValue = 0f
+                            }
+                            existing.animJob = scope.launch {
+                                try {
+                                    runEnterAnimation(existing, sourceRegistry) { currentDurationScale }
+                                } finally {
+                                    layers.removeAll { it.isReplacedUnderlay && it.replacedBy === existing }
+                                }
+                            }
                         }
                     } else if (
                         !existing.isExiting &&
@@ -327,7 +427,11 @@ fun <T : Any> OpalusTransitionHost(
                         existing.animJob?.isActive != true
                     ) {
                         existing.animJob = scope.launch {
-                            runEnterAnimation(existing, sourceRegistry) { currentDurationScale }
+                            try {
+                                runEnterAnimation(existing, sourceRegistry) { currentDurationScale }
+                            } finally {
+                                layers.removeAll { it.isReplacedUnderlay && it.replacedBy === existing }
+                            }
                         }
                     }
                 }
@@ -354,20 +458,50 @@ fun <T : Any> OpalusTransitionHost(
                 activeByKey[lk] = record
                 if (!startSettled) {
                     record.animJob = scope.launch {
-                        runEnterAnimation(record, sourceRegistry) { currentDurationScale }
+                        try {
+                            runEnterAnimation(record, sourceRegistry) { currentDurationScale }
+                        } finally {
+                            layers.removeAll { it.isReplacedUnderlay && it.replacedBy === record }
+                        }
                     }
                 }
             }
         }
 
+        val activeTopRecord = incomingTopKey?.let { activeByKey[it] }
         exitingList.forEach { layer ->
-            if (replaceTransition != null) {
+            if (isForwardReplace) {
                 if (layer !== exitingList.last()) {
+                    purgeLayer(layer)
+                    return@forEach
+                }
+                if (activeTopRecord != null && activeTopRecord.animJob?.isActive == true) {
                     layer.animJob?.cancel()
                     layer.recedeJob?.cancel()
                     layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
                     layer.hiddenSourceId = null
-                    layers.remove(layer)
+                    layer.isExiting = false
+                    layer.isReversing = false
+                    layer.systemDragging = false
+                    layer.isDragging = false
+                    layer.isGestureSettling = false
+                    layer.isZoomPushing = false
+                    layer.isLanding = false
+                    layer.resetZoomTransient()
+                    layer.isReplacedUnderlay = true
+                    layer.replacedBy = activeTopRecord
+                    if (layer.progress.value < 0.999f) {
+                        layer.progress.snapTo(1f)
+                    }
+                    layer.zoomFlightValue = 1f
+                } else {
+                    purgeLayer(layer)
+                }
+                return@forEach
+            }
+            if (replaceTransition != null) {
+                if (layer !== exitingList.last()) {
+                    purgeLayer(layer)
                     return@forEach
                 }
                 layer.transition = replaceTransition
@@ -379,21 +513,20 @@ fun <T : Any> OpalusTransitionHost(
                 }
             }
             val layerIdx = layers.indexOf(layer)
-            val coveredByOpaqueActive = replaceTransition == null && layerIdx >= 0 && ((layerIdx + 1) until layers.size).any { aboveIdx ->
+            val coveredByOpaqueAbove = replaceTransition == null && layerIdx >= 0 && ((layerIdx + 1) until layers.size).any { aboveIdx ->
                 val above = layers[aboveIdx]
-                above.layerKey in targetSet &&
-                    !above.isExiting &&
-                    !above.isDragging &&
+                val isOpaqueSettled = !above.isDragging &&
                     !above.isGestureSettling &&
                     above.progress.value >= 0.999f &&
-                    above.transition.customMotion?.opaque != false
+                    above.transition.customMotion?.opaque != false &&
+                    above.transition.effect != OpalusPageTransition.Effect.None
+                isOpaqueSettled && (
+                    (above.layerKey in targetSet && !above.isExiting && !above.isReplacedUnderlay) ||
+                        (above in exitingList && layer !== exitingList.last())
+                    )
             }
-            if (coveredByOpaqueActive) {
-                layer.animJob?.cancel()
-                layer.recedeJob?.cancel()
-                layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
-                layer.hiddenSourceId = null
-                layers.remove(layer)
+            if (coveredByOpaqueAbove) {
+                purgeLayer(layer)
                 return@forEach
             }
             layer.isExiting = true
@@ -495,13 +628,23 @@ fun <T : Any> OpalusTransitionHost(
             }
         }
 
-        // Keep active layers in exact back-stack z-order, with any exiting layers above them.
+        // Keep active layers in exact back-stack z-order, placing any forward-replace underlay
+        // directly beneath the entering top layer and any exiting layers above active layers.
         val desiredOrder = ArrayList<LayerRecord<T>>(layers.size)
-        for (lk in incomingKeys) {
-            activeByKey[lk]?.let { desiredOrder.add(it) }
+        val activeRecords = incomingKeys.mapNotNull { activeByKey[it] }
+        val activeTop = activeRecords.lastOrNull()
+        for (record in activeRecords) {
+            if (record === activeTop) {
+                for (layer in layers) {
+                    if (layer.layerKey !in targetSet && layer.isReplacedUnderlay && layer.replacedBy === activeTop) {
+                        desiredOrder.add(layer)
+                    }
+                }
+            }
+            desiredOrder.add(record)
         }
         for (layer in layers) {
-            if (layer.layerKey !in targetSet) {
+            if (layer.layerKey !in targetSet && !layer.isReplacedUnderlay) {
                 desiredOrder.add(layer)
             }
         }
@@ -533,6 +676,9 @@ fun <T : Any> OpalusTransitionHost(
         onDispose { input.detach() }
     }
     SideEffect {
+        hostState?.navigation = navigation
+        hostState?.canInterruptTopProvider = { input.canInterruptTop }
+        hostState?.isSystemDraggingTopProvider = { layers.lastOrNull()?.systemDragging == true }
         input.reconcileGesture()
         // Self-healing guard: clear stale flags on untracked idle layers and purge dead exiting zombies.
         val currentTargetSet = targetKeys.toSet()
@@ -543,20 +689,30 @@ fun <T : Any> OpalusTransitionHost(
                 if (layer.isDragging) layer.isDragging = false
                 if (layer.isGestureSettling) layer.isGestureSettling = false
                 if (layer.isZoomPushing) layer.isZoomPushing = false
-                if (layer.isExiting &&
+                val owner = layer.replacedBy
+                val deadUnderlay = layer.isReplacedUnderlay &&
+                    layer.layerKey !in currentTargetSet &&
+                    (owner == null ||
+                        owner !in layers ||
+                        (owner.animJob?.isActive != true &&
+                            !input.isTrackingLayer(owner) &&
+                            !owner.systemDragging))
+                if (deadUnderlay || (layer.isExiting &&
                     layer.layerKey !in currentTargetSet &&
                     layer.handoff == null &&
-                    layer.recedeJob?.isActive != true
+                    layer.recedeJob?.isActive != true)
                 ) {
                     layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
                     layer.hiddenSourceId = null
+                    layer.isReplacedUnderlay = false
+                    layer.replacedBy = null
                     layers.removeAt(i)
                 }
             }
         }
     }
 
-    ObserveSystemBack(layers, incomingKeys.lastOrNull(), systemProgress, input, sourceRegistry, currentDurationScale, currentOnBackProgress)
+    ObserveSystemBack(layers, incomingKeys.lastOrNull(), systemProgress, input, sourceRegistry, currentDurationScale, currentOnBackProgress, hostState)
 
     val themeBg = MaterialTheme.colorScheme.background
     CompositionLocalProvider(

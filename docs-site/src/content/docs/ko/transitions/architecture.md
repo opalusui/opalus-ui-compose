@@ -336,7 +336,8 @@ fun <T : Any> OpalusTransitionHost(
 ### `OpalusNav3Metadata` & `LocalOpalus*` CompositionLocals
 
 - `OpalusNav3Metadata.transition(transition: OpalusPageTransition, sourceId: Any? = null, fallback: VirtualZoomAnchor? = null): Map<String, Any>` — Nav3 `NavEntry`에 전환 및 소스 메타데이터를 부착합니다.
-- `LocalOpalusTransition` (`OpalusTransitionState?`) — 현재 페이지의 관찰 가능한 전환 상태.
-- `LocalOpalusAboveTransition` (`OpalusAboveTransition?`) — 현재 페이지 바로 위를 덮고 있는 페이지 상태.
-- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — 전체 스택 상태.
+- `LocalOpalusTransition` (`OpalusTransitionState?`) — 현재 페이지의 관찰 가능한 전환 상태(`visualProgress`, `timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale`, `toInterruptionContext()` 포함).
+- `LocalOpalusAboveTransition` (`OpalusTransitionState?`) — 현재 페이지 바로 위를 덮고 있는 페이지 상태.
+- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — 전체 스택 상태(`canInterruptTop` 포함).
+- `OpalusTransitionHostState` / `rememberOpalusTransitionHostState()` — `navigation`, `topTransition`, `canInterruptTop`, `shouldConsumeSystemBack()`을 제공하는 선택적 호스트 상태 핸들로, Android 예측형 뒤로가기 및 시스템 뒤로가기 커밋 시 `OpalusGestureInterruption` 정책을 안전하게 적용합니다.
 - `Modifier.opalusTransitionClickable(onClick: () -> Unit)` — 전환 중 중복 탭을 방지하고 데스크톱 마우스 클릭 시 불필요한 포커스 스크롤을 억제하는 클릭 모디파이어.

@@ -13,12 +13,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 // partially visible card into view. Only suppress focus during mouse dispatch.
 private class TransitionPointerDispatch { var mouse = false }
 
-@Deprecated("Input resumes when all layers settle", ReplaceWith("opalusTransitionClickable(onClick = onClick)"))
-fun Modifier.opalusTransitionClickable(resumeAt: Float, onClick: () -> Unit): Modifier {
-    require(resumeAt in 0f..1f)
-    return opalusTransitionClickable(onClick)
-}
-
 fun Modifier.opalusTransitionClickable(onClick: () -> Unit): Modifier = composed {
     val dispatch = remember { TransitionPointerDispatch() }
     val above = LocalOpalusAboveTransition.current

@@ -26,7 +26,6 @@ description: 光学渲染管线、LiquidTheme、材质变体、三档渲染画�
 `controlSize` | `LiquidControlSize` | `Regular` | 对齐 SwiftUI `.controlSize(_:)`：`Mini`、`Small`、`Regular`、`Large`、`ExtraLarge`。
 `fontFamily` | `FontFamily?` | `null` | 默认加载 `rememberLiquidAppleFontFamily()`，内置开源 **Inter v4.1**（SIL OFL 1.1，4 字重），比例贴近 SF Pro。
 `glassOpticsOverride` | `LiquidGlassOptics?` | `null` | 可选全局光学参数覆写。
-`onSensoryFeedback` | `(LiquidSensoryFeedback) -> Unit` | `{}` | 传统触觉回调钩子，与原生平台马达驱动并行触发。
 `backdrop` | `Backdrop?` | `null` | 共享 `Backdrop`；通常由 `LiquidBackdropBox` 自动提供。
 `renderQuality` | `LiquidRenderQuality` | 继承（`Liquid`） | 选择 `Liquid`、`Frosted` 或 `Solid` 画质档位。
 `prewarmShaders` | `Boolean` | `true` | 单进程自动运行零占位 3 阶段 `LiquidGlassPrewarm`。

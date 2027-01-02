@@ -3,6 +3,7 @@ package io.github.opalusui.opalus.ui.navigation
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.MonotonicFrameClock
@@ -108,12 +109,17 @@ internal fun exitSpringFor(transition: OpalusPageTransition): AnimationSpec<Floa
 private class OpalusNavFrameClock(private val source: MonotonicFrameClock) : MonotonicFrameClock {
     private var last = Long.MIN_VALUE
     private var time = 0L
+    var elapsedNanos: Long = 0L
+        private set
 
     override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R = source.withFrameNanos { now ->
         if (last == Long.MIN_VALUE) {
             time = now
+            elapsedNanos = 0L
         } else {
-            time += (now - last).coerceIn(0L, 50_000_000L)
+            val dt = (now - last).coerceIn(0L, 50_000_000L)
+            time += dt
+            elapsedNanos += dt
         }
         last = now
         onFrame(time)
@@ -122,26 +128,56 @@ private class OpalusNavFrameClock(private val source: MonotonicFrameClock) : Mon
 
 private class NavWallClockDurationScale(override val scaleFactor: Float) : MotionDurationScale
 
+internal fun AnimationSpec<Float>.estimatedDurationMillis(
+    start: Float,
+    target: Float,
+    initialVelocity: Float = 0f,
+): Float {
+    val safeVel = if (initialVelocity.isFinite()) initialVelocity else 0f
+    val nanos = vectorize(Float.VectorConverter).getDurationNanos(
+        initialValue = AnimationVector1D(start),
+        targetValue = AnimationVector1D(target),
+        initialVelocity = AnimationVector1D(safeVel),
+    )
+    return (nanos / 1_000_000f).takeIf { it.isFinite() }?.coerceAtLeast(0f) ?: 0f
+}
+
 internal suspend fun Animatable<Float, AnimationVector1D>.animateNavWallClock(
     targetValue: Float,
     animationSpec: AnimationSpec<Float>,
     initialVelocity: Float = 0f,
     durationMultiplier: Float = 1f,
+    onTimingStart: ((baseDurationMs: Float, effectiveScale: Float) -> Unit)? = null,
+    onTimingFrame: ((logicalElapsedMs: Float, effectiveScale: Float) -> Unit)? = null,
     block: (Animatable<Float, AnimationVector1D>.() -> Unit)? = null,
 ) {
     val safeVel = if (initialVelocity.isFinite()) initialVelocity else 0f
     val mult = if (durationMultiplier.isFinite()) durationMultiplier.coerceAtLeast(0f) else 1f
     val baseScale = coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f
-    val effectiveScale = baseScale * mult
+    val effectiveScale = (baseScale * mult).coerceAtLeast(0f)
+    val baseDurationMs = animationSpec.estimatedDurationMillis(value, targetValue, safeVel)
+    onTimingStart?.invoke(baseDurationMs, effectiveScale)
     if (effectiveScale <= 0f) {
         snapTo(targetValue)
+        onTimingFrame?.invoke(baseDurationMs, effectiveScale)
         block?.invoke(this)
         return
     }
     val clock = OpalusNavFrameClock(checkNotNull(coroutineContext[MonotonicFrameClock]))
+    val frameBlock: (Animatable<Float, AnimationVector1D>.() -> Unit)? =
+        if (onTimingFrame == null && block == null) null else {
+            {
+                if (onTimingFrame != null) {
+                    val logicalElapsedMs = (clock.elapsedNanos / 1_000_000f) / effectiveScale.coerceAtLeast(0.01f)
+                    onTimingFrame(logicalElapsedMs, effectiveScale)
+                }
+                block?.invoke(this)
+            }
+        }
     withContext(if (mult == 1f) clock else clock + NavWallClockDurationScale(effectiveScale)) {
-        animateTo(targetValue, animationSpec, initialVelocity = safeVel, block = block)
+        animateTo(targetValue, animationSpec, initialVelocity = safeVel, block = frameBlock)
     }
+    onTimingFrame?.invoke(baseDurationMs, effectiveScale)
 }
 
 internal fun underSequentialAlpha(cover: Float, reverse: Boolean): Float = if (!reverse) {

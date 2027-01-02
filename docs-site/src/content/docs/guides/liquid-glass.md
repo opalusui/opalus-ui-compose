@@ -26,7 +26,6 @@ Parameter | Type | Default | Description
 `controlSize` | `LiquidControlSize` | `Regular` | Subtree scale tier matching SwiftUI `.controlSize(_:)`: `Mini`, `Small`, `Regular`, `Large`, `ExtraLarge`.
 `fontFamily` | `FontFamily?` | `null` | Defaults to `rememberLiquidAppleFontFamily()`, bundling open-source **Inter v4.1** (SIL Open Font License 1.1, Regular / Medium / SemiBold / Bold) aligned with SF Pro proportions.
 `glassOpticsOverride` | `LiquidGlassOptics?` | `null` | Optional global optics override applied to surfaces in the subtree.
-`onSensoryFeedback` | `(LiquidSensoryFeedback) -> Unit` | `{}` | Legacy callback hook invoked alongside the native platform haptic engine.
 `backdrop` | `Backdrop?` | `null` | Optional shared `Backdrop`; usually supplied automatically by `LiquidBackdropBox`.
 `renderQuality` | `LiquidRenderQuality` | Inherited (`Liquid`) | Selects `Liquid`, `Frosted`, or `Solid` optical rendering tier.
 `prewarmShaders` | `Boolean` | `true` | Automatically mounts the zero-footprint 3-stage `LiquidGlassPrewarm` once per process.

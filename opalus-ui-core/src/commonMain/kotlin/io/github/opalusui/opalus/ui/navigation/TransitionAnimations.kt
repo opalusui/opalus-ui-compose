@@ -2,9 +2,12 @@ package io.github.opalusui.opalus.ui.navigation
 
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.MotionDurationScale
 import io.github.opalusui.opalus.ui.animation.OpalusMotionCurves
 import io.github.opalusui.opalus.ui.animation.OpalusMotionSprings
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
+import kotlin.coroutines.coroutineContext
+import kotlin.math.max
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
@@ -15,7 +18,10 @@ internal suspend fun <T : Any> runEnterAnimation(
 ) {
     val t = layer.transition
     val scale = durationScaleProvider().coerceAtLeast(0f)
-    if (scale <= 0f || t.durationMillis == 0 || t.effect == OpalusPageTransition.Effect.None) {
+    val baseMotionScale = coroutineContext[MotionDurationScale]?.scaleFactor?.coerceAtLeast(0f) ?: 1f
+    val effectiveScale = scale * baseMotionScale
+    if (effectiveScale <= 0f || t.durationMillis == 0 || t.effect == OpalusPageTransition.Effect.None) {
+        layer.beginAnimationTiming(layer.progress.value, 0f, effectiveScale)
         layer.zoomFlightValue = 1f
         layer.zoomFlightVelocity = 0f
         layer.progress.snapTo(1f)
@@ -23,6 +29,7 @@ internal suspend fun <T : Any> runEnterAnimation(
         layer.morphClip.snapTo(1f)
         layer.morphBack.snapTo(0f)
         layer.coveredRecede.snapTo(1f)
+        layer.finishAnimationTiming()
         if (!t.shouldHideSource) {
             layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
             layer.hiddenSourceId = null
@@ -38,6 +45,8 @@ internal suspend fun <T : Any> runEnterAnimation(
             target = 1.0,
             initialVelocity = layer.zoomFlightVelocity.toDouble(),
         )
+        val baseDurationMs = (sim.estimatedSettlingSeconds() * 1000.0).toFloat()
+        layer.beginAnimationTiming(start.toFloat(), baseDurationMs, effectiveScale)
         layer.isZoomPushing = true
         var lastNanos = -1L
         var elapsedSec = 0.0
@@ -47,7 +56,7 @@ internal suspend fun <T : Any> runEnterAnimation(
                 var done = false
                 var curVal = 1f
                 withFrameNanos { nanos ->
-                    val s = durationScaleProvider().coerceAtLeast(0.01f).toDouble()
+                    val s = (durationScaleProvider().coerceAtLeast(0.01f) * baseMotionScale.coerceAtLeast(0.01f)).toDouble()
                     if (lastNanos >= 0L) {
                         val maxStep = if (frameIdx <= 2) 0.025 else 0.100
                         val dt = ((nanos - lastNanos) / 1_000_000_000.0).coerceIn(0.0, maxStep)
@@ -60,6 +69,7 @@ internal suspend fun <T : Any> runEnterAnimation(
                     curVal = x.toFloat().coerceIn(0f, 1f)
                     layer.zoomFlightValue = curVal
                     layer.zoomFlightVelocity = dx.toFloat()
+                    layer.updateAnimationTiming((elapsedSec * 1000.0).toFloat(), s.toFloat())
                     done = sim.isSettled(elapsedSec)
                 }
                 layer.progress.snapTo(curVal)
@@ -72,6 +82,7 @@ internal suspend fun <T : Any> runEnterAnimation(
             layer.zoomFlightValue = 1f
             layer.zoomFlightVelocity = 0f
             layer.progress.snapTo(1f)
+            layer.finishAnimationTiming()
             if (!layer.coveredGestureHeld) {
                 layer.coveredRecede.snapTo(1f)
             }
@@ -93,14 +104,30 @@ internal suspend fun <T : Any> runEnterAnimation(
         val scaleSpec = if (isMaterial) MaterialContainerMorphSpring else OpalusMotionSprings.Present
         val moveSpec = if (isMaterial) MaterialContainerMorphSpring else OpalusMotionSprings.Present
         val clipSpec = if (isMaterial) MaterialContainerMorphSpring else OpalusMotionSprings.Page
+        val maxBaseDurationMs = max(
+            scaleSpec.estimatedDurationMillis(layer.progress.value, 1f),
+            max(
+                moveSpec.estimatedDurationMillis(layer.morphMove.value, 1f),
+                clipSpec.estimatedDurationMillis(layer.morphClip.value, 1f),
+            ),
+        )
+        layer.beginAnimationTiming(layer.progress.value, maxBaseDurationMs, effectiveScale)
         coroutineScope {
             if (layer.morphBack.value != 0f) {
                 launch { layer.morphBack.animateNavWallClock(0f, SourceMorphCancelSpring, durationMultiplier = scale) }
             }
             launch { layer.morphMove.animateNavWallClock(1f, moveSpec, durationMultiplier = scale) }
             launch { layer.morphClip.animateNavWallClock(1f, clipSpec, durationMultiplier = scale) }
-            layer.progress.animateNavWallClock(1f, scaleSpec, durationMultiplier = scale)
+            layer.progress.animateNavWallClock(
+                targetValue = 1f,
+                animationSpec = scaleSpec,
+                durationMultiplier = scale,
+                onTimingFrame = { logicalElapsedMs, effScale ->
+                    layer.updateAnimationTiming(logicalElapsedMs, effScale)
+                },
+            )
         }
+        layer.finishAnimationTiming()
         if (!layer.isExiting && !t.shouldHideSource) {
             layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
             layer.hiddenSourceId = null
@@ -108,19 +135,25 @@ internal suspend fun <T : Any> runEnterAnimation(
         return
     }
 
+    val startProg = layer.progress.value
     if (t.effect == OpalusPageTransition.Effect.IosPush) {
         layer.progress.animateNavWallClock(
             targetValue = 1f,
             animationSpec = tween(t.durationMillis, easing = OpalusMotionCurves.IosPush),
             durationMultiplier = scale,
+            onTimingStart = { baseMs, effScale -> layer.beginAnimationTiming(startProg, baseMs, effScale) },
+            onTimingFrame = { logicalElapsedMs, effScale -> layer.updateAnimationTiming(logicalElapsedMs, effScale) },
         )
     } else {
         layer.progress.animateNavWallClock(
             targetValue = 1f,
             animationSpec = enterSpringFor(t),
             durationMultiplier = scale,
+            onTimingStart = { baseMs, effScale -> layer.beginAnimationTiming(startProg, baseMs, effScale) },
+            onTimingFrame = { logicalElapsedMs, effScale -> layer.updateAnimationTiming(logicalElapsedMs, effScale) },
         )
     }
+    layer.finishAnimationTiming()
     if (!layer.isExiting && !t.shouldHideSource) {
         layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
         layer.hiddenSourceId = null
@@ -138,7 +171,10 @@ internal suspend fun <T : Any> runExitAnimation(
 ) {
     val t = layer.transition
     val scale = durationScaleProvider().coerceAtLeast(0f)
-    if (scale <= 0f || t.durationMillis == 0 || t.effect == OpalusPageTransition.Effect.None) {
+    val baseMotionScale = coroutineContext[MotionDurationScale]?.scaleFactor?.coerceAtLeast(0f) ?: 1f
+    val effectiveScale = scale * baseMotionScale
+    if (effectiveScale <= 0f || t.durationMillis == 0 || t.effect == OpalusPageTransition.Effect.None) {
+        layer.beginAnimationTiming(layer.progress.value, 0f, effectiveScale)
         layer.zoomFlightValue = 0f
         layer.zoomFlightVelocity = 0f
         layer.progress.snapTo(0f)
@@ -146,6 +182,7 @@ internal suspend fun <T : Any> runExitAnimation(
         layer.morphClip.snapTo(0f)
         layer.morphBack.snapTo(0f)
         layer.coveredRecede.snapTo(0f)
+        layer.finishAnimationTiming()
         return
     }
     if (t.effect == OpalusPageTransition.Effect.IosZoom) {
@@ -158,6 +195,10 @@ internal suspend fun <T : Any> runExitAnimation(
         } else OpalusSpringPresets.ZoomPush
         val cardSim = OpalusDampedSpringSolver(spring, start, 0.0, 0.0)
         val covSim = OpalusDampedSpringSolver(OpalusSpringPresets.ZoomCoveredReturn, startRecede, 0.0, 0.0)
+        val cardSettlingSec = cardSim.estimatedSettlingSeconds()
+        val fallbackSec = if (layer.capturedAnchor == null) t.durationMillis / 1000.0 else 0.0
+        val baseDurationMs = (max(cardSettlingSec, fallbackSec) * 1000.0).toFloat()
+        layer.beginAnimationTiming(start.toFloat(), baseDurationMs, effectiveScale)
         var startNanos = -1L
         var cardDone = false
         while (true) {
@@ -165,7 +206,7 @@ internal suspend fun <T : Any> runExitAnimation(
             var curCard = 0f
             var curCov = 0f
             withFrameNanos { nanos ->
-                val s = durationScaleProvider().coerceAtLeast(0.01f).toDouble()
+                val s = (durationScaleProvider().coerceAtLeast(0.01f) * baseMotionScale.coerceAtLeast(0.01f)).toDouble()
                 if (startNanos < 0L) startNanos = nanos
                 val elapsed = (nanos - startNanos) / 1_000_000_000.0 / s
                 if (!cardDone) {
@@ -173,11 +214,13 @@ internal suspend fun <T : Any> runExitAnimation(
                     layer.zoomFlightValue = curCard
                     layer.zoomFlightVelocity = cardSim.velocityAt(elapsed).toFloat()
                     layer.fallbackAlpha = initialAlpha * fallbackFade(elapsed, t.durationMillis)
+                    layer.updateAnimationTiming((elapsed * 1000.0).toFloat(), s.toFloat())
                     if (cardSim.isSettled(elapsed) && (layer.capturedAnchor != null || layer.fallbackAlpha <= 0f)) {
                         cardDone = true
                         layer.zoomCardLanded = true
                         layer.zoomFlightValue = 0f
                         layer.zoomFlightVelocity = 0f
+                        layer.finishAnimationTiming()
                         layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
                         layer.hiddenSourceId = null
                     }
@@ -193,6 +236,7 @@ internal suspend fun <T : Any> runExitAnimation(
         layer.zoomFlightVelocity = 0f
         layer.progress.snapTo(0f)
         layer.coveredRecede.snapTo(0f)
+        layer.finishAnimationTiming()
         return
     }
 
@@ -202,28 +246,50 @@ internal suspend fun <T : Any> runExitAnimation(
     ) {
         val isMaterial = t.effect == OpalusPageTransition.Effect.ContainerTransform
         val closeSpec = if (isMaterial) MaterialContainerMorphSpring else OpalusMotionSprings.Page
+        val maxBaseDurationMs = max(
+            closeSpec.estimatedDurationMillis(layer.progress.value, 0f),
+            max(
+                closeSpec.estimatedDurationMillis(layer.morphMove.value, 0f),
+                closeSpec.estimatedDurationMillis(layer.morphClip.value, 0f),
+            ),
+        )
+        layer.beginAnimationTiming(layer.progress.value, maxBaseDurationMs, effectiveScale)
         coroutineScope {
             if (layer.morphBack.value != 0f) {
                 launch { layer.morphBack.animateNavWallClock(0f, closeSpec, durationMultiplier = scale) }
             }
             launch { layer.morphMove.animateNavWallClock(0f, closeSpec, durationMultiplier = scale) }
             launch { layer.morphClip.animateNavWallClock(0f, closeSpec, durationMultiplier = scale) }
-            layer.progress.animateNavWallClock(0f, closeSpec, durationMultiplier = scale)
+            layer.progress.animateNavWallClock(
+                targetValue = 0f,
+                animationSpec = closeSpec,
+                durationMultiplier = scale,
+                onTimingFrame = { logicalElapsedMs, effScale ->
+                    layer.updateAnimationTiming(logicalElapsedMs, effScale)
+                },
+            )
         }
+        layer.finishAnimationTiming()
         return
     }
 
+    val startProg = layer.progress.value
     if (t.effect == OpalusPageTransition.Effect.IosPush) {
         layer.progress.animateNavWallClock(
             targetValue = 0f,
             animationSpec = tween(t.durationMillis, easing = OpalusMotionCurves.IosPush),
             durationMultiplier = scale,
+            onTimingStart = { baseMs, effScale -> layer.beginAnimationTiming(startProg, baseMs, effScale) },
+            onTimingFrame = { logicalElapsedMs, effScale -> layer.updateAnimationTiming(logicalElapsedMs, effScale) },
         )
     } else {
         layer.progress.animateNavWallClock(
             targetValue = 0f,
             animationSpec = exitSpringFor(t),
             durationMultiplier = scale,
+            onTimingStart = { baseMs, effScale -> layer.beginAnimationTiming(startProg, baseMs, effScale) },
+            onTimingFrame = { logicalElapsedMs, effScale -> layer.updateAnimationTiming(logicalElapsedMs, effScale) },
         )
     }
+    layer.finishAnimationTiming()
 }

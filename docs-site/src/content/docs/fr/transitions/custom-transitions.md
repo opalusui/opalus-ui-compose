@@ -61,12 +61,14 @@ val tiltReveal = opalusTransition {
 gesture {
     direction = SwipeDirection.Down       // End, Start, Down, Up
     threshold = 0.28f                     // valide au-delà de 28 %
-    edgeOnly = false                      // true = bord d’attaque uniquement
+    region = BackGestureRegion.Anywhere   // Anywhere / LeadingEdge / HandleOnly
+    scrollHandoff = OpalusScrollHandoff.AtRestOnly // AtRestOnly / Continuous / Disabled
     reference = GestureReference.Host     // Host ou MovingLayer
     interruption = OpalusGestureInterruption(
-        entering = true,
-        exiting = true,
-        rebounding = true,
+        enteringRange = 0f..1f,
+        exitingRange = 0f..0.8f,
+        reboundingRange = 0f..1f,
+        progressBasis = OpalusInterruptionProgressBasis.Time,
     )
     mode = OpalusGestureMode.Hybrid
 }
@@ -179,3 +181,7 @@ Propriété | Type | Unité / Plage | Description
 `alpha` | `Float` | `0f..1f` | Opacité de la couche (active `Offscreen` si translucide).
 `rotationX` / `Y` / `Z` | `Float` | Degrés | Rotation 3D X/Y ou 2D Z.
 `cornerRadius` / `blur` | `Dp` | `>= 0.dp` | Arrondi dynamique et flou GPU `RenderEffect`.
+
+### `OpalusGestureInterruption` et progression temps / visuelle
+
+Toutes les transitions intégrées et `opalusTransition` exposent sur `OpalusTransitionState` et `OpalusInterruptionContext` la progression temporelle (`timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale`) et la progression visuelle normalisée par phase (`visualProgress` dans `0f..1f`). `OpalusGestureInterruption` prend en charge des plages autorisées nullables par phase (`enteringRange`, `exitingRange`, `reboundingRange` ; `null` désactive la phase), la base `progressBasis` (`OpalusInterruptionProgressBasis.Time` par défaut ou `Visual`), le raccourci `OpalusGestureInterruption.blockMargins(...)` et un prédicat personnalisé `shouldAllow` (`OpalusGestureInterruption.custom { ... }`). Sur Android, `OpalusNavDisplay` et `OpalusTransitionHostState.shouldConsumeSystemBack()` consomment en toute sécurité les retours bloqués sans quitter l’application.

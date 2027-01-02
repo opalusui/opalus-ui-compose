@@ -26,7 +26,6 @@ description: 광학 렌더링 파이프라인, LiquidTheme, 재질 변형, 3단�
 `controlSize` | `LiquidControlSize` | `Regular` | SwiftUI `.controlSize(_:)` 대응 `Mini`~`ExtraLarge`.
 `fontFamily` | `FontFamily?` | `null` | 기본값은 내장 오픈소스 **Inter v4.1**(SIL OFL 1.1, `rememberLiquidAppleFontFamily()`).
 `glassOpticsOverride` | `LiquidGlassOptics?` | `null` | 하위 트리 전체의 광학 옵션을 덮어씁니다.
-`onSensoryFeedback` | `(LiquidSensoryFeedback) -> Unit` | `{}` | 네이티브 햅틱 엔진과 함께 호출되는 레거시 콜백.
 `backdrop` | `Backdrop?` | `null` | 공유 `Backdrop`(일반적으로 `LiquidBackdropBox`가 자동 제공).
 `renderQuality` | `LiquidRenderQuality` | 상속(`Liquid`) | `Liquid` / `Frosted` / `Solid` 화질 단계 선택.
 `prewarmShaders` | `Boolean` | `true` | 프로세스당 1회 제로 점유 3단계 `LiquidGlassPrewarm` 자동 실행.

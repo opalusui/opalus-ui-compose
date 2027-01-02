@@ -171,7 +171,7 @@ OpalusNavDisplay(
     },
     contentKey = { it.key },
     entryMetadata = { route ->
-        if (route is Route.Detail) OpalusNav3Metadata.zoom(sourceId = route.sourceId)
+        if (route is Route.Detail) OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom) + OpalusNav3Metadata.source(route.sourceId)
         else emptyMap()
     },
 ) { route ->
@@ -205,7 +205,8 @@ OpalusNavDisplay(
 ### `OpalusNav3Metadata` ו-CompositionLocals של `LocalOpalus*`
 
 - `OpalusNav3Metadata.transition(transition, sourceId = null, fallback = null)` — מצמיד מעבר ועוגן מקור ל-`NavEntry`.
-- `LocalOpalusTransition` (`OpalusTransitionState?`) — מצב העמוד הנוכחי (`progress`, `coveredProgress`, `gestureProgress`, `phase`, `isExiting`, `isDragging`, `isRunning`, `velocity`, `sourceBounds`).
-- `LocalOpalusAboveTransition` (`OpalusAboveTransition?`) — מצב העמוד המכסה ישירות מעל רשומה זו, או `null`.
-- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — מצב כלל המחסנית (`top`, `depth`, `isRunning`, `isInteractionBlocked`).
+- `LocalOpalusTransition` (`OpalusTransitionState?`) — מצב העמוד הנוכחי (`progress`, `coveredProgress`, `gestureProgress`, `visualProgress`, `timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale`, `phase`, `isExiting`, `isDragging`, `isRunning`, `velocity`, `sourceBounds`, `toInterruptionContext()`).
+- `LocalOpalusAboveTransition` (`OpalusTransitionState?`) — מצב העמוד המכסה ישירות מעל רשומה זו, או `null`.
+- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — מצב כלל המחסנית (`top`, `depth`, `isRunning`, `isInteractionBlocked`, `canInterruptTop`).
+- `OpalusTransitionHostState` / `rememberOpalusTransitionHostState()` — מצב מארח אופציונלי החושף `navigation`, `topTransition`, `canInterruptTop` ו-`shouldConsumeSystemBack()` כדי לאכוף את `OpalusGestureInterruption` גם בחזרה החזויה של Android מבלי לצאת מהאפליקציה.
 - `Modifier.opalusTransitionClickable(onClick)` — Modifier לחיצה בטוח המתעלם מהקשות כפולות בזמן מעבר פעיל.

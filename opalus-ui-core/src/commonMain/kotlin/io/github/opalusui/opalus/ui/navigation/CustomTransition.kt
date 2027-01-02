@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -18,6 +19,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import io.github.opalusui.opalus.ui.animation.BackGestureRegion
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
+import io.github.opalusui.opalus.ui.animation.OpalusScrollHandoff
 import io.github.opalusui.opalus.ui.animation.SwipeDirection
 
 /** Controls interactive input. Normal back commands still belong to the navigation library. */
@@ -25,18 +27,139 @@ enum class OpalusGestureMode(internal val system: Boolean, internal val opalus: 
     Hybrid(true, true), SystemOnly(true, false), OpalusOnly(false, true), Disabled(false, false)
 }
 
-/** Which in-flight phases can be taken over by a library gesture. System drags retain ownership. */
-data class OpalusGestureInterruption(
-    val entering: Boolean = true,
-    val exiting: Boolean = true,
-    val rebounding: Boolean = true,
+/**
+ * Selects which normalized progress metric (`0f..1f`) is evaluated by
+ * [OpalusGestureInterruption.enteringRange], [OpalusGestureInterruption.exitingRange],
+ * and [OpalusGestureInterruption.reboundingRange].
+ */
+enum class OpalusInterruptionProgressBasis {
+    /** Normalized elapsed time `elapsedDurationMillis / totalDurationMillis` (default). */
+    Time,
+
+    /** Phase-normalized visual displacement progress (`0f..1f`). */
+    Visual,
+}
+
+/**
+ * Snapshot passed to [OpalusGestureInterruption.shouldAllow] when a pointer, scroll handoff,
+ * or system predictive-back gesture attempts to take over an in-flight transition.
+ */
+@Immutable
+data class OpalusInterruptionContext(
+    val phase: TransitionPhase,
+    /** Phase-normalized elapsed time progress in `0f..1f` (respects [durationScale]). */
+    val timeProgress: Float,
+    /** Phase-normalized visual progress in `0f..1f` (`Entering`: `progress`, `Exiting`: `1f - progress`). */
+    val visualProgress: Float,
+    /** Raw page expansion progress in `0f..1f` (`0f` = closed/source, `1f` = fully presented). */
+    val pageProgress: Float,
+    /** Elapsed playback duration in milliseconds for the current animation segment (scaled by [durationScale]). */
+    val elapsedDurationMillis: Float,
+    /** Total expected duration in milliseconds for the current animation segment (scaled by [durationScale]). */
+    val totalDurationMillis: Float,
+    /** Effective duration multiplier (`systemMotionScale * hostDurationScale`). */
+    val durationScale: Float,
 ) {
-    internal fun allows(phase: TransitionPhase) = when (phase) {
-        TransitionPhase.Entered -> true
-        TransitionPhase.Entering -> entering
-        TransitionPhase.Exiting -> exiting
-        TransitionPhase.Cancelling -> rebounding
-        TransitionPhase.Dragging, TransitionPhase.Settling -> false
+    /** Returns [timeProgress] or [visualProgress] according to [basis]. */
+    fun progressFor(basis: OpalusInterruptionProgressBasis): Float = when (basis) {
+        OpalusInterruptionProgressBasis.Time -> timeProgress
+        OpalusInterruptionProgressBasis.Visual -> visualProgress
+    }
+}
+
+/**
+ * Controls when in-flight transitions can be taken over by touch, mouse, nested-scroll, or
+ * system predictive-back gestures. Idle pages ([TransitionPhase.Entered]) always remain swipeable.
+ *
+ * Supports two composable layers of control:
+ * 1. Per-phase allowed progress ranges ([enteringRange], [exitingRange], [reboundingRange])
+ *    evaluated against [progressBasis] (defaults to [OpalusInterruptionProgressBasis.Time]).
+ *    Pass `null` to disable takeover for a phase completely, or `0f..1f` to allow all of it.
+ * 2. Optional custom predicate ([shouldAllow]) with full time & visual progress metrics for
+ *    arbitrary comparisons.
+ */
+@Immutable
+data class OpalusGestureInterruption(
+    val enteringRange: ClosedFloatingPointRange<Float>? = 0f..1f,
+    val exitingRange: ClosedFloatingPointRange<Float>? = 0f..1f,
+    val reboundingRange: ClosedFloatingPointRange<Float>? = 0f..1f,
+    val progressBasis: OpalusInterruptionProgressBasis = OpalusInterruptionProgressBasis.Time,
+    val shouldAllow: ((OpalusInterruptionContext) -> Boolean)? = null,
+) {
+    /** Evaluates whether gesture or system-back takeover is permitted for [context]. */
+    fun allows(context: OpalusInterruptionContext): Boolean {
+        val allowedRange = when (context.phase) {
+            TransitionPhase.Entered -> return true
+            TransitionPhase.Dragging, TransitionPhase.Settling -> return false
+            TransitionPhase.Entering -> enteringRange
+            TransitionPhase.Exiting -> exitingRange
+            TransitionPhase.Cancelling -> reboundingRange
+        } ?: return false
+        if (!inAllowedRange(context.progressFor(progressBasis), allowedRange)) return false
+        return shouldAllow?.invoke(context) ?: true
+    }
+
+    /** Evaluates whether gesture or system-back takeover is permitted for the live [state]. */
+    fun allows(state: OpalusTransitionState): Boolean = allows(state.toInterruptionContext())
+
+    private fun inAllowedRange(value: Float, range: ClosedFloatingPointRange<Float>): Boolean {
+        val v = value.coerceIn(0f, 1f)
+        if (range.start <= 0f && range.endInclusive >= 1f) return true
+        if (range.start >= range.endInclusive) return false
+        if (range.start > 0f && v < range.start) return false
+        if (range.endInclusive < 1f && v >= range.endInclusive) return false
+        return true
+    }
+
+    companion object {
+        /** Allows interrupting all in-flight phases at any progress (default). */
+        val Always = OpalusGestureInterruption()
+
+        /** Rejects interrupting any in-flight phase; idle swipes remain enabled. */
+        val Never = OpalusGestureInterruption(
+            enteringRange = null,
+            exitingRange = null,
+            reboundingRange = null,
+        )
+
+        /**
+         * Builds an interruption policy that rejects takeover within the leading (`*Start`)
+         * and/or trailing (`*End`) fraction (`0f..1f`) of each transition phase.
+         *
+         * Passing `start + end >= 1f` disables interruption for that entire phase (`null` range).
+         * Example: `blockMargins(enterStart = 0.2f, exitEnd = 0.2f)` blocks the first 20%
+         * of enter and the final 20% of exit.
+         */
+        fun blockMargins(
+            enterStart: Float = 0f,
+            enterEnd: Float = 0f,
+            exitStart: Float = 0f,
+            exitEnd: Float = 0f,
+            reboundStart: Float = 0f,
+            reboundEnd: Float = 0f,
+            basis: OpalusInterruptionProgressBasis = OpalusInterruptionProgressBasis.Time,
+        ): OpalusGestureInterruption = OpalusGestureInterruption(
+            enteringRange = marginToRange(enterStart, enterEnd),
+            exitingRange = marginToRange(exitStart, exitEnd),
+            reboundingRange = marginToRange(reboundStart, reboundEnd),
+            progressBasis = basis,
+        )
+
+        /**
+         * Builds an interruption policy driven directly by a custom comparison predicate
+         * receiving both time and visual progress metrics.
+         */
+        fun custom(
+            shouldAllow: (OpalusInterruptionContext) -> Boolean,
+        ): OpalusGestureInterruption = OpalusGestureInterruption(
+            shouldAllow = shouldAllow,
+        )
+
+        private fun marginToRange(startMargin: Float, endMargin: Float): ClosedFloatingPointRange<Float>? {
+            val s = startMargin.coerceIn(0f, 1f)
+            val e = (1f - endMargin.coerceIn(0f, 1f)).coerceIn(0f, 1f)
+            return if (s >= e) null else s..e
+        }
     }
 }
 
@@ -58,7 +181,8 @@ class OpalusCustomMotion internal constructor(
 class OpalusGestureSpec internal constructor() {
     var direction = SwipeDirection.End
     var threshold: Float? = null
-    var edgeOnly = false
+    var region: BackGestureRegion = BackGestureRegion.Anywhere
+    var scrollHandoff: OpalusScrollHandoff = OpalusScrollHandoff.AtRestOnly
     var reference = GestureReference.Host
     var bounds: ((progress: Float, host: Rect, rtl: Boolean) -> Rect)? = null
     var interruption = OpalusGestureInterruption()
@@ -82,12 +206,13 @@ class OpalusTransitionBuilder internal constructor() {
         direction = gesture.direction,
         gestureReference = gesture.reference,
         gestureBounds = gesture.bounds,
-        backGestureRegion = if (gesture.edgeOnly) BackGestureRegion.LeadingEdge else BackGestureRegion.Anywhere,
+        backGestureRegion = gesture.region,
         gestureMode = gesture.mode,
         swipeThreshold = gesture.threshold,
         interruption = gesture.interruption,
         scaleCoveredPage = scaleCoveredPage,
         customMotion = OpalusCustomMotion(motion, exitMotion ?: motion, front, back, renderer, opaque),
+        scrollHandoff = gesture.scrollHandoff,
     )
 }
 

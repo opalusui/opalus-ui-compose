@@ -30,7 +30,10 @@ import io.github.opalusui.opalus.ui.adapter.nav3.OpalusNavDisplay
 import io.github.opalusui.opalus.ui.navigation.excludeSwipeBack
 import io.github.opalusui.opalus.ui.navigation.opalusSwipeBack
 import io.github.opalusui.opalus.ui.navigation.opalusTransition
+import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
+import io.github.opalusui.opalus.ui.navigation.OpalusGestureInterruption
+import io.github.opalusui.opalus.ui.navigation.OpalusInterruptionProgressBasis
 import io.github.opalusui.opalus.ui.liquid.controls.*
 import io.github.opalusui.opalus.ui.liquid.foundation.*
 import io.github.opalusui.opalus.ui.surface.SurfaceHost
@@ -39,6 +42,18 @@ import io.github.opalusui.playground.resources.noto_sans_sc_vf
 import org.jetbrains.compose.resources.Font
 
 internal fun Modifier.blockPredictiveBack(): Modifier = excludeSwipeBack()
+
+/**
+ * Playground-wide interruption policy: rejects gesture/system-back takeover during the
+ * final 20% of exit animation visual progress (`visualProgress >= 0.8f`).
+ */
+internal val PlaygroundExitTailBlockedInterruption = OpalusGestureInterruption.blockMargins(
+    exitEnd = 0.2f,
+    basis = OpalusInterruptionProgressBasis.Visual,
+)
+
+internal fun OpalusPageTransition.withPlaygroundInterruption(): OpalusPageTransition =
+    copy(interruption = PlaygroundExitTailBlockedInterruption)
 
 private enum class Accent(val light: Color, val dark: Color, val title: Language.() -> String) {
     Blue(Color(0xff007aff), Color(0xff409cff), { invoke("蓝色", "Blue", "ブルー", "파랑") }),
@@ -164,7 +179,7 @@ internal fun Playground(
                 val swipeThresholds = remember { listOf(0.20f, 0.35f, 0.50f) }
                 val swipeThreshold = swipeThresholds[swipeThresholdIndex.coerceIn(0, swipeThresholds.lastIndex)]
                 val currentSwipeThreshold by rememberUpdatedState(swipeThreshold)
-                val navMotion = OpalusPageTransitions.Ios.Push
+                val navMotion = OpalusPageTransitions.Ios.Push.withPlaygroundInterruption()
 
                 BoxWithConstraints(
                     Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding().imePadding()
@@ -384,6 +399,7 @@ internal fun Playground(
                                     exitMotion = tween(280, easing = FastOutSlowInEasing)
                                     foreground { alpha = progress }
                                     background { alpha = 1f }
+                                    gesture { interruption = PlaygroundExitTailBlockedInterruption }
                                 }
                             }
                             OpalusNavDisplay(
@@ -410,7 +426,7 @@ internal fun Playground(
 
                                         is PlaygroundRoute.Category -> NavEntry(
                                             route,
-                                            metadata = if (currentSplit) OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade) else emptyMap()
+                                            metadata = if (currentSplit) OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade.withPlaygroundInterruption()) else emptyMap()
                                         ) {
                                             val themeColors = MaterialTheme.colorScheme
                                             val isSplit = currentSplit
@@ -520,7 +536,7 @@ internal fun Playground(
                                         PlaygroundRoute.Nav3Hub -> NavEntry(
                                             route,
                                             metadata = if (currentSplit) {
-                                                OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade)
+                                                OpalusNav3Metadata.transition(OpalusPageTransitions.Crossfade.withPlaygroundInterruption())
                                             } else emptyMap()
                                         ) {
                                             val canGoBack = navStack.size > 1
@@ -603,10 +619,10 @@ internal fun Playground(
                                         is PlaygroundRoute.IosPosterDetail -> NavEntry(
                                             route,
                                             metadata = OpalusNav3Metadata.transition(
-                                                OpalusPageTransitions.Ios.Zoom.copy(
+                                                OpalusPageTransitions.Ios.Zoom.withPlaygroundInterruption().copy(
                                                     direction = if (route.dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
                                                     else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
-                                                    zoomOptions = io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
+                                                    hideTransitionSource = hideSourceWhileOpen,
                                                 )
                                             ) + OpalusNav3Metadata.source(route.sourceId) + if (route.sourcePrefix == "backdrop") {
                                                 OpalusNav3Metadata.zoomFallback(centerX = 0.5f, centerY = 0.5f)
@@ -644,10 +660,10 @@ internal fun Playground(
                                         is PlaygroundRoute.IosStillDetail -> NavEntry(
                                             route,
                                             metadata = OpalusNav3Metadata.transition(
-                                                OpalusPageTransitions.Ios.Zoom.copy(
+                                                OpalusPageTransitions.Ios.Zoom.withPlaygroundInterruption().copy(
                                                     direction = if (route.dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
                                                     else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
-                                                    zoomOptions = io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
+                                                    hideTransitionSource = hideSourceWhileOpen,
                                                 )
                                             ) + OpalusNav3Metadata.source(route.sourceId),
                                         ) {
@@ -681,10 +697,10 @@ internal fun Playground(
                                         is PlaygroundRoute.IosFilmDetail -> NavEntry(
                                             route,
                                             metadata = OpalusNav3Metadata.transition(
-                                                OpalusPageTransitions.Ios.Zoom.copy(
+                                                OpalusPageTransitions.Ios.Zoom.withPlaygroundInterruption().copy(
                                                     direction = if (route.dismissUp) io.github.opalusui.opalus.ui.animation.SwipeDirection.Up
                                                     else io.github.opalusui.opalus.ui.animation.SwipeDirection.Down,
-                                                    zoomOptions = io.github.opalusui.opalus.ui.animation.OpalusZoomTransitionOptions(hideSource = hideSourceWhileOpen),
+                                                    hideTransitionSource = hideSourceWhileOpen,
                                                 )
                                             ) + OpalusNav3Metadata.source(route.sourceId),
                                         ) {
@@ -717,7 +733,7 @@ internal fun Playground(
 
                                         is PlaygroundRoute.IosBackdropGallery -> NavEntry(
                                             route,
-                                            metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Push),
+                                            metadata = OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Push.withPlaygroundInterruption()),
                                         ) {
                                             val canGoBack = navStack.size > 1
                                             if (navStack.lastOrNull() == route) {
@@ -741,16 +757,11 @@ internal fun Playground(
                                             metadata = run {
                                                 val effectiveTr = route.item.transition.copy(
                                                     hideTransitionSource = hideSourceWhileOpen,
-                                                    zoomOptions = route.item.transition.zoomOptions.copy(hideSource = hideSourceWhileOpen),
-                                                )
-                                                val transMeta = if (effectiveTr.effect == io.github.opalusui.opalus.ui.animation.OpalusPageTransition.Effect.IosZoom && route.sourceId != null) {
-                                                    OpalusNav3Metadata.zoom(route.sourceId, effectiveTr.zoomOptions)
-                                                } else {
-                                                    OpalusNav3Metadata.transition(effectiveTr) +
-                                                        if (route.sourceId != null && effectiveTr.supportsSourceMorph) {
-                                                            OpalusNav3Metadata.source(route.sourceId)
-                                                        } else emptyMap()
-                                                }
+                                                ).withPlaygroundInterruption()
+                                                val transMeta = OpalusNav3Metadata.transition(effectiveTr) +
+                                                    if (route.sourceId != null && effectiveTr.supportsSourceMorph) {
+                                                        OpalusNav3Metadata.source(route.sourceId)
+                                                    } else emptyMap()
                                                 transMeta
                                             }
                                         ) {
@@ -861,7 +872,7 @@ private val iconColors = listOf(0xff007aff, 0xffff9500, 0xff34c759, 0xff5856d6, 
     0xffaf52de, 0xff32ade6, 0xff007aff, 0xff363647, 0xff007aff, 0xff5856d6, 0xffff2d55, 0xffff6b35)
 
 @Composable
-private fun CheckIcon(color: Color) {
+internal fun CheckIcon(color: Color) {
     Canvas(Modifier.size(16.dp)) {
         val stroke = 2.2.dp.toPx()
         drawLine(color, Offset(size.width * 0.14f, size.height * 0.54f), Offset(size.width * 0.42f, size.height * 0.82f), stroke, StrokeCap.Round)

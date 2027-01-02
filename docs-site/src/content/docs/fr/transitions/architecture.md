@@ -171,7 +171,7 @@ OpalusNavDisplay(
     },
     contentKey = { it.key },
     entryMetadata = { route ->
-        if (route is Route.Detail) OpalusNav3Metadata.zoom(sourceId = route.sourceId)
+        if (route is Route.Detail) OpalusNav3Metadata.transition(OpalusPageTransitions.Ios.Zoom) + OpalusNav3Metadata.source(route.sourceId)
         else emptyMap()
     },
 ) { route ->
@@ -205,7 +205,8 @@ Paramètre | Type | Par défaut | Description
 ### `OpalusNav3Metadata` et CompositionLocals `LocalOpalus*`
 
 - `OpalusNav3Metadata.transition(transition, sourceId = null, fallback = null)` — Attache transition et ancre source à une `NavEntry`.
-- `LocalOpalusTransition` (`OpalusTransitionState?`) — État observable de la page courante (`progress`, `coveredProgress`, `gestureProgress`, `phase`, `isExiting`, `isDragging`, `isRunning`, `velocity`, `sourceBounds`).
-- `LocalOpalusAboveTransition` (`OpalusAboveTransition?`) — État de la page recouvrant directement cette entrée, ou `null`.
-- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — État global de la pile (`top`, `depth`, `isRunning`, `isInteractionBlocked`).
+- `LocalOpalusTransition` (`OpalusTransitionState?`) — État observable de la page courante (`progress`, `coveredProgress`, `gestureProgress`, `visualProgress`, `timeProgress`, `elapsedDurationMillis`, `totalDurationMillis`, `durationScale`, `phase`, `isExiting`, `isDragging`, `isRunning`, `velocity`, `sourceBounds`, `toInterruptionContext()`).
+- `LocalOpalusAboveTransition` (`OpalusTransitionState?`) — État de la page recouvrant directement cette entrée, ou `null`.
+- `LocalOpalusNavigationState` (`OpalusNavigationState?`) — État global de la pile (`top`, `depth`, `isRunning`, `isInteractionBlocked`, `canInterruptTop`).
+- `OpalusTransitionHostState` / `rememberOpalusTransitionHostState()` — État optionnel de l’hôte exposant `navigation`, `topTransition`, `canInterruptTop` et `shouldConsumeSystemBack()` afin d’appliquer `OpalusGestureInterruption` au retour prédictif Android sans désactiver le gestionnaire système.
 - `Modifier.opalusTransitionClickable(onClick)` — Modificateur de clic protégé contre les doubles activations pendant une transition.
