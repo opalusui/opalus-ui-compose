@@ -1,5 +1,5 @@
 ---
-title: 메타볼 컨테이너 (LiquidMetaballContainer)
+title: "메타볼 컨테이너 (LiquidMetaballContainer)"
 ---
 
 `LiquidMetaballContainer`는 SwiftUI `GlassEffectContainer`에 대응하며 인접한 유리 요소를 GPU SDF 셰이더로 자연스럽게 융합합니다. 자식 요소에 `Modifier.liquidMetaball`만 붙이면 참여할 수 있습니다.
@@ -44,7 +44,7 @@ LiquidMetaballContainer(state = groupState) {
 
 ### LiquidMetaballContainer
 
-<p><code class="notranslate" translate="no">LiquidMetaballContainer</code>는 SwiftUI <code class="notranslate" translate="no">GlassEffectContainer</code>에 대응하며 인접한 유리 요소를 GPU SDF 셰이더로 자연스럽게 융합합니다. 자식 요소에 <code class="notranslate" translate="no">Modifier.liquidMetaball</code>만 붙이면 참여할 수 있습니다.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidMetaballContainer</code>는 SwiftUI <code class="notranslate" translate="no" dir="ltr">GlassEffectContainer</code>에 대응하며 인접한 유리 요소를 GPU SDF 셰이더로 자연스럽게 융합합니다. 자식 요소에 <code class="notranslate" translate="no" dir="ltr">Modifier.liquidMetaball</code>만 붙이면 참여할 수 있습니다.</p>
 
 [LiquidMetaballModifiers.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L93)
 
@@ -61,11 +61,11 @@ fun LiquidMetaballContainer(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | 유리 효과에 사용할 배경입니다.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">contentAlignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>TopStart</code> | 콘텐츠 정렬 방식
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable BoxScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠
+<code class="notranslate" translate="no" dir="ltr">state</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr">emptyBackdrop(<wbr>)</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">contentAlignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>TopStart</code> | 콘텐츠 정렬 방식
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable BoxScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### liquidMetaball
 
@@ -91,17 +91,17 @@ fun Modifier.liquidMetaball(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
-<code class="notranslate" translate="no">key</code> | <code class="notranslate" translate="no">Any?</code> | <code class="notranslate" translate="no">null</code> | 고유 식별자
-<code class="notranslate" translate="no">unionId</code> | <code class="notranslate" translate="no">Any</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 병합 그룹 식별자
-<code class="notranslate" translate="no">shape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | 표면 모양
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color?</code> | <code class="notranslate" translate="no">null</code> | 강조 색상
-<code class="notranslate" translate="no">smoothnessScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 부드러움 배율
-<code class="notranslate" translate="no">zIndex</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 그리기 순서
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 사용자 조작 허용 여부
-<code class="notranslate" translate="no">offset</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Offset)?</code> | <code class="notranslate" translate="no">null</code> | 배치 위치 기준 오프셋
-<code class="notranslate" translate="no">scale</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | 도형 배율
-<code class="notranslate" translate="no">alpha</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | 불투명도
+<code class="notranslate" translate="no" dir="ltr">state</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
+<code class="notranslate" translate="no" dir="ltr">key</code> | <code class="notranslate" translate="no" dir="ltr">Any?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 고유 식별자
+<code class="notranslate" translate="no" dir="ltr">unionId</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 병합 그룹 식별자
+<code class="notranslate" translate="no" dir="ltr">shape</code> | <code class="notranslate" translate="no" dir="ltr">Shape</code> | <code class="notranslate" translate="no" dir="ltr">Capsule(<wbr>)</code> | 표면 모양
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 강조 색상
+<code class="notranslate" translate="no" dir="ltr">smoothnessScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1f</code> | 부드러움 배율
+<code class="notranslate" translate="no" dir="ltr">zIndex</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0f</code> | 그리기 순서
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 사용자 조작 허용 여부
+<code class="notranslate" translate="no" dir="ltr">offset</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Offset)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 배치 위치 기준 오프셋
+<code class="notranslate" translate="no" dir="ltr">scale</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 도형 배율
+<code class="notranslate" translate="no" dir="ltr">alpha</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 불투명도
 
 ### liquidMetaballHost
 
@@ -118,8 +118,8 @@ fun Modifier.liquidMetaballHost(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no" dir="ltr">state</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 필수 | 재구성 시 유지할 상태
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr">emptyBackdrop(<wbr>)</code> | 유리 효과에 사용할 배경입니다.
 
 ### LiquidMetaballGroupState
 
@@ -141,12 +141,12 @@ class LiquidMetaballGroupState(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">animationScope</code> | <code class="notranslate" translate="no">CoroutineScope</code> | 필수 | 애니메이션 코루틴 범위
-<code class="notranslate" translate="no">initialSpacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | 초기 간격
-<code class="notranslate" translate="no">initialColors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 초기 색상
-<code class="notranslate" translate="no">initialOptics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 초기 광학설정
-<code class="notranslate" translate="no">initialPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 초기 물리설정
-<code class="notranslate" translate="no">initialEvents</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 초기 이벤트처리기
+<code class="notranslate" translate="no" dir="ltr">animationScope</code> | <code class="notranslate" translate="no" dir="ltr">CoroutineScope</code> | 필수 | 애니메이션 코루틴 범위
+<code class="notranslate" translate="no" dir="ltr">initialSpacing</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">24.<wbr>dp</code> | 초기 간격
+<code class="notranslate" translate="no" dir="ltr">initialColors</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 초기 색상
+<code class="notranslate" translate="no" dir="ltr">initialOptics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 초기 광학설정
+<code class="notranslate" translate="no" dir="ltr">initialPhysics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 초기 물리설정
+<code class="notranslate" translate="no" dir="ltr">initialEvents</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 초기 이벤트처리기
 
 ### LiquidMetaballGroupState.spacing
 
@@ -216,8 +216,8 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | 필수 | 첫 번째 도형 식별자
-<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | 필수 | 두 번째 도형 식별자
+<code class="notranslate" translate="no" dir="ltr">keyA</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 필수 | 첫 번째 도형 식별자
+<code class="notranslate" translate="no" dir="ltr">keyB</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 필수 | 두 번째 도형 식별자
 
 ### LiquidMetaballGroupState.isMerged
 
@@ -231,8 +231,8 @@ fun isMerged(keyA: Any, keyB: Any): Boolean
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | 필수 | 첫 번째 도형 식별자
-<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | 필수 | 두 번째 도형 식별자
+<code class="notranslate" translate="no" dir="ltr">keyA</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 필수 | 첫 번째 도형 식별자
+<code class="notranslate" translate="no" dir="ltr">keyB</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 필수 | 두 번째 도형 식별자
 
 ### LiquidMetaballGroupState.prewarm
 
@@ -263,11 +263,11 @@ fun rememberLiquidMetaballGroupState(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">spacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | 간격
-<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 상태별 색상
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 유리 광학 효과
-<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 움직임과 스프링 설정
-<code class="notranslate" translate="no">events</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 이벤트 처리기 모음
+<code class="notranslate" translate="no" dir="ltr">spacing</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">24.<wbr>dp</code> | 간격
+<code class="notranslate" translate="no" dir="ltr">colors</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 상태별 색상
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no" dir="ltr">physics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 움직임과 스프링 설정
+<code class="notranslate" translate="no" dir="ltr">events</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 이벤트 처리기 모음
 
 ### LiquidMetaballColors
 
@@ -288,11 +288,11 @@ data class LiquidMetaballColors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 테두리 색상
-<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 하이라이트 색상
-<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 그림자 색상
-<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 내부 그림자 색상
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 테두리 색상
+<code class="notranslate" translate="no" dir="ltr">highlightColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 하이라이트 색상
+<code class="notranslate" translate="no" dir="ltr">shadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 그림자 색상
+<code class="notranslate" translate="no" dir="ltr">innerShadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 내부 그림자 색상
 
 ### LiquidMetaballDefaultUnion
 
@@ -331,12 +331,12 @@ fun colors(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 다크 테마 사용 여부
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>36f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>40f)</code> | 표면 색상
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>24f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 테두리 색상
-<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White</code> | 하이라이트 색상
-<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | 그림자 색상
-<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | 내부 그림자 색상
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>36f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>40f)</code> | 표면 색상
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>24f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 테두리 색상
+<code class="notranslate" translate="no" dir="ltr">highlightColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>White</code> | 하이라이트 색상
+<code class="notranslate" translate="no" dir="ltr">shadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Black</code> | 그림자 색상
+<code class="notranslate" translate="no" dir="ltr">innerShadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Black</code> | 내부 그림자 색상
 
 ### LiquidMetaballDefaults.optics
 
@@ -367,24 +367,24 @@ fun optics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 다크 테마 사용 여부
-<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 흐림 반경
-<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | 굴절 높이
-<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 굴절 강도
-<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 유리 깊이 효과
-<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 가장자리 색수차
-<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | 강도
-<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>34f else 0.<wbr>30f</code> | 하이라이트 불투명도
-<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | 하이라이트 각도(도)
-<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | 하이라이트 감쇠율
-<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>0.<wbr>dp</code> | 하이라이트 너비
-<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | 테두리 너비
-<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 그림자 반경
-<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 그림자 세로
-<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>12f else 0.<wbr>30f</code> | 그림자 불투명도
-<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>dp</code> | 내부 그림자 반경
-<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 내부 그림자 불투명도
-<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 배경에 맞춰 밝기 조절
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no" dir="ltr">blurRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">3.<wbr>dp</code> | 흐림 반경
+<code class="notranslate" translate="no" dir="ltr">refractionHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">14.<wbr>dp</code> | 굴절 높이
+<code class="notranslate" translate="no" dir="ltr">refractionAmount</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 굴절 강도
+<code class="notranslate" translate="no" dir="ltr">depthEffect</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 유리 깊이 효과
+<code class="notranslate" translate="no" dir="ltr">chromaticAberration</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 가장자리 색수차
+<code class="notranslate" translate="no" dir="ltr">chromaticAberrationAmount</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>45f</code> | 강도
+<code class="notranslate" translate="no" dir="ltr">highlightAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) 0.<wbr>34f else 0.<wbr>30f</code> | 하이라이트 불투명도
+<code class="notranslate" translate="no" dir="ltr">highlightAngleDegrees</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">-55f</code> | 하이라이트 각도(도)
+<code class="notranslate" translate="no" dir="ltr">highlightFalloff</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">2.<wbr>6f</code> | 하이라이트 감쇠율
+<code class="notranslate" translate="no" dir="ltr">highlightWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0.<wbr>dp</code> | 하이라이트 너비
+<code class="notranslate" translate="no" dir="ltr">borderWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>5.<wbr>dp</code> | 테두리 너비
+<code class="notranslate" translate="no" dir="ltr">shadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 그림자 반경
+<code class="notranslate" translate="no" dir="ltr">shadowOffsetY</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">3.<wbr>dp</code> | 그림자 세로
+<code class="notranslate" translate="no" dir="ltr">shadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) 0.<wbr>12f else 0.<wbr>30f</code> | 그림자 불투명도
+<code class="notranslate" translate="no" dir="ltr">innerShadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>dp</code> | 내부 그림자 반경
+<code class="notranslate" translate="no" dir="ltr">innerShadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0f</code> | 내부 그림자 불투명도
+<code class="notranslate" translate="no" dir="ltr">adaptiveLuminance</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidMetaballDefaults.physics
 
@@ -402,11 +402,11 @@ fun physics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | 메타볼 연결 강도
-<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | 겹칠 때 변형 감쇠
-<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 병합 이벤트 임계값
-<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 속도에 따른 늘어남 계수
-<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | 이동 중 늘어남 상한
+<code class="notranslate" translate="no" dir="ltr">bridgeStrength</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>72f</code> | 메타볼 연결 강도
+<code class="notranslate" translate="no" dir="ltr">overlapDamping</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0f</code> | 겹칠 때 변형 감쇠
+<code class="notranslate" translate="no" dir="ltr">mergeEventThreshold</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 병합 이벤트 임계값
+<code class="notranslate" translate="no" dir="ltr">velocityStretchFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>12f</code> | 속도에 따른 늘어남 계수
+<code class="notranslate" translate="no" dir="ltr">maxVelocityStretch</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>22f</code> | 이동 중 늘어남 상한
 
 ### LiquidMetaballDefaults.events
 
@@ -432,8 +432,8 @@ data class LiquidMetaballEvents(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">onMerged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 병합
-<code class="notranslate" translate="no">onSeparated</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 분리
+<code class="notranslate" translate="no" dir="ltr">onMerged</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 병합
+<code class="notranslate" translate="no" dir="ltr">onSeparated</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 분리
 
 ### LiquidMetaballOptics
 
@@ -466,23 +466,23 @@ data class LiquidMetaballOptics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | 흐림 반경
-<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | 굴절 높이
-<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 굴절 강도
-<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 유리 깊이 효과
-<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 가장자리 색수차
-<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | 강도
-<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>36f</code> | 하이라이트 불투명도
-<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | 하이라이트 각도(도)
-<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | 하이라이트 감쇠율
-<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>6.<wbr>dp</code> | 하이라이트 너비
-<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>75.<wbr>dp</code> | 테두리 너비
-<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 그림자 반경
-<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 그림자 세로
-<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>28f</code> | 그림자 불투명도
-<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">5.<wbr>dp</code> | 내부 그림자 반경
-<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>18f</code> | 내부 그림자 불투명도
-<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 배경에 맞춰 밝기 조절
+<code class="notranslate" translate="no" dir="ltr">blurRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">4.<wbr>dp</code> | 흐림 반경
+<code class="notranslate" translate="no" dir="ltr">refractionHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">14.<wbr>dp</code> | 굴절 높이
+<code class="notranslate" translate="no" dir="ltr">refractionAmount</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 굴절 강도
+<code class="notranslate" translate="no" dir="ltr">depthEffect</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 유리 깊이 효과
+<code class="notranslate" translate="no" dir="ltr">chromaticAberration</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 가장자리 색수차
+<code class="notranslate" translate="no" dir="ltr">chromaticAberrationAmount</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>45f</code> | 강도
+<code class="notranslate" translate="no" dir="ltr">highlightAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>36f</code> | 하이라이트 불투명도
+<code class="notranslate" translate="no" dir="ltr">highlightAngleDegrees</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">-55f</code> | 하이라이트 각도(도)
+<code class="notranslate" translate="no" dir="ltr">highlightFalloff</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">2.<wbr>6f</code> | 하이라이트 감쇠율
+<code class="notranslate" translate="no" dir="ltr">highlightWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>6.<wbr>dp</code> | 하이라이트 너비
+<code class="notranslate" translate="no" dir="ltr">borderWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>75.<wbr>dp</code> | 테두리 너비
+<code class="notranslate" translate="no" dir="ltr">shadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 그림자 반경
+<code class="notranslate" translate="no" dir="ltr">shadowOffsetY</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">3.<wbr>dp</code> | 그림자 세로
+<code class="notranslate" translate="no" dir="ltr">shadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>28f</code> | 그림자 불투명도
+<code class="notranslate" translate="no" dir="ltr">innerShadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">5.<wbr>dp</code> | 내부 그림자 반경
+<code class="notranslate" translate="no" dir="ltr">innerShadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>18f</code> | 내부 그림자 불투명도
+<code class="notranslate" translate="no" dir="ltr">adaptiveLuminance</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 배경에 맞춰 밝기 조절
 
 ### LiquidMetaballPhysics
 
@@ -525,8 +525,8 @@ data class LiquidMetaballPhysics(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | 메타볼 연결 강도
-<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | 겹칠 때 변형 감쇠
-<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 병합 이벤트 임계값
-<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 속도에 따른 늘어남 계수
-<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | 이동 중 늘어남 상한
+<code class="notranslate" translate="no" dir="ltr">bridgeStrength</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>72f</code> | 메타볼 연결 강도
+<code class="notranslate" translate="no" dir="ltr">overlapDamping</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0f</code> | 겹칠 때 변형 감쇠
+<code class="notranslate" translate="no" dir="ltr">mergeEventThreshold</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 병합 이벤트 임계값
+<code class="notranslate" translate="no" dir="ltr">velocityStretchFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>12f</code> | 속도에 따른 늘어남 계수
+<code class="notranslate" translate="no" dir="ltr">maxVelocityStretch</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>22f</code> | 이동 중 늘어남 상한

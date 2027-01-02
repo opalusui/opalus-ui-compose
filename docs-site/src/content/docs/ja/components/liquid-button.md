@@ -1,5 +1,5 @@
 ---
-title: リキッドガラスボタン (LiquidButton)
+title: "リキッドガラスボタン (LiquidButton)"
 ---
 
 `LiquidButton` は SwiftUI `Button` に準拠したコアアクションボタンです。`Solid` を含む 7 種のスタイル、押下時の膨張と弾性ドラッグ、任意の RGB `tint` に応じた自動コントラスト調整を備えます。
@@ -36,7 +36,7 @@ LiquidButton(
 
 ### LiquidButton
 
-<p><code class="notranslate" translate="no">LiquidButton</code> は SwiftUI <code class="notranslate" translate="no">Button</code> に準拠したコアアクションボタンです。<code class="notranslate" translate="no">Solid</code> を含む 7 種のスタイル、押下時の膨張と弾性ドラッグ、任意の RGB <code class="notranslate" translate="no">tint</code> に応じた自動コントラスト調整を備えます。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidButton</code> は SwiftUI <code class="notranslate" translate="no" dir="ltr">Button</code> に準拠したコアアクションボタンです。<code class="notranslate" translate="no" dir="ltr">Solid</code> を含む 7 種のスタイル、押下時の膨張と弾性ドラッグ、任意の RGB <code class="notranslate" translate="no" dir="ltr">tint</code> に応じた自動コントラスト調整を備えます。</p>
 
 [LiquidButton.kt:922](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L922)
 
@@ -70,22 +70,22 @@ fun LiquidButton(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | クリック
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleglass">LiquidButtonStyle.<wbr>Glass</a></code> | 表示スタイルを選びます。
-<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current.<wbr>toButtonSize(<wbr>)</code> | コントロールのサイズ
-<code class="notranslate" translate="no">role</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | 操作の役割
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
-<code class="notranslate" translate="no">borderShape</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonbordershape">LiquidButtonBorderShape</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonbordershapeautomatic">LiquidButtonBorderShape.<wbr>Automatic</a></code> | ボタンの輪郭
-<code class="notranslate" translate="no">repeatBehavior</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrepeatbehavior">LiquidButtonRepeatBehavior</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrepeatbehaviorautomatic">LiquidButtonRepeatBehavior.<wbr>Automatic</a></code> | 長押し時の繰り返し動作
-<code class="notranslate" translate="no">shape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">borderShape.<wbr>toComposeShape(<wbr>Capsule(<wbr>))</code> | 表面の形状
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
-<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidbuttoncolors">LiquidButtonColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no"><a href="#liquidbuttondefaultscolors">LiquidButtonDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;accentColor = when {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tint != Color.Unspecified -&gt; tint<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;role == <a href="#liquidbuttonroledestructive">LiquidButtonRole.Destructive</a> -&gt; <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else -&gt; <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>)</code> | 状態別の配色
-<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidbuttondimensions">LiquidButtonDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttondefaultsdimensions">LiquidButtonDefaults.<wbr>dimensions</a>(<wbr>size)</code> | サイズと間隔の設定
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttondefaultsoptics">LiquidButtonDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラスの光学効果
-<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable RowScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no" dir="ltr">onClick</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | クリック
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyleglass">LiquidButtonStyle.<wbr>Glass</a></code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no" dir="ltr">size</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current.<wbr>toButtonSize(<wbr>)</code> | コントロールのサイズ
+<code class="notranslate" translate="no" dir="ltr">role</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | 操作の役割
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no" dir="ltr">borderShape</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonbordershape">LiquidButtonBorderShape</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonbordershapeautomatic">LiquidButtonBorderShape.<wbr>Automatic</a></code> | SwiftUI の buttonBorderShape に準拠したボタン枠の形状。
+<code class="notranslate" translate="no" dir="ltr">repeatBehavior</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonrepeatbehavior">LiquidButtonRepeatBehavior</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonrepeatbehaviorautomatic">LiquidButtonRepeatBehavior.<wbr>Automatic</a></code> | 長押しによる自動リピート動作を有効にします。
+<code class="notranslate" translate="no" dir="ltr">shape</code> | <code class="notranslate" translate="no" dir="ltr">Shape</code> | <code class="notranslate" translate="no" dir="ltr">borderShape.<wbr>toComposeShape(<wbr>Capsule(<wbr>))</code> | 表面の形状
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">colors</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttoncolors">LiquidButtonColors</a></code> | <code class="notranslate opalus-code-multiline" translate="no" dir="ltr"><a href="#liquidbuttondefaultscolors">LiquidButtonDefaults.colors</a>(<br>&nbsp;&nbsp;&nbsp;&nbsp;accentColor = when {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tint != Color.Unspecified -&gt; tint<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;role == <a href="#liquidbuttonroledestructive">LiquidButtonRole.Destructive</a> -&gt; <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.destructive<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else -&gt; <a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.accent<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>)</code> | 状態別の配色
+<code class="notranslate" translate="no" dir="ltr">dimensions</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttondimensions">LiquidButtonDimensions</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttondefaultsdimensions">LiquidButtonDefaults.<wbr>dimensions</a>(<wbr>size)</code> | サイズと間隔の設定
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttondefaultsoptics">LiquidButtonDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no" dir="ltr">physics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonphysics">LiquidButtonPhysics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttondefaultsphysics">LiquidButtonDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable RowScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidButtonStyle
 
@@ -332,7 +332,7 @@ data class RoundedRectangle(val cornerRadius: Dp = 14.dp) : LiquidButtonBorderSh
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">cornerRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | 角丸の半径
+<code class="notranslate" translate="no" dir="ltr">cornerRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">14.<wbr>dp</code> | 角丸の半径
 
 ### LiquidButtonColors
 
@@ -356,16 +356,16 @@ data class LiquidButtonColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス 表面
-<code class="notranslate" translate="no">prominentSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 強調ボタン 表面
-<code class="notranslate" translate="no">secondarySurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 補助ボタン 表面
-<code class="notranslate" translate="no">clearSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 透明 表面
-<code class="notranslate" translate="no">tintedSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 着色ボタン 表面
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 枠線 色
-<code class="notranslate" translate="no">prominentBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 強調ボタン 枠線 色
-<code class="notranslate" translate="no">contentColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コンテンツ 色
-<code class="notranslate" translate="no">prominentContentColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 強調ボタン コンテンツ 色
-<code class="notranslate" translate="no">tintedContentColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 着色ボタン コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">glassSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | ガラス 表面
+<code class="notranslate" translate="no" dir="ltr">prominentSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 強調ボタン 表面
+<code class="notranslate" translate="no" dir="ltr">secondarySurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 補助ボタン 表面
+<code class="notranslate" translate="no" dir="ltr">clearSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 透明 表面
+<code class="notranslate" translate="no" dir="ltr">tintedSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 着色ボタン 表面
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 枠線 色
+<code class="notranslate" translate="no" dir="ltr">prominentBorderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 強調ボタン 枠線 色
+<code class="notranslate" translate="no" dir="ltr">contentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">prominentContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 強調ボタン コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">tintedContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 着色ボタン コンテンツ 色
 
 ### LiquidButtonDimensions
 
@@ -383,10 +383,10 @@ data class LiquidButtonDimensions(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | 必須 | 最小 高さ
-<code class="notranslate" translate="no">minWidth</code> | <code class="notranslate" translate="no">Dp</code> | 必須 | 最小 幅
-<code class="notranslate" translate="no">contentPadding</code> | <code class="notranslate" translate="no">PaddingValues</code> | 必須 | コンテンツ 内側の余白
-<code class="notranslate" translate="no">spacing</code> | <code class="notranslate" translate="no">Dp</code> | 必須 | 間隔
+<code class="notranslate" translate="no" dir="ltr">minHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | 必須 | 最小 高さ
+<code class="notranslate" translate="no" dir="ltr">minWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | 必須 | 最小 幅
+<code class="notranslate" translate="no" dir="ltr">contentPadding</code> | <code class="notranslate" translate="no" dir="ltr">PaddingValues</code> | 必須 | コンテンツ 内側の余白
+<code class="notranslate" translate="no" dir="ltr">spacing</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | 必須 | 間隔
 
 ### LiquidButtonPhysics
 
@@ -411,17 +411,17 @@ data class LiquidButtonPhysics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">pressedScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>032f</code> | 押した時の 拡大率
-<code class="notranslate" translate="no">pressDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>44f</code> | 按下時の
-<code class="notranslate" translate="no">pressStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">500f</code> | 按下時の ばね定数
-<code class="notranslate" translate="no">highlightSheenAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>32f</code> | ハイライト 光沢 不透明度
-<code class="notranslate" translate="no">releaseDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | 解放時の
-<code class="notranslate" translate="no">releaseStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">260f</code> | 解放時の ばね定数
-<code class="notranslate" translate="no">maxPullOffsetDp</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | 最大ドラッグ距離（dp）
-<code class="notranslate" translate="no">maxStretchRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>045f</code> | 最大伸長率
-<code class="notranslate" translate="no">dragDeformationEnabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ドラッグによる変形を許可
-<code class="notranslate" translate="no">deformationFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 変形 係数
-<code class="notranslate" translate="no">glowFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 発光 係数
+<code class="notranslate" translate="no" dir="ltr">pressedScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>032f</code> | 押した時の 拡大率
+<code class="notranslate" translate="no" dir="ltr">pressDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>44f</code> | 按下時の
+<code class="notranslate" translate="no" dir="ltr">pressStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">500f</code> | 按下時の ばね定数
+<code class="notranslate" translate="no" dir="ltr">highlightSheenAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>32f</code> | ハイライト 光沢 不透明度
+<code class="notranslate" translate="no" dir="ltr">releaseDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>58f</code> | 解放時の
+<code class="notranslate" translate="no" dir="ltr">releaseStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">260f</code> | 解放時の ばね定数
+<code class="notranslate" translate="no" dir="ltr">maxPullOffsetDp</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>8f</code> | 最大ドラッグ距離（dp）
+<code class="notranslate" translate="no" dir="ltr">maxStretchRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>045f</code> | 最大伸長率
+<code class="notranslate" translate="no" dir="ltr">dragDeformationEnabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | ドラッグによる変形を許可
+<code class="notranslate" translate="no" dir="ltr">deformationFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1f</code> | 変形 係数
+<code class="notranslate" translate="no" dir="ltr">glowFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1f</code> | 発光 係数
 
 ### LiquidButtonDefaults
 
@@ -459,18 +459,18 @@ object LiquidButtonDefaults
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | ダークテーマの使用
-<code class="notranslate" translate="no">accentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>accent</code> | アクセント 色
-<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassSurface</code> | ガラス 表面
-<code class="notranslate" translate="no">prominentSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>98f)</code> | 強調ボタン 表面
-<code class="notranslate" translate="no">secondarySurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>14f) else Color(<wbr>0xFF3A3A3D)</code> | 補助ボタン 表面
-<code class="notranslate" translate="no">clearSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassClearSurface</code> | 透明 表面
-<code class="notranslate" translate="no">tintedSurface</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>15f) else accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>24f)</code> | 着色ボタン 表面
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassBorder</code> | 枠線 色
-<code class="notranslate" translate="no">prominentBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 強調ボタン 枠線 色
-<code class="notranslate" translate="no">contentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>onGlass</code> | コンテンツ 色
-<code class="notranslate" translate="no">prominentContentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>accentColor.<wbr>luminance(<wbr>) &gt; 0.<wbr>62f) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>88f) else Color.<wbr>White</code> | 強調ボタン コンテンツ 色
-<code class="notranslate" translate="no">tintedContentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate opalus-code-multiline" translate="no">if (!isDark) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor<br>} else {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)<br>}</code> | 着色ボタン コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">accentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>accent</code> | アクセント 色
+<code class="notranslate" translate="no" dir="ltr">glassSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassSurface</code> | ガラス 表面
+<code class="notranslate" translate="no" dir="ltr">prominentSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>98f)</code> | 強調ボタン 表面
+<code class="notranslate" translate="no" dir="ltr">secondarySurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color(<wbr>0xFF787880).<wbr>copy(<wbr>alpha = 0.<wbr>14f) else Color(<wbr>0xFF3A3A3D)</code> | 補助ボタン 表面
+<code class="notranslate" translate="no" dir="ltr">clearSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassClearSurface</code> | 透明 表面
+<code class="notranslate" translate="no" dir="ltr">tintedSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>15f) else accentColor.<wbr>copy(<wbr>alpha = 0.<wbr>24f)</code> | 着色ボタン 表面
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>glassBorder</code> | 枠線 色
+<code class="notranslate" translate="no" dir="ltr">prominentBorderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 強調ボタン 枠線 色
+<code class="notranslate" translate="no" dir="ltr">contentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>onGlass</code> | コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">prominentContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>accentColor.<wbr>luminance(<wbr>) &gt; 0.<wbr>62f) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>88f) else Color.<wbr>White</code> | 強調ボタン コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">tintedContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate opalus-code-multiline" translate="no" dir="ltr">if (!isDark) {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (accentColor.luminance() &gt; 0.62f) lerpColor(accentColor, Color.Black, 0.36f) else accentColor<br>} else {<br>&nbsp;&nbsp;&nbsp;&nbsp;if (accentColor.luminance() &lt; 0.35f) lerpColor(accentColor, Color.White, 0.38f) else lerpColor(accentColor, Color.White, 0.18f)<br>}</code> | 着色ボタン コンテンツ 色
 
 ### LiquidButtonDefaults.dimensions
 
@@ -482,7 +482,7 @@ fun dimensions(size: LiquidButtonSize = LiquidButtonSize.Medium): LiquidButtonDi
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizemedium">LiquidButtonSize.<wbr>Medium</a></code> | コントロールのサイズ
+<code class="notranslate" translate="no" dir="ltr">size</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsizemedium">LiquidButtonSize.<wbr>Medium</a></code> | コントロールのサイズ
 
 ### LiquidButtonDefaults.optics
 
@@ -494,7 +494,7 @@ fun optics(isDark: Boolean = false): LiquidGlassOptics
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | ダークテーマの使用
 
 ### LiquidButtonDefaults.physics
 
@@ -518,17 +518,17 @@ fun physics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">pressedScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>032f</code> | 押した時の 拡大率
-<code class="notranslate" translate="no">pressDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>44f</code> | 按下時の
-<code class="notranslate" translate="no">pressStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">500f</code> | 按下時の ばね定数
-<code class="notranslate" translate="no">highlightSheenAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>32f</code> | ハイライト 光沢 不透明度
-<code class="notranslate" translate="no">releaseDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>58f</code> | 解放時の
-<code class="notranslate" translate="no">releaseStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">260f</code> | 解放時の ばね定数
-<code class="notranslate" translate="no">maxPullOffsetDp</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | 最大ドラッグ距離（dp）
-<code class="notranslate" translate="no">maxStretchRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>045f</code> | 最大伸長率
-<code class="notranslate" translate="no">dragDeformationEnabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ドラッグによる変形を許可
-<code class="notranslate" translate="no">deformationFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 変形 係数
-<code class="notranslate" translate="no">glowFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 発光 係数
+<code class="notranslate" translate="no" dir="ltr">pressedScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>032f</code> | 押した時の 拡大率
+<code class="notranslate" translate="no" dir="ltr">pressDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>44f</code> | 按下時の
+<code class="notranslate" translate="no" dir="ltr">pressStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">500f</code> | 按下時の ばね定数
+<code class="notranslate" translate="no" dir="ltr">highlightSheenAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>32f</code> | ハイライト 光沢 不透明度
+<code class="notranslate" translate="no" dir="ltr">releaseDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>58f</code> | 解放時の
+<code class="notranslate" translate="no" dir="ltr">releaseStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">260f</code> | 解放時の ばね定数
+<code class="notranslate" translate="no" dir="ltr">maxPullOffsetDp</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>8f</code> | 最大ドラッグ距離（dp）
+<code class="notranslate" translate="no" dir="ltr">maxStretchRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>045f</code> | 最大伸長率
+<code class="notranslate" translate="no" dir="ltr">dragDeformationEnabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | ドラッグによる変形を許可
+<code class="notranslate" translate="no" dir="ltr">deformationFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1f</code> | 変形 係数
+<code class="notranslate" translate="no" dir="ltr">glowFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1f</code> | 発光 係数
 
 ## 関連型・デフォルト設定
 
@@ -560,7 +560,7 @@ val LocalLiquidColorScheme = staticCompositionLocalOf { LiquidColorSchemeDefault
 
 <p>LiquidGlassOptics：関連パラメータ型・設定。</p>
 
-[LiquidGlassSurface.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L79)
+[LiquidGlassSurface.kt:77](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L77)
 
 ```kotlin
 @Immutable
@@ -585,26 +585,26 @@ data class LiquidGlassOptics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | ぼかし 半径
-<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">12.<wbr>dp</code> | 屈折 高さ
-<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 屈折 強度
-<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ガラスの奥行き効果
-<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 輪郭の色収差
-<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 背景に合わせて明るさを調整
-<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>52f</code> | ハイライト 不透明度
-<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 影 半径
-<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>5.<wbr>dp</code> | 影 縦方向
-<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>08f</code> | 影 不透明度
-<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>dp</code> | 内側の 影 半径
-<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 内側の 影 不透明度
-<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | 枠線 幅
-<code class="notranslate" translate="no">surfaceAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">Float.<wbr>NaN</code> | 表面 不透明度
+<code class="notranslate" translate="no" dir="ltr">blurRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | ぼかし 半径
+<code class="notranslate" translate="no" dir="ltr">refractionHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">12.<wbr>dp</code> | 屈折 高さ
+<code class="notranslate" translate="no" dir="ltr">refractionAmount</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 屈折 強度
+<code class="notranslate" translate="no" dir="ltr">depthEffect</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | ガラスの奥行き効果
+<code class="notranslate" translate="no" dir="ltr">chromaticAberration</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 輪郭の色収差
+<code class="notranslate" translate="no" dir="ltr">adaptiveLuminance</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 背景に合わせて明るさを調整
+<code class="notranslate" translate="no" dir="ltr">highlightAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>52f</code> | ハイライト 不透明度
+<code class="notranslate" translate="no" dir="ltr">shadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 影 半径
+<code class="notranslate" translate="no" dir="ltr">shadowOffsetY</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">2.<wbr>5.<wbr>dp</code> | 影 縦方向
+<code class="notranslate" translate="no" dir="ltr">shadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>08f</code> | 影 不透明度
+<code class="notranslate" translate="no" dir="ltr">innerShadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>dp</code> | 内側の 影 半径
+<code class="notranslate" translate="no" dir="ltr">innerShadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0f</code> | 内側の 影 不透明度
+<code class="notranslate" translate="no" dir="ltr">borderWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>5.<wbr>dp</code> | 枠線 幅
+<code class="notranslate" translate="no" dir="ltr">surfaceAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">Float.<wbr>NaN</code> | 表面 不透明度
 
 ### LiquidTheme
 
 <p>LiquidTheme：関連パラメータ型・設定。</p>
 
-[LiquidTheme.kt:199](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L199)
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
 
 ```kotlin
 object LiquidTheme
@@ -612,7 +612,7 @@ object LiquidTheme
 
 ### LiquidTheme.renderQuality
 
-[LiquidTheme.kt:204](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L204)
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
 
 ```kotlin
 val renderQuality: LiquidRenderQuality
@@ -620,7 +620,7 @@ val renderQuality: LiquidRenderQuality
 
 ### LiquidTheme.colorScheme
 
-[LiquidTheme.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L209)
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
 
 ```kotlin
 val colorScheme: LiquidColorScheme
@@ -628,7 +628,7 @@ val colorScheme: LiquidColorScheme
 
 ### LiquidTheme.accessibility
 
-[LiquidTheme.kt:214](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L214)
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
 
 ```kotlin
 val accessibility: LiquidAccessibility
@@ -636,7 +636,7 @@ val accessibility: LiquidAccessibility
 
 ### LiquidTheme.backdrop
 
-[LiquidTheme.kt:219](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L219)
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
 
 ```kotlin
 val backdrop: Backdrop
@@ -644,7 +644,7 @@ val backdrop: Backdrop
 
 ### LiquidTheme.controlSize
 
-[LiquidTheme.kt:224](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L224)
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
 
 ```kotlin
 val controlSize: LiquidControlSize
@@ -652,7 +652,7 @@ val controlSize: LiquidControlSize
 
 ### LiquidTheme.fontFamily
 
-[LiquidTheme.kt:229](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L229)
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
 
 ```kotlin
 val fontFamily: FontFamily
@@ -660,7 +660,7 @@ val fontFamily: FontFamily
 
 ### LiquidTheme.isDark
 
-[LiquidTheme.kt:234](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L234)
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
 
 ```kotlin
 val isDark: Boolean
@@ -670,7 +670,7 @@ val isDark: Boolean
 
 <p>LiquidTheme：関連パラメータ型・設定。</p>
 
-[LiquidTheme.kt:239](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L239)
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
 
 ```kotlin
 @Composable
@@ -692,15 +692,15 @@ fun LiquidTheme(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | ダークテーマの使用
-<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | テーマの配色
-<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | アクセシビリティ設定
-<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 既定のコントロールサイズ
-<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 既定のフォントファミリー
-<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | ガラス光学パラメータ上書き
-<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触覚フィードバックコールバック
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
-<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
-<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
-<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | ネイティブ触覚ポリシー設定
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">isSystemInDarkTheme(<wbr>)</code> | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">colorScheme</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | テーマの配色
+<code class="notranslate" translate="no" dir="ltr">accessibility</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | アクセシビリティ設定
+<code class="notranslate" translate="no" dir="ltr">controlSize</code> | <code class="notranslate" translate="no" dir="ltr">LiquidControlSize</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 既定のコントロールサイズ
+<code class="notranslate" translate="no" dir="ltr">fontFamily</code> | <code class="notranslate" translate="no" dir="ltr">FontFamily?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 既定のフォントファミリー
+<code class="notranslate" translate="no" dir="ltr">glassOpticsOverride</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidGlassOpticsOverride.<wbr>current</code> | ガラス光学パラメータ上書き
+<code class="notranslate" translate="no" dir="ltr">onSensoryFeedback</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no" dir="ltr">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触覚フィードバックコールバック
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">renderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LiquidRenderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidRenderQuality.<wbr>current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
+<code class="notranslate" translate="no" dir="ltr">prewarmShaders</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
+<code class="notranslate" translate="no" dir="ltr">hapticsPolicy</code> | <code class="notranslate" translate="no" dir="ltr">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidHapticsPolicy.<wbr>current</code> | ネイティブ触覚ポリシー設定
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容

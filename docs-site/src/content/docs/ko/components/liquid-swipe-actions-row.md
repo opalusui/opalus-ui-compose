@@ -1,5 +1,5 @@
 ---
-title: 스와이프 동작 행 (LiquidSwipeActionsRow)
+title: "스와이프 동작 행 (LiquidSwipeActionsRow)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 확장</span></p>
@@ -39,7 +39,7 @@ LiquidSwipeActionsRow(
 
 ### LiquidSwipeActionsRow
 
-<p><code class="notranslate" translate="no">LiquidSwipeActionsRow</code>는 SwiftUI <code class="notranslate" translate="no">.swipeActions</code>에 대응하며 드래그 시작 시 <code class="notranslate" translate="no">prepare()</code>, 42% 임계값 통과 시 <code class="notranslate" translate="no">Light(0.75f)</code>, 실행 시 <code class="notranslate" translate="no">Medium</code> 햅틱을 발생시킵니다.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSwipeActionsRow</code>는 SwiftUI <code class="notranslate" translate="no" dir="ltr">.swipeActions</code>에 대응하며 드래그 시작 시 <code class="notranslate" translate="no" dir="ltr">prepare()</code>, 42% 임계값 통과 시 <code class="notranslate" translate="no" dir="ltr">Light(0.75f)</code>, 실행 시 <code class="notranslate" translate="no" dir="ltr">Medium</code> 햅틱을 발생시킵니다.</p>
 
 [LiquidDataAndInspector.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L79)
 
@@ -56,11 +56,11 @@ fun LiquidSwipeActionsRow(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">leadingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 행 시작 쪽 밀기 동작
-<code class="notranslate" translate="no">trailingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 행 끝 쪽 밀기 동작
-<code class="notranslate" translate="no">actionWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">72.<wbr>dp</code> | 작업버튼 너비
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">leadingActions</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | 행 시작 쪽 밀기 동작
+<code class="notranslate" translate="no" dir="ltr">trailingActions</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | 행 끝 쪽 밀기 동작
+<code class="notranslate" translate="no" dir="ltr">actionWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">72.<wbr>dp</code> | 작업버튼 너비
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 필수 | 내부에 표시할 콘텐츠
 
 ### LiquidSwipeAction
 
@@ -80,7 +80,7 @@ data class LiquidSwipeAction(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 필수 | 제목
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 강조 색상
-<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 표시할 아이콘
-<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 클릭
+<code class="notranslate" translate="no" dir="ltr">title</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 필수 | 제목
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 강조 색상
+<code class="notranslate" translate="no" dir="ltr">icon</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 표시할 아이콘
+<code class="notranslate" translate="no" dir="ltr">onClick</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | 필수 | 클릭

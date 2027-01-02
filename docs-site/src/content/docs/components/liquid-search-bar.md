@@ -1,5 +1,5 @@
 ---
-title: LiquidSearchBar
+title: "LiquidSearchBar"
 ---
 
 `LiquidSearchBar` mirrors SwiftUI `.searchable` with `.searchScopes` and `.searchSuggestions`. When focused, a `Cancel` pill smoothly buds off via a two-way metaball liquid bridge (`dampingRatio = 0.86f, stiffness = 135f`, zero horizontal jitter) and merges seamlessly back on dismiss.
@@ -36,7 +36,7 @@ LiquidSearchBar(
 
 ### LiquidSearchBar
 
-<p><code class="notranslate" translate="no">LiquidSearchBar</code> mirrors SwiftUI <code class="notranslate" translate="no">.searchable</code> with <code class="notranslate" translate="no">.searchScopes</code> and <code class="notranslate" translate="no">.searchSuggestions</code>. When focused, a <code class="notranslate" translate="no">Cancel</code> pill smoothly buds off via a two-way metaball liquid bridge (<code class="notranslate" translate="no">dampingRatio = 0.86f, stiffness = 135f</code>, zero horizontal jitter) and merges seamlessly back on dismiss.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSearchBar</code> mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">.searchable</code> with <code class="notranslate" translate="no" dir="ltr">.searchScopes</code> and <code class="notranslate" translate="no" dir="ltr">.searchSuggestions</code>. When focused, a <code class="notranslate" translate="no" dir="ltr">Cancel</code> pill smoothly buds off via a two-way metaball liquid bridge (<code class="notranslate" translate="no" dir="ltr">dampingRatio = 0.86f, stiffness = 135f</code>, zero horizontal jitter) and merges seamlessly back on dismiss.</p>
 
 [LiquidSearchBar.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L146)
 
@@ -74,36 +74,36 @@ fun LiquidSearchBar(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">query</code> | <code class="notranslate" translate="no">String</code> | Required | Current search text.
-<code class="notranslate" translate="no">onQueryChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | Required | Receives edited search text.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Search"</code> | Hint displayed when the input is empty.
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
-<code class="notranslate" translate="no">isPresented</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Controls whether search is presented.
-<code class="notranslate" translate="no">onPresentedChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receives the requested search presentation state.
-<code class="notranslate" translate="no">showCancelButton</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Displays a button to end search.
-<code class="notranslate" translate="no">cancelText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Cancel"</code> | Caption of the cancel button.
-<code class="notranslate" translate="no">cancelPosition</code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.<wbr>End</a></code> | Placement of the cancel button.
-<code class="notranslate" translate="no">tokens</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Search terms displayed as individual tokens.
-<code class="notranslate" translate="no">onTokenRemove</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Handles removal of a search token.
-<code class="notranslate" translate="no">scopes</code> | <code class="notranslate" translate="no">List&lt;String&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Available search categories.
-<code class="notranslate" translate="no">selectedScopeIndex</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">0</code> | Index of the current search category.
-<code class="notranslate" translate="no">onScopeSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receives the chosen search category.
-<code class="notranslate" translate="no">scopeActivation</code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code class="notranslate" translate="no"><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.<wbr>OnSearchPresentation</a></code> | Controls when search categories appear.
-<code class="notranslate" translate="no">suggestions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | Completions offered for the query.
-<code class="notranslate" translate="no">onSuggestionSelected</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Handles selection of a search suggestion.
-<code class="notranslate" translate="no">onVoiceClick</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Starts the app’s voice input action.
-<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Handles submission of the query.
-<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Reports focus gain or loss.
-<code class="notranslate" translate="no">onCancel</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Handles cancellation of search.
-<code class="notranslate" translate="no">height</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">44.<wbr>dp</code> | Sets height.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">query</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Current search text.
+<code class="notranslate" translate="no" dir="ltr">onQueryChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>String) -&gt; <wbr>Unit</code> | Required | Receives edited search text.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">placeholder</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Search"</code> | Hint displayed when the input is empty.
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no" dir="ltr">isPresented</code> | <code class="notranslate" translate="no" dir="ltr">Boolean?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Controls whether search is presented.
+<code class="notranslate" translate="no" dir="ltr">onPresentedChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Receives the requested search presentation state.
+<code class="notranslate" translate="no" dir="ltr">showCancelButton</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Displays a button to end search.
+<code class="notranslate" translate="no" dir="ltr">cancelText</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Cancel"</code> | Caption of the cancel button.
+<code class="notranslate" translate="no" dir="ltr">cancelPosition</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsearchcancelposition">LiquidSearchCancelPosition</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsearchcancelpositionend">LiquidSearchCancelPosition.<wbr>End</a></code> | Placement of the cancel button.
+<code class="notranslate" translate="no" dir="ltr">tokens</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidsearchtoken">LiquidSearchToken</a>&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | Search terms displayed as individual tokens.
+<code class="notranslate" translate="no" dir="ltr">onTokenRemove</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr><a href="#liquidsearchtoken">LiquidSearchToken</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Handles removal of a search token.
+<code class="notranslate" translate="no" dir="ltr">scopes</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;String&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | Available search categories.
+<code class="notranslate" translate="no" dir="ltr">selectedScopeIndex</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | <code class="notranslate" translate="no" dir="ltr">0</code> | Index of the current search category.
+<code class="notranslate" translate="no" dir="ltr">onScopeSelected</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Receives the chosen search category.
+<code class="notranslate" translate="no" dir="ltr">scopeActivation</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsearchscopeactivation">LiquidSearchScopeActivation</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsearchscopeactivationonsearchpresentation">LiquidSearchScopeActivation.<wbr>OnSearchPresentation</a></code> | Controls when search categories appear.
+<code class="notranslate" translate="no" dir="ltr">suggestions</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | Completions offered for the query.
+<code class="notranslate" translate="no" dir="ltr">onSuggestionSelected</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr><a href="#liquidsearchsuggestion">LiquidSearchSuggestion</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Handles selection of a search suggestion.
+<code class="notranslate" translate="no" dir="ltr">onVoiceClick</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Starts the app’s voice input action.
+<code class="notranslate" translate="no" dir="ltr">onSubmit</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Handles submission of the query.
+<code class="notranslate" translate="no" dir="ltr">onFocusChanged</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Reports focus gain or loss.
+<code class="notranslate" translate="no" dir="ltr">onCancel</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Handles cancellation of search.
+<code class="notranslate" translate="no" dir="ltr">height</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">44.<wbr>dp</code> | Sets height.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 
 ### LiquidSearchToken
 
-<p>Mirrors SwiftUI <code class="notranslate" translate="no">.searchable(text:tokens:)</code> discrete removable filter token inside the search bar.</p>
+<p>Mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">.searchable(text:tokens:)</code> discrete removable filter token inside the search bar.</p>
 
 [LiquidSearchBar.kt:125](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L125)
 
@@ -118,13 +118,13 @@ data class LiquidSearchToken(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | Required | Label displayed alongside the control.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Label displayed alongside the control.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
 
 ### LiquidSearchSuggestion
 
-<p>Mirrors SwiftUI <code class="notranslate" translate="no">.searchSuggestions</code> + <code class="notranslate" translate="no">.searchCompletion(_:)</code>.</p>
+<p>Mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">.searchSuggestions</code> + <code class="notranslate" translate="no" dir="ltr">.searchCompletion(_:)</code>.</p>
 
 [LiquidSearchBar.kt:135](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L135)
 
@@ -140,14 +140,14 @@ data class LiquidSearchSuggestion(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | Required | Main heading or item caption.
-<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Secondary text beneath the title.
-<code class="notranslate" translate="no">completionText</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">title</code> | Text used to complete the query.
-<code class="notranslate" translate="no">token</code> | <code class="notranslate" translate="no"><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code class="notranslate" translate="no">null</code> | Token associated with the search entry.
+<code class="notranslate" translate="no" dir="ltr">title</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Main heading or item caption.
+<code class="notranslate" translate="no" dir="ltr">subtitle</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Secondary text beneath the title.
+<code class="notranslate" translate="no" dir="ltr">completionText</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">title</code> | Text used to complete the query.
+<code class="notranslate" translate="no" dir="ltr">token</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsearchtoken">LiquidSearchToken</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Token associated with the search entry.
 
 ### LiquidSearchScopeActivation
 
-<p>Mirrors SwiftUI <code class="notranslate" translate="no">SearchScopeActivation</code> controlling when [LiquidSearchBar] reveals scope pills.</p>
+<p>Mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">SearchScopeActivation</code> controlling when [LiquidSearchBar] reveals scope pills.</p>
 
 [LiquidSearchBar.kt:111](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSearchBar.kt#L111)
 
@@ -219,9 +219,9 @@ Start
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no" dir="ltr">Glass</code> + <code class="notranslate" translate="no" dir="ltr">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -239,14 +239,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LocalLiquidBackdrop
 

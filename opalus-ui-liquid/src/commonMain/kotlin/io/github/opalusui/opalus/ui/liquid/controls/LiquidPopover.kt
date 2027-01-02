@@ -68,8 +68,6 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassDefaults
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassOptics
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidRenderQuality
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSurfaceMorph
 import io.github.opalusui.opalus.ui.liquid.foundation.ResolvedLiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.resolveForSurface
@@ -191,8 +189,8 @@ fun LiquidPopover(
 }
 
 /**
- * iOS 26/27 Liquid Glass popover aligned with SwiftUI `.popover(isPresented:attachmentAnchor:arrowEdge:content:)`
- * and `feice11/mochi-compose` multi-spring liquid morph choreography.
+ * iOS 26/27 Liquid Glass popover aligned with SwiftUI `.popover(isPresented:attachmentAnchor:arrowEdge:content:)`,
+ * driven by an independent multi-spring morph choreography for platter bounds, corner radius, and content opacity.
  *
  * Keeps a constant G2 continuous [RoundedRectangle] shape on [LiquidGlassSurface] so backdrop
  * highlight rims stay perfectly aligned on every animation frame (zero double-corner artifacts),

@@ -1,5 +1,5 @@
 ---
-title: 徽章 (LiquidBadge)
+title: "徽章 (LiquidBadge)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 扩展</span></p>
@@ -37,7 +37,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 
 ### LiquidBadge
 
-<p><code class="notranslate" translate="no">LiquidBadge</code> 对齐 SwiftUI <code class="notranslate" translate="no">.badge(...)</code>，无参数时渲染小圆点，传入 <code class="notranslate" translate="no">count</code> 自动截断为 <code class="notranslate" translate="no">99+</code>，传入 <code class="notranslate" translate="no">text</code> 显示短标签，并依据背景亮度自动切换黑白文字色。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidBadge</code> 对齐 SwiftUI <code class="notranslate" translate="no" dir="ltr">.badge(...)</code>，无参数时渲染小圆点，传入 <code class="notranslate" translate="no" dir="ltr">count</code> 自动截断为 <code class="notranslate" translate="no" dir="ltr">99+</code>，传入 <code class="notranslate" translate="no" dir="ltr">text</code> 显示短标签，并依据背景亮度自动切换黑白文字色。</p>
 
 [LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
@@ -54,11 +54,11 @@ fun LiquidBadge(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">count</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | 徽章显示的数量
-<code class="notranslate" translate="no">text</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 显示的文字
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">maxCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">99</code> | 徽章显示数字的上限
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | 组件强调色
+<code class="notranslate" translate="no" dir="ltr">count</code> | <code class="notranslate" translate="no" dir="ltr">Int?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 徽章显示的数量
+<code class="notranslate" translate="no" dir="ltr">text</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 显示的文字
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">maxCount</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | <code class="notranslate" translate="no" dir="ltr">99</code> | 徽章显示数字的上限
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | 组件强调色
 
 ## 附属类型与默认配置
 

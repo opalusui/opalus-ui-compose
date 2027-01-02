@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransition
 import io.github.opalusui.opalus.ui.animation.OpalusPageTransitions
 import io.github.opalusui.opalus.ui.animation.SwipeDirection
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /** A stable destination identity and its host-owned content. Keep contentKey stable across updates. */
@@ -182,6 +183,54 @@ fun <T : Any> OpalusTransitionHost(
     }
 
     val currentEntries by rememberUpdatedState(entries)
+    val currentEnabled by rememberUpdatedState(gesturesEnabled)
+    val currentMode by rememberUpdatedState(gestureMode)
+    val targetKeys by rememberUpdatedState(incomingKeys)
+    val navigation = remember(layers) { OpalusNavigationState(layers) }
+
+    val input = remember(sourceRegistry, scope) {
+        BackInput(
+            currentKeys = { latestStack().toList() },
+            discardLayer = { stale ->
+                stale.recedeJob?.cancel()
+                stale.hiddenSourceId?.let(sourceRegistry::unmarkHidden)
+                stale.hiddenSourceId = null
+                layers.removeAll { it === stale }
+            },
+            canStart = {
+                val top = layers.lastOrNull()
+                currentEnabled && layers.size > 1 && top != null &&
+                    (top.transition.gestureMode ?: currentMode).opalus
+            },
+            isRemoved = { it.layerKey !in targetKeys },
+            activeTransitionProvider = { layers.lastOrNull()?.transition ?: currentTransition },
+            topLayerProvider = { layers.lastOrNull() },
+            sourceRegistry = sourceRegistry,
+            scope = scope,
+            durationScaleProvider = { currentDurationScale },
+            screenCorner = { with(density) { it.zoomOptions.displayCornerRadius.toPx() } },
+            onBackCommit = { currentOnBack() },
+            onProgressChanged = { currentOnBackProgress?.invoke(it) },
+            onGestureEvent = { currentOnGestureEvent?.invoke(it) },
+        )
+    }
+
+    fun removeExitedLayerIfIdle(layer: LayerRecord<T>, myJob: Job? = null) {
+        val isStillCurrent = myJob == null || layer.animJob == null || layer.animJob === myJob
+        if (isStillCurrent &&
+            layer.isExiting &&
+            layer.layerKey !in targetKeys &&
+            !layer.isDragging &&
+            !layer.isGestureSettling &&
+            !layer.systemDragging &&
+            layer.handoff == null &&
+            !input.isTrackingLayer(layer)
+        ) {
+            layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+            layer.hiddenSourceId = null
+            layers.removeAll { it === layer }
+        }
+    }
 
     SideEffect {
         val latestEntries = entries
@@ -254,6 +303,11 @@ fun <T : Any> OpalusTransitionHost(
                 existing.entry = entry
                 existing.transition = entryTrans
                 activeByKey[lk] = existing
+                if (!input.isTrackingLayer(existing) && !existing.systemDragging) {
+                    existing.isDragging = false
+                    existing.isGestureSettling = false
+                    existing.isZoomPushing = false
+                }
                 if (!existing.isDragging && !existing.systemDragging && !existing.isGestureSettling) {
                     if (existing.isExiting) {
                         existing.recedeJob?.cancel()
@@ -345,13 +399,26 @@ fun <T : Any> OpalusTransitionHost(
             layer.isExiting = true
             layer.systemDragging = false
             layer.isReversing = true
+            if (!input.isTrackingLayer(layer)) {
+                layer.isDragging = false
+                layer.isGestureSettling = false
+                layer.isZoomPushing = false
+                layer.isLanding = false
+            }
             layer.animJob?.cancel()
             if (layer.landedFromGesture || layer.progress.value <= 0.001f) {
                 layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
                 layer.hiddenSourceId = null
-                scope.launch {
-                    layer.recedeJob?.join()
-                    if (layer.isExiting) layers.remove(layer)
+                if (layer.recedeJob?.isActive == true) {
+                    scope.launch {
+                        try {
+                            layer.recedeJob?.join()
+                        } finally {
+                            removeExitedLayerIfIdle(layer)
+                        }
+                    }
+                } else {
+                    removeExitedLayerIfIdle(layer)
                 }
             } else {
                 val activeSrcId = layer.activeSourceId()
@@ -378,12 +445,12 @@ fun <T : Any> OpalusTransitionHost(
                     }
                 }
                 layer.animJob = scope.launch {
-                    runExitAnimation(layer, sourceRegistry) { currentDurationScale }
-                    layer.recedeJob?.join()
-                    if (layer.isExiting && !layer.isDragging && !layer.isGestureSettling && layer.handoff == null) {
-                        layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
-                        layer.hiddenSourceId = null
-                        layers.remove(layer)
+                    val myJob = coroutineContext[Job]
+                    try {
+                        runExitAnimation(layer, sourceRegistry) { currentDurationScale }
+                        layer.recedeJob?.join()
+                    } finally {
+                        removeExitedLayerIfIdle(layer, myJob)
                     }
                 }
             }
@@ -393,32 +460,36 @@ fun <T : Any> OpalusTransitionHost(
         val orphanedExiting = layers.filter {
             it.layerKey !in targetSet &&
                 it.isExiting &&
-                !it.isDragging &&
-                !it.isGestureSettling &&
+                !input.isTrackingLayer(it) &&
+                !it.systemDragging &&
                 (it.landedFromGesture || (it.handoff == null && it.animJob?.isActive != true))
         }
         orphanedExiting.forEach { layer ->
+            layer.isDragging = false
+            layer.isGestureSettling = false
+            layer.isZoomPushing = false
             if (layer.landedFromGesture || layer.progress.value <= 0.001f) {
                 layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
                 layer.hiddenSourceId = null
                 if (layer.recedeJob?.isActive == true) {
                     scope.launch {
-                        layer.recedeJob?.join()
-                        if (layer.isExiting && !layer.isDragging && !layer.isGestureSettling && layer.handoff == null) {
-                            layers.remove(layer)
+                        try {
+                            layer.recedeJob?.join()
+                        } finally {
+                            removeExitedLayerIfIdle(layer)
                         }
                     }
                 } else {
-                    layers.remove(layer)
+                    removeExitedLayerIfIdle(layer)
                 }
             } else {
                 layer.animJob = scope.launch {
-                    runExitAnimation(layer, sourceRegistry) { currentDurationScale }
-                    layer.recedeJob?.join()
-                    if (layer.isExiting && !layer.isDragging && !layer.isGestureSettling && layer.handoff == null) {
-                        layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
-                        layer.hiddenSourceId = null
-                        layers.remove(layer)
+                    val myJob = coroutineContext[Job]
+                    try {
+                        runExitAnimation(layer, sourceRegistry) { currentDurationScale }
+                        layer.recedeJob?.join()
+                    } finally {
+                        removeExitedLayerIfIdle(layer, myJob)
                     }
                 }
             }
@@ -457,42 +528,33 @@ fun <T : Any> OpalusTransitionHost(
         ?: topEntry?.transition
         ?: transition).gestureMode ?: gestureMode)
     val systemProgress = externalBackProgress?.takeIf { policy.system && it.isFinite() && entries.size > 1 }
-    val currentEnabled by rememberUpdatedState(gesturesEnabled)
-    val currentMode by rememberUpdatedState(gestureMode)
-    val targetKeys by rememberUpdatedState(incomingKeys)
-    val navigation = remember(layers) { OpalusNavigationState(layers) }
-
-    val input = remember(sourceRegistry, scope) {
-        BackInput(
-            currentKeys = { latestStack().toList() },
-            discardLayer = { stale ->
-                stale.recedeJob?.cancel()
-                stale.hiddenSourceId?.let(sourceRegistry::unmarkHidden)
-                stale.hiddenSourceId = null
-                layers.removeAll { it === stale }
-            },
-            canStart = {
-                val top = layers.lastOrNull()
-                currentEnabled && layers.size > 1 && top != null &&
-                    (top.transition.gestureMode ?: currentMode).opalus
-            },
-            isRemoved = { it.layerKey !in targetKeys },
-            activeTransitionProvider = { layers.lastOrNull()?.transition ?: currentTransition },
-            topLayerProvider = { layers.lastOrNull() },
-            sourceRegistry = sourceRegistry,
-            scope = scope,
-            durationScaleProvider = { currentDurationScale },
-            screenCorner = { with(density) { it.zoomOptions.displayCornerRadius.toPx() } },
-            onBackCommit = { currentOnBack() },
-            onProgressChanged = { currentOnBackProgress?.invoke(it) },
-            onGestureEvent = { currentOnGestureEvent?.invoke(it) },
-        )
-    }
     DisposableEffect(input) {
         input.attach()
         onDispose { input.detach() }
     }
-    SideEffect { input.reconcileGesture() }
+    SideEffect {
+        input.reconcileGesture()
+        // Self-healing guard: clear stale flags on untracked idle layers and purge dead exiting zombies.
+        val currentTargetSet = targetKeys.toSet()
+        for (i in layers.lastIndex downTo 0) {
+            val layer = layers[i]
+            val untracked = !input.isTrackingLayer(layer) && !layer.systemDragging
+            if (untracked && layer.animJob?.isActive != true) {
+                if (layer.isDragging) layer.isDragging = false
+                if (layer.isGestureSettling) layer.isGestureSettling = false
+                if (layer.isZoomPushing) layer.isZoomPushing = false
+                if (layer.isExiting &&
+                    layer.layerKey !in currentTargetSet &&
+                    layer.handoff == null &&
+                    layer.recedeJob?.isActive != true
+                ) {
+                    layer.hiddenSourceId?.let { sourceRegistry.unmarkHidden(it) }
+                    layer.hiddenSourceId = null
+                    layers.removeAt(i)
+                }
+            }
+        }
+    }
 
     ObserveSystemBack(layers, incomingKeys.lastOrNull(), systemProgress, input, sourceRegistry, currentDurationScale, currentOnBackProgress)
 

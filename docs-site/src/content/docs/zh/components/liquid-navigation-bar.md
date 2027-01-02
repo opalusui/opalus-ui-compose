@@ -1,8 +1,12 @@
 ---
-title: 导航栏 (LiquidNavigationBar)
+title: "导航栏 (LiquidNavigationBar)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 扩展</span></p>
+
+:::caution[破坏性改动 · 0.6.0]
+在 **0.6.0** 中，`titleMode` 参数已重命名为 `titleDisplayMode`。 [查看 0.5.0 → 0.6.0 迁移指南](/opalus-ui-compose/zh/migration/0.5-to-0.6/#liquid-navigation-bar-title-display-mode)
+:::
 
 `LiquidNavigationBar` 对齐 SwiftUI `NavigationStack` 头部规范，支持 `Inline` 行内居中与 `Large` 大标题两种模式，并提供前导返回按钮与尾部操作插槽。
 
@@ -36,7 +40,7 @@ LiquidNavigationBar(
 
 ### LiquidNavigationBar
 
-<p><code class="notranslate" translate="no">LiquidNavigationBar</code> 对齐 SwiftUI <code class="notranslate" translate="no">NavigationStack</code> 头部规范，支持 <code class="notranslate" translate="no">Inline</code> 行内居中与 <code class="notranslate" translate="no">Large</code> 大标题两种模式，并提供前导返回按钮与尾部操作插槽。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidNavigationBar</code> 对齐 SwiftUI <code class="notranslate" translate="no" dir="ltr">NavigationStack</code> 头部规范，支持 <code class="notranslate" translate="no" dir="ltr">Inline</code> 行内居中与 <code class="notranslate" translate="no" dir="ltr">Large</code> 大标题两种模式，并提供前导返回按钮与尾部操作插槽。</p>
 
 [LiquidBars.kt:42](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L42)
 
@@ -56,14 +60,14 @@ fun LiquidNavigationBar(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必填 | 主标题
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 副标题
-<code class="notranslate" translate="no">titleMode</code> | <code class="notranslate" translate="no"><a href="#liquidnavigationtitlemode">LiquidNavigationTitleMode</a></code> | <code class="notranslate" translate="no"><a href="#liquidnavigationtitlemodeinline">LiquidNavigationTitleMode.<wbr>Inline</a></code> | 标题显示方式
-<code class="notranslate" translate="no">leading</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 起始侧内容
-<code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable RowScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 末尾内容
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">title</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 必填 | 主标题
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">subtitle</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 副标题
+<code class="notranslate" translate="no" dir="ltr">titleMode</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidnavigationtitlemode">LiquidNavigationTitleMode</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidnavigationtitlemodeinline">LiquidNavigationTitleMode.<wbr>Inline</a></code> | 标题显示方式
+<code class="notranslate" translate="no" dir="ltr">leading</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 起始侧内容
+<code class="notranslate" translate="no" dir="ltr">trailing</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable RowScope.<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 末尾内容
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidNavigationTitleMode
 
@@ -101,7 +105,7 @@ Large
 
 <p>LiquidGlassStyle：附属参数类型与配置说明。</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -119,14 +123,14 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 是否响应交互
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
 
 ### LocalLiquidBackdrop
 

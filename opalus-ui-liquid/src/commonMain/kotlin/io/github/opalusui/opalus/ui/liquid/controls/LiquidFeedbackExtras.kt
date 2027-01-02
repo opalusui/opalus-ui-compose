@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -227,7 +228,7 @@ fun LiquidToast(
         }
     }
 
-    val reveal by animateFloatAsState(
+    val revealState = animateFloatAsState(
         targetValue = if (visible) 1f else 0f,
         animationSpec = if (visible) {
             spring(dampingRatio = 0.78f, stiffness = 360f, visibilityThreshold = 0.001f)
@@ -237,8 +238,10 @@ fun LiquidToast(
         label = "LiquidToastReveal"
     )
 
-    if (!visible && reveal <= 0.01f) return
-    val p = reveal.coerceIn(0f, 1f)
+    val isMounted by remember(visible) {
+        derivedStateOf { visible || revealState.value > 0.01f }
+    }
+    if (!isMounted) return
     val toneColor = when (tone) {
         LiquidToastTone.Neutral -> scheme.onGlass
         LiquidToastTone.Info -> scheme.accent
@@ -250,6 +253,7 @@ fun LiquidToast(
     Box(
         modifier = modifier
             .graphicsLayer {
+                val p = revealState.value.coerceIn(0f, 1f)
                 alpha = (p / 0.55f).coerceIn(0f, 1f)
                 translationY = (1f - p) * -18.dp.toPx()
             }
@@ -263,7 +267,7 @@ fun LiquidToast(
             accessibility = accessibility,
             isolateBackdrop = true,
             surfaceModifier = Modifier.graphicsLayer {
-                val s = lerp(0.88f, 1f, p)
+                val s = lerp(0.88f, 1f, revealState.value.coerceIn(0f, 1f))
                 scaleX = s
                 scaleY = s
             }
@@ -271,8 +275,8 @@ fun LiquidToast(
             Row(
                 modifier = Modifier
                     .liquidSmoothScale(
-                        scaleX = { lerp(0.88f, 1f, p) },
-                        scaleY = { lerp(0.88f, 1f, p) }
+                        scaleX = { lerp(0.88f, 1f, revealState.value.coerceIn(0f, 1f)) },
+                        scaleY = { lerp(0.88f, 1f, revealState.value.coerceIn(0f, 1f)) }
                     )
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,

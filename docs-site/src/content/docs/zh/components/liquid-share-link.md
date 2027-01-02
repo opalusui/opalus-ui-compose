@@ -1,5 +1,5 @@
 ---
-title: 分享链接 (LiquidShareLink)
+title: "分享链接 (LiquidShareLink)"
 ---
 
 `LiquidShareLink` 对齐 SwiftUI `ShareLink`，内置分享图标与玻璃胶囊外观，点击回调 `onShare` 可直接连接平台系统分享面板或导出逻辑。
@@ -33,7 +33,7 @@ LiquidShareLink(
 
 ### LiquidShareLink
 
-<p><code class="notranslate" translate="no">LiquidShareLink</code> 对齐 SwiftUI <code class="notranslate" translate="no">ShareLink</code>，内置分享图标与玻璃胶囊外观，点击回调 <code class="notranslate" translate="no">onShare</code> 可直接连接平台系统分享面板或导出逻辑。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidShareLink</code> 对齐 SwiftUI <code class="notranslate" translate="no" dir="ltr">ShareLink</code>，内置分享图标与玻璃胶囊外观，点击回调 <code class="notranslate" translate="no" dir="ltr">onShare</code> 可直接连接平台系统分享面板或导出逻辑。</p>
 
 [LiquidSemanticButtons.kt:47](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L47)
 
@@ -51,12 +51,12 @@ fun LiquidShareLink(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Share"</code> | 控件旁显示的标签。
-<code class="notranslate" translate="no">onShare</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 分享
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleglass">LiquidButtonStyle.<wbr>Glass</a></code> | 选择控件的展示样式。
-<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 控件尺寸
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Share"</code> | 控件旁显示的标签。
+<code class="notranslate" translate="no" dir="ltr">onShare</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 分享
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyleglass">LiquidButtonStyle.<wbr>Glass</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no" dir="ltr">size</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 控件尺寸
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ## 附属类型与默认配置
 

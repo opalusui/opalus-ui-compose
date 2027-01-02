@@ -1,5 +1,5 @@
 ---
-title: 融球容器 (LiquidMetaballContainer)
+title: "融球容器 (LiquidMetaballContainer)"
 ---
 
 `LiquidMetaballContainer` 对齐 SwiftUI `GlassEffectContainer`，通过顺序无关 GPU SDF 平滑并集着色器将邻近玻璃元素无缝拉丝融合。子组件挂载 `Modifier.liquidMetaball(state, key, unionId)` 即可自动加入融合组。
@@ -44,7 +44,7 @@ LiquidMetaballContainer(state = groupState) {
 
 ### LiquidMetaballContainer
 
-<p>便捷融球宿主容器，等价于 <code class="notranslate" translate="no">Box(modifier.liquidMetaballHost(state, backdrop), content = content)</code>。</p>
+<p>便捷融球宿主容器，等价于 <code class="notranslate" translate="no" dir="ltr">Box(modifier.liquidMetaballHost(state, backdrop), content = content)</code>。</p>
 
 [LiquidMetaballModifiers.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L93)
 
@@ -61,15 +61,15 @@ fun LiquidMetaballContainer(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | 提供玻璃效果采样的背景。
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">contentAlignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>TopStart</code> | 内容对齐方式
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable BoxScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 组件内部显示的内容
+<code class="notranslate" translate="no" dir="ltr">state</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr">emptyBackdrop(<wbr>)</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">contentAlignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>TopStart</code> | 内容对齐方式
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable BoxScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 组件内部显示的内容
 
 ### liquidMetaball
 
-<p>将任意 Compose 组件注册到指定的流体融球组 [state] 中。 同属于同一 [state] 且具有相同 [unionId] 的组件，在距离接近时会自动产生水滴融合与液桥折射效果； 不同 [unionId] 的组件在同一宿主下各自独立绘制，互不粘连。 同样支持直接挂载在 [LiquidTabBar] 的 <code class="notranslate" translate="no">modifier</code> 上：内部会自动将几何注册权移交给 [LiquidTabBarPlatter] 的真实底盘边界，并保持顶部滑块的三重光学折射。</p>
+<p>将任意 Compose 组件注册到指定的流体融球组 [state] 中。 同属于同一 [state] 且具有相同 [unionId] 的组件，在距离接近时会自动产生水滴融合与液桥折射效果； 不同 [unionId] 的组件在同一宿主下各自独立绘制，互不粘连。 同样支持直接挂载在 [LiquidTabBar] 的 <code class="notranslate" translate="no" dir="ltr">modifier</code> 上：内部会自动将几何注册权移交给 [LiquidTabBarPlatter] 的真实底盘边界，并保持顶部滑块的三重光学折射。</p>
 
 [LiquidMetaballModifiers.kt:114](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L114)
 
@@ -91,21 +91,21 @@ fun Modifier.liquidMetaball(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
-<code class="notranslate" translate="no">key</code> | <code class="notranslate" translate="no">Any?</code> | <code class="notranslate" translate="no">null</code> | 唯一标识符
-<code class="notranslate" translate="no">unionId</code> | <code class="notranslate" translate="no">Any</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 允许融合的分组标识
-<code class="notranslate" translate="no">shape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | 表面形状
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color?</code> | <code class="notranslate" translate="no">null</code> | 组件强调色
-<code class="notranslate" translate="no">smoothnessScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 平滑度缩放比例
-<code class="notranslate" translate="no">zIndex</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 图层绘制顺序
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
-<code class="notranslate" translate="no">offset</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Offset)?</code> | <code class="notranslate" translate="no">null</code> | 相对布局位置的偏移
-<code class="notranslate" translate="no">scale</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | 形状缩放比例
-<code class="notranslate" translate="no">alpha</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no">null</code> | 不透明度
+<code class="notranslate" translate="no" dir="ltr">state</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
+<code class="notranslate" translate="no" dir="ltr">key</code> | <code class="notranslate" translate="no" dir="ltr">Any?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 唯一标识符
+<code class="notranslate" translate="no" dir="ltr">unionId</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultunion">LiquidMetaballDefaultUnion</a></code> | 允许融合的分组标识
+<code class="notranslate" translate="no" dir="ltr">shape</code> | <code class="notranslate" translate="no" dir="ltr">Shape</code> | <code class="notranslate" translate="no" dir="ltr">Capsule(<wbr>)</code> | 表面形状
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 组件强调色
+<code class="notranslate" translate="no" dir="ltr">smoothnessScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1f</code> | 平滑度缩放比例
+<code class="notranslate" translate="no" dir="ltr">zIndex</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0f</code> | 图层绘制顺序
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 是否允许交互
+<code class="notranslate" translate="no" dir="ltr">offset</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Offset)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 相对布局位置的偏移
+<code class="notranslate" translate="no" dir="ltr">scale</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 形状缩放比例
+<code class="notranslate" translate="no" dir="ltr">alpha</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Float)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 不透明度
 
 ### liquidMetaballHost
 
-<p>在公共父容器上挂载流体融球宿主管线 [Modifier.liquidMetaballHost]。 所有通过 [Modifier.liquidMetaball] 挂载到同一 [state]（且拥有相同 <code class="notranslate" translate="no">unionId</code>）的子组件， 当彼此边缘距离接近或小于 <code class="notranslate" translate="no">state.spacing</code> 时，将在此宿主层的同一光学玻璃渲染管线中 自动拉出液桥并平滑融合为一体。</p>
+<p>在公共父容器上挂载流体融球宿主管线 [Modifier.liquidMetaballHost]。 所有通过 [Modifier.liquidMetaball] 挂载到同一 [state]（且拥有相同 <code class="notranslate" translate="no" dir="ltr">unionId</code>）的子组件， 当彼此边缘距离接近或小于 <code class="notranslate" translate="no" dir="ltr">state.spacing</code> 时，将在此宿主层的同一光学玻璃渲染管线中 自动拉出液桥并平滑融合为一体。</p>
 
 [LiquidMetaballModifiers.kt:75](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballModifiers.kt#L75)
 
@@ -118,8 +118,8 @@ fun Modifier.liquidMetaballHost(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">state</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no">emptyBackdrop(<wbr>)</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">state</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballgroupstate">LiquidMetaballGroupState</a></code> | 必填 | 重组时保留的状态
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr">emptyBackdrop(<wbr>)</code> | 提供玻璃效果采样的背景。
 
 ### LiquidMetaballGroupState
 
@@ -141,12 +141,12 @@ class LiquidMetaballGroupState(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">animationScope</code> | <code class="notranslate" translate="no">CoroutineScope</code> | 必填 | 运行动画的协程作用域
-<code class="notranslate" translate="no">initialSpacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | 初始间距
-<code class="notranslate" translate="no">initialColors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 初始配色
-<code class="notranslate" translate="no">initialOptics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 初始光学设置
-<code class="notranslate" translate="no">initialPhysics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 初始动画参数
-<code class="notranslate" translate="no">initialEvents</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 初始事件处理函数
+<code class="notranslate" translate="no" dir="ltr">animationScope</code> | <code class="notranslate" translate="no" dir="ltr">CoroutineScope</code> | 必填 | 运行动画的协程作用域
+<code class="notranslate" translate="no" dir="ltr">initialSpacing</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">24.<wbr>dp</code> | 初始间距
+<code class="notranslate" translate="no" dir="ltr">initialColors</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 初始配色
+<code class="notranslate" translate="no" dir="ltr">initialOptics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 初始光学设置
+<code class="notranslate" translate="no" dir="ltr">initialPhysics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 初始动画参数
+<code class="notranslate" translate="no" dir="ltr">initialEvents</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 初始事件处理函数
 
 ### LiquidMetaballGroupState.spacing
 
@@ -206,7 +206,7 @@ val clusterCount: Int
 
 ### LiquidMetaballGroupState.mergeProgress
 
-<p>查询组内任意两个已注册组件当前的融合进度 [0f..1f]。 - <code class="notranslate" translate="no">0f</code> 表示边缘间距大于等于融球触发半径 (<code class="notranslate" translate="no">spacing</code>)，完全分离； - <code class="notranslate" translate="no">1f</code> 表示两者边缘已经接触或重叠，处于完整融合态。</p>
+<p>查询组内任意两个已注册组件当前的融合进度 [0f..1f]。 - <code class="notranslate" translate="no" dir="ltr">0f</code> 表示边缘间距大于等于融球触发半径 (<code class="notranslate" translate="no" dir="ltr">spacing</code>)，完全分离； - <code class="notranslate" translate="no" dir="ltr">1f</code> 表示两者边缘已经接触或重叠，处于完整融合态。</p>
 
 [LiquidMetaballGroupState.kt:238](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/LiquidMetaballGroupState.kt#L238)
 
@@ -216,8 +216,8 @@ fun mergeProgress(keyA: Any, keyB: Any): Float
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | 必填 | 第一个形状的标识
-<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | 必填 | 第二个形状的标识
+<code class="notranslate" translate="no" dir="ltr">keyA</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 必填 | 第一个形状的标识
+<code class="notranslate" translate="no" dir="ltr">keyB</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 必填 | 第二个形状的标识
 
 ### LiquidMetaballGroupState.isMerged
 
@@ -231,8 +231,8 @@ fun isMerged(keyA: Any, keyB: Any): Boolean
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">keyA</code> | <code class="notranslate" translate="no">Any</code> | 必填 | 第一个形状的标识
-<code class="notranslate" translate="no">keyB</code> | <code class="notranslate" translate="no">Any</code> | 必填 | 第二个形状的标识
+<code class="notranslate" translate="no" dir="ltr">keyA</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 必填 | 第一个形状的标识
+<code class="notranslate" translate="no" dir="ltr">keyB</code> | <code class="notranslate" translate="no" dir="ltr">Any</code> | 必填 | 第二个形状的标识
 
 ### LiquidMetaballGroupState.prewarm
 
@@ -263,11 +263,11 @@ fun rememberLiquidMetaballGroupState(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">spacing</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">24.<wbr>dp</code> | 间距
-<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 各状态的配色
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 玻璃光学效果
-<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 动画和弹簧参数
-<code class="notranslate" translate="no">events</code> | <code class="notranslate" translate="no"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 事件处理函数集合
+<code class="notranslate" translate="no" dir="ltr">spacing</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">24.<wbr>dp</code> | 间距
+<code class="notranslate" translate="no" dir="ltr">colors</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballcolors">LiquidMetaballColors</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultscolors">LiquidMetaballDefaults.<wbr>colors</a>(<wbr>)</code> | 各状态的配色
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballoptics">LiquidMetaballOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsoptics">LiquidMetaballDefaults.<wbr>optics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no" dir="ltr">physics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballphysics">LiquidMetaballPhysics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsphysics">LiquidMetaballDefaults.<wbr>physics</a>(<wbr>)</code> | 动画和弹簧参数
+<code class="notranslate" translate="no" dir="ltr">events</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballevents">LiquidMetaballEvents</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmetaballdefaultsevents">LiquidMetaballDefaults.<wbr>events</a>(<wbr>)</code> | 事件处理函数集合
 
 ### LiquidMetaballColors
 
@@ -288,11 +288,11 @@ data class LiquidMetaballColors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 边框颜色
-<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 高光颜色
-<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 阴影颜色
-<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 内部阴影颜色
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必填 | 边框颜色
+<code class="notranslate" translate="no" dir="ltr">highlightColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必填 | 高光颜色
+<code class="notranslate" translate="no" dir="ltr">shadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必填 | 阴影颜色
+<code class="notranslate" translate="no" dir="ltr">innerShadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必填 | 内部阴影颜色
 
 ### LiquidMetaballDefaultUnion
 
@@ -331,12 +331,12 @@ fun colors(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否使用深色主题
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>36f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>40f)</code> | 表面颜色
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>24f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 边框颜色
-<code class="notranslate" translate="no">highlightColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White</code> | 高光颜色
-<code class="notranslate" translate="no">shadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | 阴影颜色
-<code class="notranslate" translate="no">innerShadowColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Black</code> | 内部阴影颜色
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 是否使用深色主题
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>36f) else Color(<wbr>0xFF1C1C1E).<wbr>copy(<wbr>alpha = 0.<wbr>40f)</code> | 表面颜色
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>24f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>14f)</code> | 边框颜色
+<code class="notranslate" translate="no" dir="ltr">highlightColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>White</code> | 高光颜色
+<code class="notranslate" translate="no" dir="ltr">shadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Black</code> | 阴影颜色
+<code class="notranslate" translate="no" dir="ltr">innerShadowColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Black</code> | 内部阴影颜色
 
 ### LiquidMetaballDefaults.optics
 
@@ -367,24 +367,24 @@ fun optics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否使用深色主题
-<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 模糊半径
-<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | 折射高度
-<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 折射强度
-<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 玻璃的纵深效果
-<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 边缘色散效果
-<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | 强度
-<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>34f else 0.<wbr>30f</code> | 高光不透明度
-<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | 高光角度（度）
-<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | 高光衰减速度
-<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>0.<wbr>dp</code> | 高光宽度
-<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | 边框宽度
-<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 阴影半径
-<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 阴影纵向
-<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) 0.<wbr>12f else 0.<wbr>30f</code> | 阴影不透明度
-<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>dp</code> | 内部阴影半径
-<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | 内部阴影不透明度
-<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 根据背景调整亮度
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 是否使用深色主题
+<code class="notranslate" translate="no" dir="ltr">blurRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">3.<wbr>dp</code> | 模糊半径
+<code class="notranslate" translate="no" dir="ltr">refractionHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">14.<wbr>dp</code> | 折射高度
+<code class="notranslate" translate="no" dir="ltr">refractionAmount</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 折射强度
+<code class="notranslate" translate="no" dir="ltr">depthEffect</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 玻璃的纵深效果
+<code class="notranslate" translate="no" dir="ltr">chromaticAberration</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 边缘色散效果
+<code class="notranslate" translate="no" dir="ltr">chromaticAberrationAmount</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>45f</code> | 强度
+<code class="notranslate" translate="no" dir="ltr">highlightAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) 0.<wbr>34f else 0.<wbr>30f</code> | 高光不透明度
+<code class="notranslate" translate="no" dir="ltr">highlightAngleDegrees</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">-55f</code> | 高光角度（度）
+<code class="notranslate" translate="no" dir="ltr">highlightFalloff</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">2.<wbr>6f</code> | 高光衰减速度
+<code class="notranslate" translate="no" dir="ltr">highlightWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0.<wbr>dp</code> | 高光宽度
+<code class="notranslate" translate="no" dir="ltr">borderWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>5.<wbr>dp</code> | 边框宽度
+<code class="notranslate" translate="no" dir="ltr">shadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 阴影半径
+<code class="notranslate" translate="no" dir="ltr">shadowOffsetY</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">3.<wbr>dp</code> | 阴影纵向
+<code class="notranslate" translate="no" dir="ltr">shadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) 0.<wbr>12f else 0.<wbr>30f</code> | 阴影不透明度
+<code class="notranslate" translate="no" dir="ltr">innerShadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>dp</code> | 内部阴影半径
+<code class="notranslate" translate="no" dir="ltr">innerShadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0f</code> | 内部阴影不透明度
+<code class="notranslate" translate="no" dir="ltr">adaptiveLuminance</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 根据背景调整亮度
 
 ### LiquidMetaballDefaults.physics
 
@@ -402,11 +402,11 @@ fun physics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | 融球连接强度
-<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | 重叠时的形变阻尼
-<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 触发融合事件的阈值
-<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 速度对拉伸的影响
-<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | 运动拉伸上限
+<code class="notranslate" translate="no" dir="ltr">bridgeStrength</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>72f</code> | 融球连接强度
+<code class="notranslate" translate="no" dir="ltr">overlapDamping</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0f</code> | 重叠时的形变阻尼
+<code class="notranslate" translate="no" dir="ltr">mergeEventThreshold</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 触发融合事件的阈值
+<code class="notranslate" translate="no" dir="ltr">velocityStretchFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>12f</code> | 速度对拉伸的影响
+<code class="notranslate" translate="no" dir="ltr">maxVelocityStretch</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>22f</code> | 运动拉伸上限
 
 ### LiquidMetaballDefaults.events
 
@@ -432,8 +432,8 @@ data class LiquidMetaballEvents(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">onMerged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 融合
-<code class="notranslate" translate="no">onSeparated</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 分离
+<code class="notranslate" translate="no" dir="ltr">onMerged</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 融合
+<code class="notranslate" translate="no" dir="ltr">onSeparated</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>keyA: Any, <wbr>keyB: Any) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 分离
 
 ### LiquidMetaballOptics
 
@@ -466,23 +466,23 @@ data class LiquidMetaballOptics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">blurRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | 模糊半径
-<code class="notranslate" translate="no">refractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | 折射高度
-<code class="notranslate" translate="no">refractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 折射强度
-<code class="notranslate" translate="no">depthEffect</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 玻璃的纵深效果
-<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 边缘色散效果
-<code class="notranslate" translate="no">chromaticAberrationAmount</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | 强度
-<code class="notranslate" translate="no">highlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>36f</code> | 高光不透明度
-<code class="notranslate" translate="no">highlightAngleDegrees</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">-55f</code> | 高光角度（度）
-<code class="notranslate" translate="no">highlightFalloff</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">2.<wbr>6f</code> | 高光衰减速度
-<code class="notranslate" translate="no">highlightWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">1.<wbr>6.<wbr>dp</code> | 高光宽度
-<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>75.<wbr>dp</code> | 边框宽度
-<code class="notranslate" translate="no">shadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | 阴影半径
-<code class="notranslate" translate="no">shadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 阴影纵向
-<code class="notranslate" translate="no">shadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>28f</code> | 阴影不透明度
-<code class="notranslate" translate="no">innerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">5.<wbr>dp</code> | 内部阴影半径
-<code class="notranslate" translate="no">innerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>18f</code> | 内部阴影不透明度
-<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 根据背景调整亮度
+<code class="notranslate" translate="no" dir="ltr">blurRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">4.<wbr>dp</code> | 模糊半径
+<code class="notranslate" translate="no" dir="ltr">refractionHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">14.<wbr>dp</code> | 折射高度
+<code class="notranslate" translate="no" dir="ltr">refractionAmount</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 折射强度
+<code class="notranslate" translate="no" dir="ltr">depthEffect</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 玻璃的纵深效果
+<code class="notranslate" translate="no" dir="ltr">chromaticAberration</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 边缘色散效果
+<code class="notranslate" translate="no" dir="ltr">chromaticAberrationAmount</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>45f</code> | 强度
+<code class="notranslate" translate="no" dir="ltr">highlightAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>36f</code> | 高光不透明度
+<code class="notranslate" translate="no" dir="ltr">highlightAngleDegrees</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">-55f</code> | 高光角度（度）
+<code class="notranslate" translate="no" dir="ltr">highlightFalloff</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">2.<wbr>6f</code> | 高光衰减速度
+<code class="notranslate" translate="no" dir="ltr">highlightWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>6.<wbr>dp</code> | 高光宽度
+<code class="notranslate" translate="no" dir="ltr">borderWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>75.<wbr>dp</code> | 边框宽度
+<code class="notranslate" translate="no" dir="ltr">shadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | 阴影半径
+<code class="notranslate" translate="no" dir="ltr">shadowOffsetY</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">3.<wbr>dp</code> | 阴影纵向
+<code class="notranslate" translate="no" dir="ltr">shadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>28f</code> | 阴影不透明度
+<code class="notranslate" translate="no" dir="ltr">innerShadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">5.<wbr>dp</code> | 内部阴影半径
+<code class="notranslate" translate="no" dir="ltr">innerShadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>18f</code> | 内部阴影不透明度
+<code class="notranslate" translate="no" dir="ltr">adaptiveLuminance</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 根据背景调整亮度
 
 ### LiquidMetaballPhysics
 
@@ -525,8 +525,8 @@ data class LiquidMetaballPhysics(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">bridgeStrength</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>72f</code> | 融球连接强度
-<code class="notranslate" translate="no">overlapDamping</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | 重叠时的形变阻尼
-<code class="notranslate" translate="no">mergeEventThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>35f</code> | 触发融合事件的阈值
-<code class="notranslate" translate="no">velocityStretchFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>12f</code> | 速度对拉伸的影响
-<code class="notranslate" translate="no">maxVelocityStretch</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>22f</code> | 运动拉伸上限
+<code class="notranslate" translate="no" dir="ltr">bridgeStrength</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>72f</code> | 融球连接强度
+<code class="notranslate" translate="no" dir="ltr">overlapDamping</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0f</code> | 重叠时的形变阻尼
+<code class="notranslate" translate="no" dir="ltr">mergeEventThreshold</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>35f</code> | 触发融合事件的阈值
+<code class="notranslate" translate="no" dir="ltr">velocityStretchFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>12f</code> | 速度对拉伸的影响
+<code class="notranslate" translate="no" dir="ltr">maxVelocityStretch</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>22f</code> | 运动拉伸上限

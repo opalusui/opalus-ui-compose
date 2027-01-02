@@ -1,5 +1,5 @@
 ---
-title: 下拉刷新指示器 (LiquidPullToRefreshIndicator)
+title: "下拉刷新指示器 (LiquidPullToRefreshIndicator)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 扩展</span></p>
@@ -35,7 +35,7 @@ LiquidPullToRefreshIndicator(
 
 ### LiquidPullToRefreshIndicator
 
-<p><code class="notranslate" translate="no">LiquidPullToRefreshIndicator</code> 呈现随下拉进度弹性拉伸并旋转箭头的玻璃水滴，刷新中切换为环形加载器；<code class="notranslate" translate="no">pullProgress</code> 首次跨过 <code class="notranslate" translate="no">1f</code> 时自动触发单次 <code class="notranslate" translate="no">Light(0.85f)</code> 阈值触感。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidPullToRefreshIndicator</code> 呈现随下拉进度弹性拉伸并旋转箭头的玻璃水滴，刷新中切换为环形加载器；<code class="notranslate" translate="no" dir="ltr">pullProgress</code> 首次跨过 <code class="notranslate" translate="no" dir="ltr">1f</code> 时自动触发单次 <code class="notranslate" translate="no" dir="ltr">Light(0.85f)</code> 阈值触感。</p>
 
 [LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
@@ -51,10 +51,10 @@ fun LiquidPullToRefreshIndicator(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">pullProgress</code> | <code class="notranslate" translate="no">Float</code> | 必填 | 下拉刷新进度
-<code class="notranslate" translate="no">isRefreshing</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否正在刷新
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">pullProgress</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | 必填 | 下拉刷新进度
+<code class="notranslate" translate="no" dir="ltr">isRefreshing</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 必填 | 是否正在刷新
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ## 附属类型与默认配置
 

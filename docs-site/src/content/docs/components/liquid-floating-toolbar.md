@@ -1,5 +1,5 @@
 ---
-title: LiquidFloatingToolbar
+title: "LiquidFloatingToolbar"
 ---
 
 `LiquidFloatingToolbar` mirrors SwiftUI `.toolbar` bottom action capsules. It cleanly transitions item emphasis between `Plain` and `GlassProminent` with automatic press-state reset so unselected labels never remain tinted or faded.
@@ -36,7 +36,7 @@ LiquidFloatingToolbar(
 
 ### LiquidFloatingToolbar
 
-<p><code class="notranslate" translate="no">LiquidFloatingToolbar</code> mirrors SwiftUI <code class="notranslate" translate="no">.toolbar</code> bottom action capsules. It cleanly transitions item emphasis between <code class="notranslate" translate="no">Plain</code> and <code class="notranslate" translate="no">GlassProminent</code> with automatic press-state reset so unselected labels never remain tinted or faded.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidFloatingToolbar</code> mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">.toolbar</code> bottom action capsules. It cleanly transitions item emphasis between <code class="notranslate" translate="no" dir="ltr">Plain</code> and <code class="notranslate" translate="no" dir="ltr">GlassProminent</code> with automatic press-state reset so unselected labels never remain tinted or faded.</p>
 
 [LiquidBars.kt:156](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L156)
 
@@ -53,15 +53,15 @@ fun LiquidFloatingToolbar(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidtoolbaritem">LiquidToolbarItem</a>&gt;</code> | Required | Entries displayed in order.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">items</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidtoolbaritem">LiquidToolbarItem</a>&gt;</code> | Required | Entries displayed in order.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 
 ### LiquidToolbarItem
 
-<p>Action descriptor for [LiquidFloatingToolbar], aligned with SwiftUI <code class="notranslate" translate="no">ToolbarItem</code>.</p>
+<p>Action descriptor for [LiquidFloatingToolbar], aligned with SwiftUI <code class="notranslate" translate="no" dir="ltr">ToolbarItem</code>.</p>
 
 [LiquidBars.kt:142](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBars.kt#L142)
 
@@ -80,21 +80,21 @@ data class LiquidToolbarItem(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | Required | Label displayed alongside the control.
-<code class="notranslate" translate="no">prominent</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Emphasizes the primary action.
-<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Marks an action that removes or discards data.
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
-<code class="notranslate" translate="no">badgeCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">0</code> | Number shown in the item badge.
-<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Runs when the user activates the item.
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Label displayed alongside the control.
+<code class="notranslate" translate="no" dir="ltr">prominent</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Emphasizes the primary action.
+<code class="notranslate" translate="no" dir="ltr">destructive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Marks an action that removes or discards data.
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no" dir="ltr">badgeCount</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | <code class="notranslate" translate="no" dir="ltr">0</code> | Number shown in the item badge.
+<code class="notranslate" translate="no" dir="ltr">onClick</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | Required | Runs when the user activates the item.
 
 ## Related types & defaults
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no" dir="ltr">Glass</code> + <code class="notranslate" translate="no" dir="ltr">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -112,14 +112,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LocalLiquidBackdrop
 

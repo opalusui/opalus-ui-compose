@@ -197,7 +197,7 @@ class DampedDragAnimation(
     private var currentSimVelocity: Float = 0f
 
     private fun startDragSimulationIfNeeded() {
-        if (dragJob != null && dragJob!!.isActive) return
+        if (dragJob?.isActive == true) return
         dragJob = animationScope.launch {
             var lastFrameTimeNanos = 0L
             var currentPos = dragValue

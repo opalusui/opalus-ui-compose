@@ -1,14 +1,9 @@
 package io.github.opalusui.opalus.ui.liquid.controls
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -19,6 +14,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,62 +24,42 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp as lerpColor
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
-import androidx.compose.ui.window.Popup
-import androidx.compose.ui.window.PopupProperties
-import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothScale
-import io.github.opalusui.opalus.ui.liquid.foundation.liquidSmoothstep
 import io.github.opalusui.opalus.ui.liquid.foundation.rememberLiquidPopupMotion
 import com.kyant.backdrop.Backdrop
 import com.kyant.shapes.RoundedRectangle
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassStyle
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSurfaceMorph
 import io.github.opalusui.opalus.ui.liquid.foundation.ResolvedLiquidGlassSurface
 import io.github.opalusui.opalus.ui.liquid.foundation.resolveForSurface
-import io.github.opalusui.opalus.ui.liquid.foundation.LiquidGlassVariant
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidSensoryFeedback
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidTheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidAccessibility
@@ -91,10 +67,7 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidBackdrop
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidColorScheme
 import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
-import kotlinx.coroutines.launch
-import kotlin.math.abs
 import kotlin.math.roundToInt
-import kotlin.math.tanh
 
 /**
  * Mirrors SwiftUI `.menuOrder(_:)`.
@@ -227,6 +200,8 @@ fun LiquidMenu(
     popupOffset: DpOffset = DpOffset.Zero,
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
+    backButtonContent: (@Composable (submenuTitle: String?) -> Unit)? = null,
+    doneButtonContent: (@Composable () -> Unit)? = null,
     trigger: @Composable () -> Unit
 ) {
     val isDark = LiquidTheme.isDark
@@ -325,8 +300,131 @@ fun LiquidMenu(
             menuOrder = menuOrder,
             dismissBehavior = dismissBehavior,
             interactive = expanded,
+            backButtonContent = backButtonContent,
+            doneButtonContent = doneButtonContent,
             onDismissRequest = { onExpandedChange(false) }
         )
+    }
+}
+
+/**
+ * Declarative slot overload of [LiquidMenu] aligned with SwiftUI `Menu { ... } label: { ... }`.
+ * Morphs the [trigger] into a floating Liquid Glass surface hosting custom [menuContent].
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun LiquidMenu(
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    trigger: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    menuWidth: Dp = 240.dp,
+    primaryAction: (() -> Unit)? = null,
+    triggerStyle: LiquidButtonStyle = LiquidButtonStyle.Glass,
+    triggerSize: LiquidButtonSize = LiquidButtonSize.Medium,
+    triggerRole: LiquidButtonRole = LiquidButtonRole.Default,
+    tint: Color = Color.Unspecified,
+    surfaceStyle: LiquidGlassStyle? = null,
+    morphFromTrigger: Boolean = true,
+    anchor: LiquidMenuAnchor = LiquidMenuAnchor.TopStart,
+    popupOffset: DpOffset = DpOffset.Zero,
+    autoFlip: Boolean = true,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    menuContent: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit
+) {
+    val isDark = LiquidTheme.isDark
+    val scheme = LocalLiquidColorScheme.current
+    val haptics = LocalLiquidHapticsController.current
+    val resolvedTriggerSurfaceColor = when (triggerStyle) {
+        LiquidButtonStyle.GlassProminent -> (
+            when {
+                tint != Color.Unspecified -> tint
+                triggerRole == LiquidButtonRole.Destructive -> scheme.destructive
+                else -> scheme.accent
+            }
+        ).copy(alpha = 0.98f)
+        LiquidButtonStyle.Solid -> when {
+            tint != Color.Unspecified -> tint.copy(alpha = 1f)
+            !isDark -> Color(0xFFE5E5EA)
+            else -> Color(0xFF2C2C2E)
+        }
+        LiquidButtonStyle.Tinted -> (if (tint != Color.Unspecified) tint else scheme.accent)
+            .copy(alpha = if (!isDark) 0.15f else 0.24f)
+        LiquidButtonStyle.Secondary -> if (!isDark) Color(0xFF787880).copy(alpha = 0.14f) else Color.White.copy(alpha = 0.14f)
+        LiquidButtonStyle.Plain -> Color.Transparent
+        LiquidButtonStyle.Glass, LiquidButtonStyle.Clear -> Color.Unspecified
+    }
+    val edge = when (anchor) {
+        LiquidMenuAnchor.BottomStart, LiquidMenuAnchor.BottomCenter, LiquidMenuAnchor.BottomEnd -> LiquidPopoverEdge.Top
+        LiquidMenuAnchor.CenterStart -> LiquidPopoverEdge.End
+        LiquidMenuAnchor.CenterEnd -> LiquidPopoverEdge.Start
+        LiquidMenuAnchor.TopStart, LiquidMenuAnchor.TopCenter, LiquidMenuAnchor.TopEnd -> LiquidPopoverEdge.Bottom
+    }
+    val horizontalAlignment = when (anchor) {
+        LiquidMenuAnchor.TopStart, LiquidMenuAnchor.BottomStart, LiquidMenuAnchor.CenterStart -> Alignment.Start
+        LiquidMenuAnchor.TopCenter, LiquidMenuAnchor.BottomCenter -> Alignment.CenterHorizontally
+        LiquidMenuAnchor.TopEnd, LiquidMenuAnchor.BottomEnd, LiquidMenuAnchor.CenterEnd -> Alignment.End
+    }
+    val elevatedStyle = surfaceStyle ?: liquidPopupStyle(isDark, if (tint != Color.Unspecified) tint.copy(alpha = 0.04f) else Color.Unspecified)
+
+    LiquidPopoverImpl(
+        expanded = expanded,
+        onDismissRequest = { onExpandedChange(false) },
+        modifier = modifier,
+        edge = edge,
+        morphFromTrigger = morphFromTrigger,
+        horizontalAlignment = horizontalAlignment,
+        popupOffset = popupOffset,
+        autoFlip = autoFlip,
+        minWidth = menuWidth,
+        maxWidth = menuWidth,
+        cornerRadius = 24.dp,
+        contentPadding = PaddingValues(6.dp),
+        backdrop = backdrop,
+        surfaceStyle = elevatedStyle,
+        triggerSurfaceColor = resolvedTriggerSurfaceColor,
+        isolateBackdrop = false,
+        trigger = {
+            Box(
+                modifier = Modifier.then(
+                    if (primaryAction != null) {
+                        Modifier.combinedClickable(
+                            enabled = true,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {
+                                haptics.perform(LiquidHapticSource.MenuTrigger, LiquidSensoryFeedback.Impact)
+                                primaryAction()
+                            },
+                            onLongClick = {
+                                haptics.perform(LiquidHapticSource.MenuTrigger, LiquidSensoryFeedback.Impact)
+                                onExpandedChange(!expanded)
+                            }
+                        )
+                    } else {
+                        Modifier
+                    }
+                )
+            ) {
+                LiquidButton(
+                    onClick = {
+                        if (primaryAction != null) primaryAction() else onExpandedChange(!expanded)
+                    },
+                    enabled = true,
+                    style = triggerStyle,
+                    size = triggerSize,
+                    role = triggerRole,
+                    tint = tint,
+                    backdrop = backdrop
+                ) {
+                    trigger()
+                }
+            }
+        }
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            menuContent { onExpandedChange(false) }
+        }
     }
 }
 
@@ -353,7 +451,7 @@ fun LiquidMenu(
     val accessibility = LocalLiquidAccessibility.current
     val elevatedStyle = surfaceStyle ?: liquidPopupStyle(isDark)
 
-    // Multi-spring liquid capsule-to-card choreography modeled after mochi-compose & iOS 26/27
+    // Multi-spring liquid capsule-to-card choreography: decouples tray geometry, corner morphing, and content reveal
     val density = LocalDensity.current
     val densityPx = density.density
     val motion = rememberLiquidPopupMotion(
@@ -480,9 +578,21 @@ fun LiquidMenuContent(
     dismissBehavior: LiquidMenuActionDismissBehavior = LiquidMenuActionDismissBehavior.Automatic,
     interactive: Boolean = true,
     flowProgress: Float = 1f,
+    backButtonContent: (@Composable (submenuTitle: String?) -> Unit)? = null,
+    doneButtonContent: (@Composable () -> Unit)? = null,
     onDismissRequest: () -> Unit
 ) {
-    LiquidMenuRows(items, header, menuOrder, dismissBehavior, interactive, flowProgress, onDismissRequest)
+    LiquidMenuRows(
+        items = items,
+        header = header,
+        menuOrder = menuOrder,
+        dismissBehavior = dismissBehavior,
+        interactive = interactive,
+        flowProgress = flowProgress,
+        backButtonContent = backButtonContent,
+        doneButtonContent = doneButtonContent,
+        onDismissRequest = onDismissRequest
+    )
 }
 
 @Composable
@@ -494,7 +604,9 @@ internal fun LiquidMenuRows(
     interactive: Boolean = true,
     flowProgress: Float = 1f,
     onDismissRequest: () -> Unit,
-    trailingIcon: (@Composable (Int) -> Unit)? = null
+    trailingIcon: (@Composable (Int) -> Unit)? = null,
+    backButtonContent: (@Composable (submenuTitle: String?) -> Unit)? = null,
+    doneButtonContent: (@Composable () -> Unit)? = null
 ) {
     val submenuStack = remember { mutableStateListOf<LiquidMenuItem>() }
     LaunchedEffect(interactive) {
@@ -544,18 +656,22 @@ internal fun LiquidMenuRows(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(
-                        text = "‹",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = accentActionColor
-                    )
-                    Text(
-                        text = activeHeader ?: "Back",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = scheme.onGlassSecondary
-                    )
+                    if (backButtonContent != null) {
+                        backButtonContent(activeHeader)
+                    } else {
+                        Text(
+                            text = "‹",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = accentActionColor
+                        )
+                        Text(
+                            text = activeHeader ?: "Back",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = scheme.onGlassSecondary
+                        )
+                    }
                 }
                 Box(
                     modifier = Modifier
@@ -577,11 +693,7 @@ internal fun LiquidMenuRows(
                         fontWeight = FontWeight.SemiBold,
                         color = scheme.onGlassSecondary.copy(alpha = 0.78f)
                     )
-                    Text(
-                        text = "Done",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = accentActionColor,
+                    Box(
                         modifier = Modifier.clickable(
                             enabled = interactive,
                             interactionSource = remember { MutableInteractionSource() },
@@ -590,7 +702,18 @@ internal fun LiquidMenuRows(
                             haptics.perform(LiquidHapticSource.MenuItem, LiquidSensoryFeedback.Selection)
                             onDismissRequest()
                         }
-                    )
+                    ) {
+                        if (doneButtonContent != null) {
+                            doneButtonContent()
+                        } else {
+                            Text(
+                                text = "Done",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = accentActionColor
+                            )
+                        }
+                    }
                 }
                 Box(
                     modifier = Modifier

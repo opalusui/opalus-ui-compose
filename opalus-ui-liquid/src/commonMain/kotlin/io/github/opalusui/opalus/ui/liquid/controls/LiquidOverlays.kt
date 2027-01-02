@@ -1,6 +1,7 @@
 package io.github.opalusui.opalus.ui.liquid.controls
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -101,14 +101,17 @@ internal fun overlayColorScheme(isDark: Boolean?) = when (isDark) {
  */
 @Composable
 fun LiquidSheet(
-    visible: Boolean,
+    isPresented: Boolean,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
     detent: LiquidSheetDetent = LiquidSheetDetent.Medium,
+    detents: Set<LiquidSheetDetent> = setOf(detent),
+    onDetentChange: ((LiquidSheetDetent) -> Unit)? = null,
     showDragIndicator: Boolean = true,
     surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
+    closeButtonContent: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val isDark = LiquidTheme.isDark
@@ -117,9 +120,22 @@ fun LiquidSheet(
     val haptics = LocalLiquidHapticsController.current
     val scope = rememberCoroutineScope()
     val dragOffsetY = remember { Animatable(0f) }
+    val sortedDetents = remember(detents, detent) {
+        (detents + detent).sortedBy { it.minHeight }
+    }
+    var activeDetent by remember(detent) { mutableStateOf(detent) }
+    val animatedMinHeight by animateDpAsState(
+        targetValue = activeDetent.minHeight,
+        animationSpec = spring(dampingRatio = 0.84f, stiffness = 320f),
+        label = "LiquidSheetDetentHeight"
+    )
+    val currentOnDetentChange by rememberUpdatedState(onDetentChange)
 
-    LaunchedEffect(visible) {
-        if (visible) dragOffsetY.snapTo(0f)
+    LaunchedEffect(isPresented, detent) {
+        if (isPresented) {
+            activeDetent = detent
+            dragOffsetY.snapTo(0f)
+        }
     }
 
     val sheetStyle = surfaceStyle ?: LiquidGlassDefaults.regular(
@@ -143,15 +159,15 @@ fun LiquidSheet(
     )
 
     val revealState = animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = if (visible) {
+        targetValue = if (isPresented) 1f else 0f,
+        animationSpec = if (isPresented) {
             spring(dampingRatio = 0.86f, stiffness = 280f, visibilityThreshold = 0.001f)
         } else {
             spring(dampingRatio = 0.98f, stiffness = 380f, visibilityThreshold = 0.001f)
         },
         label = "LiquidSheetReveal"
     )
-    val isVisibleState by rememberUpdatedState(visible)
+    val isVisibleState by rememberUpdatedState(isPresented)
     val isMounted by remember { derivedStateOf { isVisibleState || revealState.value > 0.01f } }
 
     // Read revealState strictly inside graphicsLayer so enter/exit/drag causes zero recompositions.
@@ -169,19 +185,43 @@ fun LiquidSheet(
             LiquidGlassSurface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = detent.minHeight)
+                    .heightIn(min = animatedMinHeight)
                     .pointerInput(Unit) {
                         detectTapGestures { }
                     }
-                    .pointerInput(visible) {
+                    .pointerInput(isPresented, sortedDetents, activeDetent) {
                     detectVerticalDragGestures(
                         onDragEnd = {
-                            if (dragOffsetY.value > 72.dp.toPx()) {
-                                haptics.perform(LiquidHapticSource.SheetDismiss, LiquidSensoryFeedback.Selection)
-                                onDismissRequest()
-                            } else {
-                                scope.launch {
-                                    dragOffsetY.animateTo(0f, spring(dampingRatio = 0.65f, stiffness = 320f))
+                            val currentIdx = sortedDetents.indexOf(activeDetent).coerceAtLeast(0)
+                            val canExpand = currentIdx < sortedDetents.lastIndex
+                            val canCollapse = currentIdx > 0
+                            when {
+                                canExpand && dragOffsetY.value < -36.dp.toPx() -> {
+                                    val nextDetent = sortedDetents[currentIdx + 1]
+                                    activeDetent = nextDetent
+                                    haptics.perform(LiquidHapticSource.SheetDismiss, LiquidSensoryFeedback.Selection)
+                                    currentOnDetentChange?.invoke(nextDetent)
+                                    scope.launch {
+                                        dragOffsetY.animateTo(0f, spring(dampingRatio = 0.72f, stiffness = 360f))
+                                    }
+                                }
+                                canCollapse && dragOffsetY.value > 56.dp.toPx() -> {
+                                    val prevDetent = sortedDetents[currentIdx - 1]
+                                    activeDetent = prevDetent
+                                    haptics.perform(LiquidHapticSource.SheetDismiss, LiquidSensoryFeedback.Selection)
+                                    currentOnDetentChange?.invoke(prevDetent)
+                                    scope.launch {
+                                        dragOffsetY.animateTo(0f, spring(dampingRatio = 0.72f, stiffness = 360f))
+                                    }
+                                }
+                                !canCollapse && dragOffsetY.value > 72.dp.toPx() -> {
+                                    haptics.perform(LiquidHapticSource.SheetDismiss, LiquidSensoryFeedback.Selection)
+                                    onDismissRequest()
+                                }
+                                else -> {
+                                    scope.launch {
+                                        dragOffsetY.animateTo(0f, spring(dampingRatio = 0.65f, stiffness = 320f))
+                                    }
                                 }
                             }
                         },
@@ -192,10 +232,13 @@ fun LiquidSheet(
                         },
                         onVerticalDrag = { _, dragAmount ->
                             scope.launch {
-                                val next = dragOffsetY.value + dragAmount
-                                // Rubber-band resistance when pulling upward
-                                val damped = if (next < 0f) next * 0.25f else next
-                                dragOffsetY.snapTo(damped)
+                                val canExpand = sortedDetents.indexOf(activeDetent) < sortedDetents.lastIndex
+                                val step = if (dragOffsetY.value + dragAmount < 0f && dragAmount < 0f) {
+                                    dragAmount * (if (canExpand) 0.65f else 0.25f)
+                                } else {
+                                    dragAmount
+                                }
+                                dragOffsetY.snapTo(dragOffsetY.value + step)
                             }
                         }
                     )
@@ -240,7 +283,13 @@ fun LiquidSheet(
                             onClick = onDismissRequest,
                             modifier = Modifier.align(Alignment.CenterEnd),
                             size = 36.dp
-                        ) { Text("×", fontSize = 22.sp) }
+                        ) {
+                            if (closeButtonContent != null) {
+                                closeButtonContent()
+                            } else {
+                                Text("×", fontSize = 22.sp)
+                            }
+                        }
                     }
                 }
 
@@ -270,7 +319,7 @@ data class LiquidAlertAction(
  */
 @Composable
 fun LiquidAlert(
-    visible: Boolean,
+    isPresented: Boolean,
     onDismissRequest: () -> Unit,
     title: String,
     modifier: Modifier = Modifier,
@@ -308,15 +357,15 @@ fun LiquidAlert(
     )
 
     val revealState = animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = if (visible) {
+        targetValue = if (isPresented) 1f else 0f,
+        animationSpec = if (isPresented) {
             spring(dampingRatio = 1.0f, stiffness = 380f, visibilityThreshold = 0.001f)
         } else {
             spring(dampingRatio = 1.0f, stiffness = 460f, visibilityThreshold = 0.001f)
         },
         label = "LiquidAlertReveal"
     )
-    val isVisibleState by rememberUpdatedState(visible)
+    val isVisibleState by rememberUpdatedState(isPresented)
     val isMounted by remember { derivedStateOf { isVisibleState || revealState.value > 0.01f } }
 
     if (isMounted) {
@@ -530,7 +579,7 @@ fun LiquidAlert(
  */
 @Composable
 fun LiquidConfirmationDialog(
-    visible: Boolean,
+    isPresented: Boolean,
     onDismissRequest: () -> Unit,
     title: String,
     actions: List<LiquidAlertAction>,
@@ -538,7 +587,8 @@ fun LiquidConfirmationDialog(
     message: String? = null,
     cancelTitle: String? = "Cancel",
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    cancelContent: (@Composable () -> Unit)? = null
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
@@ -547,15 +597,15 @@ fun LiquidConfirmationDialog(
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
 
     val revealState = animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = if (visible) {
+        targetValue = if (isPresented) 1f else 0f,
+        animationSpec = if (isPresented) {
             spring(dampingRatio = 0.86f, stiffness = 300f, visibilityThreshold = 0.001f)
         } else {
             spring(dampingRatio = 0.98f, stiffness = 400f, visibilityThreshold = 0.001f)
         },
         label = "LiquidConfirmReveal"
     )
-    val isVisibleState by rememberUpdatedState(visible)
+    val isVisibleState by rememberUpdatedState(isPresented)
     val isMounted by remember { derivedStateOf { isVisibleState || revealState.value > 0.01f } }
 
     if (isMounted) {
@@ -686,7 +736,7 @@ fun LiquidConfirmationDialog(
                 }
             }
 
-            if (cancelTitle != null) {
+            if (cancelTitle != null || cancelContent != null) {
                 val cancelButtonColors = LiquidButtonDefaults.colors(
                     isDark = isDark,
                     glassSurface = if (isSolidOverlay) {
@@ -722,12 +772,16 @@ fun LiquidConfirmationDialog(
                         .fillMaxWidth()
                         .heightIn(min = 50.dp)
                 ) {
-                    Text(
-                        text = cancelTitle,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = cancelTextColor
-                    )
+                    if (cancelContent != null) {
+                        cancelContent()
+                    } else {
+                        Text(
+                            text = cancelTitle.orEmpty(),
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = cancelTextColor
+                        )
+                    }
                 }
             }
         }
@@ -753,7 +807,6 @@ suspend fun SurfaceController.showLiquidAlert(
         val scope = rememberCoroutineScope()
         // Start false on frame 0 and flip to state.visible on frame 1 so entrance spring animation always plays!
         var shown by remember { mutableStateOf(false) }
-        LaunchedEffect(state.visible) { shown = state.visible }
         val scrimAlphaState = animateFloatAsState(
             targetValue = if (shown) 0.36f else 0f,
             animationSpec = spring(stiffness = 380f),
@@ -770,6 +823,9 @@ suspend fun SurfaceController.showLiquidAlert(
                 state.resolve(result)
                 state.close()
             }
+        }
+        LaunchedEffect(state.visible) {
+            if (state.visible) shown = true else dismissWith(null)
         }
         LiquidTheme(
             colorScheme = overlayColorScheme(isDark),
@@ -790,7 +846,7 @@ suspend fun SurfaceController.showLiquidAlert(
                         }
                 )
                 LiquidAlert(
-                    visible = shown,
+                    isPresented = shown,
                     onDismissRequest = { dismissWith(null) },
                     title = title,
                     message = message,
@@ -819,6 +875,7 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
     actions: List<LiquidAlertAction>,
     message: String? = null,
     cancelTitle: String = "Cancel",
+    cancelContent: (@Composable () -> Unit)? = null,
     isDark: Boolean? = null,
     surfaceStyle: LiquidGlassStyle? = null,
     backdrop: Backdrop? = null
@@ -826,7 +883,6 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
     Surface.create<Int> { state ->
         val scope = rememberCoroutineScope()
         var shown by remember { mutableStateOf(false) }
-        LaunchedEffect(state.visible) { shown = state.visible }
         val scrimAlphaState = animateFloatAsState(
             targetValue = if (shown) 0.36f else 0f,
             animationSpec = spring(stiffness = 380f),
@@ -843,6 +899,9 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
                 state.resolve(result)
                 state.close()
             }
+        }
+        LaunchedEffect(state.visible) {
+            if (state.visible) shown = true else dismissWith(null)
         }
         LiquidTheme(
             colorScheme = overlayColorScheme(isDark),
@@ -863,11 +922,12 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
                         }
                 )
                 LiquidConfirmationDialog(
-                    visible = shown,
+                    isPresented = shown,
                     onDismissRequest = { dismissWith(null) },
                     title = title,
                     message = message,
                     cancelTitle = cancelTitle,
+                    cancelContent = cancelContent,
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 28.dp),
                     surfaceStyle = surfaceStyle,
                     actions = actions.mapIndexed { idx, action ->
@@ -888,6 +948,8 @@ suspend fun SurfaceController.showLiquidConfirmationDialog(
 suspend fun SurfaceController.showLiquidSheet(
     title: String? = null,
     detent: LiquidSheetDetent = LiquidSheetDetent.Medium,
+    detents: Set<LiquidSheetDetent> = setOf(detent),
+    onDetentChange: ((LiquidSheetDetent) -> Unit)? = null,
     showDragIndicator: Boolean = true,
     isDark: Boolean? = null,
     surfaceStyle: LiquidGlassStyle? = null,
@@ -897,7 +959,6 @@ suspend fun SurfaceController.showLiquidSheet(
     Surface.create<Unit> { state ->
         val scope = rememberCoroutineScope()
         var shown by remember { mutableStateOf(false) }
-        LaunchedEffect(state.visible) { shown = state.visible }
         val scrimAlphaState = animateFloatAsState(
             targetValue = if (shown) 0.36f else 0f,
             animationSpec = spring(stiffness = 380f),
@@ -914,6 +975,9 @@ suspend fun SurfaceController.showLiquidSheet(
                 state.resolve(Unit)
                 state.close()
             }
+        }
+        LaunchedEffect(state.visible) {
+            if (state.visible) shown = true else dismiss()
         }
         LiquidTheme(
             colorScheme = overlayColorScheme(isDark),
@@ -934,10 +998,12 @@ suspend fun SurfaceController.showLiquidSheet(
                         }
                 )
                 LiquidSheet(
-                    visible = shown,
+                    isPresented = shown,
                     onDismissRequest = { dismiss() },
                     title = title,
                     detent = detent,
+                    detents = detents,
+                    onDetentChange = onDetentChange,
                     showDragIndicator = showDragIndicator,
                     surfaceStyle = surfaceStyle,
                     modifier = Modifier.align(Alignment.BottomCenter).widthIn(max = 520.dp)

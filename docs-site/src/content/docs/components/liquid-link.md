@@ -1,5 +1,5 @@
 ---
-title: LiquidLink
+title: "LiquidLink"
 ---
 
 `LiquidLink` mirrors SwiftUI `Link` with a compact plain button layout and an inline open-in-new icon. Use it inside lists, forms, or footers to open external pages without adding heavy chrome.
@@ -33,7 +33,7 @@ LiquidLink(
 
 ### LiquidLink
 
-<p><code class="notranslate" translate="no">LiquidLink</code> mirrors SwiftUI <code class="notranslate" translate="no">Link</code> with a compact plain button layout and an inline open-in-new icon. Use it inside lists, forms, or footers to open external pages without adding heavy chrome.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidLink</code> mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">Link</code> with a compact plain button layout and an inline open-in-new icon. Use it inside lists, forms, or footers to open external pages without adding heavy chrome.</p>
 
 [LiquidSemanticButtons.kt:23](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L23)
 
@@ -51,18 +51,18 @@ fun LiquidLink(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | Required | Label displayed alongside the control.
-<code class="notranslate" translate="no">onOpen</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles opening the link.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleplain">LiquidButtonStyle.<wbr>Plain</a></code> | Selects how the control is presented.
-<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | Selects the size of the control.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Label displayed alongside the control.
+<code class="notranslate" translate="no" dir="ltr">onOpen</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles opening the link.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyleplain">LiquidButtonStyle.<wbr>Plain</a></code> | Selects how the control is presented.
+<code class="notranslate" translate="no" dir="ltr">size</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | Selects the size of the control.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 
 ## Related types & defaults
 
 ### LiquidButtonStyle
 
-<p>Button visual hierarchy aligned with SwiftUI <code class="notranslate" translate="no">.buttonStyle(.glass / .glassProminent)</code>.</p>
+<p>Button visual hierarchy aligned with SwiftUI <code class="notranslate" translate="no" dir="ltr">.buttonStyle(.glass / .glassProminent)</code>.</p>
 
 [LiquidButton.kt:93](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L93)
 
@@ -128,7 +128,7 @@ Plain
 
 ### LiquidButtonSize
 
-<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code class="notranslate" translate="no">.controlSize(_:)</code>.</p>
+<p>Preset sizing tokens for [LiquidButton] aligned with SwiftUI <code class="notranslate" translate="no" dir="ltr">.controlSize(_:)</code>.</p>
 
 [LiquidButton.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidButton.kt#L123)
 

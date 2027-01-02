@@ -134,6 +134,46 @@ object LiquidSegmentedControlDefaults {
  * identical droplet physics, optical lens refraction, shadow handling, metaball integration,
  * and smooth 1.0x raster text scaling.
  */
+/**
+ * Value-bound overload of [LiquidSegmentedControl] aligned with SwiftUI `Picker(selection: Binding<T>)`.
+ */
+@Composable
+fun <T> LiquidSegmentedControl(
+    items: List<T>,
+    selectedItem: T,
+    onSelectedItemChange: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    solidSurface: Boolean = false,
+    onSegmentCrossed: ((T) -> Unit)? = null,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    colors: LiquidSegmentedControlColors = LiquidSegmentedControlDefaults.colors(),
+    dimensions: LiquidSegmentedControlDimensions = LiquidSegmentedControlDefaults.dimensions(),
+    optics: LiquidSegmentedControlOptics = LiquidSegmentedControlDefaults.optics(isDark = LiquidTheme.isDark),
+    physics: LiquidTabBarPhysics = LiquidSegmentedControlDefaults.physics(),
+    shapes: LiquidSegmentedControlShapes = LiquidSegmentedControlDefaults.shapes(),
+    itemContent: @Composable (item: T, selected: Boolean) -> Unit
+) {
+    if (items.isEmpty()) return
+    val resolvedIndex = items.indexOf(selectedItem).coerceAtLeast(0)
+    LiquidSegmentedControl(
+        items = items,
+        selectedIndex = resolvedIndex,
+        onSelectedIndexChange = { _, item -> onSelectedItemChange(item) },
+        modifier = modifier,
+        enabled = enabled,
+        solidSurface = solidSurface,
+        onSegmentCrossed = onSegmentCrossed?.let { cb -> { _, item -> cb(item) } },
+        backdrop = backdrop,
+        colors = colors,
+        dimensions = dimensions,
+        optics = optics,
+        physics = physics,
+        shapes = shapes,
+        itemContent = { _, item, selected -> itemContent(item, selected) }
+    )
+}
+
 @Composable
 fun <T> LiquidSegmentedControl(
     items: List<T>,

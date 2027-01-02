@@ -196,6 +196,58 @@ fun LiquidSidebar(
  * Two-pane iOS 26 / macOS 26 split view aligned with SwiftUI `NavigationSplitView`.
  * Reuses [LiquidSidebar] and [LiquidIconButton] for the collapsible sidebar toggle.
  */
+/**
+ * Declarative slot overload of [LiquidNavigationSplitView] aligned with SwiftUI `NavigationSplitView(sidebar:detail:)`.
+ */
+@Composable
+fun LiquidNavigationSplitView(
+    sidebar: @Composable (closeSidebar: () -> Unit) -> Unit,
+    modifier: Modifier = Modifier,
+    sidebarWidth: Dp = 216.dp,
+    initialSidebarVisible: Boolean? = null,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    detail: @Composable (toggleSidebar: () -> Unit, isSidebarVisible: Boolean) -> Unit
+) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val compact = maxWidth < 460.dp
+        val availableWidth = (maxWidth - 52.dp).coerceAtLeast(0.dp)
+        var sidebarVisible by remember(compact) { mutableStateOf(initialSidebarVisible ?: !compact) }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            AnimatedVisibility(
+                visible = sidebarVisible,
+                enter = expandHorizontally(spring(dampingRatio = 0.86f, stiffness = 360f)) + fadeIn(),
+                exit = shrinkHorizontally(spring(dampingRatio = 0.92f, stiffness = 420f)) + fadeOut()
+            ) {
+                Box(modifier = Modifier.width(sidebarWidth.coerceAtMost(availableWidth))) {
+                    sidebar { if (compact) sidebarVisible = false }
+                }
+            }
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                LiquidIconButton(
+                    onClick = { sidebarVisible = !sidebarVisible },
+                    style = LiquidButtonStyle.Glass,
+                    size = 36.dp,
+                    backdrop = backdrop
+                ) {
+                    LiquidGlyphSidebar(size = 18.dp)
+                }
+                if (!compact || !sidebarVisible) {
+                    detail({ sidebarVisible = !sidebarVisible }, sidebarVisible)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun LiquidNavigationSplitView(
     sidebarItems: List<LiquidSidebarItem>,

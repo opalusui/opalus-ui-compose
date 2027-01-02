@@ -1,5 +1,5 @@
 ---
-title: インジケータ概要
+title: "インジケータ概要"
 ---
 
 <!-- generated overview by generate-api.mjs -->

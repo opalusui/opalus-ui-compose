@@ -1,5 +1,5 @@
 ---
-title: 菜单 (LiquidMenu)
+title: "菜单 (LiquidMenu)"
 ---
 
 `LiquidMenu` 对齐 SwiftUI `Menu`，静止态为原生 `LiquidButton`，点击后通过绘制阶段 `LiquidSurfaceMorph` 平滑熔化展开为悬浮玻璃菜单。支持分组标题、勾选、危险项分割线、快捷键标签、内联多级子菜单及 `primaryAction` 长按展开。
@@ -44,7 +44,7 @@ LiquidMenu(
 
 ### LiquidMenu
 
-<p><code class="notranslate" translate="no">LiquidMenu</code> 对齐 SwiftUI <code class="notranslate" translate="no">Menu</code>，静止态为原生 <code class="notranslate" translate="no">LiquidButton</code>，点击后通过绘制阶段 <code class="notranslate" translate="no">LiquidSurfaceMorph</code> 平滑熔化展开为悬浮玻璃菜单。支持分组标题、勾选、危险项分割线、快捷键标签、内联多级子菜单及 <code class="notranslate" translate="no">primaryAction</code> 长按展开。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidMenu</code> 对齐 SwiftUI <code class="notranslate" translate="no" dir="ltr">Menu</code>，静止态为原生 <code class="notranslate" translate="no" dir="ltr">LiquidButton</code>，点击后通过绘制阶段 <code class="notranslate" translate="no" dir="ltr">LiquidSurfaceMorph</code> 平滑熔化展开为悬浮玻璃菜单。支持分组标题、勾选、危险项分割线、快捷键标签、内联多级子菜单及 <code class="notranslate" translate="no" dir="ltr">primaryAction</code> 长按展开。</p>
 
 [LiquidMenu.kt:192](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L192)
 
@@ -77,30 +77,30 @@ fun LiquidMenu(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否展开内容
-<code class="notranslate" translate="no">onExpandedChange</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必填 | 展开状态变化
-<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 顶部内容
-<code class="notranslate" translate="no">menuWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">240.<wbr>dp</code> | 菜单宽度
-<code class="notranslate" translate="no">menuOrder</code> | <code class="notranslate" translate="no"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | 菜单项顺序
-<code class="notranslate" translate="no">dismissBehavior</code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.<wbr>Automatic</a></code> | 关闭菜单的时机
-<code class="notranslate" translate="no">primaryAction</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 直接点击时执行的操作
-<code class="notranslate" translate="no">triggerStyle</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyleglass">LiquidButtonStyle.<wbr>Glass</a></code> | 触发按钮样式
-<code class="notranslate" translate="no">triggerSize</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizemedium">LiquidButtonSize.<wbr>Medium</a></code> | 触发按钮尺寸
-<code class="notranslate" translate="no">triggerRole</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | 触发按钮角色
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
-<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 从触发控件变形展开
-<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.<wbr>TopStart</a></code> | 弹层定位锚点
-<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 弹窗相对锚点的偏移
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空间不足时允许弹层翻转到另一侧。
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
-<code class="notranslate" translate="no">trigger</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必填 | 打开弹层的控件
+<code class="notranslate" translate="no" dir="ltr">expanded</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 必填 | 是否展开内容
+<code class="notranslate" translate="no" dir="ltr">onExpandedChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必填 | 展开状态变化
+<code class="notranslate" translate="no" dir="ltr">items</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">header</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 顶部内容
+<code class="notranslate" translate="no" dir="ltr">menuWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">240.<wbr>dp</code> | 菜单宽度
+<code class="notranslate" translate="no" dir="ltr">menuOrder</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | 菜单项顺序
+<code class="notranslate" translate="no" dir="ltr">dismissBehavior</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.<wbr>Automatic</a></code> | 关闭菜单的时机
+<code class="notranslate" translate="no" dir="ltr">primaryAction</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 直接点击时执行的操作
+<code class="notranslate" translate="no" dir="ltr">triggerStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyleglass">LiquidButtonStyle.<wbr>Glass</a></code> | 触发按钮样式
+<code class="notranslate" translate="no" dir="ltr">triggerSize</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsizemedium">LiquidButtonSize.<wbr>Medium</a></code> | 触发按钮尺寸
+<code class="notranslate" translate="no" dir="ltr">triggerRole</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonrole">LiquidButtonRole</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonroledefault">LiquidButtonRole.<wbr>Default</a></code> | 触发按钮角色
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no" dir="ltr">morphFromTrigger</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 从触发控件变形展开
+<code class="notranslate" translate="no" dir="ltr">anchor</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.<wbr>TopStart</a></code> | 弹层定位锚点
+<code class="notranslate" translate="no" dir="ltr">popupOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset.<wbr>Zero</code> | 弹窗相对锚点的偏移
+<code class="notranslate" translate="no" dir="ltr">autoFlip</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 空间不足时允许弹层翻转到另一侧。
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">trigger</code> | <code class="notranslate" translate="no" dir="ltr">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必填 | 打开弹层的控件
 
 ### LiquidMenu 重载
 
-<p><code class="notranslate" translate="no">LiquidMenu</code> 对齐 SwiftUI <code class="notranslate" translate="no">Menu</code>，静止态为原生 <code class="notranslate" translate="no">LiquidButton</code>，点击后通过绘制阶段 <code class="notranslate" translate="no">LiquidSurfaceMorph</code> 平滑熔化展开为悬浮玻璃菜单。支持分组标题、勾选、危险项分割线、快捷键标签、内联多级子菜单及 <code class="notranslate" translate="no">primaryAction</code> 长按展开。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidMenu</code> 对齐 SwiftUI <code class="notranslate" translate="no" dir="ltr">Menu</code>，静止态为原生 <code class="notranslate" translate="no" dir="ltr">LiquidButton</code>，点击后通过绘制阶段 <code class="notranslate" translate="no" dir="ltr">LiquidSurfaceMorph</code> 平滑熔化展开为悬浮玻璃菜单。支持分组标题、勾选、危险项分割线、快捷键标签、内联多级子菜单及 <code class="notranslate" translate="no" dir="ltr">primaryAction</code> 长按展开。</p>
 
 [LiquidMenu.kt:333](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidMenu.kt#L333)
 
@@ -123,17 +123,17 @@ fun LiquidMenu(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">expanded</code> | <code class="notranslate" translate="no">Boolean</code> | 必填 | 是否展开内容
-<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 请求关闭
-<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 顶部内容
-<code class="notranslate" translate="no">width</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">240.<wbr>dp</code> | 宽度
-<code class="notranslate" translate="no">menuOrder</code> | <code class="notranslate" translate="no"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | 菜单项顺序
-<code class="notranslate" translate="no">dismissBehavior</code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.<wbr>Automatic</a></code> | 关闭菜单的时机
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 覆盖玻璃表面的默认外观。
-<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.<wbr>TopStart</a></code> | 弹层定位锚点
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">expanded</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 必填 | 是否展开内容
+<code class="notranslate" translate="no" dir="ltr">onDismissRequest</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 请求关闭
+<code class="notranslate" translate="no" dir="ltr">items</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">header</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 顶部内容
+<code class="notranslate" translate="no" dir="ltr">width</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">240.<wbr>dp</code> | 宽度
+<code class="notranslate" translate="no" dir="ltr">menuOrder</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | 菜单项顺序
+<code class="notranslate" translate="no" dir="ltr">dismissBehavior</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.<wbr>Automatic</a></code> | 关闭菜单的时机
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 覆盖玻璃表面的默认外观。
+<code class="notranslate" translate="no" dir="ltr">anchor</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuanchor">LiquidMenuAnchor</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuanchortopstart">LiquidMenuAnchor.<wbr>TopStart</a></code> | 弹层定位锚点
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ### LiquidMenuContent
 
@@ -156,13 +156,13 @@ fun LiquidMenuContent(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
-<code class="notranslate" translate="no">header</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 顶部内容
-<code class="notranslate" translate="no">menuOrder</code> | <code class="notranslate" translate="no"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | 菜单项顺序
-<code class="notranslate" translate="no">dismissBehavior</code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code class="notranslate" translate="no"><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.<wbr>Automatic</a></code> | 关闭菜单的时机
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否响应交互
-<code class="notranslate" translate="no">flowProgress</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1f</code> | 菜单过渡进度
-<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 请求关闭
+<code class="notranslate" translate="no" dir="ltr">items</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | 必填 | 按顺序显示的条目
+<code class="notranslate" translate="no" dir="ltr">header</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 顶部内容
+<code class="notranslate" translate="no" dir="ltr">menuOrder</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuorder">LiquidMenuOrder</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuorderautomatic">LiquidMenuOrder.<wbr>Automatic</a></code> | 菜单项顺序
+<code class="notranslate" translate="no" dir="ltr">dismissBehavior</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuactiondismissbehavior">LiquidMenuActionDismissBehavior</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidmenuactiondismissbehaviorautomatic">LiquidMenuActionDismissBehavior.<wbr>Automatic</a></code> | 关闭菜单的时机
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 是否响应交互
+<code class="notranslate" translate="no" dir="ltr">flowProgress</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1f</code> | 菜单过渡进度
+<code class="notranslate" translate="no" dir="ltr">onDismissRequest</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 请求关闭
 
 ### LiquidMenuItem
 
@@ -189,17 +189,17 @@ data class LiquidMenuItem(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必填 | 主标题
-<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 副标题
-<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文本前的图标
-<code class="notranslate" translate="no">trailingLabel</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 末尾附加标签
-<code class="notranslate" translate="no">selected</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否选中此项
-<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否为破坏性操作
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
-<code class="notranslate" translate="no">sectionHeader</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 分组标题
-<code class="notranslate" translate="no">subItems</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 子菜单项
-<code class="notranslate" translate="no">dismissOnClick</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 点击后是否关闭
-<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{}</code> | 点击
+<code class="notranslate" translate="no" dir="ltr">title</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 必填 | 主标题
+<code class="notranslate" translate="no" dir="ltr">subtitle</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 副标题
+<code class="notranslate" translate="no" dir="ltr">leadingIcon</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 文本前的图标
+<code class="notranslate" translate="no" dir="ltr">trailingLabel</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 末尾附加标签
+<code class="notranslate" translate="no" dir="ltr">selected</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 是否选中此项
+<code class="notranslate" translate="no" dir="ltr">destructive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 是否为破坏性操作
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 是否允许交互
+<code class="notranslate" translate="no" dir="ltr">sectionHeader</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 分组标题
+<code class="notranslate" translate="no" dir="ltr">subItems</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidmenuitem">LiquidMenuItem</a>&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | 子菜单项
+<code class="notranslate" translate="no" dir="ltr">dismissOnClick</code> | <code class="notranslate" translate="no" dir="ltr">Boolean?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 点击后是否关闭
+<code class="notranslate" translate="no" dir="ltr">onClick</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no" dir="ltr">{}</code> | 点击
 
 ### LiquidMenuOrder
 
@@ -256,8 +256,8 @@ enum class LiquidMenuAnchor(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">originX</code> | <code class="notranslate" translate="no">Float</code> | 必填 | 动画原点横坐标
-<code class="notranslate" translate="no">originY</code> | <code class="notranslate" translate="no">Float</code> | 必填 | 动画原点纵坐标
+<code class="notranslate" translate="no" dir="ltr">originX</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | 必填 | 动画原点横坐标
+<code class="notranslate" translate="no" dir="ltr">originY</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | 必填 | 动画原点纵坐标
 
 ### LiquidMenuAnchor.TopStart
 
@@ -525,7 +525,7 @@ Confirm
 
 <p>LiquidGlassStyle：附属参数类型与配置说明。</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -543,14 +543,14 @@ data class LiquidGlassStyle(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必填 | 表面颜色
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 边框颜色
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 是否响应交互
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 压暗背景的遮罩
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必填 | 玻璃渲染模式
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必填 | 表面颜色
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | 边框颜色
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 玻璃光学效果
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 是否响应交互
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 压暗背景的遮罩
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 玻璃效果不可用时的填充色
 
 ### LocalLiquidBackdrop
 

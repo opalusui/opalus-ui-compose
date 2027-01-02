@@ -1,5 +1,5 @@
 ---
-title: LiquidSecureField
+title: "LiquidSecureField"
 ---
 
 `LiquidSecureField` mirrors SwiftUI `SecureField` using Compose 1.13 `BasicSecureTextField` for secure character masking, paired with an optional trailing `Show / Hide` reveal toggle and Liquid Glass surface styling.
@@ -43,7 +43,7 @@ LiquidSecureField(
 
 ### LiquidSecureField
 
-<p><code class="notranslate" translate="no">LiquidSecureField</code> mirrors SwiftUI <code class="notranslate" translate="no">SecureField</code> using Compose 1.13 <code class="notranslate" translate="no">BasicSecureTextField</code> for secure character masking, paired with an optional trailing <code class="notranslate" translate="no">Show / Hide</code> reveal toggle and Liquid Glass surface styling.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSecureField</code> mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">SecureField</code> using Compose 1.13 <code class="notranslate" translate="no" dir="ltr">BasicSecureTextField</code> for secure character masking, paired with an optional trailing <code class="notranslate" translate="no" dir="ltr">Show / Hide</code> reveal toggle and Liquid Glass surface styling.</p>
 
 [LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
@@ -70,27 +70,27 @@ fun LiquidSecureField(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | Required | Current value displayed by the control.
-<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | Required | Receives the proposed new value.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Password"</code> | Hint displayed when the input is empty.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Label displayed alongside the control.
-<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Validation message shown with the input.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | Selects how the control is presented.
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows user interaction when true.
-<code class="notranslate" translate="no">allowRevealToggle</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows switching between masked and visible text.
-<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Handles submission of the query.
-<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Reports focus gain or loss.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
-<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Icon before the text.
-<code class="notranslate" translate="no">revealToggle</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Custom composable replacing the default Show/Hide reveal toggle button.
+<code class="notranslate" translate="no" dir="ltr">value</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Current value displayed by the control.
+<code class="notranslate" translate="no" dir="ltr">onValueChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>String) -&gt; <wbr>Unit</code> | Required | Receives the proposed new value.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">placeholder</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Password"</code> | Hint displayed when the input is empty.
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Label displayed alongside the control.
+<code class="notranslate" translate="no" dir="ltr">errorText</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Validation message shown with the input.
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | Selects how the control is presented.
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Allows user interaction when true.
+<code class="notranslate" translate="no" dir="ltr">allowRevealToggle</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Allows switching between masked and visible text.
+<code class="notranslate" translate="no" dir="ltr">onSubmit</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Handles submission of the query.
+<code class="notranslate" translate="no" dir="ltr">onFocusChanged</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Reports focus gain or loss.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">leadingIcon</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Icon before the text.
+<code class="notranslate" translate="no" dir="ltr">revealToggle</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Custom composable replacing the default Show/Hide reveal toggle button.
 
 ## Related types & defaults
 
 ### LiquidTextFieldStyle
 
-<p>Shape &amp; surface style aligned with SwiftUI <code class="notranslate" translate="no">TextFieldStyle</code>.</p>
+<p>Shape &amp; surface style aligned with SwiftUI <code class="notranslate" translate="no" dir="ltr">TextFieldStyle</code>.</p>
 
 [LiquidTextField.kt:65](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L65)
 
@@ -110,7 +110,7 @@ Capsule,
 
 ### LiquidTextFieldStyle.RoundedBorder
 
-<p>Rounded-rectangle Liquid Glass input matching <code class="notranslate" translate="no">.roundedBorder</code> / multi-line fields.</p>
+<p>Rounded-rectangle Liquid Glass input matching <code class="notranslate" translate="no" dir="ltr">.roundedBorder</code> / multi-line fields.</p>
 
 [LiquidTextField.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L73)
 
@@ -130,7 +130,7 @@ Clear,
 
 ### LiquidTextFieldStyle.Solid
 
-<p>100% opaque native iOS solid form field (<code class="notranslate" translate="no">Color(.secondarySystemGroupedBackground)</code>).</p>
+<p>100% opaque native iOS solid form field (<code class="notranslate" translate="no" dir="ltr">Color(.secondarySystemGroupedBackground)</code>).</p>
 
 [LiquidTextField.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L79)
 

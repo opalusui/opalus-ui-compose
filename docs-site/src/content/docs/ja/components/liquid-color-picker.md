@@ -1,6 +1,10 @@
 ---
-title: カラーピッカー (LiquidColorPicker)
+title: "カラーピッカー (LiquidColorPicker)"
 ---
+
+:::caution[破壊的変更 · 0.6.0]
+**0.6.0** で `supportsAlpha` パラメータは `supportsOpacity` に変更されました。 [0.5.0 → 0.6.0 移行ガイドを見る](/opalus-ui-compose/ja/migration/0.5-to-0.6/#liquid-color-picker-supports-opacity)
+:::
 
 `LiquidColorPicker` は SwiftUI `ColorPicker` 準拠で、`Grid`・`Spectrum`・`Sliders` タブ付きのポップオーバーを開き、スウォッチ選択で `Selection` 触覚を鳴らします。
 
@@ -55,7 +59,7 @@ LiquidButton(onClick = {
 
 ### LiquidColorPicker
 
-[LiquidColorPicker.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L175)
+[LiquidColorPicker.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L132)
 
 ```kotlin
 @Composable
@@ -71,32 +75,30 @@ fun LiquidColorPicker(
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null,
-    style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact
 )
 ```
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">selectedColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 選択中の色
-<code class="notranslate" translate="no">onColorChange</code> | <code class="notranslate" translate="no">(<wbr>Color) -&gt; <wbr>Unit</code> | 必須 | 色の変更
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | コントロールに添えるラベル。
-<code class="notranslate" translate="no">supportsAlpha</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 透明度の調整を許可
-<code class="notranslate" translate="no">presets</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | 選択可能なプリセット色
-<code class="notranslate" translate="no">popoverEdge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | ポップオーバーを開く優先方向。
-<code class="notranslate" translate="no">popoverOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 基準位置からのポップオーバーの移動量。
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空きが足りない場合に反対側へ表示します。
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerstyle">LiquidColorPickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerstylecompact">LiquidColorPickerStyle.<wbr>Compact</a></code> | 表示スタイルを選びます。
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | 差し替え可能な Composable ラベルスロット（既定は英語）。
+<code class="notranslate" translate="no" dir="ltr">selectedColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 選択中の色
+<code class="notranslate" translate="no" dir="ltr">onColorChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>Color) -&gt; <wbr>Unit</code> | 必須 | 色の変更
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | コントロールに添えるラベル。
+<code class="notranslate" translate="no" dir="ltr">supportsAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 透明度の調整を許可
+<code class="notranslate" translate="no" dir="ltr">presets</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;Color&gt;</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | 選択可能なプリセット色
+<code class="notranslate" translate="no" dir="ltr">popoverEdge</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | ポップオーバーを開く優先方向。
+<code class="notranslate" translate="no" dir="ltr">popoverOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset.<wbr>Zero</code> | 基準位置からのポップオーバーの移動量。
+<code class="notranslate" translate="no" dir="ltr">autoFlip</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 空きが足りない場合に反対側へ表示します。
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpickerstyle">LiquidColorPickerStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpickerstylecompact">LiquidColorPickerStyle.<wbr>Compact</a></code> | 表示スタイルを選びます。
 
 ### LiquidColorPickerStyle
 
 <p>カラーピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidColorPicker.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L124)
+[LiquidColorPicker.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L123)
 
 ```kotlin
 enum class LiquidColorPickerStyle
@@ -106,7 +108,7 @@ enum class LiquidColorPickerStyle
 
 <p>カラーピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidColorPicker.kt:127](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L127)
+[LiquidColorPicker.kt:126](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L126)
 
 ```kotlin
 Compact,
@@ -116,7 +118,7 @@ Compact,
 
 <p>カラーピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidColorPicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L130)
+[LiquidColorPicker.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L129)
 
 ```kotlin
 Inline
@@ -126,7 +128,7 @@ Inline
 
 <p>カラーピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidColorPicker.kt:283](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L283)
+[LiquidColorPicker.kt:237](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L237)
 
 ```kotlin
 @Composable
@@ -135,23 +137,21 @@ fun LiquidColorPickerContent(
     onColorChange: (Color) -> Unit,
     modifier: Modifier = Modifier,
     supportsAlpha: Boolean = true,
-    presets: List<Color> = LiquidColorPresets,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    presets: List<Color> = LiquidColorPresets
 )
 ```
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">selectedColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 選択中の色
-<code class="notranslate" translate="no">onColorChange</code> | <code class="notranslate" translate="no">(<wbr>Color) -&gt; <wbr>Unit</code> | 必須 | 色の変更
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">supportsAlpha</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 透明度の調整を許可
-<code class="notranslate" translate="no">presets</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | 選択可能なプリセット色
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | 差し替え可能な Composable ラベルスロット（既定は英語）。
+<code class="notranslate" translate="no" dir="ltr">selectedColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 選択中の色
+<code class="notranslate" translate="no" dir="ltr">onColorChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>Color) -&gt; <wbr>Unit</code> | 必須 | 色の変更
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">supportsAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 透明度の調整を許可
+<code class="notranslate" translate="no" dir="ltr">presets</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;Color&gt;</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | 選択可能なプリセット色
 
 ### LiquidColorPresets
 
-[LiquidColorPicker.kt:113](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L113)
+[LiquidColorPicker.kt:112](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L112)
 
 ```kotlin
 val LiquidColorPresets: List<Color>
@@ -161,7 +161,7 @@ val LiquidColorPresets: List<Color>
 
 <p>カラーピッカー コンポーネント API：設定と操作方法を説明します。</p>
 
-[LiquidColorPicker.kt:492](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L492)
+[LiquidColorPicker.kt:439](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L439)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidColorPicker(
@@ -181,31 +181,29 @@ suspend fun SurfaceController.showLiquidColorPicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    backdrop: Backdrop? = null
 ): Color?
 ```
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">initialColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表示時の初期色
-<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | 表示位置の基準点
-<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 優先する表示方向
-<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 起動元から変形して開く
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 空きが足りない場合に反対側へ表示します。
-<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 水平方向の配置
-<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | 基準点に対する配置
-<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 基準点からのポップアップのずれ
-<code class="notranslate" translate="no">supportsAlpha</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 透明度の調整を許可
-<code class="notranslate" translate="no">presets</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | 選択可能なプリセット色
-<code class="notranslate" translate="no">confirmTitle</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Done"</code> | 確定ボタンの文言
-<code class="notranslate" translate="no">onColorChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Color) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 色の変更
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | ダークテーマの使用
-<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | テーマの配色
-<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | アクセシビリティ設定
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | ガラス面の外観を上書きします。
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | 差し替え可能な Composable ラベルスロット（既定は英語）。
+<code class="notranslate" translate="no" dir="ltr">initialColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 表示時の初期色
+<code class="notranslate" translate="no" dir="ltr">anchor</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 表示位置の基準点
+<code class="notranslate" translate="no" dir="ltr">edge</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 優先する表示方向
+<code class="notranslate" translate="no" dir="ltr">morphFromTrigger</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 起動元から変形して開く
+<code class="notranslate" translate="no" dir="ltr">autoFlip</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 空きが足りない場合に反対側へ表示します。
+<code class="notranslate" translate="no" dir="ltr">horizontalAlignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 水平方向の配置
+<code class="notranslate" translate="no" dir="ltr">alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>Center</code> | 基準点に対する配置
+<code class="notranslate" translate="no" dir="ltr">popupOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset.<wbr>Zero</code> | 基準点からのポップアップのずれ
+<code class="notranslate" translate="no" dir="ltr">supportsAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 透明度の調整を許可
+<code class="notranslate" translate="no" dir="ltr">presets</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;Color&gt;</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | 選択可能なプリセット色
+<code class="notranslate" translate="no" dir="ltr">confirmTitle</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Done"</code> | 確定ボタンの文言
+<code class="notranslate" translate="no" dir="ltr">onColorChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Color) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 色の変更
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">colorScheme</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | テーマの配色
+<code class="notranslate" translate="no" dir="ltr">accessibility</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | アクセシビリティ設定
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | ガラス面の外観を上書きします。
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | ガラス効果で参照する背景。
 
 ## 関連型・デフォルト設定
 
@@ -295,7 +293,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>LiquidGlassStyle：関連パラメータ型・設定。</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -313,61 +311,14 @@ data class LiquidGlassStyle(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 表面 色
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | アクセント色
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 枠線 色
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 操作への反応の有無
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 背景を暗くする幕
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | ガラス効果の代替色
-
-### LiquidColorPickerLabels
-
-<p>LiquidColorPickerLabels：関連パラメータ型・設定。</p>
-
-[LiquidColorPicker.kt:133](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L133)
-
-```kotlin
-@Immutable
-data class LiquidColorPickerLabels(
-    val gridTab: @Composable () -> Unit = { DefaultColorPickerTabText("Grid") },
-    val spectrumTab: @Composable () -> Unit = { DefaultColorPickerTabText("Spectrum") },
-    val slidersTab: @Composable () -> Unit = { DefaultColorPickerTabText("Sliders") },
-    val brightnessLabel: @Composable () -> Unit = { DefaultColorChannelLabel("Brightness") },
-    val redLabel: @Composable () -> Unit = { DefaultColorChannelLabel("R") },
-    val greenLabel: @Composable () -> Unit = { DefaultColorChannelLabel("G") },
-    val blueLabel: @Composable () -> Unit = { DefaultColorChannelLabel("B") },
-    val alphaLabel: @Composable () -> Unit = { DefaultColorChannelLabel("A") }
-)
-```
-
-引数 | 型 | 既定値 | 説明
----|---|---|---
-<code class="notranslate" translate="no">gridTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Grid") }</code> | グリッドタブ用 Composable。
-<code class="notranslate" translate="no">spectrumTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Spectrum") }</code> | スペクトルタブ用 Composable。
-<code class="notranslate" translate="no">slidersTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Sliders") }</code> | スライダタブ用 Composable。
-<code class="notranslate" translate="no">brightnessLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"Brightness") }</code> | スペクトルモードの明度スライダ用 Composable。
-<code class="notranslate" translate="no">redLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"R") }</code> | 赤チャンネルスライダ用 Composable。
-<code class="notranslate" translate="no">greenLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"G") }</code> | 緑チャンネルスライダ用 Composable。
-<code class="notranslate" translate="no">blueLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"B") }</code> | 青チャンネルスライダ用 Composable。
-<code class="notranslate" translate="no">alphaLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"A") }</code> | 不透明度スライダ用 Composable。
-
-### LiquidColorPickerLabels.Companion
-
-[LiquidColorPicker.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L149)
-
-```kotlin
-companion object
-```
-
-### LiquidColorPickerLabels.Companion.Default
-
-[LiquidColorPicker.kt:150](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L150)
-
-```kotlin
-val Default = LiquidColorPickerLabels()
-```
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 必須 | ガラスの描画方式
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 表面 色
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | アクセント色
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | 枠線 色
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 操作への反応の有無
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 背景を暗くする幕
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | ガラス効果の代替色
 
 ### SurfaceController
 
@@ -395,7 +346,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.removeSurface
 
@@ -407,7 +358,7 @@ suspend fun removeSurface(id: String)
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 必須 | 一意の識別子
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 必須 | 一意の識別子
 
 ### SurfaceController.hideAll
 
@@ -427,13 +378,13 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義
+<code class="notranslate" translate="no" dir="ltr">surface</code> | <code class="notranslate" translate="no" dir="ltr">Surface&lt;T&gt;</code> | 必須 | 表示するサーフェス定義
 
 ### LiquidPopoverAnchorState
 
 <p>LiquidPopoverAnchorState：関連パラメータ型・設定。</p>
 
-[LiquidPopover.kt:753](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L753)
+[LiquidPopover.kt:749](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L749)
 
 ```kotlin
 @Stable
@@ -470,22 +421,22 @@ data class LiquidColorScheme(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | ダークテーマの使用
-<code class="notranslate" translate="no">accent</code> | <code class="notranslate" translate="no">Color</code> | 必須 | メインのアクセント色
-<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 破壊的な操作かどうか
-<code class="notranslate" translate="no">success</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 成功状態のセマンティック色
-<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス 表面
-<code class="notranslate" translate="no">glassClearSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | クリアガラス表面色
-<code class="notranslate" translate="no">glassProminentSurface</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 強調ガラス表面色
-<code class="notranslate" translate="no">glassSolidFallback</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 単色・透明度低減時の代替色
-<code class="notranslate" translate="no">glassBorder</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス枠線色
-<code class="notranslate" translate="no">glassHighlight</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラスハイライト色
-<code class="notranslate" translate="no">onGlass</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス上の主コンテンツ色
-<code class="notranslate" translate="no">onGlassSecondary</code> | <code class="notranslate" translate="no">Color</code> | 必須 | ガラス上の副コンテンツ色
-<code class="notranslate" translate="no">onProminent</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 強調表面上のコンテンツ色
-<code class="notranslate" translate="no">controlTrack</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コントロールトラック色
-<code class="notranslate" translate="no">controlTrackBorder</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コントロールトラック枠線色
-<code class="notranslate" translate="no">controlThumb</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コントロールつまみ色
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 必須 | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">accent</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | メインのアクセント色
+<code class="notranslate" translate="no" dir="ltr">destructive</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 破壊的な操作かどうか
+<code class="notranslate" translate="no" dir="ltr">success</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 成功状態のセマンティック色
+<code class="notranslate" translate="no" dir="ltr">glassSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | ガラス 表面
+<code class="notranslate" translate="no" dir="ltr">glassClearSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | クリアガラス表面色
+<code class="notranslate" translate="no" dir="ltr">glassProminentSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 強調ガラス表面色
+<code class="notranslate" translate="no" dir="ltr">glassSolidFallback</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 単色・透明度低減時の代替色
+<code class="notranslate" translate="no" dir="ltr">glassBorder</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | ガラス枠線色
+<code class="notranslate" translate="no" dir="ltr">glassHighlight</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | ガラスハイライト色
+<code class="notranslate" translate="no" dir="ltr">onGlass</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | ガラス上の主コンテンツ色
+<code class="notranslate" translate="no" dir="ltr">onGlassSecondary</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | ガラス上の副コンテンツ色
+<code class="notranslate" translate="no" dir="ltr">onProminent</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 強調表面上のコンテンツ色
+<code class="notranslate" translate="no" dir="ltr">controlTrack</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | コントロールトラック色
+<code class="notranslate" translate="no" dir="ltr">controlTrackBorder</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | コントロールトラック枠線色
+<code class="notranslate" translate="no" dir="ltr">controlThumb</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | コントロールつまみ色
 
 ### LiquidAccessibility
 
@@ -503,5 +454,5 @@ data class LiquidAccessibility(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">reduceTransparency</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 透明度を下げて不透明表示にするか
-<code class="notranslate" translate="no">increaseContrast</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | コントラストを高めるか
+<code class="notranslate" translate="no" dir="ltr">reduceTransparency</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 透明度を下げて不透明表示にするか
+<code class="notranslate" translate="no" dir="ltr">increaseContrast</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | コントラストを高めるか

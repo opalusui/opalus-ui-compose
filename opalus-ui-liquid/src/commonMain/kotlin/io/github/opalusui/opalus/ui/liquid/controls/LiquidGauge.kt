@@ -85,13 +85,15 @@ fun LiquidGauge(
     val accessibility = LocalLiquidAccessibility.current
     val span = (valueRange.endInclusive - valueRange.start).takeIf { it > 0.0001f } ?: 1f
     val normalizedTarget = ((value - valueRange.start) / span).coerceIn(0f, 1f)
-    val springFraction by animateFloatAsState(
+    val springFractionState = animateFloatAsState(
         targetValue = normalizedTarget,
         animationSpec = spring(dampingRatio = 0.78f, stiffness = 240f),
         label = "LiquidGaugeValue"
     )
-    // The spring may overshoot even when its target is already a valid percentage.
-    val animatedFraction by remember { derivedStateOf { springFraction.coerceIn(0f, 1f) } }
+    // Only recompose default percentage Text when the integer percent changes; Canvas reads directly in draw phase.
+    val displayPercentState = remember {
+        derivedStateOf { (springFractionState.value.coerceIn(0f, 1f) * 100f).toInt() }
+    }
     val activeTint = if (tint != Color.Unspecified) tint else scheme.accent
     val gaugeBrush = remember(gradientColors, activeTint, style) {
         val stops = if (gradientColors.size >= 2) gradientColors else listOf(activeTint, activeTint)
@@ -126,8 +128,9 @@ fun LiquidGauge(
                             color = trackColor,
                             cornerRadius = CornerRadius(r, r)
                         )
-                        val fillW = (this.size.width * animatedFraction)
-                            .coerceAtLeast(if (animatedFraction > 0f) this.size.height else 0f)
+                        val frac = springFractionState.value.coerceIn(0f, 1f)
+                        val fillW = (this.size.width * frac)
+                            .coerceAtLeast(if (frac > 0f) this.size.height else 0f)
                             .coerceAtMost(this.size.width)
                         if (fillW > 0.5f) {
                             drawRoundRect(
@@ -171,10 +174,11 @@ fun LiquidGauge(
                             size = arcSize,
                             style = Stroke(width = sw, cap = StrokeCap.Round)
                         )
+                        val frac = springFractionState.value.coerceIn(0f, 1f)
                         drawArc(
                             brush = gaugeBrush,
                             startAngle = startAngle,
-                            sweepAngle = (totalSweep * animatedFraction).coerceAtLeast(2f),
+                            sweepAngle = (totalSweep * frac).coerceAtLeast(2f),
                             useCenter = false,
                             topLeft = topLeft,
                             size = arcSize,
@@ -182,7 +186,7 @@ fun LiquidGauge(
                         )
 
                         // Glowing indicator dot at current value
-                        val angleRad = ((startAngle + totalSweep * animatedFraction) * PI / 180.0)
+                        val angleRad = ((startAngle + totalSweep * frac) * PI / 180.0)
                         val radius = arcSize.width * 0.5f
                         val cx = this.size.width * 0.5f + cos(angleRad).toFloat() * radius
                         val cy = this.size.height * 0.5f + sin(angleRad).toFloat() * radius
@@ -197,7 +201,7 @@ fun LiquidGauge(
                             currentValueLabel()
                         } else {
                             Text(
-                                text = "${(animatedFraction * 100f).toInt()}%",
+                                text = "${displayPercentState.value}%",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = scheme.onGlass
@@ -230,10 +234,11 @@ fun LiquidGauge(
                             size = arcSize,
                             style = Stroke(width = sw)
                         )
+                        val frac = springFractionState.value.coerceIn(0f, 1f)
                         drawArc(
                             brush = gaugeBrush,
                             startAngle = -90f,
-                            sweepAngle = (360f * animatedFraction).coerceAtLeast(2f),
+                            sweepAngle = (360f * frac).coerceAtLeast(2f),
                             useCenter = false,
                             topLeft = topLeft,
                             size = arcSize,
@@ -245,7 +250,7 @@ fun LiquidGauge(
                             currentValueLabel()
                         } else {
                             Text(
-                                text = "${(animatedFraction * 100f).toInt()}",
+                                text = "${displayPercentState.value}",
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = scheme.onGlass

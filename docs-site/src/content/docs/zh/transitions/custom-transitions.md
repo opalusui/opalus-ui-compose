@@ -12,7 +12,7 @@ description: "手把手 7 步详尽教程：使用 opalusTransition {}、OpalusL
 ## 自定义转场底层工作原理图
 
 <div class="opalus-diagram">
-<svg viewBox="0 0 840 120" role="img" aria-label="自定义转场零重组 GPU 渲染管线工作原理图" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 760 116" role="img" aria-label="自定义转场零重组 GPU 渲染管线工作原理图" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <marker id="op-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sl-color-accent)"/>
@@ -22,29 +22,29 @@ description: "手把手 7 步详尽教程：使用 opalusTransition {}、OpalusL
   </marker>
 </defs>
 
-  <rect x="10" y="24" width="150" height="72" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)"/>
-  <text x="85" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">opalusTransition { }</text>
-  <text x="85" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">构建一次或 remember 缓存</text>
-  <line x1="160" y1="60" x2="174" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="14" y="24" width="136" height="68" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)"/>
+  <text x="82" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">opalusTransition { }</text>
+  <text x="82" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">构建一次或 remember 缓存</text>
+  <line x1="150" y1="58" x2="164" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="178" y="24" width="150" height="72" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
-  <text x="253" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">OpalusCustomMotion</text>
-  <text x="253" y="74" text-anchor="middle" font-size="8.5" fill="var(--sl-color-gray-2)">enter / exit / front / back</text>
-  <line x1="328" y1="60" x2="342" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="168" y="24" width="138" height="68" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
+  <text x="237" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">OpalusCustomMotion</text>
+  <text x="237" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">enter / exit / front / back / renderer</text>
+  <line x1="306" y1="58" x2="320" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="346" y="24" width="150" height="72" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
-  <text x="421" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">TransitionLayers</text>
-  <text x="421" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">稳定节点槽位（不重建子树）</text>
-  <line x1="496" y1="60" x2="510" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="324" y="24" width="132" height="68" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
+  <text x="390" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">TransitionLayers</text>
+  <text x="390" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">稳定节点槽位（不重建子树）</text>
+  <line x1="456" y1="58" x2="470" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="514" y="24" width="150" height="72" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
-  <text x="589" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">graphicsLayer { }</text>
-  <text x="589" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">复用 LayerScope（0 重组）</text>
-  <line x1="664" y1="60" x2="678" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="474" y="24" width="136" height="68" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+  <text x="542" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--sl-color-white)">graphicsLayer { }</text>
+  <text x="542" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">复用 OpalusLayerScope（0 重组开销）</text>
+  <line x1="610" y1="58" x2="624" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="682" y="24" width="148" height="72" rx="10" fill="var(--sl-color-gray-7)" stroke="var(--sl-color-accent)"/>
-  <text x="756" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sl-color-white)">Offscreen + RenderEffect</text>
-  <text x="756" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">半透明或模糊自动离屏合成</text>
+  <rect x="628" y="24" width="120" height="68" rx="10" fill="var(--sl-color-gray-7)" stroke="var(--sl-color-accent)"/>
+  <text x="688" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">自动 Offscreen + RenderEffect</text>
+  <text x="688" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">半透明或 blur > 0dp 时自动离屏合成</text>
 
 </svg>
 </div>

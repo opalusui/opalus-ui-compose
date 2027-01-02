@@ -57,6 +57,58 @@ internal val LocalLiquidTabBarIsSegmentedControl = androidx.compose.runtime.stat
 /**
  * iOS HIG 规范：顶级流体导航栏组件 (LiquidTabBar)
  */
+/**
+ * Value-bound overload of [LiquidTabBar] aligned with SwiftUI `TabView(selection: Binding<T>)`.
+ */
+@Composable
+fun <T> LiquidTabBar(
+    items: List<T>,
+    selectedItem: T,
+    onItemSelected: (T) -> Unit,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    solidSurface: Boolean = false,
+    colors: LiquidTabBarColors = LiquidTabBarDefaults.colors(
+        isDark = LiquidTheme.isDark, activeItemColor = LiquidTheme.colorScheme.accent
+    ),
+    dimensions: LiquidTabBarDimensions = LiquidTabBarDefaults.dimensions(),
+    optics: LiquidTabBarOptics = LiquidTabBarDefaults.optics(isDark = LiquidTheme.isDark),
+    physics: LiquidTabBarPhysics = LiquidTabBarDefaults.physics(),
+    events: LiquidTabBarEvents = LiquidTabBarDefaults.events(),
+    shapes: LiquidTabBarShapes = LiquidTabBarDefaults.shapes(),
+    inactiveItem: @Composable (item: T) -> Unit,
+    activeItem: @Composable (item: T) -> Unit = inactiveItem,
+    barShape: Shape = shapes.barShape,
+    indicatorShape: Shape = Capsule(),
+    inactiveIndicatorShape: Shape = if (barShape != shapes.barShape || indicatorShape !is Capsule) indicatorShape else shapes.inactiveIndicatorShape,
+    activeIndicatorShape: Shape = if (barShape != shapes.barShape || indicatorShape !is Capsule) indicatorShape else shapes.activeIndicatorShape
+) {
+    if (items.isEmpty()) return
+    val resolvedIndex = items.indexOf(selectedItem).coerceAtLeast(0)
+    LiquidTabBar(
+        items = items,
+        selectedTabIndex = { resolvedIndex },
+        onTabSelected = { _, item -> onItemSelected(item) },
+        backdrop = backdrop,
+        modifier = modifier,
+        enabled = enabled,
+        solidSurface = solidSurface,
+        colors = colors,
+        dimensions = dimensions,
+        optics = optics,
+        physics = physics,
+        events = events,
+        shapes = shapes,
+        inactiveItem = { _, item -> inactiveItem(item) },
+        activeItem = { _, item -> activeItem(item) },
+        barShape = barShape,
+        indicatorShape = indicatorShape,
+        inactiveIndicatorShape = inactiveIndicatorShape,
+        activeIndicatorShape = activeIndicatorShape
+    )
+}
+
 @Composable
 fun <T> LiquidTabBar(
     items: List<T>,

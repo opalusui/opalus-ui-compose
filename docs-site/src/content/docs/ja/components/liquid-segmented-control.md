@@ -1,5 +1,5 @@
 ---
-title: セグメントコントロール (LiquidSegmentedControl)
+title: "セグメントコントロール (LiquidSegmentedControl)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 拡張</span></p>
@@ -37,7 +37,7 @@ LiquidSegmentedControl(
 
 ### LiquidSegmentedControl
 
-<p><code class="notranslate" translate="no">LiquidSegmentedControl</code> は <code class="notranslate" translate="no">LiquidTabBar</code> 物理を共有し、ばね復帰中も文字ベースラインが揺れません。セグメント切替は独立した <code class="notranslate" translate="no">SegmentedControl</code> 触覚ソースとして発動します。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSegmentedControl</code> は <code class="notranslate" translate="no" dir="ltr">LiquidTabBar</code> 物理を共有し、ばね復帰中も文字ベースラインが揺れません。セグメント切替は独立した <code class="notranslate" translate="no" dir="ltr">SegmentedControl</code> 触覚ソースとして発動します。</p>
 
 [LiquidSegmentedControl.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L132)
 
@@ -63,24 +63,24 @@ fun <T> LiquidSegmentedControl(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
-<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int</code> | 必須 | 選択中の項目のインデックス
-<code class="notranslate" translate="no">onSelectedIndexChange</code> | <code class="notranslate" translate="no">(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | 必須 | 選択位置の変更
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
-<code class="notranslate" translate="no">solidSurface</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 単色背景を使うか
-<code class="notranslate" translate="no">onSegmentCrossed</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 区切りの通過
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
-<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontrolcolors">LiquidSegmentedControlColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultscolors">LiquidSegmentedControlDefaults.<wbr>colors</a>(<wbr>)</code> | 状態別の配色
-<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldimensions">LiquidSegmentedControlDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsdimensions">LiquidSegmentedControlDefaults.<wbr>dimensions</a>(<wbr>)</code> | サイズと間隔の設定
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroloptics">LiquidSegmentedControlOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsoptics">LiquidSegmentedControlDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラスの光学効果
-<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsphysics">LiquidSegmentedControlDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
-<code class="notranslate" translate="no">shapes</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontrolshapes">LiquidSegmentedControlShapes</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsshapes">LiquidSegmentedControlDefaults.<wbr>shapes</a>(<wbr>)</code> | コンテナとインジケータの形状
-<code class="notranslate" translate="no">itemContent</code> | <code class="notranslate" translate="no">@Composable (<wbr>index: Int, <wbr>item: T, <wbr>selected: Boolean) -&gt; <wbr>Unit</code> | 必須 | 各項目の表示内容
+<code class="notranslate" translate="no" dir="ltr">items</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;T&gt;</code> | 必須 | 表示順の項目一覧
+<code class="notranslate" translate="no" dir="ltr">selectedIndex</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 必須 | 選択中の項目のインデックス
+<code class="notranslate" translate="no" dir="ltr">onSelectedIndexChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit</code> | 必須 | 選択位置の変更
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no" dir="ltr">solidSurface</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 単色背景を使うか
+<code class="notranslate" translate="no" dir="ltr">onSegmentCrossed</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>index: Int, <wbr>item: T) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 区切りの通過
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">colors</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontrolcolors">LiquidSegmentedControlColors</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultscolors">LiquidSegmentedControlDefaults.<wbr>colors</a>(<wbr>)</code> | 状態別の配色
+<code class="notranslate" translate="no" dir="ltr">dimensions</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldimensions">LiquidSegmentedControlDimensions</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsdimensions">LiquidSegmentedControlDefaults.<wbr>dimensions</a>(<wbr>)</code> | サイズと間隔の設定
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroloptics">LiquidSegmentedControlOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsoptics">LiquidSegmentedControlDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no" dir="ltr">physics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsphysics">LiquidSegmentedControlDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
+<code class="notranslate" translate="no" dir="ltr">shapes</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontrolshapes">LiquidSegmentedControlShapes</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsshapes">LiquidSegmentedControlDefaults.<wbr>shapes</a>(<wbr>)</code> | コンテナとインジケータの形状
+<code class="notranslate" translate="no" dir="ltr">itemContent</code> | <code class="notranslate" translate="no" dir="ltr">@Composable (<wbr>index: Int, <wbr>item: T, <wbr>selected: Boolean) -&gt; <wbr>Unit</code> | 必須 | 各項目の表示内容
 
 ### LiquidSegmentedControl オーバーロード
 
-<p><code class="notranslate" translate="no">LiquidSegmentedControl</code> は <code class="notranslate" translate="no">LiquidTabBar</code> 物理を共有し、ばね復帰中も文字ベースラインが揺れません。セグメント切替は独立した <code class="notranslate" translate="no">SegmentedControl</code> 触覚ソースとして発動します。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSegmentedControl</code> は <code class="notranslate" translate="no" dir="ltr">LiquidTabBar</code> 物理を共有し、ばね復帰中も文字ベースラインが揺れません。セグメント切替は独立した <code class="notranslate" translate="no" dir="ltr">SegmentedControl</code> 触覚ソースとして発動します。</p>
 
 [LiquidSegmentedControl.kt:276](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSegmentedControl.kt#L276)
 
@@ -105,19 +105,19 @@ fun LiquidSegmentedControl(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">items</code> | <code class="notranslate" translate="no">List&lt;String&gt;</code> | 必須 | 表示順の項目一覧
-<code class="notranslate" translate="no">selectedIndex</code> | <code class="notranslate" translate="no">Int</code> | 必須 | 選択中の項目のインデックス
-<code class="notranslate" translate="no">onSelectedIndexChange</code> | <code class="notranslate" translate="no">(<wbr>index: Int) -&gt; <wbr>Unit</code> | 必須 | 選択位置の変更
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 操作を許可するかどうか
-<code class="notranslate" translate="no">solidSurface</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 単色背景を使うか
-<code class="notranslate" translate="no">onSegmentCrossed</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>index: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 区切りの通過
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
-<code class="notranslate" translate="no">colors</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontrolcolors">LiquidSegmentedControlColors</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultscolors">LiquidSegmentedControlDefaults.<wbr>colors</a>(<wbr>)</code> | 状態別の配色
-<code class="notranslate" translate="no">dimensions</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldimensions">LiquidSegmentedControlDimensions</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsdimensions">LiquidSegmentedControlDefaults.<wbr>dimensions</a>(<wbr>)</code> | サイズと間隔の設定
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroloptics">LiquidSegmentedControlOptics</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsoptics">LiquidSegmentedControlDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラスの光学効果
-<code class="notranslate" translate="no">physics</code> | <code class="notranslate" translate="no"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsphysics">LiquidSegmentedControlDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
-<code class="notranslate" translate="no">shapes</code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontrolshapes">LiquidSegmentedControlShapes</a></code> | <code class="notranslate" translate="no"><a href="#liquidsegmentedcontroldefaultsshapes">LiquidSegmentedControlDefaults.<wbr>shapes</a>(<wbr>)</code> | コンテナとインジケータの形状
+<code class="notranslate" translate="no" dir="ltr">items</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;String&gt;</code> | 必須 | 表示順の項目一覧
+<code class="notranslate" translate="no" dir="ltr">selectedIndex</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 必須 | 選択中の項目のインデックス
+<code class="notranslate" translate="no" dir="ltr">onSelectedIndexChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>index: Int) -&gt; <wbr>Unit</code> | 必須 | 選択位置の変更
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 操作を許可するかどうか
+<code class="notranslate" translate="no" dir="ltr">solidSurface</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 単色背景を使うか
+<code class="notranslate" translate="no" dir="ltr">onSegmentCrossed</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>index: Int) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 区切りの通過
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">colors</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontrolcolors">LiquidSegmentedControlColors</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultscolors">LiquidSegmentedControlDefaults.<wbr>colors</a>(<wbr>)</code> | 状態別の配色
+<code class="notranslate" translate="no" dir="ltr">dimensions</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldimensions">LiquidSegmentedControlDimensions</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsdimensions">LiquidSegmentedControlDefaults.<wbr>dimensions</a>(<wbr>)</code> | サイズと間隔の設定
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroloptics">LiquidSegmentedControlOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsoptics">LiquidSegmentedControlDefaults.<wbr>optics</a>(<wbr>isDark = <a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a>)</code> | ガラスの光学効果
+<code class="notranslate" translate="no" dir="ltr">physics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtabbarphysics">LiquidTabBarPhysics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsphysics">LiquidSegmentedControlDefaults.<wbr>physics</a>(<wbr>)</code> | 動きとばねの設定
+<code class="notranslate" translate="no" dir="ltr">shapes</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontrolshapes">LiquidSegmentedControlShapes</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsegmentedcontroldefaultsshapes">LiquidSegmentedControlDefaults.<wbr>shapes</a>(<wbr>)</code> | コンテナとインジケータの形状
 
 ### LiquidSegmentedControlColors
 
@@ -138,13 +138,13 @@ data class LiquidSegmentedControlColors(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">containerColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コンテナ 色
-<code class="notranslate" translate="no">containerBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | コンテナ 枠線 色
-<code class="notranslate" translate="no">selectedPillColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 選択項目 カプセル 色
-<code class="notranslate" translate="no">selectedActiveTint</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 選択項目 操作中の 色合い
-<code class="notranslate" translate="no">selectedBorderColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 選択項目 枠線 色
-<code class="notranslate" translate="no">selectedContentColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 選択項目 コンテンツ 色
-<code class="notranslate" translate="no">unselectedContentColor</code> | <code class="notranslate" translate="no">Color</code> | 必須 | 非選択項目 コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">containerColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | コンテナ 色
+<code class="notranslate" translate="no" dir="ltr">containerBorderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | コンテナ 枠線 色
+<code class="notranslate" translate="no" dir="ltr">selectedPillColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 選択項目 カプセル 色
+<code class="notranslate" translate="no" dir="ltr">selectedActiveTint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 選択項目 操作中の 色合い
+<code class="notranslate" translate="no" dir="ltr">selectedBorderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 選択項目 枠線 色
+<code class="notranslate" translate="no" dir="ltr">selectedContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 選択項目 コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">unselectedContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | 非選択項目 コンテンツ 色
 
 ### LiquidSegmentedControlDimensions
 
@@ -166,14 +166,14 @@ data class LiquidSegmentedControlDimensions(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">containerHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">46.<wbr>dp</code> | コンテナ 高さ
-<code class="notranslate" translate="no">platterHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">36.<wbr>dp</code> | ガラスプレート 高さ
-<code class="notranslate" translate="no">indicatorIdleHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">30.<wbr>dp</code> | インジケータ 静止時の 高さ
-<code class="notranslate" translate="no">indicatorActiveHeightScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>44f</code> | インジケータ 操作中の 高さ 拡大率
-<code class="notranslate" translate="no">indicatorActiveWidthScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | インジケータ 操作中の 幅 拡大率
-<code class="notranslate" translate="no">horizontalPadding</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">3.<wbr>dp</code> | 水平 内側の余白
-<code class="notranslate" translate="no">borderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | 枠線 幅
-<code class="notranslate" translate="no">indicatorBorderWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>5.<wbr>dp</code> | インジケータ 枠線 幅
+<code class="notranslate" translate="no" dir="ltr">containerHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">46.<wbr>dp</code> | コンテナ 高さ
+<code class="notranslate" translate="no" dir="ltr">platterHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">36.<wbr>dp</code> | ガラスプレート 高さ
+<code class="notranslate" translate="no" dir="ltr">indicatorIdleHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">30.<wbr>dp</code> | インジケータ 静止時の 高さ
+<code class="notranslate" translate="no" dir="ltr">indicatorActiveHeightScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>44f</code> | インジケータ 操作中の 高さ 拡大率
+<code class="notranslate" translate="no" dir="ltr">indicatorActiveWidthScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0f</code> | インジケータ 操作中の 幅 拡大率
+<code class="notranslate" translate="no" dir="ltr">horizontalPadding</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">3.<wbr>dp</code> | 水平 内側の余白
+<code class="notranslate" translate="no" dir="ltr">borderWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>5.<wbr>dp</code> | 枠線 幅
+<code class="notranslate" translate="no" dir="ltr">indicatorBorderWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>5.<wbr>dp</code> | インジケータ 枠線 幅
 
 ### LiquidSegmentedControlOptics
 
@@ -202,21 +202,21 @@ data class LiquidSegmentedControlOptics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">platterBlur</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | ガラス容器の背景ぼかし
-<code class="notranslate" translate="no">platterRefractionHeight</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">10.<wbr>dp</code> | ガラスプレート 屈折 高さ
-<code class="notranslate" translate="no">platterRefractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">6.<wbr>dp</code> | ガラスプレート 屈折 強度
-<code class="notranslate" translate="no">platterHighlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>42f</code> | ガラスプレート ハイライト 不透明度
-<code class="notranslate" translate="no">indicatorRefractionHeightMin</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">5.<wbr>dp</code> | インジケータ 屈折 高さ 最小
-<code class="notranslate" translate="no">indicatorRefractionHeightMax</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | インジケータ 屈折 高さ 最大
-<code class="notranslate" translate="no">indicatorRefractionAmount</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">12.<wbr>dp</code> | インジケータ 屈折 強度
-<code class="notranslate" translate="no">indicatorHighlightAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>56f</code> | インジケータ ハイライト 不透明度
-<code class="notranslate" translate="no">indicatorShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">8.<wbr>dp</code> | インジケータ 影 半径
-<code class="notranslate" translate="no">indicatorShadowOffsetY</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">2.<wbr>dp</code> | インジケータ 影 縦方向
-<code class="notranslate" translate="no">indicatorShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | インジケータ 影 不透明度
-<code class="notranslate" translate="no">indicatorInnerShadowRadius</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">0.<wbr>dp</code> | インジケータ 内側の 影 半径
-<code class="notranslate" translate="no">indicatorInnerShadowAlpha</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0f</code> | インジケータ 内側の 影 不透明度
-<code class="notranslate" translate="no">chromaticAberration</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 輪郭の色収差
-<code class="notranslate" translate="no">adaptiveLuminance</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 背景に合わせて明るさを調整
+<code class="notranslate" translate="no" dir="ltr">platterBlur</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">4.<wbr>dp</code> | ガラス容器の背景ぼかし
+<code class="notranslate" translate="no" dir="ltr">platterRefractionHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">10.<wbr>dp</code> | ガラスプレート 屈折 高さ
+<code class="notranslate" translate="no" dir="ltr">platterRefractionAmount</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">6.<wbr>dp</code> | ガラスプレート 屈折 強度
+<code class="notranslate" translate="no" dir="ltr">platterHighlightAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>42f</code> | ガラスプレート ハイライト 不透明度
+<code class="notranslate" translate="no" dir="ltr">indicatorRefractionHeightMin</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">5.<wbr>dp</code> | インジケータ 屈折 高さ 最小
+<code class="notranslate" translate="no" dir="ltr">indicatorRefractionHeightMax</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">14.<wbr>dp</code> | インジケータ 屈折 高さ 最大
+<code class="notranslate" translate="no" dir="ltr">indicatorRefractionAmount</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">12.<wbr>dp</code> | インジケータ 屈折 強度
+<code class="notranslate" translate="no" dir="ltr">indicatorHighlightAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>56f</code> | インジケータ ハイライト 不透明度
+<code class="notranslate" translate="no" dir="ltr">indicatorShadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">8.<wbr>dp</code> | インジケータ 影 半径
+<code class="notranslate" translate="no" dir="ltr">indicatorShadowOffsetY</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">2.<wbr>dp</code> | インジケータ 影 縦方向
+<code class="notranslate" translate="no" dir="ltr">indicatorShadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>16f</code> | インジケータ 影 不透明度
+<code class="notranslate" translate="no" dir="ltr">indicatorInnerShadowRadius</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>dp</code> | インジケータ 内側の 影 半径
+<code class="notranslate" translate="no" dir="ltr">indicatorInnerShadowAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0f</code> | インジケータ 内側の 影 不透明度
+<code class="notranslate" translate="no" dir="ltr">chromaticAberration</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 輪郭の色収差
+<code class="notranslate" translate="no" dir="ltr">adaptiveLuminance</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 背景に合わせて明るさを調整
 
 ### LiquidSegmentedControlShapes
 
@@ -232,8 +232,8 @@ data class LiquidSegmentedControlShapes(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">containerShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | コンテナの輪郭
-<code class="notranslate" translate="no">indicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | インジケータの形状
+<code class="notranslate" translate="no" dir="ltr">containerShape</code> | <code class="notranslate" translate="no" dir="ltr">Shape</code> | <code class="notranslate" translate="no" dir="ltr">Capsule(<wbr>)</code> | コンテナの輪郭
+<code class="notranslate" translate="no" dir="ltr">indicatorShape</code> | <code class="notranslate" translate="no" dir="ltr">Shape</code> | <code class="notranslate" translate="no" dir="ltr">Capsule(<wbr>)</code> | インジケータの形状
 
 ### LiquidSegmentedControlDefaults
 
@@ -263,14 +263,14 @@ object LiquidSegmentedControlDefaults
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | ダークテーマの使用
-<code class="notranslate" translate="no">containerColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>56f) else Color(<wbr>0xFF767680).<wbr>copy(<wbr>alpha = 0.<wbr>24f)</code> | コンテナ 色
-<code class="notranslate" translate="no">containerBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>08f) else Color.<wbr>Transparent</code> | コンテナ 枠線 色
-<code class="notranslate" translate="no">selectedPillColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>09f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>22f)</code> | 選択項目 カプセル 色
-<code class="notranslate" translate="no">selectedActiveTint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>06f)</code> | 選択項目 操作中の 色合い
-<code class="notranslate" translate="no">selectedBorderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>55f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>22f)</code> | 選択項目 枠線 色
-<code class="notranslate" translate="no">selectedContentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black else Color.<wbr>White</code> | 選択項目 コンテンツ 色
-<code class="notranslate" translate="no">unselectedContentColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>78f) else Color(<wbr>0xFFEBEBF5).<wbr>copy(<wbr>alpha = 0.<wbr>76f)</code> | 非選択項目 コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidthemeisdark">LiquidTheme.<wbr>isDark</a></code> | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">containerColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>56f) else Color(<wbr>0xFF767680).<wbr>copy(<wbr>alpha = 0.<wbr>24f)</code> | コンテナ 色
+<code class="notranslate" translate="no" dir="ltr">containerBorderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>08f) else Color.<wbr>Transparent</code> | コンテナ 枠線 色
+<code class="notranslate" translate="no" dir="ltr">selectedPillColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>09f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>22f)</code> | 選択項目 カプセル 色
+<code class="notranslate" translate="no" dir="ltr">selectedActiveTint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>06f)</code> | 選択項目 操作中の 色合い
+<code class="notranslate" translate="no" dir="ltr">selectedBorderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>55f) else Color.<wbr>White.<wbr>copy(<wbr>alpha = 0.<wbr>22f)</code> | 選択項目 枠線 色
+<code class="notranslate" translate="no" dir="ltr">selectedContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>Black else Color.<wbr>White</code> | 選択項目 コンテンツ 色
+<code class="notranslate" translate="no" dir="ltr">unselectedContentColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>!isDark) Color.<wbr>Black.<wbr>copy(<wbr>alpha = 0.<wbr>78f) else Color(<wbr>0xFFEBEBF5).<wbr>copy(<wbr>alpha = 0.<wbr>76f)</code> | 非選択項目 コンテンツ 色
 
 ### LiquidSegmentedControlDefaults.dimensions
 
@@ -290,7 +290,7 @@ fun optics(isDark: Boolean = false): LiquidSegmentedControlOptics
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | ダークテーマの使用
 
 ### LiquidSegmentedControlDefaults.physics
 
@@ -313,8 +313,8 @@ fun shapes(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">containerShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | コンテナの輪郭
-<code class="notranslate" translate="no">indicatorShape</code> | <code class="notranslate" translate="no">Shape</code> | <code class="notranslate" translate="no">Capsule(<wbr>)</code> | インジケータの形状
+<code class="notranslate" translate="no" dir="ltr">containerShape</code> | <code class="notranslate" translate="no" dir="ltr">Shape</code> | <code class="notranslate" translate="no" dir="ltr">Capsule(<wbr>)</code> | コンテナの輪郭
+<code class="notranslate" translate="no" dir="ltr">indicatorShape</code> | <code class="notranslate" translate="no" dir="ltr">Shape</code> | <code class="notranslate" translate="no" dir="ltr">Capsule(<wbr>)</code> | インジケータの形状
 
 ## 関連型・デフォルト設定
 
@@ -330,7 +330,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>LiquidTheme：関連パラメータ型・設定。</p>
 
-[LiquidTheme.kt:199](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L199)
+[LiquidTheme.kt:196](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L196)
 
 ```kotlin
 object LiquidTheme
@@ -338,7 +338,7 @@ object LiquidTheme
 
 ### LiquidTheme.renderQuality
 
-[LiquidTheme.kt:204](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L204)
+[LiquidTheme.kt:201](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L201)
 
 ```kotlin
 val renderQuality: LiquidRenderQuality
@@ -346,7 +346,7 @@ val renderQuality: LiquidRenderQuality
 
 ### LiquidTheme.colorScheme
 
-[LiquidTheme.kt:209](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L209)
+[LiquidTheme.kt:206](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L206)
 
 ```kotlin
 val colorScheme: LiquidColorScheme
@@ -354,7 +354,7 @@ val colorScheme: LiquidColorScheme
 
 ### LiquidTheme.accessibility
 
-[LiquidTheme.kt:214](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L214)
+[LiquidTheme.kt:211](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L211)
 
 ```kotlin
 val accessibility: LiquidAccessibility
@@ -362,7 +362,7 @@ val accessibility: LiquidAccessibility
 
 ### LiquidTheme.backdrop
 
-[LiquidTheme.kt:219](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L219)
+[LiquidTheme.kt:216](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L216)
 
 ```kotlin
 val backdrop: Backdrop
@@ -370,7 +370,7 @@ val backdrop: Backdrop
 
 ### LiquidTheme.controlSize
 
-[LiquidTheme.kt:224](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L224)
+[LiquidTheme.kt:221](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L221)
 
 ```kotlin
 val controlSize: LiquidControlSize
@@ -378,7 +378,7 @@ val controlSize: LiquidControlSize
 
 ### LiquidTheme.fontFamily
 
-[LiquidTheme.kt:229](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L229)
+[LiquidTheme.kt:226](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L226)
 
 ```kotlin
 val fontFamily: FontFamily
@@ -386,7 +386,7 @@ val fontFamily: FontFamily
 
 ### LiquidTheme.isDark
 
-[LiquidTheme.kt:234](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L234)
+[LiquidTheme.kt:231](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L231)
 
 ```kotlin
 val isDark: Boolean
@@ -396,7 +396,7 @@ val isDark: Boolean
 
 <p>LiquidTheme：関連パラメータ型・設定。</p>
 
-[LiquidTheme.kt:239](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L239)
+[LiquidTheme.kt:236](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidTheme.kt#L236)
 
 ```kotlin
 @Composable
@@ -418,18 +418,18 @@ fun LiquidTheme(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">isSystemInDarkTheme(<wbr>)</code> | ダークテーマの使用
-<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | テーマの配色
-<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | アクセシビリティ設定
-<code class="notranslate" translate="no">controlSize</code> | <code class="notranslate" translate="no">LiquidControlSize</code> | <code class="notranslate" translate="no"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 既定のコントロールサイズ
-<code class="notranslate" translate="no">fontFamily</code> | <code class="notranslate" translate="no">FontFamily?</code> | <code class="notranslate" translate="no">null</code> | 既定のフォントファミリー
-<code class="notranslate" translate="no">glassOpticsOverride</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no">LocalLiquidGlassOpticsOverride.<wbr>current</code> | ガラス光学パラメータ上書き
-<code class="notranslate" translate="no">onSensoryFeedback</code> | <code class="notranslate" translate="no">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触覚フィードバックコールバック
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | ガラス効果で参照する背景。
-<code class="notranslate" translate="no">renderQuality</code> | <code class="notranslate" translate="no">LiquidRenderQuality</code> | <code class="notranslate" translate="no">LocalLiquidRenderQuality.<wbr>current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
-<code class="notranslate" translate="no">prewarmShaders</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
-<code class="notranslate" translate="no">hapticsPolicy</code> | <code class="notranslate" translate="no">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no">LocalLiquidHapticsPolicy.<wbr>current</code> | ネイティブ触覚ポリシー設定
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">isSystemInDarkTheme(<wbr>)</code> | ダークテーマの使用
+<code class="notranslate" translate="no" dir="ltr">colorScheme</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-picker/#liquidcolorscheme">LiquidColorScheme</a></code> | <code class="notranslate" translate="no" dir="ltr">if (<wbr>isDark) LiquidColorSchemeDefaults.<wbr>dark(<wbr>) else LiquidColorSchemeDefaults.<wbr>light(<wbr>)</code> | テーマの配色
+<code class="notranslate" translate="no" dir="ltr">accessibility</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-picker/#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#localliquidaccessibility">LocalLiquidAccessibility</a>.<wbr>current</code> | アクセシビリティ設定
+<code class="notranslate" translate="no" dir="ltr">controlSize</code> | <code class="notranslate" translate="no" dir="ltr">LiquidControlSize</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-button/#localliquidcontrolsize">LocalLiquidControlSize</a>.<wbr>current</code> | 既定のコントロールサイズ
+<code class="notranslate" translate="no" dir="ltr">fontFamily</code> | <code class="notranslate" translate="no" dir="ltr">FontFamily?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 既定のフォントファミリー
+<code class="notranslate" translate="no" dir="ltr">glassOpticsOverride</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>?</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidGlassOpticsOverride.<wbr>current</code> | ガラス光学パラメータ上書き
+<code class="notranslate" translate="no" dir="ltr">onSensoryFeedback</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>LiquidSensoryFeedback) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no" dir="ltr">LocalRawSensoryFeedbackObserver.<wbr>current</code> | 触覚フィードバックコールバック
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">renderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LiquidRenderQuality</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidRenderQuality.<wbr>current</code> | 描画品質プリセット（リキッド/すりガラス/単色）
+<code class="notranslate" translate="no" dir="ltr">prewarmShaders</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | ゼロ占用のシェーダー事前準備を自動実行するか
+<code class="notranslate" translate="no" dir="ltr">hapticsPolicy</code> | <code class="notranslate" translate="no" dir="ltr">LiquidHapticsPolicy</code> | <code class="notranslate" translate="no" dir="ltr">LocalLiquidHapticsPolicy.<wbr>current</code> | ネイティブ触覚ポリシー設定
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidTabBarPhysics
 
@@ -486,33 +486,33 @@ data class LiquidTabBarPhysics(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">maxOverhang</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">14.<wbr>dp</code> | トラック端からの最大超過距離
-<code class="notranslate" translate="no">overhangResistance</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>8f</code> | 端を越える際の抵抗
-<code class="notranslate" translate="no">overhangBounceAmplitude</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>90f</code> | 端での跳ね返り幅
-<code class="notranslate" translate="no">overhangCushion</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">4.<wbr>dp</code> | 端の緩衝距離
-<code class="notranslate" translate="no">overhangSettlingStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">85f</code> | 超過時の 静止 ばね定数
-<code class="notranslate" translate="no">overhangSettlingDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>60f</code> | 超過時の 静止
-<code class="notranslate" translate="no">platterActiveScaleX</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>03f</code> | ガラスプレート 操作中の 拡大率 横方向
-<code class="notranslate" translate="no">platterActiveScaleY</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>03f</code> | ガラスプレート 操作中の 拡大率 縦方向
-<code class="notranslate" translate="no">itemActiveScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>05f</code> | 項目 操作中の 拡大率
-<code class="notranslate" translate="no">activeItemScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>15f</code> | 操作中の 項目 拡大率
-<code class="notranslate" translate="no">indicatorActiveScale</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>05f</code> | インジケータ 操作中の 拡大率
-<code class="notranslate" translate="no">velocityHorizontalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>65f</code> | 速度による横変形の係数
-<code class="notranslate" translate="no">velocityVerticalFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>098f</code> | 速度による縦変形の係数
-<code class="notranslate" translate="no">maxVelocityCoerce</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>16f</code> | アニメーション速度の上限
-<code class="notranslate" translate="no">dragVisibilityThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>001f</code> | ドラッグ終了のしきい値
-<code class="notranslate" translate="no">dragDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>70f</code> | ドラッグ
-<code class="notranslate" translate="no">dragStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">205f</code> | ドラッグ ばね定数
-<code class="notranslate" translate="no">dockingDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>90f</code> | 停止時の
-<code class="notranslate" translate="no">dockingStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">550f</code> | 停止時の ばね定数
-<code class="notranslate" translate="no">dockingInertiaFactor</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>027f</code> | 停止時の慣性係数
-<code class="notranslate" translate="no">growDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>45f</code> | 拡大時の
-<code class="notranslate" translate="no">growStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1470f</code> | 拡大時の ばね定数
-<code class="notranslate" translate="no">shrinkDampingRatio</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>55f</code> | 縮小時の
-<code class="notranslate" translate="no">shrinkStiffness</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">150f</code> | 縮小時の ばね定数
-<code class="notranslate" translate="no">dropletElasticity</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">1.<wbr>0f</code> | しずくの弾性
-<code class="notranslate" translate="no">dockingShrinkThreshold</code> | <code class="notranslate" translate="no">Float</code> | <code class="notranslate" translate="no">0.<wbr>20f</code> | 停止時に縮み始めるしきい値
-<code class="notranslate" translate="no">platterActivationDurationMillis</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | 容器の起動時間（ミリ秒）
+<code class="notranslate" translate="no" dir="ltr">maxOverhang</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">14.<wbr>dp</code> | トラック端からの最大超過距離
+<code class="notranslate" translate="no" dir="ltr">overhangResistance</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>8f</code> | 端を越える際の抵抗
+<code class="notranslate" translate="no" dir="ltr">overhangBounceAmplitude</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>90f</code> | 端での跳ね返り幅
+<code class="notranslate" translate="no" dir="ltr">overhangCushion</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">4.<wbr>dp</code> | 端の緩衝距離
+<code class="notranslate" translate="no" dir="ltr">overhangSettlingStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">85f</code> | 超過時の 静止 ばね定数
+<code class="notranslate" translate="no" dir="ltr">overhangSettlingDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>60f</code> | 超過時の 静止
+<code class="notranslate" translate="no" dir="ltr">platterActiveScaleX</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>03f</code> | ガラスプレート 操作中の 拡大率 横方向
+<code class="notranslate" translate="no" dir="ltr">platterActiveScaleY</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>03f</code> | ガラスプレート 操作中の 拡大率 縦方向
+<code class="notranslate" translate="no" dir="ltr">itemActiveScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>05f</code> | 項目 操作中の 拡大率
+<code class="notranslate" translate="no" dir="ltr">activeItemScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>15f</code> | 操作中の 項目 拡大率
+<code class="notranslate" translate="no" dir="ltr">indicatorActiveScale</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>05f</code> | インジケータ 操作中の 拡大率
+<code class="notranslate" translate="no" dir="ltr">velocityHorizontalFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>65f</code> | 速度による横変形の係数
+<code class="notranslate" translate="no" dir="ltr">velocityVerticalFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>098f</code> | 速度による縦変形の係数
+<code class="notranslate" translate="no" dir="ltr">maxVelocityCoerce</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>16f</code> | アニメーション速度の上限
+<code class="notranslate" translate="no" dir="ltr">dragVisibilityThreshold</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>001f</code> | ドラッグ終了のしきい値
+<code class="notranslate" translate="no" dir="ltr">dragDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>70f</code> | ドラッグ
+<code class="notranslate" translate="no" dir="ltr">dragStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">205f</code> | ドラッグ ばね定数
+<code class="notranslate" translate="no" dir="ltr">dockingDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>90f</code> | 停止時の
+<code class="notranslate" translate="no" dir="ltr">dockingStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">550f</code> | 停止時の ばね定数
+<code class="notranslate" translate="no" dir="ltr">dockingInertiaFactor</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>027f</code> | 停止時の慣性係数
+<code class="notranslate" translate="no" dir="ltr">growDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>45f</code> | 拡大時の
+<code class="notranslate" translate="no" dir="ltr">growStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1470f</code> | 拡大時の ばね定数
+<code class="notranslate" translate="no" dir="ltr">shrinkDampingRatio</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>55f</code> | 縮小時の
+<code class="notranslate" translate="no" dir="ltr">shrinkStiffness</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">150f</code> | 縮小時の ばね定数
+<code class="notranslate" translate="no" dir="ltr">dropletElasticity</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">1.<wbr>0f</code> | しずくの弾性
+<code class="notranslate" translate="no" dir="ltr">dockingShrinkThreshold</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | <code class="notranslate" translate="no" dir="ltr">0.<wbr>20f</code> | 停止時に縮み始めるしきい値
+<code class="notranslate" translate="no" dir="ltr">platterActivationDurationMillis</code> | <code class="notranslate" translate="no" dir="ltr">Int?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 容器の起動時間（ミリ秒）
 
 ### LiquidTabBarPhysics.platterActiveScale
 

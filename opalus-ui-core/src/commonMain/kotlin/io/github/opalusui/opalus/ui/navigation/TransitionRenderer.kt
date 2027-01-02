@@ -16,9 +16,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.layer.GraphicsLayer
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -55,7 +52,6 @@ private fun OpalusZoomCardLayout(
     pageRect: Rect?,
     pageOpacity: Float,
     flightContent: (@Composable () -> Unit)?,
-    sourceLayer: GraphicsLayer?,
     fallbackColor: Color,
     sourceSize: Size?,
     pageModifier: Modifier,
@@ -117,7 +113,6 @@ private fun OpalusZoomCardLayout(
                             shown = showSolidArt,
                             opacity = 1f,
                             flightContent = flightContent,
-                            sourceLayer = sourceLayer,
                             fallbackColor = fallbackColor,
                             sourceSize = sourceSize,
                             targetSize = picRect.size,
@@ -142,7 +137,6 @@ private fun OpalusZoomCardLayout(
                             shown = sourceOpacity > 0.004f && !atRest,
                             opacity = sourceOpacity,
                             flightContent = flightContent,
-                            sourceLayer = sourceLayer,
                             fallbackColor = fallbackColor,
                             sourceSize = sourceSize,
                             targetSize = picRect.size,
@@ -177,7 +171,6 @@ private fun ZoomSourcePicture(
     shown: Boolean,
     opacity: Float,
     flightContent: (@Composable () -> Unit)?,
-    sourceLayer: GraphicsLayer?,
     fallbackColor: Color,
     sourceSize: Size?,
     targetSize: Size,
@@ -218,25 +211,6 @@ private fun ZoomSourcePicture(
                     p.place(0, 0)
                 }
             }
-        } else if (sourceLayer != null && !sourceLayer.isReleased && sourceLayer.size.width > 0 && sourceLayer.size.height > 0) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .drawBehind {
-                        if (!sourceLayer.isReleased && sourceLayer.size.width > 0 && sourceLayer.size.height > 0) {
-                            val lw = sourceLayer.size.width.toFloat()
-                            val lh = sourceLayer.size.height.toFloat()
-                            val scale = max(size.width / lw, size.height / lh)
-                            val shiftX = (size.width - lw * scale) * 0.5f
-                            withTransform({
-                                translate(left = shiftX, top = 0f)
-                                scale(scaleX = scale, scaleY = scale, pivot = Offset.Zero)
-                            }) {
-                                drawLayer(sourceLayer)
-                            }
-                        }
-                    }
-            )
         } else if (fallbackColor != Color.Unspecified) {
             Box(Modifier.fillMaxSize().background(fallbackColor))
         }
@@ -335,16 +309,12 @@ internal fun <T : Any> OpalusRenderedLayer(
         } else null
         var pageRect: Rect? = null
         var pictureRectInCard: Rect? = null
-        val validSourceLayer = sourceAnchor?.sourceLayer?.takeIf {
-            !it.isReleased && it.size.width > 0 && it.size.height > 0
-        }
-        val hasSourceReplica = sourceAnchor?.flightContent != null || validSourceLayer != null
-        val hasSourceVisual = hasSourceReplica ||
+        val hasSourceVisual = sourceAnchor?.flightContent != null ||
             (sourceAnchor != null && sourceAnchor.containerColor != Color.Unspecified)
         var pageOpacity = if (!atRest && hasSourceVisual) (1f - frame.sourceOpacity).coerceIn(0f, 1f) else 1f
         val landing = departure != null && departure.toSource
         val alignedActive = srcRect != null && alignment != null && held == null && !atRest && (departure == null || landing)
-        if (alignedActive && srcRect != null && alignment != null) {
+        if (alignedActive) {
             val alignProgress = if (landing) {
                 if (departure.progress <= 0f) 0f else min(1f, effectiveT / departure.progress)
             } else {
@@ -364,7 +334,7 @@ internal fun <T : Any> OpalusRenderedLayer(
             val shown = alignProgress.coerceIn(0f, 1f)
             // The aligned artwork has a solid backing. Fade the surrounding page early
             // during landing, without losing the only image if no replica exists.
-            val artLanding = (landing || grab != null) && hasSourceReplica
+            val artLanding = (landing || grab != null) && sourceAnchor.flightContent != null
             pageOpacity = if (artLanding) 1f - frame.sourceOpacity else shown
             val picture = zoomAlignedPictureRect(
                 pageRect = computedPage,
@@ -431,7 +401,7 @@ internal fun <T : Any> OpalusRenderedLayer(
             layer.isExiting || grab != null -> layer.fallbackAlpha
             else -> effectiveT.coerceIn(0f, 1f)
         }
-        val viewportClip = if (srcRect != null && sourceAnchor != null && held == null &&
+        val viewportClip = if (srcRect != null && held == null &&
             !atRest && (departure == null || landing)
         ) {
             val progress = if (landing && departure.progress > 0f) effectiveT / departure.progress else effectiveT
@@ -509,12 +479,11 @@ internal fun <T : Any> OpalusRenderedLayer(
                 cornerRadiusPx = frame.cornerRadiusPx,
                 atRest = atRest,
                 pictureRectInCard = pictureRectInCard,
-                showSolidArt = alignedActive || (!atRest && (landing || grab != null) && hasSourceReplica),
+                showSolidArt = alignedActive || (!atRest && (landing || grab != null) && sourceAnchor?.flightContent != null),
                 sourceOpacity = frame.sourceOpacity,
                 pageRect = pageRect,
                 pageOpacity = pageOpacity,
                 flightContent = sourceAnchor?.flightContent,
-                sourceLayer = validSourceLayer,
                 fallbackColor = sourceAnchor?.containerColor ?: Color.Unspecified,
                 sourceSize = rawSrcRect?.size,
                 pageContent = {
@@ -539,7 +508,7 @@ internal fun <T : Any> OpalusRenderedLayer(
             layer.morphMove.value < 0.999f ||
             layer.morphClip.value < 0.999f ||
             layer.morphBack.value > 0.001f)
-    if (isCardMorphing && sourceAnchor != null) {
+    if (isCardMorphing) {
         val frame = computeCardMorphFrame(
             sourceRect = sourceAnchor.boundsInHost,
             sourceCornerPx = sourceAnchor.cornerRadiusPx,
@@ -609,9 +578,6 @@ internal fun <T : Any> OpalusRenderedLayer(
                                 }.background(srcSolid)
                             )
                             // Slot 2: Source card snapshot scaled uniformly from top-left
-                            val morphSourceLayer = sourceAnchor.sourceLayer?.takeIf {
-                                !it.isReleased && it.size.width > 0 && it.size.height > 0
-                            }
                             if (sourceAnchor.flightContent != null && frame.sourceAlpha > 0.004f) {
                                 Box(
                                     Modifier.graphicsLayer {
@@ -623,24 +589,6 @@ internal fun <T : Any> OpalusRenderedLayer(
                                 ) {
                                     sourceAnchor.flightContent.invoke()
                                 }
-                            } else if (morphSourceLayer != null && frame.sourceAlpha > 0.004f) {
-                                Box(
-                                    Modifier
-                                        .fillMaxSize()
-                                        .graphicsLayer { alpha = frame.sourceAlpha }
-                                        .drawBehind {
-                                            if (!morphSourceLayer.isReleased &&
-                                                morphSourceLayer.size.width > 0 &&
-                                                morphSourceLayer.size.height > 0
-                                            ) {
-                                                withTransform({
-                                                    scale(scaleX = cardScale, scaleY = cardScale, pivot = Offset.Zero)
-                                                }) {
-                                                    drawLayer(morphSourceLayer)
-                                                }
-                                            }
-                                        }
-                                )
                             } else {
                                 Box(Modifier)
                             }
@@ -755,7 +703,7 @@ internal fun <T : Any> OpalusRenderedLayer(
                     return@graphicsLayer
                 }
 
-                val coverRecede = if (aboveT?.effect == OpalusPageTransition.Effect.IosZoom && layerAbove != null) {
+                val coverRecede = if (aboveT?.effect == OpalusPageTransition.Effect.IosZoom) {
                     if (layerAbove.coveredGestureHeld) layerAbove.heldCoveredRecede.coerceIn(0f, 1f)
                     else layerAbove.coveredRecede.value.coerceIn(0f, 1f)
                 } else {

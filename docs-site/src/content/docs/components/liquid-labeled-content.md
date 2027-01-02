@@ -1,5 +1,5 @@
 ---
-title: LiquidLabeledContent
+title: "LiquidLabeledContent"
 ---
 
 `LiquidLabeledContent` mirrors SwiftUI `LabeledContent`, laying out a leading label (plus optional subtitle) against a trailing read-only value or custom trailing content slot.
@@ -34,7 +34,7 @@ LiquidLabeledContent(
 
 ### LiquidLabeledContent
 
-<p><code class="notranslate" translate="no">LiquidLabeledContent</code> mirrors SwiftUI <code class="notranslate" translate="no">LabeledContent</code>, laying out a leading label (plus optional subtitle) against a trailing read-only value or custom trailing content slot.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidLabeledContent</code> mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">LabeledContent</code>, laying out a leading label (plus optional subtitle) against a trailing read-only value or custom trailing content slot.</p>
 
 [LiquidStructureContainers.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L174)
 
@@ -51,8 +51,8 @@ fun LiquidLabeledContent(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | Required | Label displayed alongside the control.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Secondary text beneath the title.
-<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Current value displayed by the control.
-<code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Content at the end of the row.
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Label displayed alongside the control.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">subtitle</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Secondary text beneath the title.
+<code class="notranslate" translate="no" dir="ltr">value</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Current value displayed by the control.
+<code class="notranslate" translate="no" dir="ltr">trailing</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Content at the end of the row.

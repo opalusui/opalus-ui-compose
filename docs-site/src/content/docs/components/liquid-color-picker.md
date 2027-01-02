@@ -1,6 +1,10 @@
 ---
-title: LiquidColorPicker
+title: "LiquidColorPicker"
 ---
+
+:::caution[Breaking Change · 0.6.0]
+The `supportsAlpha` parameter was renamed to `supportsOpacity` in **0.6.0**. [See the 0.5.0 → 0.6.0 Migration Guide](/opalus-ui-compose/migration/0.5-to-0.6/#liquid-color-picker-supports-opacity)
+:::
 
 `LiquidColorPicker` mirrors SwiftUI `ColorPicker`, displaying a rainbow-ring swatch trigger that opens a `LiquidPopover` with `Grid`, `Spectrum`, and `Sliders` tabs. Swatch selection and trigger taps automatically dispatch `ColorPicker` `Selection` haptics.
 
@@ -55,7 +59,7 @@ LiquidButton(onClick = {
 
 ### LiquidColorPicker
 
-[LiquidColorPicker.kt:175](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L175)
+[LiquidColorPicker.kt:132](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L132)
 
 ```kotlin
 @Composable
@@ -71,32 +75,30 @@ fun LiquidColorPicker(
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null,
-    style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact
 )
 ```
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">selectedColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Color currently shown as selected.
-<code class="notranslate" translate="no">onColorChange</code> | <code class="notranslate" translate="no">(<wbr>Color) -&gt; <wbr>Unit</code> | Required | Receives the newly selected color.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Label displayed alongside the control.
-<code class="notranslate" translate="no">supportsAlpha</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Enables opacity adjustment.
-<code class="notranslate" translate="no">presets</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | Colors offered for quick selection.
-<code class="notranslate" translate="no">popoverEdge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side of the trigger for the popover.
-<code class="notranslate" translate="no">popoverOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popover from its anchored position.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows the popup to switch sides when space is limited.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerstyle">LiquidColorPickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerstylecompact">LiquidColorPickerStyle.<wbr>Compact</a></code> | Selects how the control is presented.
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | Customizable Composable label slots (defaults to English system labels).
+<code class="notranslate" translate="no" dir="ltr">selectedColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Color currently shown as selected.
+<code class="notranslate" translate="no" dir="ltr">onColorChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>Color) -&gt; <wbr>Unit</code> | Required | Receives the newly selected color.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Label displayed alongside the control.
+<code class="notranslate" translate="no" dir="ltr">supportsAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Enables opacity adjustment.
+<code class="notranslate" translate="no" dir="ltr">presets</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;Color&gt;</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | Colors offered for quick selection.
+<code class="notranslate" translate="no" dir="ltr">popoverEdge</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side of the trigger for the popover.
+<code class="notranslate" translate="no" dir="ltr">popoverOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset.<wbr>Zero</code> | Shifts the popover from its anchored position.
+<code class="notranslate" translate="no" dir="ltr">autoFlip</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Allows the popup to switch sides when space is limited.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpickerstyle">LiquidColorPickerStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpickerstylecompact">LiquidColorPickerStyle.<wbr>Compact</a></code> | Selects how the control is presented.
 
 ### LiquidColorPickerStyle
 
 <p>Presentation style for [LiquidColorPicker].</p>
 
-[LiquidColorPicker.kt:124](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L124)
+[LiquidColorPicker.kt:123](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L123)
 
 ```kotlin
 enum class LiquidColorPickerStyle
@@ -106,7 +108,7 @@ enum class LiquidColorPickerStyle
 
 <p>Rainbow-ring swatch trigger that opens a [LiquidPopover] containing [LiquidColorPickerContent].</p>
 
-[LiquidColorPicker.kt:127](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L127)
+[LiquidColorPicker.kt:126](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L126)
 
 ```kotlin
 Compact,
@@ -116,7 +118,7 @@ Compact,
 
 <p>Inline glass card displaying [LiquidColorPickerContent] directly without a trigger.</p>
 
-[LiquidColorPicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L130)
+[LiquidColorPicker.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L129)
 
 ```kotlin
 Inline
@@ -124,9 +126,9 @@ Inline
 
 ### LiquidColorPickerContent
 
-<p>Trigger-free, container-free color picker content panel (Grid, Spectrum, Sliders, and hex preview). Embed directly inside [LiquidPopover], <code class="notranslate" translate="no">SurfaceController.showLiquidPopover</code>, or sheets without introducing a nested trigger or double glass container.</p>
+<p>Trigger-free, container-free color picker content panel (Grid, Spectrum, Sliders, and hex preview). Embed directly inside [LiquidPopover], <code class="notranslate" translate="no" dir="ltr">SurfaceController.showLiquidPopover</code>, or sheets without introducing a nested trigger or double glass container.</p>
 
-[LiquidColorPicker.kt:283](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L283)
+[LiquidColorPicker.kt:237](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L237)
 
 ```kotlin
 @Composable
@@ -135,23 +137,21 @@ fun LiquidColorPickerContent(
     onColorChange: (Color) -> Unit,
     modifier: Modifier = Modifier,
     supportsAlpha: Boolean = true,
-    presets: List<Color> = LiquidColorPresets,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    presets: List<Color> = LiquidColorPresets
 )
 ```
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">selectedColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Color currently shown as selected.
-<code class="notranslate" translate="no">onColorChange</code> | <code class="notranslate" translate="no">(<wbr>Color) -&gt; <wbr>Unit</code> | Required | Receives the newly selected color.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">supportsAlpha</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Enables opacity adjustment.
-<code class="notranslate" translate="no">presets</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | Colors offered for quick selection.
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | Customizable Composable label slots (defaults to English system labels).
+<code class="notranslate" translate="no" dir="ltr">selectedColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Color currently shown as selected.
+<code class="notranslate" translate="no" dir="ltr">onColorChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>Color) -&gt; <wbr>Unit</code> | Required | Receives the newly selected color.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">supportsAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Enables opacity adjustment.
+<code class="notranslate" translate="no" dir="ltr">presets</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;Color&gt;</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | Colors offered for quick selection.
 
 ### LiquidColorPresets
 
-[LiquidColorPicker.kt:113](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L113)
+[LiquidColorPicker.kt:112](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L112)
 
 ```kotlin
 val LiquidColorPresets: List<Color>
@@ -161,7 +161,7 @@ val LiquidColorPresets: List<Color>
 
 <p>Presents a standalone [LiquidColorPickerContent] popover directly through [SurfaceController], suspending until confirmed or dismissed.</p>
 
-[LiquidColorPicker.kt:492](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L492)
+[LiquidColorPicker.kt:439](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L439)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidColorPicker(
@@ -181,37 +181,35 @@ suspend fun SurfaceController.showLiquidColorPicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    backdrop: Backdrop? = null
 ): Color?
 ```
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">initialColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Initial color shown when the picker opens.
-<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | Reference point for popup positioning.
-<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side for the popup.
-<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Animates opening from the trigger shape.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Allows the popup to switch sides when space is limited.
-<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | Positions the popup horizontally relative to the trigger.
-<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | Positions the popup relative to the anchor.
-<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | Shifts the popup relative to its anchor.
-<code class="notranslate" translate="no">supportsAlpha</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Enables opacity adjustment.
-<code class="notranslate" translate="no">presets</code> | <code class="notranslate" translate="no">List&lt;Color&gt;</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | Colors offered for quick selection.
-<code class="notranslate" translate="no">confirmTitle</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Done"</code> | Label of the confirmation button that resolves the picker.
-<code class="notranslate" translate="no">onColorChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Color) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | Receives the newly selected color.
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Selects defaults for dark or light surfaces.
-<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | Palette used to resolve theme colors.
-<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | Accessibility settings used when rendering the surface.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Provides the background sampled for glass effects.
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquidcolorpickerlabels">LiquidColorPickerLabels</a>.<wbr>Default</code> | Customizable Composable label slots (defaults to English system labels).
+<code class="notranslate" translate="no" dir="ltr">initialColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Initial color shown when the picker opens.
+<code class="notranslate" translate="no" dir="ltr">anchor</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Reference point for popup positioning.
+<code class="notranslate" translate="no" dir="ltr">edge</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | Preferred side for the popup.
+<code class="notranslate" translate="no" dir="ltr">morphFromTrigger</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Animates opening from the trigger shape.
+<code class="notranslate" translate="no" dir="ltr">autoFlip</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Allows the popup to switch sides when space is limited.
+<code class="notranslate" translate="no" dir="ltr">horizontalAlignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Positions the popup horizontally relative to the trigger.
+<code class="notranslate" translate="no" dir="ltr">alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>Center</code> | Positions the popup relative to the anchor.
+<code class="notranslate" translate="no" dir="ltr">popupOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset.<wbr>Zero</code> | Shifts the popup relative to its anchor.
+<code class="notranslate" translate="no" dir="ltr">supportsAlpha</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Enables opacity adjustment.
+<code class="notranslate" translate="no" dir="ltr">presets</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;Color&gt;</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorpresets">LiquidColorPresets</a></code> | Colors offered for quick selection.
+<code class="notranslate" translate="no" dir="ltr">confirmTitle</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Done"</code> | Label of the confirmation button that resolves the picker.
+<code class="notranslate" translate="no" dir="ltr">onColorChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Color) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Receives the newly selected color.
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no" dir="ltr">colorScheme</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Palette used to resolve theme colors.
+<code class="notranslate" translate="no" dir="ltr">accessibility</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | Accessibility settings used when rendering the surface.
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Provides the background sampled for glass effects.
 
 ## Related types & defaults
 
 ### LiquidPopoverEdge
 
-<p>Preferred presentation edge for [LiquidPopover], aligned with SwiftUI <code class="notranslate" translate="no">Edge</code> / <code class="notranslate" translate="no">PopoverAttachmentAnchor</code> and 8-direction menu anchoring.</p>
+<p>Preferred presentation edge for [LiquidPopover], aligned with SwiftUI <code class="notranslate" translate="no" dir="ltr">Edge</code> / <code class="notranslate" translate="no" dir="ltr">PopoverAttachmentAnchor</code> and 8-direction menu anchoring.</p>
 
 [LiquidPopover.kt:129](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L129)
 
@@ -293,9 +291,9 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no" dir="ltr">Glass</code> + <code class="notranslate" translate="no" dir="ltr">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -313,61 +311,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
-
-### LiquidColorPickerLabels
-
-<p>Customizable Composable label slots for [LiquidColorPicker], [LiquidColorPickerContent], and [SurfaceController.showLiquidColorPicker]. Defaults match English iOS labels.</p>
-
-[LiquidColorPicker.kt:133](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L133)
-
-```kotlin
-@Immutable
-data class LiquidColorPickerLabels(
-    val gridTab: @Composable () -> Unit = { DefaultColorPickerTabText("Grid") },
-    val spectrumTab: @Composable () -> Unit = { DefaultColorPickerTabText("Spectrum") },
-    val slidersTab: @Composable () -> Unit = { DefaultColorPickerTabText("Sliders") },
-    val brightnessLabel: @Composable () -> Unit = { DefaultColorChannelLabel("Brightness") },
-    val redLabel: @Composable () -> Unit = { DefaultColorChannelLabel("R") },
-    val greenLabel: @Composable () -> Unit = { DefaultColorChannelLabel("G") },
-    val blueLabel: @Composable () -> Unit = { DefaultColorChannelLabel("B") },
-    val alphaLabel: @Composable () -> Unit = { DefaultColorChannelLabel("A") }
-)
-```
-
-Parameter | Type | Default | Description
----|---|---|---
-<code class="notranslate" translate="no">gridTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Grid") }</code> | Composable label for the Grid tab.
-<code class="notranslate" translate="no">spectrumTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Spectrum") }</code> | Composable label for the Spectrum tab.
-<code class="notranslate" translate="no">slidersTab</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorPickerTabText(<wbr>"Sliders") }</code> | Composable label for the Sliders tab.
-<code class="notranslate" translate="no">brightnessLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"Brightness") }</code> | Composable label for the brightness slider in Spectrum mode.
-<code class="notranslate" translate="no">redLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"R") }</code> | Composable label for the red channel slider.
-<code class="notranslate" translate="no">greenLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"G") }</code> | Composable label for the green channel slider.
-<code class="notranslate" translate="no">blueLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"B") }</code> | Composable label for the blue channel slider.
-<code class="notranslate" translate="no">alphaLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate" translate="no">{ DefaultColorChannelLabel(<wbr>"A") }</code> | Composable label for the opacity/alpha channel slider.
-
-### LiquidColorPickerLabels.Companion
-
-[LiquidColorPicker.kt:149](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L149)
-
-```kotlin
-companion object
-```
-
-### LiquidColorPickerLabels.Companion.Default
-
-[LiquidColorPicker.kt:150](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidColorPicker.kt#L150)
-
-```kotlin
-val Default = LiquidColorPickerLabels()
-```
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### SurfaceController
 
@@ -395,7 +346,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Identifies the item across updates.
 
 ### SurfaceController.removeSurface
 
@@ -407,7 +358,7 @@ suspend fun removeSurface(id: String)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Identifies the item across updates.
 
 ### SurfaceController.hideAll
 
@@ -427,13 +378,13 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | Required | Surface descriptor to present in the SurfaceHost overlay stack.
+<code class="notranslate" translate="no" dir="ltr">surface</code> | <code class="notranslate" translate="no" dir="ltr">Surface&lt;T&gt;</code> | Required | Surface descriptor to present in the SurfaceHost overlay stack.
 
 ### LiquidPopoverAnchorState
 
 <p>Tracks a trigger's live window coordinates and synchronized morph handoff progress for imperative [SurfaceController.showLiquidPopover] calls.</p>
 
-[LiquidPopover.kt:753](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L753)
+[LiquidPopover.kt:749](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L749)
 
 ```kotlin
 @Stable
@@ -470,22 +421,22 @@ data class LiquidColorScheme(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Selects defaults for dark or light surfaces.
-<code class="notranslate" translate="no">accent</code> | <code class="notranslate" translate="no">Color</code> | Required | Primary accent color for emphasized controls and indicators.
-<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Color</code> | Required | Marks an action that removes or discards data.
-<code class="notranslate" translate="no">success</code> | <code class="notranslate" translate="no">Color</code> | Required | Semantic color used for positive or confirmation states.
-<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | Required | Glass style for the standard button.
-<code class="notranslate" translate="no">glassClearSurface</code> | <code class="notranslate" translate="no">Color</code> | Required | Base fill color for clear-variant glass surfaces.
-<code class="notranslate" translate="no">glassProminentSurface</code> | <code class="notranslate" translate="no">Color</code> | Required | Base fill color for prominent glass surfaces.
-<code class="notranslate" translate="no">glassSolidFallback</code> | <code class="notranslate" translate="no">Color</code> | Required | Opaque fallback color used in Solid or reduced-transparency mode.
-<code class="notranslate" translate="no">glassBorder</code> | <code class="notranslate" translate="no">Color</code> | Required | Hairline border color around glass surfaces.
-<code class="notranslate" translate="no">glassHighlight</code> | <code class="notranslate" translate="no">Color</code> | Required | Specular rim highlight color on glass edges.
-<code class="notranslate" translate="no">onGlass</code> | <code class="notranslate" translate="no">Color</code> | Required | Primary foreground content color on glass surfaces.
-<code class="notranslate" translate="no">onGlassSecondary</code> | <code class="notranslate" translate="no">Color</code> | Required | Secondary foreground content color on glass surfaces.
-<code class="notranslate" translate="no">onProminent</code> | <code class="notranslate" translate="no">Color</code> | Required | Foreground content color on prominent accent surfaces.
-<code class="notranslate" translate="no">controlTrack</code> | <code class="notranslate" translate="no">Color</code> | Required | Background color for control tracks such as sliders and toggles.
-<code class="notranslate" translate="no">controlTrackBorder</code> | <code class="notranslate" translate="no">Color</code> | Required | Border color around control tracks.
-<code class="notranslate" translate="no">controlThumb</code> | <code class="notranslate" translate="no">Color</code> | Required | Fill color for draggable control thumbs.
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | Required | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no" dir="ltr">accent</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Primary accent color for emphasized controls and indicators.
+<code class="notranslate" translate="no" dir="ltr">destructive</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Marks an action that removes or discards data.
+<code class="notranslate" translate="no" dir="ltr">success</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Semantic color used for positive or confirmation states.
+<code class="notranslate" translate="no" dir="ltr">glassSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Glass style for the standard button.
+<code class="notranslate" translate="no" dir="ltr">glassClearSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Base fill color for clear-variant glass surfaces.
+<code class="notranslate" translate="no" dir="ltr">glassProminentSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Base fill color for prominent glass surfaces.
+<code class="notranslate" translate="no" dir="ltr">glassSolidFallback</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Opaque fallback color used in Solid or reduced-transparency mode.
+<code class="notranslate" translate="no" dir="ltr">glassBorder</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Hairline border color around glass surfaces.
+<code class="notranslate" translate="no" dir="ltr">glassHighlight</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Specular rim highlight color on glass edges.
+<code class="notranslate" translate="no" dir="ltr">onGlass</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Primary foreground content color on glass surfaces.
+<code class="notranslate" translate="no" dir="ltr">onGlassSecondary</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Secondary foreground content color on glass surfaces.
+<code class="notranslate" translate="no" dir="ltr">onProminent</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Foreground content color on prominent accent surfaces.
+<code class="notranslate" translate="no" dir="ltr">controlTrack</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Background color for control tracks such as sliders and toggles.
+<code class="notranslate" translate="no" dir="ltr">controlTrackBorder</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Border color around control tracks.
+<code class="notranslate" translate="no" dir="ltr">controlThumb</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Fill color for draggable control thumbs.
 
 ### LiquidAccessibility
 
@@ -503,5 +454,5 @@ data class LiquidAccessibility(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">reduceTransparency</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Replaces translucent glass effects with solid accessible surfaces when true.
-<code class="notranslate" translate="no">increaseContrast</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Strengthens borders and foreground contrast when true.
+<code class="notranslate" translate="no" dir="ltr">reduceTransparency</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Replaces translucent glass effects with solid accessible surfaces when true.
+<code class="notranslate" translate="no" dir="ltr">increaseContrast</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Strengthens borders and foreground contrast when true.

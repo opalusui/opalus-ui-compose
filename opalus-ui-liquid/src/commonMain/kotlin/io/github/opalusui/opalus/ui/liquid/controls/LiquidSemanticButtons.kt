@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,7 +55,8 @@ fun LiquidShareLink(
     modifier: Modifier = Modifier,
     style: LiquidButtonStyle = LiquidButtonStyle.Glass,
     size: LiquidButtonSize = LiquidButtonSize.Small,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    content: (@Composable RowScope.() -> Unit)? = null
 ) {
     LiquidButton(
         onClick = onShare,
@@ -63,8 +65,12 @@ fun LiquidShareLink(
         size = size,
         backdrop = backdrop
     ) {
-        LiquidGlyphShare(size = 15.dp)
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        if (content != null) {
+            content()
+        } else {
+            LiquidGlyphShare(size = 15.dp)
+            Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
     }
 }
 
@@ -79,7 +85,8 @@ fun LiquidEditButton(
     modifier: Modifier = Modifier,
     style: LiquidButtonStyle? = null,
     size: LiquidButtonSize = LiquidButtonSize.Small,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    content: (@Composable (isEditing: Boolean) -> Unit)? = null
 ) {
     val baseColors = LiquidButtonDefaults.colors()
     val animatedSurface by animateColorAsState(
@@ -124,20 +131,24 @@ fun LiquidEditButton(
             },
             label = "LiquidEditButtonContentFade"
         ) { editing ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                if (editing) {
-                    LiquidGlyphCheck(size = 14.dp)
-                } else {
-                    LiquidGlyphEdit(size = 14.dp)
+            if (content != null) {
+                content(editing)
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (editing) {
+                        LiquidGlyphCheck(size = 14.dp)
+                    } else {
+                        LiquidGlyphEdit(size = 14.dp)
+                    }
+                    Text(
+                        text = if (editing) "Done" else "Edit",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
-                Text(
-                    text = if (editing) "Done" else "Edit",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
             }
         }
     }
@@ -154,7 +165,8 @@ fun LiquidPasteButton(
     label: String = "Paste",
     style: LiquidButtonStyle = LiquidButtonStyle.Tinted,
     size: LiquidButtonSize = LiquidButtonSize.Small,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    content: (@Composable RowScope.() -> Unit)? = null
 ) {
     LiquidButton(
         onClick = onPaste,
@@ -163,7 +175,11 @@ fun LiquidPasteButton(
         size = size,
         backdrop = backdrop
     ) {
-        LiquidGlyphPaste(size = 15.dp)
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        if (content != null) {
+            content()
+        } else {
+            LiquidGlyphPaste(size = 15.dp)
+            Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
     }
 }

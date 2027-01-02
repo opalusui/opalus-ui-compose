@@ -81,6 +81,42 @@ enum class LiquidPickerStyle {
 /**
  * iOS 26/27 Liquid Glass picker aligned with SwiftUI `Picker` + `.pickerStyle(.menu / .wheel / .segmented)`.
  */
+/**
+ * Value-bound overload of [LiquidPicker] aligned with SwiftUI `Picker(selection: Binding<T>)`.
+ */
+@Composable
+fun <T> LiquidPicker(
+    items: List<T>,
+    selectedItem: T,
+    onSelectedItemChange: (T) -> Unit,
+    itemLabel: (T) -> String = { it.toString() },
+    modifier: Modifier = Modifier,
+    style: LiquidPickerStyle = LiquidPickerStyle.Menu,
+    label: String? = null,
+    enabled: Boolean = true,
+    wheelVisibleCount: Int = 5,
+    wheelItemHeight: Dp = 36.dp,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    surfaceStyle: LiquidGlassStyle? = null
+) {
+    if (items.isEmpty()) return
+    val resolvedIndex = items.indexOf(selectedItem).coerceAtLeast(0)
+    LiquidPicker(
+        items = items,
+        selectedIndex = resolvedIndex,
+        onSelectedIndexChange = { _, item -> onSelectedItemChange(item) },
+        itemLabel = itemLabel,
+        modifier = modifier,
+        style = style,
+        label = label,
+        enabled = enabled,
+        wheelVisibleCount = wheelVisibleCount,
+        wheelItemHeight = wheelItemHeight,
+        backdrop = backdrop,
+        surfaceStyle = surfaceStyle
+    )
+}
+
 @Composable
 fun <T> LiquidPicker(
     items: List<T>,
@@ -485,6 +521,7 @@ suspend fun <T> SurfaceController.showLiquidPicker(
     wheelVisibleCount: Int = 5,
     wheelItemHeight: Dp = 36.dp,
     confirmTitle: String = "Done",
+    confirmContent: (@Composable () -> Unit)? = null,
     isDark: Boolean? = null,
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
@@ -527,7 +564,11 @@ suspend fun <T> SurfaceController.showLiquidPicker(
                 size = LiquidButtonSize.Small,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(confirmTitle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                if (confirmContent != null) {
+                    confirmContent()
+                } else {
+                    Text(confirmTitle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
         }
     } else {

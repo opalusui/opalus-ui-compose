@@ -1,5 +1,5 @@
 ---
-title: 당겨서 새로고침 표시기 (LiquidPullToRefreshIndicator)
+title: "당겨서 새로고침 표시기 (LiquidPullToRefreshIndicator)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 확장</span></p>
@@ -35,7 +35,7 @@ LiquidPullToRefreshIndicator(
 
 ### LiquidPullToRefreshIndicator
 
-<p><code class="notranslate" translate="no">LiquidPullToRefreshIndicator</code>는 당기는 정도에 따라 늘어나고 회전하며 <code class="notranslate" translate="no">pullProgress &gt;= 1f</code> 도달 시 1회 <code class="notranslate" translate="no">Light(0.85f)</code> 햅틱을 자동 실행합니다.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidPullToRefreshIndicator</code>는 당기는 정도에 따라 늘어나고 회전하며 <code class="notranslate" translate="no" dir="ltr">pullProgress &gt;= 1f</code> 도달 시 1회 <code class="notranslate" translate="no" dir="ltr">Light(0.85f)</code> 햅틱을 자동 실행합니다.</p>
 
 [LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
@@ -51,10 +51,10 @@ fun LiquidPullToRefreshIndicator(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">pullProgress</code> | <code class="notranslate" translate="no">Float</code> | 필수 | 당겨서 새로고침 진행률
-<code class="notranslate" translate="no">isRefreshing</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 새로고침 진행 여부
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no" dir="ltr">pullProgress</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | 필수 | 당겨서 새로고침 진행률
+<code class="notranslate" translate="no" dir="ltr">isRefreshing</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 필수 | 새로고침 진행 여부
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ## 관련 타입 및 기본값
 

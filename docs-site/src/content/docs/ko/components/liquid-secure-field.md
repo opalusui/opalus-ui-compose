@@ -1,5 +1,5 @@
 ---
-title: 보안 필드 (LiquidSecureField)
+title: "보안 필드 (LiquidSecureField)"
 ---
 
 `LiquidSecureField`는 Compose 1.13 `BasicSecureTextField`로 안전한 마스킹 입력과 `Show / Hide` 표시 전환을 제공하는 SwiftUI `SecureField` 호환 입력창입니다.
@@ -43,7 +43,7 @@ LiquidSecureField(
 
 ### LiquidSecureField
 
-<p><code class="notranslate" translate="no">LiquidSecureField</code>는 Compose 1.13 <code class="notranslate" translate="no">BasicSecureTextField</code>로 안전한 마스킹 입력과 <code class="notranslate" translate="no">Show / Hide</code> 표시 전환을 제공하는 SwiftUI <code class="notranslate" translate="no">SecureField</code> 호환 입력창입니다.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSecureField</code>는 Compose 1.13 <code class="notranslate" translate="no" dir="ltr">BasicSecureTextField</code>로 안전한 마스킹 입력과 <code class="notranslate" translate="no" dir="ltr">Show / Hide</code> 표시 전환을 제공하는 SwiftUI <code class="notranslate" translate="no" dir="ltr">SecureField</code> 호환 입력창입니다.</p>
 
 [LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
@@ -70,21 +70,21 @@ fun LiquidSecureField(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 필수 | 현재 표시 값
-<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 필수 | 변경된 값을 받습니다
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Password"</code> | 입력값이 없을 때 표시할 힌트
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 입력 오류 메시지
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 표시 스타일을 선택합니다.
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 사용자 조작 허용 여부
-<code class="notranslate" translate="no">allowRevealToggle</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 입력 내용 표시 전환 허용 여부
-<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 검색 제출
-<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 포커스 변경
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
-<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 텍스트 앞 아이콘
-<code class="notranslate" translate="no">revealToggle</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 기본 Show/Hide를 대체하는 커스텀 표시 전환 아이콘/버튼
+<code class="notranslate" translate="no" dir="ltr">value</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 필수 | 현재 표시 값
+<code class="notranslate" translate="no" dir="ltr">onValueChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>String) -&gt; <wbr>Unit</code> | 필수 | 변경된 값을 받습니다
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">placeholder</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Password"</code> | 입력값이 없을 때 표시할 힌트
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no" dir="ltr">errorText</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 입력 오류 메시지
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 사용자 조작 허용 여부
+<code class="notranslate" translate="no" dir="ltr">allowRevealToggle</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 입력 내용 표시 전환 허용 여부
+<code class="notranslate" translate="no" dir="ltr">onSubmit</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 검색 제출
+<code class="notranslate" translate="no" dir="ltr">onFocusChanged</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 포커스 변경
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no" dir="ltr">leadingIcon</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 텍스트 앞 아이콘
+<code class="notranslate" translate="no" dir="ltr">revealToggle</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 기본 Show/Hide를 대체하는 커스텀 표시 전환 아이콘/버튼
 
 ## 관련 타입 및 기본값
 

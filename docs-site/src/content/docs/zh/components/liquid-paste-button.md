@@ -1,5 +1,5 @@
 ---
-title: 粘贴按钮 (LiquidPasteButton)
+title: "粘贴按钮 (LiquidPasteButton)"
 ---
 
 `LiquidPasteButton` 对齐 SwiftUI `PasteButton`，内置粘贴图标与语义标签，复用 `LiquidButton` 的全部流体玻璃材质、按压膨胀与主题配色能力。
@@ -33,7 +33,7 @@ LiquidPasteButton(
 
 ### LiquidPasteButton
 
-<p><code class="notranslate" translate="no">LiquidPasteButton</code> 对齐 SwiftUI <code class="notranslate" translate="no">PasteButton</code>，内置粘贴图标与语义标签，复用 <code class="notranslate" translate="no">LiquidButton</code> 的全部流体玻璃材质、按压膨胀与主题配色能力。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidPasteButton</code> 对齐 SwiftUI <code class="notranslate" translate="no" dir="ltr">PasteButton</code>，内置粘贴图标与语义标签，复用 <code class="notranslate" translate="no" dir="ltr">LiquidButton</code> 的全部流体玻璃材质、按压膨胀与主题配色能力。</p>
 
 [LiquidSemanticButtons.kt:146](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L146)
 
@@ -51,12 +51,12 @@ fun LiquidPasteButton(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">onPaste</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 点击粘贴
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Paste"</code> | 控件旁显示的标签。
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyletinted">LiquidButtonStyle.<wbr>Tinted</a></code> | 选择控件的展示样式。
-<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 控件尺寸
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">onPaste</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | 必填 | 点击粘贴
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Paste"</code> | 控件旁显示的标签。
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyle">LiquidButtonStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyletinted">LiquidButtonStyle.<wbr>Tinted</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no" dir="ltr">size</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 控件尺寸
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
 
 ## 附属类型与默认配置
 

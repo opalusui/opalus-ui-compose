@@ -1,6 +1,10 @@
 ---
-title: LiquidSheet
+title: "LiquidSheet"
 ---
+
+:::caution[Breaking Change · 0.6.0]
+The `visible` parameter was renamed to `isPresented` in **0.6.0**. [See the 0.5.0 → 0.6.0 Migration Guide](/opalus-ui-compose/migration/0.5-to-0.6/#liquid-sheet-is-presented)
+:::
 
 `LiquidSheet` mirrors SwiftUI `.sheet` + `.presentationDetents` with drag-down rubber-band resistance, a top grabber handle, and an optional header with a trailing `Done` button. Dismissing past the drag threshold triggers `SheetDismiss` native feedback.
 
@@ -44,7 +48,7 @@ LiquidSheet(
 
 ### LiquidSheet
 
-<p><code class="notranslate" translate="no">LiquidSheet</code> mirrors SwiftUI <code class="notranslate" translate="no">.sheet</code> + <code class="notranslate" translate="no">.presentationDetents</code> with drag-down rubber-band resistance, a top grabber handle, and an optional header with a trailing <code class="notranslate" translate="no">Done</code> button. Dismissing past the drag threshold triggers <code class="notranslate" translate="no">SheetDismiss</code> native feedback.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSheet</code> mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">.sheet</code> + <code class="notranslate" translate="no" dir="ltr">.presentationDetents</code> with drag-down rubber-band resistance, a top grabber handle, and an optional header with a trailing <code class="notranslate" translate="no" dir="ltr">Done</code> button. Dismissing past the drag threshold triggers <code class="notranslate" translate="no" dir="ltr">SheetDismiss</code> native feedback.</p>
 
 [LiquidOverlays.kt:96](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L96)
 
@@ -65,19 +69,19 @@ fun LiquidSheet(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">visible</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Controls whether the view is shown.
-<code class="notranslate" translate="no">onDismissRequest</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles a request to close the view.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Main heading or item caption.
-<code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
-<code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Shows the sheet drag handle.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no" dir="ltr">visible</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | Required | Controls whether the view is shown.
+<code class="notranslate" translate="no" dir="ltr">onDismissRequest</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | Required | Handles a request to close the view.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">title</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Main heading or item caption.
+<code class="notranslate" translate="no" dir="ltr">detent</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
+<code class="notranslate" translate="no" dir="ltr">showDragIndicator</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Shows the sheet drag handle.
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable ColumnScope.<wbr>(<wbr>) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ### LiquidSheetDetent
 
-<p>Presentation detent heights aligned with SwiftUI <code class="notranslate" translate="no">PresentationDetent</code>.</p>
+<p>Presentation detent heights aligned with SwiftUI <code class="notranslate" translate="no" dir="ltr">PresentationDetent</code>.</p>
 
 [LiquidOverlays.kt:73](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L73)
 
@@ -87,7 +91,7 @@ enum class LiquidSheetDetent(val minHeight: Dp)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">minHeight</code> | <code class="notranslate" translate="no">Dp</code> | Required | Sets minHeight.
+<code class="notranslate" translate="no" dir="ltr">minHeight</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | Required | Sets minHeight.
 
 ### LiquidSheetDetent.Compact
 
@@ -101,7 +105,7 @@ Compact(180.dp),
 
 ### LiquidSheetDetent.Medium
 
-<p>Standard <code class="notranslate" translate="no">.medium</code> half-height sheet.</p>
+<p>Standard <code class="notranslate" translate="no" dir="ltr">.medium</code> half-height sheet.</p>
 
 [LiquidOverlays.kt:81](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L81)
 
@@ -111,7 +115,7 @@ Medium(260.dp),
 
 ### LiquidSheetDetent.Large
 
-<p>Tall <code class="notranslate" translate="no">.large</code> modal sheet.</p>
+<p>Tall <code class="notranslate" translate="no" dir="ltr">.large</code> modal sheet.</p>
 
 [LiquidOverlays.kt:84](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L84)
 
@@ -123,7 +127,7 @@ Large(380.dp)
 
 <p>Presents a [LiquidSheet] through Opalus Core's [SurfaceHost] / [SurfaceController] modal overlay system.</p>
 
-[LiquidOverlays.kt:885](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L885)
+[LiquidOverlays.kt:875](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidOverlays.kt#L875)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidSheet(
@@ -139,21 +143,21 @@ suspend fun SurfaceController.showLiquidSheet(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Main heading or item caption.
-<code class="notranslate" translate="no">detent</code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
-<code class="notranslate" translate="no">showDragIndicator</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | Shows the sheet drag handle.
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | Selects defaults for dark or light surfaces.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | Overrides the glass surface appearance.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | Provides the background sampled for glass effects.
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
+<code class="notranslate" translate="no" dir="ltr">title</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Main heading or item caption.
+<code class="notranslate" translate="no" dir="ltr">detent</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsheetdetent">LiquidSheetDetent</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidsheetdetentmedium">LiquidSheetDetent.<wbr>Medium</a></code> | Sets the resting height of the sheet.
+<code class="notranslate" translate="no" dir="ltr">showDragIndicator</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | Shows the sheet drag handle.
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Selects defaults for dark or light surfaces.
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Overrides the glass surface appearance.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable ColumnScope.<wbr>(<wbr>dismiss: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit</code> | Required | Composable content rendered inside the component.
 
 ## Related types & defaults
 
 ### LiquidGlassStyle
 
-<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no">Glass</code> + <code class="notranslate" translate="no">.glassEffect(_:in:)</code>.</p>
+<p>Complete material specification equivalent to SwiftUI <code class="notranslate" translate="no" dir="ltr">Glass</code> + <code class="notranslate" translate="no" dir="ltr">.glassEffect(_:in:)</code>.</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -171,14 +175,14 @@ data class LiquidGlassStyle(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | Required | Sets surfaceColor.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Accent color applied to the control.
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | Sets borderColor.
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Enables visual responses to interaction.
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | Overlay that dims the background.
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | Required | Selects the glass rendering variant.
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | Required | Sets surfaceColor.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | Sets borderColor.
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | Configures glass rendering and lighting.
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Enables visual responses to interaction.
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | Overlay that dims the background.
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | Fill used when glass rendering is unavailable.
 
 ### LocalLiquidBackdrop
 
@@ -214,7 +218,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Identifies the item across updates.
 
 ### SurfaceController.removeSurface
 
@@ -226,7 +230,7 @@ suspend fun removeSurface(id: String)
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | Required | Identifies the item across updates.
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | Required | Identifies the item across updates.
 
 ### SurfaceController.hideAll
 
@@ -246,4 +250,4 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | Required | Surface descriptor to present in the SurfaceHost overlay stack.
+<code class="notranslate" translate="no" dir="ltr">surface</code> | <code class="notranslate" translate="no" dir="ltr">Surface&lt;T&gt;</code> | Required | Surface descriptor to present in the SurfaceHost overlay stack.

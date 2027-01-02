@@ -1,5 +1,5 @@
 ---
-title: プル更新インジケータ (LiquidPullToRefreshIndicator)
+title: "プル更新インジケータ (LiquidPullToRefreshIndicator)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 拡張</span></p>
@@ -35,7 +35,7 @@ LiquidPullToRefreshIndicator(
 
 ### LiquidPullToRefreshIndicator
 
-<p><code class="notranslate" translate="no">LiquidPullToRefreshIndicator</code> は引っ張り量に応じて伸縮・回転し、<code class="notranslate" translate="no">pullProgress &gt;= 1f</code> 到達時に 1 回だけ <code class="notranslate" translate="no">Light(0.85f)</code> 触覚を自動発火します。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidPullToRefreshIndicator</code> は引っ張り量に応じて伸縮・回転し、<code class="notranslate" translate="no" dir="ltr">pullProgress &gt;= 1f</code> 到達時に 1 回だけ <code class="notranslate" translate="no" dir="ltr">Light(0.85f)</code> 触覚を自動発火します。</p>
 
 [LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
@@ -51,10 +51,10 @@ fun LiquidPullToRefreshIndicator(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">pullProgress</code> | <code class="notranslate" translate="no">Float</code> | 必須 | 引き下げの進捗
-<code class="notranslate" translate="no">isRefreshing</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | 更新中かどうか
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">pullProgress</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | 必須 | 引き下げの進捗
+<code class="notranslate" translate="no" dir="ltr">isRefreshing</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 必須 | 更新中かどうか
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 
 ## 関連型・デフォルト設定
 

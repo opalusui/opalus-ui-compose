@@ -1,5 +1,6 @@
 package io.github.opalusui.stories
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,7 +31,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
@@ -179,9 +182,18 @@ fun StoryPlaygroundShell(
                     FilterChip(
                         selected = customOpticsEnabled,
                         onClick = { customOpticsEnabled = !customOpticsEnabled },
+                        leadingIcon = if (customOpticsEnabled) {
+                            {
+                                val checkColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                Canvas(Modifier.size(14.dp)) {
+                                    val stroke = 2.dp.toPx()
+                                    drawLine(checkColor, Offset(size.width * 0.14f, size.height * 0.54f), Offset(size.width * 0.42f, size.height * 0.82f), stroke, StrokeCap.Round)
+                                    drawLine(checkColor, Offset(size.width * 0.42f, size.height * 0.82f), Offset(size.width * 0.88f, size.height * 0.20f), stroke, StrokeCap.Round)
+                                }
+                            }
+                        } else null,
                         label = {
-                            val tunerText = l10n("Optics Tuner", "光学调参", "光学チューナー", "광학 튜너")
-                            Text(if (customOpticsEnabled) "$tunerText ✓" else tunerText)
+                            Text(l10n("Optics Tuner", "光学调参", "光学チューナー", "광학 튜너"))
                         }
                     )
                 }

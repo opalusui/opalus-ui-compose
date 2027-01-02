@@ -608,8 +608,8 @@ internal fun LiquidDataAndFeedbackSuiteSample(part: StoryPart? = null, shell: Sa
 
     val tableRows = remember {
         listOf(
-            SampleRelease("opalus-ui-core", "0.5.0", "Stable"),
-            SampleRelease("opalus-ui-liquid", "0.5.0", "Stable"),
+            SampleRelease("opalus-ui-core", "0.6.0", "Stable"),
+            SampleRelease("opalus-ui-liquid", "0.6.0", "Stable"),
             SampleRelease("backdrop", "2.0.1", "External")
         )
     }
@@ -656,7 +656,7 @@ internal fun LiquidDataAndFeedbackSuiteSample(part: StoryPart? = null, shell: Sa
                 )
 
                 LiquidInspector(
-                    visible = inspectorOpen,
+                    isPresented = inspectorOpen,
                     onDismissRequest = { inspectorOpen = false },
                     title = "Properties",
                     backdrop = env.backdrop,

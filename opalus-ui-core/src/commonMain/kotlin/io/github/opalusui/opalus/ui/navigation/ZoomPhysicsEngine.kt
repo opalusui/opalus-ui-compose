@@ -64,50 +64,52 @@ internal object OpalusSpringPresets {
 }
 
 /**
- * Closed-form damped harmonic oscillator solving `m * x'' + c * x' + k * x = 0`.
+ * Analytical closed-form solver for a 1D damped harmonic oscillator (`m * x'' + c * x' + k * x = 0`).
+ * Evaluates exact displacement and velocity at any elapsed timestamp across overdamped,
+ * critically damped, and underdamped regimes, with finite-value and timeout guards.
  */
-internal class OpalusSpringSimulation(
+internal class OpalusDampedSpringSolver(
     params: OpalusSpringParams,
     start: Double,
-    private val end: Double,
-    velocity: Double,
+    private val target: Double,
+    initialVelocity: Double,
     private val distanceTolerance: Double = 0.002,
     private val velocityTolerance: Double = 0.025,
 ) {
-    private val xFn: (Double) -> Double
-    private val dxFn: (Double) -> Double
+    private val positionCurve: (Double) -> Double
+    private val velocityCurve: (Double) -> Double
 
     init {
         val m = params.mass
         val k = params.stiffness
         val c = params.damping
-        val x0 = start - end
-        val v0 = velocity
-        val cmk = c * c - 4.0 * m * k
+        val disp0 = start - target
+        val vel0 = initialVelocity
+        val discriminant = c * c - 4.0 * m * k
 
         when {
-            cmk > 1e-9 -> {
-                val r1 = (-c - sqrt(cmk)) / (2.0 * m)
-                val r2 = (-c + sqrt(cmk)) / (2.0 * m)
-                val c2 = (v0 - r1 * x0) / (r2 - r1)
-                val c1 = x0 - c2
-                xFn = { t -> end + c1 * exp(r1 * t) + c2 * exp(r2 * t) }
-                dxFn = { t -> c1 * r1 * exp(r1 * t) + c2 * r2 * exp(r2 * t) }
+            discriminant > 1e-9 -> {
+                val r1 = (-c - sqrt(discriminant)) / (2.0 * m)
+                val r2 = (-c + sqrt(discriminant)) / (2.0 * m)
+                val c2 = (vel0 - r1 * disp0) / (r2 - r1)
+                val c1 = disp0 - c2
+                positionCurve = { t -> target + c1 * exp(r1 * t) + c2 * exp(r2 * t) }
+                velocityCurve = { t -> c1 * r1 * exp(r1 * t) + c2 * r2 * exp(r2 * t) }
             }
-            abs(cmk) <= 1e-9 -> {
+            abs(discriminant) <= 1e-9 -> {
                 val r = -c / (2.0 * m)
-                val c1 = x0
-                val c2 = v0 - r * x0
-                xFn = { t -> end + (c1 + c2 * t) * exp(r * t) }
-                dxFn = { t -> (c2 + r * (c1 + c2 * t)) * exp(r * t) }
+                val c1 = disp0
+                val c2 = vel0 - r * disp0
+                positionCurve = { t -> target + (c1 + c2 * t) * exp(r * t) }
+                velocityCurve = { t -> (c2 + r * (c1 + c2 * t)) * exp(r * t) }
             }
             else -> {
                 val w = sqrt(4.0 * m * k - c * c) / (2.0 * m)
                 val r = -c / (2.0 * m)
-                val c1 = x0
-                val c2 = (v0 - r * x0) / w
-                xFn = { t -> end + exp(r * t) * (c1 * cos(w * t) + c2 * sin(w * t)) }
-                dxFn = { t ->
+                val c1 = disp0
+                val c2 = (vel0 - r * disp0) / w
+                positionCurve = { t -> target + exp(r * t) * (c1 * cos(w * t) + c2 * sin(w * t)) }
+                velocityCurve = { t ->
                     exp(r * t) * (
                         (r * c1 + w * c2) * cos(w * t) +
                             (r * c2 - w * c1) * sin(w * t)
@@ -117,19 +119,24 @@ internal class OpalusSpringSimulation(
         }
     }
 
-    fun x(t: Double): Double = xFn(t)
+    fun positionAt(timeSeconds: Double): Double = positionCurve(timeSeconds)
 
-    fun dx(t: Double): Double = dxFn(t)
+    fun velocityAt(timeSeconds: Double): Double = velocityCurve(timeSeconds)
 
-    fun isDone(t: Double): Boolean =
-        abs(x(t) - end) < distanceTolerance && abs(dx(t)) < velocityTolerance
+    fun isSettled(timeSeconds: Double): Boolean {
+        if (!timeSeconds.isFinite() || timeSeconds >= 8.0) return true
+        val pos = positionAt(timeSeconds)
+        val vel = velocityAt(timeSeconds)
+        if (!pos.isFinite() || !vel.isFinite()) return true
+        return abs(pos - target) < distanceTolerance && abs(vel) < velocityTolerance
+    }
 }
 
 /**
- * A scalar value chasing a moving target through an analytical spring, stepped once per frame
- * without resetting the spring clock when retargeted.
+ * Scalar spring follower that tracks a live-changing target via per-frame analytical integration,
+ * preserving momentum smoothly whenever the target updates mid-gesture.
  */
-internal class OpalusSpringChase(
+internal class OpalusSpringFollower(
     initialValue: Double,
     private val tolerance: Double,
 ) {
@@ -144,9 +151,9 @@ internal class OpalusSpringChase(
 
     fun step(dtSeconds: Double) {
         val sp = spring ?: return
-        val sim = OpalusSpringSimulation(sp, value, target, velocity)
-        value = sim.x(dtSeconds)
-        velocity = sim.dx(dtSeconds)
+        val sim = OpalusDampedSpringSolver(sp, value, target, velocity)
+        value = sim.positionAt(dtSeconds)
+        velocity = sim.velocityAt(dtSeconds)
     }
 
     fun settle() {
@@ -510,22 +517,22 @@ internal class OpalusZoomDismissSession(
     private var travelPixels: Float = 0f
     private var pointer: Offset = grabPoint
     private var pointerAtOpen: Offset? = null
-    private val horizontal = OpalusSpringChase(0.0, tolerance = 0.01)
-    private val vertical = OpalusSpringChase(0.0, tolerance = 0.01)
+    private val horizontal = OpalusSpringFollower(0.0, tolerance = 0.01)
+    private val vertical = OpalusSpringFollower(0.0, tolerance = 0.01)
 
     // Pinch state
     private var pinchDistance0: Float = 1f
     private var pinchAngle0: Float = 0f
     private var pinchFocal0: Offset = Offset.Zero
-    private val pinchScale = OpalusSpringChase(1.0, tolerance = 0.0001)
-    private val pinchRotation = OpalusSpringChase(0.0, tolerance = 0.0001)
-    private val pinchShiftX = OpalusSpringChase(0.0, tolerance = 0.01)
-    private val pinchShiftY = OpalusSpringChase(0.0, tolerance = 0.01)
+    private val pinchScale = OpalusSpringFollower(1.0, tolerance = 0.0001)
+    private val pinchRotation = OpalusSpringFollower(0.0, tolerance = 0.0001)
+    private val pinchShiftX = OpalusSpringFollower(0.0, tolerance = 0.01)
+    private val pinchShiftY = OpalusSpringFollower(0.0, tolerance = 0.01)
     private var pinchFingersScale: Float = 1f
     private val pinchSamples = ArrayDeque<Pair<Long, Float>>()
 
     // Flight & frame loop
-    private var flightSimulation: OpalusSpringSimulation? = null
+    private var flightSimulation: OpalusDampedSpringSolver? = null
     private var flightStartNanos: Long = -1L
     private var lastFrameNanos: Long = -1L
     private var tickerJob: Job? = null
@@ -536,11 +543,11 @@ internal class OpalusZoomDismissSession(
 
     init {
         if (flight != null && initialRestingProgress < 0.999f) {
-            flightSimulation = OpalusSpringSimulation(
+            flightSimulation = OpalusDampedSpringSolver(
                 params = flight.spring,
                 start = initialRestingProgress.toDouble(),
-                end = 1.0,
-                velocity = flight.velocity,
+                target = 1.0,
+                initialVelocity = flight.velocity,
             )
             ensureTicker()
         }
@@ -582,7 +589,7 @@ internal class OpalusZoomDismissSession(
                 travelPixels / screen.width.coerceAtLeast(1f)
         }
 
-    private val chases: List<OpalusSpringChase>
+    private val chases: List<OpalusSpringFollower>
         get() = listOf(horizontal, vertical, pinchScale, pinchRotation, pinchShiftX, pinchShiftY)
 
     fun dragUpdate(deltaPx: Float) {
@@ -767,7 +774,7 @@ internal class OpalusZoomDismissSession(
         }
     }
 
-    private fun retarget(chase: OpalusSpringChase, target: Double, spring: OpalusSpringParams) {
+    private fun retarget(chase: OpalusSpringFollower, target: Double, spring: OpalusSpringParams) {
         chase.target = target
         chase.spring = spring
         if (!chase.atRest) {
@@ -779,6 +786,7 @@ internal class OpalusZoomDismissSession(
         if (released || tickerJob?.isActive == true) return
         lastFrameNanos = -1L
         tickerJob = scope.launch {
+            try {
             while (!released) {
                 withFrameNanos { frameNanos ->
                     if (released) return@withFrameNanos
@@ -802,12 +810,12 @@ internal class OpalusZoomDismissSession(
                     if (sim != null && flight != null) {
                         if (flightStartNanos < 0L) flightStartNanos = frameNanos
                         val elapsedSec = (frameNanos - flightStartNanos) / 1_000_000_000.0 / scaleFactor
-                        if (sim.isDone(elapsedSec)) {
+                        if (sim.isSettled(elapsedSec)) {
                             flightSimulation = null
                             restingProgress = 1f
                             restingFrame = flight.frameAt(1f)
                         } else {
-                            val p = sim.x(elapsedSec).toFloat().coerceIn(0f, 1f)
+                            val p = sim.positionAt(elapsedSec).toFloat().coerceIn(0f, 1f)
                             restingProgress = p
                             restingFrame = flight.frameAt(p)
                         }
@@ -820,7 +828,9 @@ internal class OpalusZoomDismissSession(
                     break
                 }
             }
-            tickerJob = null
+            } finally {
+                tickerJob = null
+            }
         }
     }
 

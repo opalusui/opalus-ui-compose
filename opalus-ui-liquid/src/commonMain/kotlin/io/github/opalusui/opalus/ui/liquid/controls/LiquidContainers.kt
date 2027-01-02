@@ -7,6 +7,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -18,7 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -27,7 +28,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -71,6 +74,67 @@ data class LiquidListRow(
  * Renders optional uppercase header, concentric `22dp → 16dp` interactive rows separated by hairlines,
  * and optional footer caption.
  */
+/**
+ * Declarative slot overload of [LiquidList] aligned with SwiftUI `List { ... }`.
+ * Renders an optional header, a clipped [LiquidGlassSurface] container hosting arbitrary [content] rows,
+ * and an optional footer caption.
+ */
+@Composable
+fun LiquidList(
+    modifier: Modifier = Modifier,
+    header: String? = null,
+    footer: String? = null,
+    surfaceStyle: LiquidGlassStyle = if (LocalLiquidInSheet.current) LiquidGlassDefaults.identity()
+        else LiquidGlassDefaults.solid(isDark = LiquidTheme.isDark),
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    shape: Shape = RoundedRectangle(22.dp),
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val scheme = LocalLiquidColorScheme.current
+    val accessibility = LocalLiquidAccessibility.current
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        if (header != null) {
+            Text(
+                text = header,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = scheme.onGlassSecondary.copy(alpha = 0.80f),
+                modifier = Modifier.padding(horizontal = 12.dp)
+            )
+        }
+
+        LiquidGlassSurface(
+            modifier = Modifier.fillMaxWidth(),
+            backdrop = backdrop,
+            shape = shape,
+            style = surfaceStyle,
+            contentColor = scheme.onGlass,
+            accessibility = accessibility,
+            isolateBackdrop = true
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(shape),
+                content = content
+            )
+        }
+
+        if (footer != null) {
+            Text(
+                text = footer,
+                fontSize = 12.sp,
+                color = scheme.onGlassSecondary.copy(alpha = 0.80f),
+                modifier = Modifier.padding(horizontal = 12.dp)
+            )
+        }
+    }
+}
+
 @Composable
 fun LiquidList(
     rows: List<LiquidListRow>,
@@ -220,8 +284,24 @@ fun LiquidList(
                         }
 
                         if (row.selected) {
-                            Text("✓", fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                                color = if (row.enabled) scheme.accent else titleColor)
+                            val checkColor = if (row.enabled) scheme.accent else titleColor
+                            Canvas(modifier = Modifier.size(15.dp)) {
+                                val stroke = 2.dp.toPx()
+                                drawLine(
+                                    color = checkColor,
+                                    start = Offset(size.width * 0.14f, size.height * 0.54f),
+                                    end = Offset(size.width * 0.42f, size.height * 0.82f),
+                                    strokeWidth = stroke,
+                                    cap = StrokeCap.Round
+                                )
+                                drawLine(
+                                    color = checkColor,
+                                    start = Offset(size.width * 0.42f, size.height * 0.82f),
+                                    end = Offset(size.width * 0.88f, size.height * 0.20f),
+                                    strokeWidth = stroke,
+                                    cap = StrokeCap.Round
+                                )
+                            }
                         }
                         if (row.showChevron) {
                             Text(
@@ -279,7 +359,7 @@ fun LiquidDisclosureGroup(
     val haptics = LocalLiquidHapticsController.current
     val dividerColor = if (!isDark) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.12f)
 
-    val chevronRotation by animateFloatAsState(
+    val chevronRotationState = animateFloatAsState(
         targetValue = if (expanded) 90f else 0f,
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 320f),
         label = "LiquidDisclosureChevron"
@@ -332,7 +412,7 @@ fun LiquidDisclosureGroup(
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = scheme.onGlassSecondary,
-                    modifier = Modifier.graphicsLayer { rotationZ = chevronRotation }
+                    modifier = Modifier.graphicsLayer { rotationZ = chevronRotationState.value }
                 )
             }
 

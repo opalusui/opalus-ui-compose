@@ -1,5 +1,5 @@
 ---
-title: Indicators Overview
+title: "Indicators Overview"
 ---
 
 <!-- generated overview by generate-api.mjs -->

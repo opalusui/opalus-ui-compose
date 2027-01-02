@@ -187,7 +187,7 @@ fun LiquidBarsStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidNavigationBar",
             kind = "Composable",
-            signature = "fun LiquidNavigationBar(title, subtitle, titleMode, leading, trailing, backdrop)",
+            signature = "fun LiquidNavigationBar(title, subtitle, titleDisplayMode, leading, trailing, backdrop)",
             description = "Floating Liquid Glass navigation header aligned with SwiftUI `NavigationStack` + `.navigationTitle` + `.navigationBarTitleDisplayMode`.",
             parameters = listOf(
                 ParamItem("title / subtitle", "String / String?", "— / null", "Primary navigation title and optional subtitle."),
@@ -260,7 +260,7 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidSheet",
             kind = "Composable",
-            signature = "fun LiquidSheet(visible, onDismissRequest, title, detent, showDragIndicator, backdrop, content)",
+            signature = "fun LiquidSheet(isPresented, onDismissRequest, title, detent, detents, onDetentChange, showDragIndicator, backdrop, content)",
             description = "Inline Liquid Glass modal sheet aligned with SwiftUI `.sheet` + `.presentationDetents`. Supports drag-down-to-dismiss with rubber-band resistance.",
             parameters = listOf(
                 ParamItem("visible / onDismissRequest", "Boolean / () -> Unit", "—", "Controls spring slide visibility and dismissal."),
@@ -283,7 +283,7 @@ fun LiquidOverlaysStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidAlert & LiquidConfirmationDialog",
             kind = "Composable",
-            signature = "fun LiquidAlert(visible, onDismissRequest, title, message, actions, tint, backdrop) / fun LiquidConfirmationDialog(visible, onDismissRequest, title, actions, message, cancelTitle, backdrop)",
+            signature = "fun LiquidAlert(isPresented, onDismissRequest, title, message, actions, tint, backdrop) / fun LiquidConfirmationDialog(isPresented, onDismissRequest, title, actions, message, cancelTitle, backdrop)",
             description = "Inline Liquid Glass alert dialog (`.alert`) and bottom action sheet (`.confirmationDialog`) with separated Cancel capsule.",
             parameters = listOf(
                 ParamItem("visible / onDismissRequest", "Boolean / () -> Unit", "—", "Controls spring scale/slide visibility."),

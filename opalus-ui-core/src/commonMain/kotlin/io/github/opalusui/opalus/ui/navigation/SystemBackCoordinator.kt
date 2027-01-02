@@ -56,19 +56,23 @@ internal fun <T : Any> ObserveSystemBack(
             }
         } finally {
             layer.systemDragging = false
-            if (!layer.isExiting) {
+            // Only rebound if this layer is still the active top and was not popped/exiting.
+            if (!layer.isExiting && latestKey == topKey && !input.isTrackingLayer(layer)) {
                 layer.isGestureSettling = true
                 layer.animJob = scope.launch {
+                    val myJob = coroutineContext[Job]
                     try {
                         runEnterAnimation(layer, registry) { scale }
                         notify?.invoke(0f)
                     } finally {
-                        if (layer.animJob === coroutineContext[Job]) {
+                        if (layer.animJob === myJob || !input.isTrackingLayer(layer)) {
                             layer.isGestureSettling = false
                             if (!layer.isExiting) layer.isReversing = false
                         }
                     }
                 }
+            } else if (!input.isTrackingLayer(layer)) {
+                layer.isGestureSettling = false
             }
         }
     }

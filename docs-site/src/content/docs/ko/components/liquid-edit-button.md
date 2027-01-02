@@ -1,5 +1,5 @@
 ---
-title: 편집 버튼 (LiquidEditButton)
+title: "편집 버튼 (LiquidEditButton)"
 ---
 
 `LiquidEditButton`은 SwiftUI `EditButton`에 대응하며 단일 캡슐의 배경, 테두리, 텍스트 색상을 220ms 동안 부드럽게 전환하고 아이콘과 문구를 크로스페이드합니다.
@@ -34,7 +34,7 @@ LiquidEditButton(
 
 ### LiquidEditButton
 
-<p><code class="notranslate" translate="no">LiquidEditButton</code>은 SwiftUI <code class="notranslate" translate="no">EditButton</code>에 대응하며 단일 캡슐의 배경, 테두리, 텍스트 색상을 220ms 동안 부드럽게 전환하고 아이콘과 문구를 크로스페이드합니다.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidEditButton</code>은 SwiftUI <code class="notranslate" translate="no" dir="ltr">EditButton</code>에 대응하며 단일 캡슐의 배경, 테두리, 텍스트 색상을 220ms 동안 부드럽게 전환하고 아이콘과 문구를 크로스페이드합니다.</p>
 
 [LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
@@ -52,12 +52,12 @@ fun LiquidEditButton(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">isEditing</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 편집 모드 여부
-<code class="notranslate" translate="no">onToggle</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 필수 | 편집 모드 전환
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 표시 스타일을 선택합니다.
-<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 컨트롤 크기
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no" dir="ltr">isEditing</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 필수 | 편집 모드 여부
+<code class="notranslate" translate="no" dir="ltr">onToggle</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 필수 | 편집 모드 전환
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no" dir="ltr">size</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | 컨트롤 크기
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
 
 ## 관련 타입 및 기본값
 

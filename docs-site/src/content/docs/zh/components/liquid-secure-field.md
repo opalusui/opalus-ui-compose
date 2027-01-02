@@ -1,5 +1,5 @@
 ---
-title: 安全输入框 (LiquidSecureField)
+title: "安全输入框 (LiquidSecureField)"
 ---
 
 `LiquidSecureField` 对齐 SwiftUI `SecureField`，底层采用 Compose 1.13 `BasicSecureTextField` 实现安全掩码输入，内置可选的 `Show / Hide` 明文切换按钮与完整流体玻璃外观。
@@ -43,7 +43,7 @@ LiquidSecureField(
 
 ### LiquidSecureField
 
-<p><code class="notranslate" translate="no">LiquidSecureField</code> 对齐 SwiftUI <code class="notranslate" translate="no">SecureField</code>，底层采用 Compose 1.13 <code class="notranslate" translate="no">BasicSecureTextField</code> 实现安全掩码输入，内置可选的 <code class="notranslate" translate="no">Show / Hide</code> 明文切换按钮与完整流体玻璃外观。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSecureField</code> 对齐 SwiftUI <code class="notranslate" translate="no" dir="ltr">SecureField</code>，底层采用 Compose 1.13 <code class="notranslate" translate="no" dir="ltr">BasicSecureTextField</code> 实现安全掩码输入，内置可选的 <code class="notranslate" translate="no" dir="ltr">Show / Hide</code> 明文切换按钮与完整流体玻璃外观。</p>
 
 [LiquidTextField.kt:378](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidTextField.kt#L378)
 
@@ -70,21 +70,21 @@ fun LiquidSecureField(
 
 参数 | 类型 | 默认值 | 说明
 ---|---|---|---
-<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String</code> | 必填 | 当前显示的值
-<code class="notranslate" translate="no">onValueChange</code> | <code class="notranslate" translate="no">(<wbr>String) -&gt; <wbr>Unit</code> | 必填 | 接收修改后的值
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 设置布局、外观和输入行为。
-<code class="notranslate" translate="no">placeholder</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Password"</code> | 输入为空时显示的提示
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 控件旁显示的标签。
-<code class="notranslate" translate="no">errorText</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 输入错误提示
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 选择控件的展示样式。
-<code class="notranslate" translate="no">enabled</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许交互
-<code class="notranslate" translate="no">allowRevealToggle</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 是否允许切换明文显示
-<code class="notranslate" translate="no">onSubmit</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 提交搜索
-<code class="notranslate" translate="no">onFocusChanged</code> | <code class="notranslate" translate="no">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 焦点变化
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 组件强调色
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
-<code class="notranslate" translate="no">leadingIcon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 文本前的图标
-<code class="notranslate" translate="no">revealToggle</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 自定义明文切换按钮或图标（替换默认 Show/Hide）
+<code class="notranslate" translate="no" dir="ltr">value</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 必填 | 当前显示的值
+<code class="notranslate" translate="no" dir="ltr">onValueChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>String) -&gt; <wbr>Unit</code> | 必填 | 接收修改后的值
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 设置布局、外观和输入行为。
+<code class="notranslate" translate="no" dir="ltr">placeholder</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Password"</code> | 输入为空时显示的提示
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 控件旁显示的标签。
+<code class="notranslate" translate="no" dir="ltr">errorText</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 输入错误提示
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtextfieldstyle">LiquidTextFieldStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidtextfieldstylecapsule">LiquidTextFieldStyle.<wbr>Capsule</a></code> | 选择控件的展示样式。
+<code class="notranslate" translate="no" dir="ltr">enabled</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 是否允许交互
+<code class="notranslate" translate="no" dir="ltr">allowRevealToggle</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 是否允许切换明文显示
+<code class="notranslate" translate="no" dir="ltr">onSubmit</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>String) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 提交搜索
+<code class="notranslate" translate="no" dir="ltr">onFocusChanged</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr>Boolean) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 焦点变化
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 组件强调色
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 提供玻璃效果采样的背景。
+<code class="notranslate" translate="no" dir="ltr">leadingIcon</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 文本前的图标
+<code class="notranslate" translate="no" dir="ltr">revealToggle</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>revealed: Boolean, <wbr>onToggle: (<wbr>) -&gt; <wbr>Unit) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 自定义明文切换按钮或图标（替换默认 Show/Hide）
 
 ## 附属类型与默认配置
 

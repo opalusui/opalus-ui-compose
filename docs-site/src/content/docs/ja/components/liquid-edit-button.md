@@ -1,5 +1,5 @@
 ---
-title: 編集ボタン (LiquidEditButton)
+title: "編集ボタン (LiquidEditButton)"
 ---
 
 `LiquidEditButton` は SwiftUI `EditButton` に準拠し、単一カプセル上で背景・枠・文字色を 220ms で滑らかに補間しつつアイコンと文字をクロスフェードさせます。
@@ -34,7 +34,7 @@ LiquidEditButton(
 
 ### LiquidEditButton
 
-<p><code class="notranslate" translate="no">LiquidEditButton</code> は SwiftUI <code class="notranslate" translate="no">EditButton</code> に準拠し、単一カプセル上で背景・枠・文字色を 220ms で滑らかに補間しつつアイコンと文字をクロスフェードさせます。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidEditButton</code> は SwiftUI <code class="notranslate" translate="no" dir="ltr">EditButton</code> に準拠し、単一カプセル上で背景・枠・文字色を 220ms で滑らかに補間しつつアイコンと文字をクロスフェードさせます。</p>
 
 [LiquidSemanticButtons.kt:71](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidSemanticButtons.kt#L71)
 
@@ -52,12 +52,12 @@ fun LiquidEditButton(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">isEditing</code> | <code class="notranslate" translate="no">Boolean</code> | 必須 | 編集中かどうか
-<code class="notranslate" translate="no">onToggle</code> | <code class="notranslate" translate="no">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必須 | 編集モード切替
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 表示スタイルを選びます。
-<code class="notranslate" translate="no">size</code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | コントロールのサイズ
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
+<code class="notranslate" translate="no" dir="ltr">isEditing</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 必須 | 編集中かどうか
+<code class="notranslate" translate="no" dir="ltr">onToggle</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>Boolean) -&gt; <wbr>Unit</code> | 必須 | 編集モード切替
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonstyle">LiquidButtonStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 表示スタイルを選びます。
+<code class="notranslate" translate="no" dir="ltr">size</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsize">LiquidButtonSize</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidbuttonsizesmall">LiquidButtonSize.<wbr>Small</a></code> | コントロールのサイズ
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | ガラス効果で参照する背景。
 
 ## 関連型・デフォルト設定
 

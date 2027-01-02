@@ -24,6 +24,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -156,7 +162,8 @@ fun LiquidTabSearchOrb(
     expandedWidth: Dp = 360.dp,
     cancelText: String = "Cancel",
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
+    surfaceStyle: LiquidGlassStyle? = null,
+    cancelContent: (@Composable () -> Unit)? = null
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
@@ -182,7 +189,13 @@ fun LiquidTabSearchOrb(
     )
     val clampedP = morphProgress.coerceIn(0f, 1f)
 
-    val cancelWidth = 84.dp
+    val density = LocalDensity.current
+    var measuredCancelWidthPx by remember(cancelText) { mutableIntStateOf(0) }
+    val cancelWidth = if (measuredCancelWidthPx > 0) {
+        with(density) { measuredCancelWidthPx.toDp() }
+    } else {
+        84.dp
+    }
     val finalGap = 18.dp
     val metaballSpacing = 16.dp
 
@@ -245,8 +258,11 @@ fun LiquidTabSearchOrb(
         val maxCancelReserve = (currentWidth - height).coerceAtLeast(0.dp)
         val reserved = ((cancelWidth + finalGap) * cancelShrink).coerceAtMost(maxCancelReserve)
         val fieldWidth = (currentWidth - reserved).coerceAtLeast(height)
-        val effCancelWidth = cancelWidth.coerceAtMost(currentWidth)
-        val cancelX = (currentWidth - effCancelWidth).coerceAtLeast(0.dp)
+        val currentGap = (currentWidth - cancelWidth) - fieldWidth
+        val fadeStartGap = 6.dp
+        val fadeEndGap = (finalGap - 1.dp).coerceAtLeast(fadeStartGap + 1.dp)
+        val cancelRevealT = ((currentGap - fadeStartGap) / (fadeEndGap - fadeStartGap)).coerceIn(0f, 1f)
+        val cancelRevealAlpha = cancelRevealT * cancelRevealT * (3f - 2f * cancelRevealT)
         val cancelAlpha = ((cancelProgress - 0.04f) / 0.26f).coerceIn(0f, 1f)
         val cancelActive = expanded && cancelProgress > 0.20f
 
@@ -265,15 +281,20 @@ fun LiquidTabSearchOrb(
                     focusManager.clearFocus()
                     onExpandedChange(false)
                 },
-                enabled = cancelActive,
+                enabled = true,
                 style = LiquidButtonStyle.Glass,
                 size = LiquidButtonSize.Medium,
                 role = LiquidButtonRole.Cancel,
                 backdrop = backdrop,
                 modifier = Modifier
-                    .offset(x = cancelX)
-                    .width(effCancelWidth)
+                    .align(Alignment.CenterEnd)
+                    .widthIn(min = height)
                     .height(height)
+                    .onSizeChanged { size ->
+                        if (size.width > 0 && size.width != measuredCancelWidthPx) {
+                            measuredCancelWidthPx = size.width
+                        }
+                    }
                     .liquidMetaball(
                         state = metaballState,
                         key = "orbSearchCancel",
@@ -282,13 +303,22 @@ fun LiquidTabSearchOrb(
                     )
                     .alpha(cancelAlpha)
             ) {
-                Text(
-                    text = cancelText,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                    softWrap = false
-                )
+                val baseColor = LocalContentColor.current
+                val fadedColor = baseColor.copy(alpha = baseColor.alpha * cancelRevealAlpha)
+                CompositionLocalProvider(LocalContentColor provides fadedColor) {
+                    if (cancelContent != null) {
+                        cancelContent()
+                    } else {
+                        Text(
+                            text = cancelText,
+                            color = fadedColor,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+                }
             }
 
             LiquidGlassSurface(

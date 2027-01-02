@@ -1,5 +1,5 @@
 ---
-title: スワイプアクション行 (LiquidSwipeActionsRow)
+title: "スワイプアクション行 (LiquidSwipeActionsRow)"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus 拡張</span></p>
@@ -39,7 +39,7 @@ LiquidSwipeActionsRow(
 
 ### LiquidSwipeActionsRow
 
-<p><code class="notranslate" translate="no">LiquidSwipeActionsRow</code> は SwiftUI <code class="notranslate" translate="no">.swipeActions</code> 準拠で、横ドラッグ開始時に <code class="notranslate" translate="no">prepare()</code>、42% しきい値通過で <code class="notranslate" translate="no">Light(0.75f)</code>、実行時に <code class="notranslate" translate="no">Medium</code> 触覚を発火します。</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidSwipeActionsRow</code> は SwiftUI <code class="notranslate" translate="no" dir="ltr">.swipeActions</code> 準拠で、横ドラッグ開始時に <code class="notranslate" translate="no" dir="ltr">prepare()</code>、42% しきい値通過で <code class="notranslate" translate="no" dir="ltr">Light(0.75f)</code>、実行時に <code class="notranslate" translate="no" dir="ltr">Medium</code> 触覚を発火します。</p>
 
 [LiquidDataAndInspector.kt:79](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDataAndInspector.kt#L79)
 
@@ -56,11 +56,11 @@ fun LiquidSwipeActionsRow(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | レイアウト、外観、入力処理を指定します。
-<code class="notranslate" translate="no">leadingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 行頭のスワイプ操作
-<code class="notranslate" translate="no">trailingActions</code> | <code class="notranslate" translate="no">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no">emptyList(<wbr>)</code> | 行末のスワイプ操作
-<code class="notranslate" translate="no">actionWidth</code> | <code class="notranslate" translate="no">Dp</code> | <code class="notranslate" translate="no">72.<wbr>dp</code> | 操作ボタン 幅
-<code class="notranslate" translate="no">content</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | レイアウト、外観、入力処理を指定します。
+<code class="notranslate" translate="no" dir="ltr">leadingActions</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | 行頭のスワイプ操作
+<code class="notranslate" translate="no" dir="ltr">trailingActions</code> | <code class="notranslate" translate="no" dir="ltr">List&lt;<a href="#liquidswipeaction">LiquidSwipeAction</a>&gt;</code> | <code class="notranslate" translate="no" dir="ltr">emptyList(<wbr>)</code> | 行末のスワイプ操作
+<code class="notranslate" translate="no" dir="ltr">actionWidth</code> | <code class="notranslate" translate="no" dir="ltr">Dp</code> | <code class="notranslate" translate="no" dir="ltr">72.<wbr>dp</code> | 操作ボタン 幅
+<code class="notranslate" translate="no" dir="ltr">content</code> | <code class="notranslate" translate="no" dir="ltr">@Composable (<wbr>) -&gt; <wbr>Unit</code> | 必須 | 内部に表示する内容
 
 ### LiquidSwipeAction
 
@@ -80,7 +80,7 @@ data class LiquidSwipeAction(
 
 引数 | 型 | 既定値 | 説明
 ---|---|---|---
-<code class="notranslate" translate="no">title</code> | <code class="notranslate" translate="no">String</code> | 必須 | タイトル
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | 必須 | アクセント色
-<code class="notranslate" translate="no">icon</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 表示するアイコン
-<code class="notranslate" translate="no">onClick</code> | <code class="notranslate" translate="no">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | クリック
+<code class="notranslate" translate="no" dir="ltr">title</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 必須 | タイトル
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 必須 | アクセント色
+<code class="notranslate" translate="no" dir="ltr">icon</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 表示するアイコン
+<code class="notranslate" translate="no" dir="ltr">onClick</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>) -&gt; <wbr>Unit</code> | 必須 | クリック

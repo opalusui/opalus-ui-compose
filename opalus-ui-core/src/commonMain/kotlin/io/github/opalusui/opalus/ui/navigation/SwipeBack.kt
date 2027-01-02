@@ -278,6 +278,7 @@ fun Modifier.opalusSwipeBack(
         .pointerInput(input, edgeWidth, backGestureRegion) {
             if (input == null) return@pointerInput
             val screenCornerPxFallback = with(density) { 28.dp.toPx() }
+            try {
             while (true) {
                 awaitPointerEventScope {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
@@ -301,10 +302,12 @@ fun Modifier.opalusSwipeBack(
                             coord.pointers[change.id] = change.position
                             if (isZoom && zoomOpts.allowPinchDismiss && coord.pointers.size == 2 && coord.pinchPair == null) {
                                 val ids = coord.pointers.keys.toList()
-                                val a = coord.pointers[ids[0]]!!
-                                val b = coord.pointers[ids[1]]!!
-                                coord.pinchPair = ids[0] to ids[1]
-                                coord.pinchDistanceAtDown = hypot(b.x - a.x, b.y - a.y)
+                                val a = coord.pointers[ids[0]]
+                                val b = coord.pointers[ids[1]]
+                                if (a != null && b != null) {
+                                    coord.pinchPair = ids[0] to ids[1]
+                                    coord.pinchDistanceAtDown = hypot(b.x - a.x, b.y - a.y)
+                                }
                             }
                         } else if (change.pressed) {
                             if (change.id == coord.panPointer) {
@@ -437,6 +440,14 @@ fun Modifier.opalusSwipeBack(
                         coord.pinchPair = null
                         coord.pinchBegun = false
                     }
+                }
+            }
+            } finally {
+                coord.pointers.clear()
+                if (coord.pinchBegun) {
+                    coord.pinchPair = null
+                    coord.pinchBegun = false
+                    input.endZoomSession(velocityPx = 0f, crossVelocityPx = 0f, forceCancel = true)
                 }
             }
         }
@@ -582,7 +593,7 @@ fun Modifier.opalusSwipeBack(
                                 val ax = abs(delta.x)
                                 val ay = abs(delta.y)
                                 if (max(ax, ay) < slop) continue
-                                val panUp = activeTrans?.direction == SwipeDirection.Up
+                                val panUp = activeTrans.direction == SwipeDirection.Up
                                 val panSign = if (panUp) -1f else 1f
                                 val canPan = zoomOpts.allowPanDismiss
                                 val canSwipe = zoomOpts.allowBackSwipeDismiss && (!effectiveEdgeOnly || startedInEdgeStrip)
@@ -645,7 +656,7 @@ fun Modifier.opalusSwipeBack(
                             } else if (isZoom && zoomOpts != null) {
                                 val horizSign = if (rtl) -1f else 1f
                                 val horizDist = horizSign * delta.x
-                                val panUp = activeTrans?.direction == SwipeDirection.Up
+                                val panUp = activeTrans.direction == SwipeDirection.Up
                                 val panSign = if (panUp) -1f else 1f
                                 val panDist = panSign * delta.y
                                 val canPan = zoomOpts.allowPanDismiss

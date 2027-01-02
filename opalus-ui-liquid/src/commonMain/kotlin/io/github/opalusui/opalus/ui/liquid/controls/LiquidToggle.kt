@@ -9,12 +9,18 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.selection.DisableSelection
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -35,7 +41,6 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidRenderQuality
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawBehind
 import io.github.opalusui.opalus.ui.liquid.foundation.frostedGlass
 import androidx.compose.ui.graphics.Color
@@ -78,7 +83,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
-import kotlin.math.sign
 import kotlin.math.sqrt
 import kotlin.math.tanh
 
@@ -195,6 +199,55 @@ internal fun computeToggleFraction(dragX: Float, trackSpanPx: Float): Float {
  * Resting state displays a crisp white elongated pill thumb; pressing or dragging morphs it into
  * an expanded translucent refractive Liquid Glass droplet sampling both background and track.
  */
+/**
+ * Labeled switch row aligned with SwiftUI `Toggle(isOn:) { Label }`.
+ * Places [label] on the leading side and [LiquidToggle] on the trailing side.
+ */
+@Composable
+fun LiquidToggle(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    tint: Color = Color.Unspecified,
+    onEditingChanged: ((Boolean) -> Unit)? = null,
+    onThresholdCrossed: ((Boolean) -> Unit)? = null,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    colors: LiquidToggleColors = LiquidToggleDefaults.colors(
+        checkedTrackColor = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.success
+    ),
+    dimensions: LiquidToggleDimensions = LiquidToggleDefaults.dimensions(),
+    optics: LiquidToggleOptics = LiquidToggleDefaults.optics(isDark = LiquidTheme.isDark),
+    physics: LiquidTogglePhysics = LiquidToggleDefaults.physics(),
+    label: @Composable () -> Unit
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        val onGlass = LocalLiquidColorScheme.current.onGlass
+        Box(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+            CompositionLocalProvider(LocalContentColor provides onGlass) {
+                label()
+            }
+        }
+        LiquidToggle(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            enabled = enabled,
+            tint = tint,
+            onEditingChanged = onEditingChanged,
+            onThresholdCrossed = onThresholdCrossed,
+            backdrop = backdrop,
+            colors = colors,
+            dimensions = dimensions,
+            optics = optics,
+            physics = physics
+        )
+    }
+}
+
 @Composable
 fun LiquidToggle(
     checked: Boolean,
@@ -248,14 +301,19 @@ fun LiquidToggle(
         }
     }
 
-    val animatedTrackColor by animateColorAsState(
+    val animatedTrackColorState = animateColorAsState(
         targetValue = if (trackOn) colors.checkedTrackColor else colors.uncheckedTrackColor,
         animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
         label = "LiquidToggleTrackColor"
     )
 
     val quality = LocalLiquidRenderQuality.current
-    val needsTrack = !accessibility.reduceTransparency && quality.usesBackdrop
+    val needsTrack by remember(quality, accessibility.reduceTransparency) {
+        derivedStateOf {
+            !accessibility.reduceTransparency && (quality == LiquidRenderQuality.Liquid ||
+                (quality == LiquidRenderQuality.Frosted && pressAnim.value > 0.001f))
+        }
+    }
     val trackBackdrop = if (needsTrack) rememberLayerBackdrop() else null
     val thumbShape = remember { Capsule() }
 
@@ -474,7 +532,7 @@ fun LiquidToggle(
                     .then(if (trackBackdrop != null) Modifier.layerBackdrop(trackBackdrop) else Modifier)
                     .drawWithContent {
                         val corner = CornerRadius(size.height / 2f, size.height / 2f)
-                        drawRoundRect(color = animatedTrackColor, cornerRadius = corner)
+                        drawRoundRect(color = animatedTrackColorState.value, cornerRadius = corner)
                         val effectiveTrackBorder = if (accessibility.increaseContrast) {
                             if (trackOn) Color(0xFF146C2E) else Color.Black
                         } else {
@@ -532,26 +590,17 @@ fun LiquidToggle(
                         )
                 )
             } else if (quality == LiquidRenderQuality.Frosted) {
-                val thumbBorderColor = if (accessibility.increaseContrast) Color.Black else Color.Black.copy(alpha = 0.08f)
-                val thumbBorderWidth = if (accessibility.increaseContrast) 1.dp else 0.5.dp
                 Box(
                     thumbModifier.graphicsLayer(thumbMotion)
                         .frostedGlass(
-                            backdrop = rememberCombinedBackdrop(backdrop, trackBackdrop),
-                            shape = thumbShape,
-                            fill = colors.thumbColor.copy(alpha = 0.55f),
-                            border = colors.thumbBorderColor,
-                            blur = 8.dp,
-                            shadow = 2.dp,
-                            shadowAlpha = 0.12f,
-                            highContrast = accessibility.increaseContrast,
-                            progress = { pressAnim.value.coerceIn(0f, 1f) },
-                            surfaceFillProvider = {
-                                val p = pressAnim.value.coerceIn(0f, 1f)
-                                colors.thumbColor.copy(alpha = lerp(1f, 0.55f, p))
-                            }
+                            rememberCombinedBackdrop(backdrop, trackBackdrop), thumbShape,
+                            colors.thumbColor.copy(alpha = 0.55f), colors.thumbBorderColor, blur = 8.dp,
+                            highContrast = accessibility.increaseContrast
                         )
-                        .border(width = thumbBorderWidth, color = thumbBorderColor, shape = thumbShape)
+                        .drawBehind {
+                            drawRoundRect(colors.thumbColor, cornerRadius = CornerRadius(size.height / 2f),
+                                alpha = 1f - pressAnim.value.coerceIn(0f, 1f))
+                        }
                 )
             } else {
                 val gloss = remember { ThumbGloss() }

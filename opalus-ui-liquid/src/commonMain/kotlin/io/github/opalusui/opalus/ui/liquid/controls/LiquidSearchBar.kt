@@ -16,6 +16,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,18 +27,21 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,10 +57,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -83,7 +89,6 @@ import io.github.opalusui.opalus.ui.liquid.foundation.LiquidHapticSource
 import io.github.opalusui.opalus.ui.liquid.foundation.LocalLiquidHapticsController
 import io.github.opalusui.opalus.ui.liquid.liquidMetaball
 import io.github.opalusui.opalus.ui.liquid.rememberLiquidMetaballGroupState
-import kotlin.math.pow
 
 @Composable
 internal fun defaultSearchGlassStyle(isDark: Boolean): LiquidGlassStyle =
@@ -182,7 +187,9 @@ fun LiquidSearchBar(
     height: Dp = 44.dp,
     tint: Color = Color.Unspecified,
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop = LocalLiquidBackdrop.current
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    cancelContent: (@Composable () -> Unit)? = null,
+    suggestionTokenBadge: (@Composable (LiquidSearchToken) -> Unit)? = null
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
@@ -216,15 +223,21 @@ fun LiquidSearchBar(
     // Smooth, critically damped-leaning spring with linear shrink mapping and zero velocity
     // stretch so the leading/trailing edges never jitter horizontally on expand or collapse,
     // while still dwelling visibly inside the 0..18dp metaball bridge zone in both directions.
-    val splitProgress by animateFloatAsState(
+    val splitProgressState = animateFloatAsState(
         targetValue = if (cancelExpanded) 1f else 0f,
         animationSpec = spring(dampingRatio = 0.86f, stiffness = 135f, visibilityThreshold = 0.0005f),
         label = "LiquidSearchDropletSplit"
     )
-    val clampedP = splitProgress.coerceIn(0f, 1f)
+    val clampedP = splitProgressState.value.coerceIn(0f, 1f)
     val shrinkP = clampedP
 
-    val cancelWidth = 88.dp
+    val density = LocalDensity.current
+    var measuredCancelWidthPx by remember(cancelText) { mutableIntStateOf(0) }
+    val cancelWidth = if (measuredCancelWidthPx > 0) {
+        with(density) { measuredCancelWidthPx.toDp() }
+    } else {
+        88.dp
+    }
     val finalGap = 20.dp
     val metaballSpacing = 18.dp // connectGap ≈ 14.8dp, breakGap = 18dp; finalGap = 20dp snaps cleanly apart
 
@@ -283,15 +296,13 @@ fun LiquidSearchBar(
     }
     val showSuggestions = isSearching && suggestions.isNotEmpty()
 
+    val isLiquidQuality = LiquidTheme.renderQuality == LiquidRenderQuality.Liquid && !isSolidMode
+
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        LiquidMetaballContainer(
-            state = metaballState,
-            backdrop = backdrop,
-            modifier = Modifier.fillMaxWidth()
-        ) {
+        val searchRowContent: @Composable BoxScope.() -> Unit = {
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -300,20 +311,36 @@ fun LiquidSearchBar(
                 val totalW = maxWidth
                 val reserved = (cancelWidth + finalGap) * shrinkP
                 val fieldWidth = (totalW - reserved).coerceAtLeast(120.dp)
-                val fieldOffsetX = if (cancelPosition == LiquidSearchCancelPosition.Start) reserved else 0.dp
-
-                // Anchor Cancel at its target side so as fieldWidth shrinks/expands,
-                // the gap glides smoothly through -20dp -> 0dp -> 14.8dp -> 18dp -> 20dp in both directions.
-                val cancelX = if (cancelPosition == LiquidSearchCancelPosition.End) {
-                    (totalW - cancelWidth).coerceAtLeast(0.dp)
+                val fieldOffsetX = if (cancelPosition == LiquidSearchCancelPosition.Start) {
+                    (totalW - fieldWidth).coerceAtLeast(0.dp)
                 } else {
                     0.dp
                 }
 
-                // Always keep Cancel composed (alpha 0 + disabled at rest) so its LiquidButton and
-                // metaball RenderEffect are pre-warmed at mount time, eliminating the first-open stutter.
-                val cancelActive = clampedP > 0.15f
-                val cancelAlpha = ((clampedP - 0.04f) / 0.24f).coerceIn(0f, 1f)
+                // Real-time edge-to-edge gap in dp between the search field and the measured Cancel pill.
+                // Driving fade directly from actual geometric gap (instead of a hardcoded progress constant)
+                // keeps pre-merge fade timing identical regardless of cancel label width ("取消", "Cancel",
+                // "キャンセル", icons) and regardless of Start vs End placement.
+                val currentGap = if (cancelPosition == LiquidSearchCancelPosition.Start) {
+                    fieldOffsetX - cancelWidth
+                } else {
+                    (totalW - cancelWidth) - fieldWidth
+                }
+                val fadeStartGap = 7.dp
+                val fadeEndGap = (finalGap - 1.dp).coerceAtLeast(fadeStartGap + 1.dp)
+                val cancelRevealT = ((currentGap - fadeStartGap) / (fadeEndGap - fadeStartGap)).coerceIn(0f, 1f)
+                val cancelRevealAlpha = cancelRevealT * cancelRevealT * (3f - 2f * cancelRevealT)
+                val cancelActive = cancelRevealAlpha > 0.2f
+                val cancelMetaballAlpha = if (isLiquidQuality) {
+                    if (clampedP > 0.002f) 1f else 0f
+                } else {
+                    cancelRevealAlpha
+                }
+                // In Liquid quality mode, keep the Cancel glass body at full presence (1f) whenever
+                // splitProgress > 0 so it physically splits/merges via the liquid metaball bridge,
+                // while fading its label/icon color via cancelRevealAlpha (gone BEFORE metaball merge).
+                // In Frosted / Solid modes, bypass metaball and fade the entire Cancel pill via the
+                // exact same cancelRevealAlpha window (reverse timing on open).
                 LiquidButton(
                     onClick = {
                         if (!cancelActive) return@LiquidButton
@@ -323,30 +350,53 @@ fun LiquidSearchBar(
                         onPresentedChange?.invoke(false)
                         onCancel?.invoke()
                     },
-                    enabled = cancelActive,
+                    enabled = enabled,
                     style = LiquidButtonStyle.Glass,
                     size = LiquidButtonSize.Medium,
                     role = LiquidButtonRole.Cancel,
                     backdrop = backdrop,
                     modifier = Modifier
-                        .offset(x = cancelX)
-                        .width(cancelWidth)
-                        .height(height)
-                        .liquidMetaball(
-                            state = metaballState,
-                            key = "searchCancel",
-                            unionId = "searchBarCluster",
-                            alpha = { cancelAlpha }
+                        .align(
+                            if (cancelPosition == LiquidSearchCancelPosition.End) Alignment.CenterEnd
+                            else Alignment.CenterStart
                         )
-                        .alpha(cancelAlpha)
+                        .widthIn(min = height)
+                        .height(height)
+                        .onSizeChanged { size ->
+                            if (size.width > 0 && size.width != measuredCancelWidthPx) {
+                                measuredCancelWidthPx = size.width
+                            }
+                        }
+                        .then(
+                            if (isLiquidQuality) {
+                                Modifier.liquidMetaball(
+                                    state = metaballState,
+                                    key = "searchCancel",
+                                    unionId = "searchBarCluster",
+                                    alpha = { cancelMetaballAlpha }
+                                )
+                            } else {
+                                Modifier
+                            }
+                        )
+                        .alpha(if (isLiquidQuality) cancelMetaballAlpha else cancelRevealAlpha)
                 ) {
-                    Text(
-                        text = cancelText,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 1,
-                        softWrap = false
-                    )
+                    val baseColor = LocalContentColor.current
+                    val fadedColor = if (isLiquidQuality) baseColor.copy(alpha = baseColor.alpha * cancelRevealAlpha) else baseColor
+                    CompositionLocalProvider(LocalContentColor provides fadedColor) {
+                        if (cancelContent != null) {
+                            cancelContent()
+                        } else {
+                            Text(
+                                text = cancelText,
+                                color = fadedColor,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+                    }
                 }
 
                 LiquidGlassSurface(
@@ -354,10 +404,16 @@ fun LiquidSearchBar(
                         .offset(x = fieldOffsetX)
                         .width(fieldWidth)
                         .height(height)
-                        .liquidMetaball(
-                            state = metaballState,
-                            key = "searchField",
-                            unionId = "searchBarCluster"
+                        .then(
+                            if (isLiquidQuality) {
+                                Modifier.liquidMetaball(
+                                    state = metaballState,
+                                    key = "searchField",
+                                    unionId = "searchBarCluster"
+                                )
+                            } else {
+                                Modifier
+                            }
                         ),
                     backdrop = backdrop,
                     shape = Capsule(),
@@ -380,6 +436,7 @@ fun LiquidSearchBar(
                                 indication = null
                             ) {
                                 focusRequester.requestFocus()
+                                onPresentedChange?.invoke(true)
                             }
                             .padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -586,6 +643,19 @@ fun LiquidSearchBar(
                 }
             }
         }
+        if (isLiquidQuality) {
+            LiquidMetaballContainer(
+                state = metaballState,
+                backdrop = backdrop,
+                modifier = Modifier.fillMaxWidth(),
+                content = searchRowContent
+            )
+        } else {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                content = searchRowContent
+            )
+        }
 
         // SwiftUI `.searchScopes(_:activation:_:)`
         AnimatedVisibility(
@@ -689,13 +759,18 @@ fun LiquidSearchBar(
                                     )
                                 }
                             }
-                            if (suggestion.token != null) {
-                                Text(
-                                    text = "+ Token",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = activeTint
-                                )
+                            val suggestionToken = suggestion.token
+                            if (suggestionToken != null) {
+                                if (suggestionTokenBadge != null) {
+                                    suggestionTokenBadge(suggestionToken)
+                                } else {
+                                    Text(
+                                        text = "+ Token",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = activeTint
+                                    )
+                                }
                             }
                         }
                     }

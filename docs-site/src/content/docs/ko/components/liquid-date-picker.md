@@ -1,5 +1,5 @@
 ---
-title: 날짜 선택기 (LiquidDatePicker)
+title: "날짜 선택기 (LiquidDatePicker)"
 ---
 
 `LiquidDatePicker`는 `Compact`, `Graphical`, `Wheel` 스타일을 지원합니다. `Graphical` 모드는 최대 너비 `340.dp`와 고정 6주 격자로 월 이동 시 높이 점프를 없애고 날짜/월 변경 시 `Selection` 햅틱을 발생시킵니다.
@@ -60,9 +60,9 @@ LiquidButton(onClick = {
 
 ### LiquidDatePicker
 
-<p><code class="notranslate" translate="no">LiquidDatePicker</code>는 <code class="notranslate" translate="no">Compact</code>, <code class="notranslate" translate="no">Graphical</code>, <code class="notranslate" translate="no">Wheel</code> 스타일을 지원합니다. <code class="notranslate" translate="no">Graphical</code> 모드는 최대 너비 <code class="notranslate" translate="no">340.dp</code>와 고정 6주 격자로 월 이동 시 높이 점프를 없애고 날짜/월 변경 시 <code class="notranslate" translate="no">Selection</code> 햅틱을 발생시킵니다.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidDatePicker</code>는 <code class="notranslate" translate="no" dir="ltr">Compact</code>, <code class="notranslate" translate="no" dir="ltr">Graphical</code>, <code class="notranslate" translate="no" dir="ltr">Wheel</code> 스타일을 지원합니다. <code class="notranslate" translate="no" dir="ltr">Graphical</code> 모드는 최대 너비 <code class="notranslate" translate="no" dir="ltr">340.dp</code>와 고정 6주 격자로 월 이동 시 높이 점프를 없애고 날짜/월 변경 시 <code class="notranslate" translate="no" dir="ltr">Selection</code> 햅틱을 발생시킵니다.</p>
 
-[LiquidDatePicker.kt:168](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L168)
+[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
 
 ```kotlin
 @Composable
@@ -79,27 +79,25 @@ fun LiquidDatePicker(
     popoverOffset: DpOffset = DpOffset.Zero,
     autoFlip: Boolean = true,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null,
-    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
+    surfaceStyle: LiquidGlassStyle? = null
 )
 ```
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 필수 | 현재 선택한 날짜입니다.
-<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | 필수 | 날짜를 선택하면 새 날짜를 받습니다.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 시간 선택 시 표시할 시간입니다.
-<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 컨트롤 옆에 표시할 레이블입니다.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylecompact">LiquidDatePickerStyle.<wbr>Compact</a></code> | 표시 스타일을 선택합니다.
-<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 날짜, 시와 분 또는 둘 다 표시합니다.
-<code class="notranslate" translate="no">popoverEdge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 팝오버를 열 기본 방향입니다.
-<code class="notranslate" translate="no">popoverOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 기준점에서 팝오버의 위치를 조정합니다.
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 공간이 부족하면 반대편에 표시합니다.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 교체 가능한 Composable 레이블 슬롯(기본값은 영어).
+<code class="notranslate" translate="no" dir="ltr">date</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 필수 | 현재 선택한 날짜입니다.
+<code class="notranslate" translate="no" dir="ltr">onDateChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | 필수 | 날짜를 선택하면 새 날짜를 받습니다.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">time</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 시간 선택 시 표시할 시간입니다.
+<code class="notranslate" translate="no" dir="ltr">onTimeChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickerstylecompact">LiquidDatePickerStyle.<wbr>Compact</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no" dir="ltr">components</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 날짜, 시와 분 또는 둘 다 표시합니다.
+<code class="notranslate" translate="no" dir="ltr">popoverEdge</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 팝오버를 열 기본 방향입니다.
+<code class="notranslate" translate="no" dir="ltr">popoverOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset.<wbr>Zero</code> | 기준점에서 팝오버의 위치를 조정합니다.
+<code class="notranslate" translate="no" dir="ltr">autoFlip</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 공간이 부족하면 반대편에 표시합니다.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | 유리 효과에 사용할 배경입니다.
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 유리 표면의 기본 모양을 재정의합니다.
 
 ### LiquidLocalDate
 
@@ -118,9 +116,9 @@ data class LiquidLocalDate(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 연도
-<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 월(1–12)
-<code class="notranslate" translate="no">day</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 해당 월의 일자
+<code class="notranslate" translate="no" dir="ltr">year</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 연도
+<code class="notranslate" translate="no" dir="ltr">month</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 월(1–12)
+<code class="notranslate" translate="no" dir="ltr">day</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 해당 월의 일자
 
 ### LiquidLocalDate.plusMonths
 
@@ -134,7 +132,7 @@ fun plusMonths(delta: Int): LiquidLocalDate
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">delta</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 더하거나 뺄 개월 수
+<code class="notranslate" translate="no" dir="ltr">delta</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 더하거나 뺄 개월 수
 
 ### LiquidLocalDate.formatShort
 
@@ -164,7 +162,7 @@ fun monthName(month: Int): String
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 월(1–12)
+<code class="notranslate" translate="no" dir="ltr">month</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 월(1–12)
 
 ### LiquidLocalDate.Companion.isLeapYear
 
@@ -176,7 +174,7 @@ fun isLeapYear(year: Int): Boolean
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 연도
+<code class="notranslate" translate="no" dir="ltr">year</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 연도
 
 ### LiquidLocalDate.Companion.daysInMonth
 
@@ -188,8 +186,8 @@ fun daysInMonth(year: Int, month: Int): Int
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 연도
-<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 월(1–12)
+<code class="notranslate" translate="no" dir="ltr">year</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 연도
+<code class="notranslate" translate="no" dir="ltr">month</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 월(1–12)
 
 ### LiquidLocalDate.Companion.dayOfWeek
 
@@ -203,9 +201,9 @@ fun dayOfWeek(year: Int, month: Int, day: Int): Int
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">year</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 연도
-<code class="notranslate" translate="no">month</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 월(1–12)
-<code class="notranslate" translate="no">day</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 해당 월의 일자
+<code class="notranslate" translate="no" dir="ltr">year</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 연도
+<code class="notranslate" translate="no" dir="ltr">month</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 월(1–12)
+<code class="notranslate" translate="no" dir="ltr">day</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 해당 월의 일자
 
 ### LiquidLocalTime
 
@@ -223,8 +221,8 @@ data class LiquidLocalTime(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">hour</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 시간(24시간제)
-<code class="notranslate" translate="no">minute</code> | <code class="notranslate" translate="no">Int</code> | 필수 | 분
+<code class="notranslate" translate="no" dir="ltr">hour</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 시간(24시간제)
+<code class="notranslate" translate="no" dir="ltr">minute</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | 필수 | 분
 
 ### LiquidLocalTime.format24h
 
@@ -308,7 +306,7 @@ DateAndTime
 
 <p>날짜 선택기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidDatePicker.kt:303](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L303)
+[LiquidDatePicker.kt:248](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L248)
 
 ```kotlin
 @Composable
@@ -319,27 +317,25 @@ fun LiquidDatePickerContent(
     time: LiquidLocalTime = LiquidLocalTime(9, 41),
     onTimeChange: ((LiquidLocalTime) -> Unit)? = null,
     style: LiquidDatePickerStyle = LiquidDatePickerStyle.Graphical,
-    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date,
-    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
+    components: LiquidDatePickerComponents = LiquidDatePickerComponents.Date
 )
 ```
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">date</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 필수 | 현재 선택한 날짜입니다.
-<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | 필수 | 날짜를 선택하면 새 날짜를 받습니다.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">time</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 시간 선택 시 표시할 시간입니다.
-<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 표시 스타일을 선택합니다.
-<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 날짜, 시와 분 또는 둘 다 표시합니다.
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 교체 가능한 Composable 레이블 슬롯(기본값은 영어).
+<code class="notranslate" translate="no" dir="ltr">date</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 필수 | 현재 선택한 날짜입니다.
+<code class="notranslate" translate="no" dir="ltr">onDateChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit</code> | 필수 | 날짜를 선택하면 새 날짜를 받습니다.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">time</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 시간 선택 시 표시할 시간입니다.
+<code class="notranslate" translate="no" dir="ltr">onTimeChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no" dir="ltr">components</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 날짜, 시와 분 또는 둘 다 표시합니다.
 
 ### showLiquidDatePicker
 
 <p>날짜 선택기 컴포넌트 API: 설정 및 상호 작용을 설명합니다.</p>
 
-[LiquidDatePicker.kt:344](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L344)
+[LiquidDatePicker.kt:287](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L287)
 
 ```kotlin
 suspend fun SurfaceController.showLiquidDatePicker(
@@ -361,33 +357,31 @@ suspend fun SurfaceController.showLiquidDatePicker(
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null,
-    labels: LiquidDatePickerLabels = LiquidDatePickerLabels.Default
+    backdrop: Backdrop? = null
 ): LiquidLocalDate?
 ```
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">initialDate</code> | <code class="notranslate" translate="no"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 필수 | 열릴 때 기본 선택 날짜
-<code class="notranslate" translate="no">initialTime</code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 열릴 때 기본 선택 시간
-<code class="notranslate" translate="no">anchor</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no">null</code> | 팝업 위치 기준점
-<code class="notranslate" translate="no">edge</code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 팝업을 열 기본 방향
-<code class="notranslate" translate="no">morphFromTrigger</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 실행 요소에서 변형되며 열기
-<code class="notranslate" translate="no">autoFlip</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">true</code> | 공간이 부족하면 반대편에 표시합니다.
-<code class="notranslate" translate="no">horizontalAlignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no">null</code> | 가로 정렬 방식
-<code class="notranslate" translate="no">alignment</code> | <code class="notranslate" translate="no">Alignment</code> | <code class="notranslate" translate="no">Alignment.<wbr>Center</code> | 기준점에 대한 정렬 방식
-<code class="notranslate" translate="no">popupOffset</code> | <code class="notranslate" translate="no">DpOffset</code> | <code class="notranslate" translate="no">DpOffset.<wbr>Zero</code> | 기준점에서 팝업까지의 오프셋
-<code class="notranslate" translate="no">style</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 표시 스타일을 선택합니다.
-<code class="notranslate" translate="no">components</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 날짜, 시와 분 또는 둘 다 표시합니다.
-<code class="notranslate" translate="no">confirmTitle</code> | <code class="notranslate" translate="no">String</code> | <code class="notranslate" translate="no">"Done"</code> | 확인 버튼 문구
-<code class="notranslate" translate="no">onDateChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 날짜를 선택하면 새 날짜를 받습니다.
-<code class="notranslate" translate="no">onTimeChange</code> | <code class="notranslate" translate="no">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean?</code> | <code class="notranslate" translate="no">null</code> | 다크 테마 사용 여부
-<code class="notranslate" translate="no">colorScheme</code> | <code class="notranslate" translate="no"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no">null</code> | 테마 색 구성
-<code class="notranslate" translate="no">accessibility</code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | 접근성 설정
-<code class="notranslate" translate="no">surfaceStyle</code> | <code class="notranslate" translate="no"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no">null</code> | 유리 표면의 기본 모양을 재정의합니다.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop?</code> | <code class="notranslate" translate="no">null</code> | 유리 효과에 사용할 배경입니다.
-<code class="notranslate" translate="no">labels</code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a></code> | <code class="notranslate" translate="no"><a href="#liquiddatepickerlabels">LiquidDatePickerLabels</a>.<wbr>Default</code> | 교체 가능한 Composable 레이블 슬롯(기본값은 영어).
+<code class="notranslate" translate="no" dir="ltr">initialDate</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaldate">LiquidLocalDate</a></code> | 필수 | 열릴 때 기본 선택 날짜
+<code class="notranslate" translate="no" dir="ltr">initialTime</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaltime">LiquidLocalTime</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidlocaltime">LiquidLocalTime</a>(<wbr>9, <wbr>41)</code> | 열릴 때 기본 선택 시간
+<code class="notranslate" translate="no" dir="ltr">anchor</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveranchorstate">LiquidPopoverAnchorState</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 팝업 위치 기준점
+<code class="notranslate" translate="no" dir="ltr">edge</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredge">LiquidPopoverEdge</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidpopoveredgebottom">LiquidPopoverEdge.<wbr>Bottom</a></code> | 팝업을 열 기본 방향
+<code class="notranslate" translate="no" dir="ltr">morphFromTrigger</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 실행 요소에서 변형되며 열기
+<code class="notranslate" translate="no" dir="ltr">autoFlip</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">true</code> | 공간이 부족하면 반대편에 표시합니다.
+<code class="notranslate" translate="no" dir="ltr">horizontalAlignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>Horizontal?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 가로 정렬 방식
+<code class="notranslate" translate="no" dir="ltr">alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment</code> | <code class="notranslate" translate="no" dir="ltr">Alignment.<wbr>Center</code> | 기준점에 대한 정렬 방식
+<code class="notranslate" translate="no" dir="ltr">popupOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset</code> | <code class="notranslate" translate="no" dir="ltr">DpOffset.<wbr>Zero</code> | 기준점에서 팝업까지의 오프셋
+<code class="notranslate" translate="no" dir="ltr">style</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickerstyle">LiquidDatePickerStyle</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickerstylegraphical">LiquidDatePickerStyle.<wbr>Graphical</a></code> | 표시 스타일을 선택합니다.
+<code class="notranslate" translate="no" dir="ltr">components</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickercomponents">LiquidDatePickerComponents</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquiddatepickercomponentsdate">LiquidDatePickerComponents.<wbr>Date</a></code> | 날짜, 시와 분 또는 둘 다 표시합니다.
+<code class="notranslate" translate="no" dir="ltr">confirmTitle</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | <code class="notranslate" translate="no" dir="ltr">"Done"</code> | 확인 버튼 문구
+<code class="notranslate" translate="no" dir="ltr">onDateChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr><a href="#liquidlocaldate">LiquidLocalDate</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 날짜를 선택하면 새 날짜를 받습니다.
+<code class="notranslate" translate="no" dir="ltr">onTimeChange</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>(<wbr><a href="#liquidlocaltime">LiquidLocalTime</a>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 시 또는 분 변경 시 새 시간을 받습니다.
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 다크 테마 사용 여부
+<code class="notranslate" translate="no" dir="ltr">colorScheme</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidcolorscheme">LiquidColorScheme</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 테마 색 구성
+<code class="notranslate" translate="no" dir="ltr">accessibility</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidaccessibility">LiquidAccessibility</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidaccessibility">LiquidAccessibility</a>(<wbr>)</code> | 접근성 설정
+<code class="notranslate" translate="no" dir="ltr">surfaceStyle</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#liquidglassstyle">LiquidGlassStyle</a>?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 유리 표면의 기본 모양을 재정의합니다.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 유리 효과에 사용할 배경입니다.
 
 ## 관련 타입 및 기본값
 
@@ -477,7 +471,7 @@ val LocalLiquidBackdrop = compositionLocalOf<Backdrop> { emptyBackdrop() }
 
 <p>LiquidGlassStyle: 관련 매개변수 타입 및 설정.</p>
 
-[LiquidGlassSurface.kt:104](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L104)
+[LiquidGlassSurface.kt:102](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/foundation/LiquidGlassSurface.kt#L102)
 
 ```kotlin
 @Immutable
@@ -495,73 +489,14 @@ data class LiquidGlassStyle(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">variant</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
-<code class="notranslate" translate="no">surfaceColor</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 표면 색상
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 강조 색상
-<code class="notranslate" translate="no">borderColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Transparent</code> | 테두리 색상
-<code class="notranslate" translate="no">optics</code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
-<code class="notranslate" translate="no">interactive</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 상호 작용 반응 여부
-<code class="notranslate" translate="no">dimmingScrim</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 배경을 어둡게 하는 막
-<code class="notranslate" translate="no">solidFallbackColor</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
-
-### LiquidDatePickerLabels
-
-<p>LiquidDatePickerLabels: 관련 매개변수 타입 및 설정.</p>
-
-[LiquidDatePicker.kt:130](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L130)
-
-```kotlin
-@Immutable
-data class LiquidDatePickerLabels(
-    val monthHeader: @Composable (year: Int, month: Int) -> Unit = { year, month ->
-        Text(
-            text = "${LiquidLocalDate.monthName(month)} $year",
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = LocalLiquidColorScheme.current.onGlass
-        )
-    },
-    val weekdayHeader: @Composable (dayOfWeek: Int) -> Unit = { dayOfWeek ->
-        Text(
-            text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = LocalLiquidColorScheme.current.onGlassSecondary,
-            textAlign = TextAlign.Center
-        )
-    },
-    val timeLabel: @Composable () -> Unit = {
-        Text(
-            text = "Time",
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = LocalLiquidColorScheme.current.onGlass
-        )
-    }
-)
-```
-
-매개변수 | 타입 | 기본값 | 설명
----|---|---|---
-<code class="notranslate" translate="no">monthHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>year: Int, <wbr>month: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ year, month -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "${<a href="#liquidlocaldate">LiquidLocalDate</a>.monthName(month)} $year",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 15.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 달력 상단의 연/월 헤더 Composable입니다.
-<code class="notranslate" translate="no">weekdayHeader</code> | <code class="notranslate" translate="no">@Composable (<wbr>dayOfWeek: Int) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{ dayOfWeek -&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = DefaultWeekdaySymbols[dayOfWeek.coerceIn(0, 6)],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 11.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.SemiBold,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlassSecondary,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textAlign = TextAlign.Center<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 요일 헤더 Composable(0 = 일 .. 6 = 토)입니다.
-<code class="notranslate" translate="no">timeLabel</code> | <code class="notranslate" translate="no">@Composable (<wbr>) -&gt; <wbr>Unit</code> | <code class="notranslate opalus-code-multiline" translate="no">{<br>&nbsp;&nbsp;&nbsp;&nbsp;Text(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text = "Time",<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize = 14.sp,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontWeight = FontWeight.Medium,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color = <a href="../liquid-button/#localliquidcolorscheme">LocalLiquidColorScheme</a>.current.onGlass<br>&nbsp;&nbsp;&nbsp;&nbsp;)<br>}</code> | 시간 행 레이블 Composable입니다.
-
-### LiquidDatePickerLabels.Companion
-
-[LiquidDatePicker.kt:163](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L163)
-
-```kotlin
-companion object
-```
-
-### LiquidDatePickerLabels.Companion.Default
-
-[LiquidDatePicker.kt:165](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidDatePicker.kt#L165)
-
-```kotlin
-val Default = LiquidDatePickerLabels()
-```
+<code class="notranslate" translate="no" dir="ltr">variant</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassvariant">LiquidGlassVariant</a></code> | 필수 | 유리 렌더링 방식
+<code class="notranslate" translate="no" dir="ltr">surfaceColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 표면 색상
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 강조 색상
+<code class="notranslate" translate="no" dir="ltr">borderColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Transparent</code> | 테두리 색상
+<code class="notranslate" translate="no" dir="ltr">optics</code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a></code> | <code class="notranslate" translate="no" dir="ltr"><a href="../liquid-glass-surface/#liquidglassoptics">LiquidGlassOptics</a>(<wbr>)</code> | 유리 광학 효과
+<code class="notranslate" translate="no" dir="ltr">interactive</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 상호 작용 반응 여부
+<code class="notranslate" translate="no" dir="ltr">dimmingScrim</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 배경을 어둡게 하는 막
+<code class="notranslate" translate="no" dir="ltr">solidFallbackColor</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr">Color.<wbr>Unspecified</code> | 유리 효과 대신 사용할 색상
 
 ### SurfaceController
 
@@ -589,7 +524,7 @@ fun getSurface(id: String): Surface<Any?>?
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 필수 | 고유 식별자
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 필수 | 고유 식별자
 
 ### SurfaceController.removeSurface
 
@@ -601,7 +536,7 @@ suspend fun removeSurface(id: String)
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">id</code> | <code class="notranslate" translate="no">String</code> | 필수 | 고유 식별자
+<code class="notranslate" translate="no" dir="ltr">id</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 필수 | 고유 식별자
 
 ### SurfaceController.hideAll
 
@@ -621,13 +556,13 @@ suspend fun <T> show(surface: Surface<T>): T?
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">surface</code> | <code class="notranslate" translate="no">Surface&lt;T&gt;</code> | 필수 | 표시할 서피스 정의
+<code class="notranslate" translate="no" dir="ltr">surface</code> | <code class="notranslate" translate="no" dir="ltr">Surface&lt;T&gt;</code> | 필수 | 표시할 서피스 정의
 
 ### LiquidPopoverAnchorState
 
 <p>LiquidPopoverAnchorState: 관련 매개변수 타입 및 설정.</p>
 
-[LiquidPopover.kt:753](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L753)
+[LiquidPopover.kt:749](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidPopover.kt#L749)
 
 ```kotlin
 @Stable
@@ -664,22 +599,22 @@ data class LiquidColorScheme(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">isDark</code> | <code class="notranslate" translate="no">Boolean</code> | 필수 | 다크 테마 사용 여부
-<code class="notranslate" translate="no">accent</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 기본 강조 색상
-<code class="notranslate" translate="no">destructive</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 삭제 등 파괴적 동작 여부
-<code class="notranslate" translate="no">success</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 성공 상태 시맨틱 색상
-<code class="notranslate" translate="no">glassSurface</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 표면
-<code class="notranslate" translate="no">glassClearSurface</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 클리어 유리 표면 색상
-<code class="notranslate" translate="no">glassProminentSurface</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 강조 유리 표면 색상
-<code class="notranslate" translate="no">glassSolidFallback</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 단색·투명도 축소 시 대체 색상
-<code class="notranslate" translate="no">glassBorder</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 테두리 색상
-<code class="notranslate" translate="no">glassHighlight</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 하이라이트 색상
-<code class="notranslate" translate="no">onGlass</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 표면 위 기본 콘텐츠 색상
-<code class="notranslate" translate="no">onGlassSecondary</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 유리 표면 위 보조 콘텐츠 색상
-<code class="notranslate" translate="no">onProminent</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 강조 표면 위 콘텐츠 색상
-<code class="notranslate" translate="no">controlTrack</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 컨트롤 트랙 색상
-<code class="notranslate" translate="no">controlTrackBorder</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 컨트롤 트랙 테두리 색상
-<code class="notranslate" translate="no">controlThumb</code> | <code class="notranslate" translate="no">Color</code> | 필수 | 컨트롤 손잡이 색상
+<code class="notranslate" translate="no" dir="ltr">isDark</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | 필수 | 다크 테마 사용 여부
+<code class="notranslate" translate="no" dir="ltr">accent</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 기본 강조 색상
+<code class="notranslate" translate="no" dir="ltr">destructive</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 삭제 등 파괴적 동작 여부
+<code class="notranslate" translate="no" dir="ltr">success</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 성공 상태 시맨틱 색상
+<code class="notranslate" translate="no" dir="ltr">glassSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 유리 표면
+<code class="notranslate" translate="no" dir="ltr">glassClearSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 클리어 유리 표면 색상
+<code class="notranslate" translate="no" dir="ltr">glassProminentSurface</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 강조 유리 표면 색상
+<code class="notranslate" translate="no" dir="ltr">glassSolidFallback</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 단색·투명도 축소 시 대체 색상
+<code class="notranslate" translate="no" dir="ltr">glassBorder</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 유리 테두리 색상
+<code class="notranslate" translate="no" dir="ltr">glassHighlight</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 유리 하이라이트 색상
+<code class="notranslate" translate="no" dir="ltr">onGlass</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 유리 표면 위 기본 콘텐츠 색상
+<code class="notranslate" translate="no" dir="ltr">onGlassSecondary</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 유리 표면 위 보조 콘텐츠 색상
+<code class="notranslate" translate="no" dir="ltr">onProminent</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 강조 표면 위 콘텐츠 색상
+<code class="notranslate" translate="no" dir="ltr">controlTrack</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 컨트롤 트랙 색상
+<code class="notranslate" translate="no" dir="ltr">controlTrackBorder</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 컨트롤 트랙 테두리 색상
+<code class="notranslate" translate="no" dir="ltr">controlThumb</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | 필수 | 컨트롤 손잡이 색상
 
 ### LiquidAccessibility
 
@@ -697,5 +632,5 @@ data class LiquidAccessibility(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">reduceTransparency</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 투명도를 줄이고 불투명하게 표시할지 여부
-<code class="notranslate" translate="no">increaseContrast</code> | <code class="notranslate" translate="no">Boolean</code> | <code class="notranslate" translate="no">false</code> | 대비를 높일지 여부
+<code class="notranslate" translate="no" dir="ltr">reduceTransparency</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 투명도를 줄이고 불투명하게 표시할지 여부
+<code class="notranslate" translate="no" dir="ltr">increaseContrast</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | <code class="notranslate" translate="no" dir="ltr">false</code> | 대비를 높일지 여부

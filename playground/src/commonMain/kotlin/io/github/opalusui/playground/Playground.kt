@@ -342,7 +342,7 @@ internal fun Playground(
                                             leading = { SettingsIcon(0) },
                                             showChevron = !isSplit,
                                             trailing = if (isSplit && activeNav3) {
-                                                { Text("✓", color = themeColors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+                                                { CheckIcon(themeColors.primary) }
                                             } else null,
                                             onClick = { openNav3() }
                                         )
@@ -352,7 +352,7 @@ internal fun Playground(
                                             leading = { SettingsIcon(i) },
                                             showChevron = !isSplit,
                                             trailing = if (isSplit && activeSection == category) {
-                                                { Text("✓", color = themeColors.primary, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+                                                { CheckIcon(themeColors.primary) }
                                             } else null,
                                             onClick = { openSection(category) }
                                         )
@@ -859,6 +859,15 @@ internal fun Chevron(reverse: Boolean = false) {
 
 private val iconColors = listOf(0xff007aff, 0xffff9500, 0xff34c759, 0xff5856d6, 0xff8e8e93, 0xffff3b30,
     0xffaf52de, 0xff32ade6, 0xff007aff, 0xff363647, 0xff007aff, 0xff5856d6, 0xffff2d55, 0xffff6b35)
+
+@Composable
+private fun CheckIcon(color: Color) {
+    Canvas(Modifier.size(16.dp)) {
+        val stroke = 2.2.dp.toPx()
+        drawLine(color, Offset(size.width * 0.14f, size.height * 0.54f), Offset(size.width * 0.42f, size.height * 0.82f), stroke, StrokeCap.Round)
+        drawLine(color, Offset(size.width * 0.42f, size.height * 0.82f), Offset(size.width * 0.88f, size.height * 0.20f), stroke, StrokeCap.Round)
+    }
+}
 
 @Composable
 internal fun SettingsIcon(id: Int) {

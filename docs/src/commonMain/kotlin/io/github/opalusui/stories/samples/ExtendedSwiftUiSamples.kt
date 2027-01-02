@@ -202,7 +202,7 @@ internal fun LiquidBarsSample(part: StoryPart? = null, shell: SampleShell) {
             LiquidNavigationBar(
                 title = "Liquid Gallery",
                 subtitle = "iOS 26 HIG",
-                titleMode = if (largeMode) LiquidNavigationTitleMode.Large else LiquidNavigationTitleMode.Inline,
+                titleDisplayMode = if (largeMode) LiquidNavigationTitleMode.Large else LiquidNavigationTitleMode.Inline,
                 surfaceStyle = env.surfaceStyle,
                 leading = {
                     LiquidIconButton(onClick = { status = "Back tapped" }, size = 38.dp) {
@@ -352,7 +352,7 @@ internal fun LiquidOverlaysSample(shell: SampleShell) {
             contentAlignment = Alignment.TopStart
         ) {
             LiquidSheet(
-                visible = showSheet,
+                isPresented = showSheet,
                 onDismissRequest = {
                     showSheet = false
                     status = "Sheet dismissed (drag down or close)"
@@ -375,7 +375,7 @@ internal fun LiquidOverlaysSample(shell: SampleShell) {
             }
 
             LiquidAlert(
-                visible = showAlert,
+                isPresented = showAlert,
                 onDismissRequest = { showAlert = false },
                 title = "Delete Recording?",
                 message = "This item will be permanently removed from iCloud across all devices.",
@@ -388,7 +388,7 @@ internal fun LiquidOverlaysSample(shell: SampleShell) {
             )
 
             LiquidConfirmationDialog(
-                visible = showConfirm,
+                isPresented = showConfirm,
                 onDismissRequest = { showConfirm = false },
                 title = "Export Project",
                 message = "Choose a destination format.",

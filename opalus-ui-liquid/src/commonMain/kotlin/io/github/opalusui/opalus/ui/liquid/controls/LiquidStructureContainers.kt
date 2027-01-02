@@ -25,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -58,7 +57,10 @@ fun LiquidContentUnavailableView(
     actionTitle: String? = null,
     onAction: (() -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
-    surfaceStyle: LiquidGlassStyle? = null
+    surfaceStyle: LiquidGlassStyle? = null,
+    titleContent: (@Composable () -> Unit)? = null,
+    descriptionContent: (@Composable () -> Unit)? = null,
+    actionContent: (@Composable () -> Unit)? = null
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
@@ -83,14 +85,20 @@ fun LiquidContentUnavailableView(
                 }
             }
         }
-        Text(
-            text = title,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Bold,
-            color = scheme.onGlass,
-            textAlign = TextAlign.Center
-        )
-        if (!description.isNullOrEmpty()) {
+        if (titleContent != null) {
+            titleContent()
+        } else {
+            Text(
+                text = title,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                color = scheme.onGlass,
+                textAlign = TextAlign.Center
+            )
+        }
+        if (descriptionContent != null) {
+            descriptionContent()
+        } else if (!description.isNullOrEmpty()) {
             Text(
                 text = description,
                 fontSize = 13.sp,
@@ -99,7 +107,7 @@ fun LiquidContentUnavailableView(
                 textAlign = TextAlign.Center
             )
         }
-        if (actionTitle != null && onAction != null) {
+        if (onAction != null && (actionContent != null || actionTitle != null)) {
             LiquidButton(
                 onClick = onAction,
                 style = LiquidButtonStyle.GlassProminent,
@@ -107,10 +115,49 @@ fun LiquidContentUnavailableView(
                 backdrop = backdrop,
                 modifier = Modifier.padding(top = 4.dp)
             ) {
-                Text(actionTitle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                if (actionContent != null) {
+                    actionContent()
+                } else {
+                    Text(actionTitle.orEmpty(), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
         }
     }
+}
+
+/**
+ * Built-in search empty-state preset aligned with SwiftUI `ContentUnavailableView.search(text:)`.
+ */
+@Composable
+fun LiquidContentUnavailableSearch(
+    query: String = "",
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    description: String? = null,
+    actionTitle: String? = null,
+    onAction: (() -> Unit)? = null,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    surfaceStyle: LiquidGlassStyle? = null,
+    icon: (@Composable () -> Unit)? = { LiquidGlyphSearch(size = 26.dp) },
+    titleContent: (@Composable () -> Unit)? = null,
+    descriptionContent: (@Composable () -> Unit)? = null,
+    actionContent: (@Composable () -> Unit)? = null
+) {
+    val resolvedTitle = title ?: if (query.isNotBlank()) "No Results for \"$query\"" else "No Results"
+    val resolvedDescription = description ?: "Check the spelling or try a new search."
+    LiquidContentUnavailableView(
+        title = resolvedTitle,
+        modifier = modifier,
+        description = resolvedDescription,
+        icon = icon,
+        actionTitle = actionTitle,
+        onAction = onAction,
+        backdrop = backdrop,
+        surfaceStyle = surfaceStyle,
+        titleContent = titleContent,
+        descriptionContent = descriptionContent,
+        actionContent = actionContent
+    )
 }
 
 /**

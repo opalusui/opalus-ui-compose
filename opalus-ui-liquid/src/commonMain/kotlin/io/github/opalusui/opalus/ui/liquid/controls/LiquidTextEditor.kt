@@ -2,7 +2,9 @@ package io.github.opalusui.opalus.ui.liquid.controls
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.border
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -74,7 +76,7 @@ fun LiquidTextEditor(
 
     val resolvedStyle = surfaceStyle ?: LiquidGlassDefaults.regular(isDark = isDark)
     val shape = RoundedRectangle(cornerRadius)
-    val focusBorderColor by animateColorAsState(
+    val focusBorderColorState = animateColorAsState(
         targetValue = if (isFocused) scheme.accent.copy(alpha = 0.72f) else Color.Transparent,
         animationSpec = tween(durationMillis = 180),
         label = "LiquidTextEditorFocusRing"
@@ -98,7 +100,17 @@ fun LiquidTextEditor(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = minHeight, max = maxHeight)
-                .border(width = 1.5.dp, color = focusBorderColor, shape = shape)
+                .drawWithContent {
+                    drawContent()
+                    val c = focusBorderColorState.value
+                    if (c.alpha > 0.001f) {
+                        drawOutline(
+                            outline = shape.createOutline(size, layoutDirection, this),
+                            color = c,
+                            style = Stroke(width = 1.5.dp.toPx())
+                        )
+                    }
+                }
                 .pointerInput(enabled) {
                     if (!enabled) return@pointerInput
                     detectTapGestures {

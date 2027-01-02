@@ -1,5 +1,5 @@
 ---
-title: ガラス効果概要
+title: "ガラス効果概要"
 ---
 
 <!-- generated overview by generate-api.mjs -->

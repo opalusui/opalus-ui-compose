@@ -33,9 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -45,7 +43,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp as lerpColor
@@ -564,6 +561,7 @@ internal fun Modifier.liquidPressTracker(
                 var wasPressed = false
                 var downPos = Offset.Zero
                 var repeatJob: Job? = null
+                try {
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
                     if (event.type == PointerEventType.Enter) {
@@ -646,6 +644,35 @@ internal fun Modifier.liquidPressTracker(
                         wasPressed = false
                         repeatJob?.cancel()
                         repeatJob = null
+                        scope.launch {
+                            pressState.pressAnim.animateTo(
+                                0f,
+                                spring(
+                                    dampingRatio = physics.releaseDampingRatio,
+                                    stiffness = physics.releaseStiffness,
+                                    visibilityThreshold = 0.001f
+                                )
+                            )
+                        }
+                        scope.launch {
+                            pressState.pullXAnim.animateTo(
+                                0f,
+                                spring(dampingRatio = 0.34f, stiffness = 210f, visibilityThreshold = 0.001f)
+                            )
+                        }
+                        scope.launch {
+                            pressState.pullYAnim.animateTo(
+                                0f,
+                                spring(dampingRatio = 0.34f, stiffness = 210f, visibilityThreshold = 0.001f)
+                            )
+                        }
+                    }
+                }
+                } finally {
+                    repeatJob?.cancel()
+                    repeatJob = null
+                    if (wasPressed) {
+                        wasPressed = false
                         scope.launch {
                             pressState.pressAnim.animateTo(
                                 0f,

@@ -25,16 +25,24 @@ suspend fun PointerInputScope.inspectDragGestures(
         val drag = initialDown
 
         onDragStart(down)
-        onDrag(drag, Offset.Zero)
-        val upEvent =
-            drag(
-                pointerId = drag.id,
-                onDrag = { onDrag(it, it.positionChange()) }
-            )
-        if (upEvent == null) {
-            onDragCancel()
-        } else {
-            onDragEnd(upEvent)
+        var finished = false
+        try {
+            onDrag(drag, Offset.Zero)
+            val upEvent =
+                drag(
+                    pointerId = drag.id,
+                    onDrag = { onDrag(it, it.positionChange()) }
+                )
+            finished = true
+            if (upEvent == null) {
+                onDragCancel()
+            } else {
+                onDragEnd(upEvent)
+            }
+        } finally {
+            if (!finished) {
+                onDragCancel()
+            }
         }
     }
 }

@@ -242,6 +242,32 @@ OpalusNavDisplay(
 )
 ```
 
+### ショートカットオーバーロード：ボイラープレート不要の `OpalusNavDisplay`
+
+`opalus-ui-adapter-nav3` には、アプリ側で毎回書きがちな 4 つの定型コードをまとめた公式オーバーロードが用意されています。
+
+1. **`NavEntry` 自動ラップ**：`contentKey`・`entryMetadata`・末尾 `content: @Composable (T) -> Unit` で `NavEntry` を自動生成します。
+2. **`opalusSwipeBack()` 自動付与**：`attachSwipeBack = true`（デフォルト）かつ Opalus ジェスチャー有効時に自動で `.opalusSwipeBack()` を付与します。
+3. **統一離脱ガード `onDismissRequest`**：システム戻るとスワイプ確定（`WillCommit`、自動で `event.cancel()`）を 1 つの `(top: T, proceed: () -> Unit)` コールバックに統合します。
+4. **ネスト時の自動遮蔽検知**：`disableGesturesWhenCovered = true`（デフォルト）で `LocalOpalusAboveTransition.current == null` を自動判定し、上位ホストに覆われている間はジェスチャーを無効化します。
+
+```kotlin
+OpalusNavDisplay(
+    backStack = backStack,
+    onBack = { if (backStack.size > 1) backStack.removeLast() },
+    onDismissRequest = { top, proceed ->
+        if (top is Route.Editor && hasUnsavedChanges) showDiscardDialog = true
+        else proceed()
+    },
+    contentKey = { it.key },
+) { route ->
+    when (route) {
+        Route.Home -> HomeScreen()
+        is Route.Editor -> EditorScreen(route)
+    }
+}
+```
+
 ## 5. コア API・全パラメータ一覧
 
 ### `OpalusTransitionHost` (`opalus-ui-core` · `io.github.opalusui.opalus.ui.navigation`)

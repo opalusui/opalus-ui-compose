@@ -1,5 +1,5 @@
 ---
-title: LiquidBadge
+title: "LiquidBadge"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus Extension</span></p>
@@ -37,7 +37,7 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 
 ### LiquidBadge
 
-<p><code class="notranslate" translate="no">LiquidBadge</code> mirrors SwiftUI <code class="notranslate" translate="no">.badge(...)</code> as a compact dot (when <code class="notranslate" translate="no">count</code> and <code class="notranslate" translate="no">text</code> are omitted), overflow-capped counter (<code class="notranslate" translate="no">99+</code>), or short text pill (<code class="notranslate" translate="no">NEW</code>). Foreground color flips automatically between black and white based on RGB luminance.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidBadge</code> mirrors SwiftUI <code class="notranslate" translate="no" dir="ltr">.badge(...)</code> as a compact dot (when <code class="notranslate" translate="no" dir="ltr">count</code> and <code class="notranslate" translate="no" dir="ltr">text</code> are omitted), overflow-capped counter (<code class="notranslate" translate="no" dir="ltr">99+</code>), or short text pill (<code class="notranslate" translate="no" dir="ltr">NEW</code>). Foreground color flips automatically between black and white based on RGB luminance.</p>
 
 [LiquidBadge.kt:49](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidBadge.kt#L49)
 
@@ -54,11 +54,11 @@ fun LiquidBadge(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">count</code> | <code class="notranslate" translate="no">Int?</code> | <code class="notranslate" translate="no">null</code> | Number to display in the badge.
-<code class="notranslate" translate="no">text</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | Text displayed by the component.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">maxCount</code> | <code class="notranslate" translate="no">Int</code> | <code class="notranslate" translate="no">99</code> | Largest count shown before switching to an overflow label.
-<code class="notranslate" translate="no">tint</code> | <code class="notranslate" translate="no">Color</code> | <code class="notranslate" translate="no"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | Accent color applied to the control.
+<code class="notranslate" translate="no" dir="ltr">count</code> | <code class="notranslate" translate="no" dir="ltr">Int?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Number to display in the badge.
+<code class="notranslate" translate="no" dir="ltr">text</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | Text displayed by the component.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">maxCount</code> | <code class="notranslate" translate="no" dir="ltr">Int</code> | <code class="notranslate" translate="no" dir="ltr">99</code> | Largest count shown before switching to an overflow label.
+<code class="notranslate" translate="no" dir="ltr">tint</code> | <code class="notranslate" translate="no" dir="ltr">Color</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidcolorscheme">LocalLiquidColorScheme</a>.<wbr>current.<wbr>destructive</code> | Accent color applied to the control.
 
 ## Related types & defaults
 

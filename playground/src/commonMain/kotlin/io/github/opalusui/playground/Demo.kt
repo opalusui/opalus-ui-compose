@@ -60,7 +60,7 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
         Sample.NavigationBar -> {
             LiquidNavigationBar(title,
                 modifier = Modifier.blockPredictiveBack(),
-                titleMode = if (visible) LiquidNavigationTitleMode.Large else LiquidNavigationTitleMode.Inline,
+                titleDisplayMode = if (visible) LiquidNavigationTitleMode.Large else LiquidNavigationTitleMode.Inline,
                 leading = { LiquidIconButton(back) { Chevron(reverse = true) } },
                 trailing = {
                     LiquidButton({ visible = !visible }, style = LiquidButtonStyle.Plain, size = LiquidButtonSize.Small) {
@@ -169,44 +169,6 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
             LiquidPicker(options, index, { i, _ -> index = i }, modifier = Modifier.blockPredictiveBack(), style = LiquidPickerStyle.Wheel)
         }
         Sample.DatePicker -> {
-            val dateLabels = remember(l) {
-                if (l == Language.EN) {
-                    LiquidDatePickerLabels.Default
-                } else {
-                    val weekdays = when (l) {
-                        Language.ZH -> listOf("日", "一", "二", "三", "四", "五", "六")
-                        Language.JA -> listOf("日", "月", "火", "水", "木", "金", "土")
-                        Language.KO -> listOf("일", "월", "화", "수", "목", "금", "토")
-                        Language.EN -> listOf("S", "M", "T", "W", "T", "F", "S")
-                    }
-                    LiquidDatePickerLabels(
-                        monthHeader = { year, month ->
-                            val titleText = when (l) {
-                                Language.ZH, Language.JA -> "${year}年${month}月"
-                                Language.KO -> "${year}년 ${month}월"
-                                Language.EN -> "${LiquidLocalDate.monthName(month)} $year"
-                            }
-                            Text(titleText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = LiquidTheme.colorScheme.onGlass)
-                        },
-                        weekdayHeader = { dow ->
-                            Text(
-                                weekdays[dow.coerceIn(0, 6)],
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = LiquidTheme.colorScheme.onGlassSecondary
-                            )
-                        },
-                        timeLabel = {
-                            Text(
-                                l("时间", "Time", "時刻", "시간"),
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = LiquidTheme.colorScheme.onGlass
-                            )
-                        }
-                    )
-                }
-            }
             LiquidDatePickerStyle.entries.forEach { style ->
                 key(style) {
                     var date by remember { mutableStateOf(LiquidLocalDate(2026, 12, 26)) }
@@ -219,37 +181,14 @@ private fun ComponentPreview(sample: Sample, l: Language, back: () -> Unit) {
                         onTimeChange = { time = it },
                         style = style,
                         components = if (style == LiquidDatePickerStyle.Wheel) LiquidDatePickerComponents.HourAndMinute
-                        else LiquidDatePickerComponents.DateAndTime,
-                        labels = dateLabels
+                        else LiquidDatePickerComponents.DateAndTime
                     )
                 }
             }
         }
         Sample.ColorPicker -> {
             var color by remember(accent) { mutableStateOf(accent) }
-            val colorLabels = remember(l) {
-                if (l == Language.EN) {
-                    LiquidColorPickerLabels.Default
-                } else {
-                    LiquidColorPickerLabels(
-                        gridTab = { Text(l("网格", "Grid", "グリッド", "격자"), fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false) },
-                        spectrumTab = { Text(l("光谱", "Spectrum", "スペクトル", "스펙트럼"), fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false) },
-                        slidersTab = { Text(l("滑块", "Sliders", "スライダ", "슬라이더"), fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1, softWrap = false) },
-                        brightnessLabel = { Text(l("亮度", "Brightness", "明度", "밝기"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LiquidTheme.colorScheme.onGlassSecondary) },
-                        redLabel = { Text(l("红", "R", "赤", "빨강"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LiquidTheme.colorScheme.onGlassSecondary) },
-                        greenLabel = { Text(l("绿", "G", "緑", "초록"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LiquidTheme.colorScheme.onGlassSecondary) },
-                        blueLabel = { Text(l("蓝", "B", "青", "파랑"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LiquidTheme.colorScheme.onGlassSecondary) },
-                        alphaLabel = { Text(l("透明", "A", "不透明度", "투명도"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = LiquidTheme.colorScheme.onGlassSecondary) }
-                    )
-                }
-            }
-            LiquidColorPicker(
-                color,
-                { color = it },
-                modifier = Modifier.blockPredictiveBack(),
-                label = l("主题色", "Accent", "テーマ色", "테마 색상"),
-                labels = colorLabels
-            )
+            LiquidColorPicker(color, { color = it }, modifier = Modifier.blockPredictiveBack(), label = l("主题色", "Accent", "テーマ色", "테마 색상"))
         }
 
         Sample.List -> LiquidList(rows = labels.mapIndexed { i, label ->

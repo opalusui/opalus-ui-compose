@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.selection.DisableSelection
 import androidx.compose.runtime.Composable
@@ -133,8 +132,8 @@ data class LiquidSliderPhysics(
     val shrinkStiffness: Float = 115f,
     val overhangReturnDampingRatio: Float = 0.96f,
     val overhangReturnStiffness: Float = 320f,
-    val dragStiffness: Float = 95f,
-    val dragDampingRatio: Float = 0.52f,
+    val dragStiffness: Float = 120f,
+    val dragDampingRatio: Float = 1.0f,
     val velocityHorizontalFactor: Float = 0.16f,
     val velocityVerticalFactor: Float = 0.30f,
     val maxVelocityStretch: Float = 0.08f
@@ -264,7 +263,12 @@ fun LiquidSlider(
     val dragJobHolder = remember { arrayOf<Job?>(null) }
 
     val quality = LocalLiquidRenderQuality.current
-    val needsTrack = !accessibility.reduceTransparency && quality.usesBackdrop
+    val needsTrack by remember(quality, accessibility.reduceTransparency) {
+        derivedStateOf {
+            !accessibility.reduceTransparency && (quality == LiquidRenderQuality.Liquid ||
+                (quality == LiquidRenderQuality.Frosted && pressAnim.value > 0.001f))
+        }
+    }
     val trackBackdrop = if (needsTrack) rememberLayerBackdrop() else null
     val thumbShape = remember { Capsule() }
     val containerHeight = if (steps > 0) (dimensions.height + 10.dp) else dimensions.height
@@ -358,13 +362,29 @@ fun LiquidSlider(
                         // Stepped sliders lock magnetically onto discrete ticks (critically damped, zero overshoot)
                         // while velocity still drives the droplet's organic shape stretch during hops.
                         val isStepped = currentSteps > 0
-                        val k = if (isStepped) 260f else physics.dragStiffness
-                        val damping = if (isStepped) 0.96f else physics.dragDampingRatio
-                        val c = 2f * damping * sqrt(k)
+                        val k = if (isStepped) 240f else physics.dragStiffness
+                        val damping = if (isStepped) 1.0f else physics.dragDampingRatio.coerceAtLeast(1.0f)
+                        val omega = sqrt(k)
+                        val c = 2f * damping * omega
+                        // Slower, silky trailing lag with critically-damped zero-overshoot arrival:
+                        // when the user stops dragging, the thumb glides softly into target without rebounding.
                         for (i in 0 until subSteps) {
-                            val a = k * (target - pos) - c * vel
+                            val delta = target - pos
+                            val a = k * delta - c * vel
                             vel += a * subDt
-                            pos += vel * subDt
+                            if (delta * vel > 0f) {
+                                val maxApproachVel = omega * abs(delta)
+                                if (abs(vel) > maxApproachVel) {
+                                    vel = if (delta > 0f) maxApproachVel else -maxApproachVel
+                                }
+                            }
+                            val nextPos = pos + vel * subDt
+                            if (delta * (target - nextPos) < 0f) {
+                                pos = target
+                                vel = 0f
+                            } else {
+                                pos = nextPos
+                            }
                             if (pos < 0f) {
                                 pos = 0f
                                 if (vel < 0f) vel = 0f
@@ -472,7 +492,7 @@ fun LiquidSlider(
                     } finally {
                         dragJobHolder[0]?.cancel()
                         val releasePos = simFraction
-                        val releaseVel = simVelocity
+                        val releaseVel = simVelocity.coerceIn(-3.2f, 3.2f)
                         val settleTarget = dragTargetFraction
                         isSimulatingDrag = false
 
@@ -490,13 +510,23 @@ fun LiquidSlider(
                                 )
                             }
                             launch {
+                                val settleStiffness = if (currentSteps > 0) 240f else currentPhysics.dragStiffness
+                                val settleOmega = sqrt(settleStiffness)
+                                val settleDelta = settleTarget - releasePos
+                                val safeReleaseVel = if (settleDelta * releaseVel > 0f) {
+                                    val maxVel = settleOmega * abs(settleDelta)
+                                    releaseVel.coerceIn(-maxVel, maxVel)
+                                } else {
+                                    0f
+                                }
                                 visualFractionAnim.animateTo(
                                     targetValue = settleTarget,
                                     animationSpec = spring(
-                                        dampingRatio = currentPhysics.overhangReturnDampingRatio,
-                                        stiffness = currentPhysics.overhangReturnStiffness,
+                                        dampingRatio = 1.0f,
+                                        stiffness = settleStiffness,
                                         visibilityThreshold = 0.0005f
-                                    )
+                                    ),
+                                    initialVelocity = safeReleaseVel
                                 )
                             }
                             launch {
@@ -632,26 +662,17 @@ fun LiquidSlider(
                             )
                     )
                 } else if (quality == LiquidRenderQuality.Frosted) {
-                    val thumbBorderColor = Color.Black.copy(alpha = if (accessibility.increaseContrast) 0.40f else 0.08f)
-                    val thumbBorderWidth = if (accessibility.increaseContrast) 1.dp else 0.5.dp
                     Box(
                         thumbModifier.graphicsLayer(thumbMotion)
                             .frostedGlass(
-                                backdrop = rememberCombinedBackdrop(backdrop, trackBackdrop),
-                                shape = thumbShape,
-                                fill = colors.thumbColor.copy(alpha = 0.55f),
-                                border = colors.thumbBorderColor,
-                                blur = 8.dp,
-                                shadow = 2.dp,
-                                shadowAlpha = 0.12f,
-                                highContrast = accessibility.increaseContrast,
-                                progress = { pressAnim.value.coerceIn(0f, 1f) },
-                                surfaceFillProvider = {
-                                    val p = pressAnim.value.coerceIn(0f, 1f)
-                                    colors.thumbColor.copy(alpha = lerp(1f, 0.55f, p))
-                                }
+                                rememberCombinedBackdrop(backdrop, trackBackdrop), thumbShape,
+                                colors.thumbColor.copy(alpha = 0.55f), colors.thumbBorderColor, blur = 8.dp,
+                                highContrast = accessibility.increaseContrast
                             )
-                            .border(width = thumbBorderWidth, color = thumbBorderColor, shape = thumbShape)
+                            .drawBehind {
+                                drawRoundRect(colors.thumbColor, cornerRadius = CornerRadius(size.height / 2f),
+                                    alpha = 1f - pressAnim.value.coerceIn(0f, 1f))
+                            }
                     )
                 } else {
                     val gloss = remember { ThumbGloss() }

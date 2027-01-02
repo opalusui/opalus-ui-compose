@@ -21,11 +21,13 @@ import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.scene.rememberNavigationEventState
 import androidx.navigation3.scene.rememberSceneState
 import androidx.navigation3.ui.NavDisplay
+import io.github.opalusui.opalus.ui.navigation.LocalOpalusAboveTransition
 import io.github.opalusui.opalus.ui.navigation.OpalusGestureMode
 import io.github.opalusui.opalus.ui.navigation.OpalusTransitionEntry
 import io.github.opalusui.opalus.ui.navigation.OpalusTransitionHost
 import io.github.opalusui.opalus.ui.navigation.VirtualZoomAnchor
 import io.github.opalusui.opalus.ui.navigation.OpalusBackGestureEvent
+import io.github.opalusui.opalus.ui.navigation.opalusSwipeBack
 import androidx.navigationevent.NavigationEvent
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
@@ -196,4 +198,114 @@ fun <T : Any> OpalusNavDisplay(
             stackSnapshot = { backStack.toList() },
         )
     }
+}
+
+/**
+ * Ergonomic wrapper over [OpalusNavDisplay] (aligned with SwiftUI `NavigationStack`) that eliminates repetitive Nav3 boilerplate:
+ *
+ * 1. Automatically wraps [content] into a [NavEntry] using [contentKey] and [entryMetadata].
+ * 2. Automatically attaches [Modifier.opalusSwipeBack] when [attachSwipeBack] is true,
+ *    effective gestures are enabled, and [gestureMode] allows Opalus gestures.
+ * 3. Automatically disables gestures when covered by a parent transition host if
+ *    [disableGesturesWhenCovered] is true (via [LocalOpalusAboveTransition]).
+ * 4. Unifies system-back / programmatic [onBack] and interactive swipe-back commits
+ *    ([OpalusBackGestureEvent.WillCommit]) through a single [onDismissRequest] guard.
+ */
+@Composable
+fun <T : Any> OpalusNavStack(
+    backStack: List<T>,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    transition: OpalusPageTransition = OpalusPageTransitions.Ios.Push,
+    transitionSpec: ((from: T?, to: T) -> OpalusPageTransition?)? = null,
+    gesturesEnabled: Boolean = true,
+    durationScale: Float = 1f,
+    onBackProgress: ((Float) -> Unit)? = null,
+    onGestureEvent: ((OpalusBackGestureEvent) -> Unit)? = null,
+    entryDecorators: List<NavEntryDecorator<T>> = listOf(rememberSaveableStateHolderNavEntryDecorator()),
+    sceneStrategies: List<SceneStrategy<T>> = listOf(SinglePaneSceneStrategy()),
+    gestureMode: OpalusGestureMode = OpalusGestureMode.Hybrid,
+    attachSwipeBack: Boolean = true,
+    disableGesturesWhenCovered: Boolean = true,
+    onDismissRequest: ((top: T, proceed: () -> Unit) -> Unit)? = null,
+    contentKey: (T) -> Any = { it },
+    entryMetadata: (T) -> Map<String, Any> = { emptyMap() },
+    content: @Composable (T) -> Unit,
+) {
+    val isUncovered = if (disableGesturesWhenCovered) {
+        LocalOpalusAboveTransition.current == null
+    } else {
+        true
+    }
+    val effectiveGesturesEnabled = gesturesEnabled && isUncovered
+
+    val currentBackStack by rememberUpdatedState(backStack)
+    val currentOnBack by rememberUpdatedState(onBack)
+    val currentOnDismissRequest by rememberUpdatedState(onDismissRequest)
+    val currentOnGestureEvent by rememberUpdatedState(onGestureEvent)
+    val currentContentKey by rememberUpdatedState(contentKey)
+    val currentEntryMetadata by rememberUpdatedState(entryMetadata)
+    val currentContent by rememberUpdatedState(content)
+
+    val guardedOnBack: () -> Unit = remember {
+        {
+            val guard = currentOnDismissRequest
+            val top = currentBackStack.lastOrNull()
+            if (guard != null && top != null) {
+                guard(top) { currentOnBack() }
+            } else {
+                currentOnBack()
+            }
+        }
+    }
+
+    val guardedGestureEvent: ((OpalusBackGestureEvent) -> Unit)? =
+        if (onDismissRequest == null && onGestureEvent == null) {
+            null
+        } else {
+            remember {
+                { event ->
+                    currentOnGestureEvent?.invoke(event)
+                    if (event is OpalusBackGestureEvent.WillCommit && !event.vetoed) {
+                        val guard = currentOnDismissRequest
+                        val top = currentBackStack.lastOrNull()
+                        if (guard != null && top != null) {
+                            event.cancel()
+                            guard(top) { currentOnBack() }
+                        }
+                    }
+                }
+            }
+        }
+
+    val allowsOpalusGesture = gestureMode == OpalusGestureMode.OpalusOnly || gestureMode == OpalusGestureMode.Hybrid
+    val hostModifier = if (attachSwipeBack && allowsOpalusGesture) {
+        modifier.opalusSwipeBack(enabled = effectiveGesturesEnabled)
+    } else {
+        modifier
+    }
+
+    OpalusNavDisplay(
+        backStack = backStack,
+        onBack = guardedOnBack,
+        modifier = hostModifier,
+        transition = transition,
+        transitionSpec = transitionSpec,
+        gesturesEnabled = effectiveGesturesEnabled,
+        durationScale = durationScale,
+        onBackProgress = onBackProgress,
+        onGestureEvent = guardedGestureEvent,
+        entryDecorators = entryDecorators,
+        sceneStrategies = sceneStrategies,
+        gestureMode = gestureMode,
+        entryProvider = { route ->
+            NavEntry(
+                key = route,
+                contentKey = currentContentKey(route),
+                metadata = currentEntryMetadata(route),
+            ) {
+                currentContent(route)
+            }
+        },
+    )
 }

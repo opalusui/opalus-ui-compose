@@ -116,7 +116,7 @@ Opalus UI 将 **路由栈所有权**（你的自定义列表或 Jetpack Navigati
   <text x="691" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sl-color-white)">Settling</text>
 
   <line x1="126" y1="98" x2="172" y2="98" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
-  <text x="149" y="68" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">progress -> 1</text>
+  <text x="149" y="82" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">progress -> 1</text>
 
   <path d="M 282 84 Q 308 46 332 46" fill="none" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
   <text x="292" y="42" text-anchor="middle" font-size="9.5" fill="var(--sl-color-accent-high)">手势拖拽 / 飞行重抓</text>
@@ -131,13 +131,12 @@ Opalus UI 将 **路由栈所有权**（你的自定义列表或 Jetpack Navigati
   <text x="498" y="44" text-anchor="middle" font-size="9.5" fill="var(--sl-color-accent-high)">提交返回 / Pop</text>
 
   <line x1="604" y1="98" x2="638" y2="98" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
-  <text x="621" y="66" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">Zoom 卡片落位</text>
+  <text x="621" y="85" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">Zoom 卡片落位</text>
 
   <path d="M 73 76 Q 73 16 332 34" fill="none" stroke="var(--sl-color-accent)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#op-arrow)"/>
   <text x="215" y="18" text-anchor="middle" font-size="9.5" fill="var(--sl-color-gray-2)">支持在动画中途随时打断接管（OpalusGestureInterruption）</text>
 
-  <line x1="691" y1="120" x2="691" y2="144" stroke="var(--sl-color-gray-3)" stroke-width="1.5" marker-end="url(#op-arrow-muted)"/>
-  <text x="691" y="162" text-anchor="middle" font-size="9.5" fill="var(--sl-color-gray-2)">移除图层</text>
+  <text x="691" y="142" text-anchor="middle" font-size="9.5" fill="var(--sl-color-gray-2)">移除图层</text>
 
 </svg>
 </div>
@@ -154,7 +153,7 @@ Opalus UI 将 **路由栈所有权**（你的自定义列表或 Jetpack Navigati
 ## 3. 手势与输入路由工作原理
 
 <div class="opalus-diagram">
-<svg viewBox="0 0 840 120" role="img" aria-label="手势与输入路由优先级管线图" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 760 116" role="img" aria-label="手势与输入路由优先级管线图" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <marker id="op-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sl-color-accent)"/>
@@ -164,29 +163,29 @@ Opalus UI 将 **路由栈所有权**（你的自定义列表或 Jetpack Navigati
   </marker>
 </defs>
 
-  <rect x="10" y="24" width="150" height="72" rx="10" fill="var(--sl-color-gray-7)" stroke="var(--sl-color-gray-4)"/>
-  <text x="85" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">1. 指针 / 系统返回输入</text>
-  <text x="85" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">触摸 · 鼠标 · 预测返回</text>
-  <line x1="160" y1="60" x2="174" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="12" y="24" width="136" height="68" rx="10" fill="var(--sl-color-gray-7)" stroke="var(--sl-color-gray-4)"/>
+  <text x="80" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">1. 指针 / 系统返回输入</text>
+  <text x="80" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">触摸 · 鼠标 · 系统预测返回</text>
+  <line x1="148" y1="58" x2="162" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="178" y="24" width="150" height="72" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
-  <text x="253" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">2. excludeSwipeBack()</text>
-  <text x="253" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">Initial 阶段登记排除指针</text>
-  <line x1="328" y1="60" x2="342" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="166" y="24" width="136" height="68" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
+  <text x="234" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">2. excludeSwipeBack()</text>
+  <text x="234" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">Initial 阶段登记排除指针</text>
+  <line x1="302" y1="58" x2="316" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="346" y="24" width="150" height="72" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
-  <text x="421" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sl-color-white)">3. opalusTransitionHandoff</text>
-  <text x="421" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">可选交接（画中画/悬浮窗）</text>
-  <line x1="496" y1="60" x2="510" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="320" y="24" width="136" height="68" rx="10" fill="var(--sl-color-black)" stroke="var(--sl-color-gray-5)"/>
+  <text x="388" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">3. opalusTransitionHandoff</text>
+  <text x="388" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">可选交接（画中画/悬浮窗）</text>
+  <line x1="456" y1="58" x2="470" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="514" y="24" width="150" height="72" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)"/>
-  <text x="589" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sl-color-white)">4. opalusSwipeBack</text>
-  <text x="589" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">滑动 / 2D 缩放 / 嵌套滚动</text>
-  <line x1="664" y1="60" x2="678" y2="60" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
+  <rect x="474" y="24" width="136" height="68" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)"/>
+  <text x="542" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">4. opalusSwipeBack + 嵌套滚动</text>
+  <text x="542" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">滑动/2D缩放/列表到顶衔接</text>
+  <line x1="610" y1="58" x2="624" y2="58" stroke="var(--sl-color-accent)" stroke-width="1.8" marker-end="url(#op-arrow)"/>
 
-  <rect x="682" y="24" width="148" height="72" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
-  <text x="756" y="51" text-anchor="middle" font-size="10" font-weight="700" fill="var(--sl-color-white)">5. BackGestureController</text>
-  <text x="756" y="74" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">派发事件与 WillCommit 拦截</text>
+  <rect x="628" y="24" width="120" height="68" rx="10" fill="var(--sl-color-accent-low)" stroke="var(--sl-color-accent)" stroke-width="1.6"/>
+  <text x="688" y="50" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--sl-color-white)">5. BackGestureController</text>
+  <text x="688" y="72" text-anchor="middle" font-size="9" fill="var(--sl-color-gray-2)">派发生命周期事件与 WillCommit 拦截</text>
 
 </svg>
 </div>
@@ -242,6 +241,51 @@ OpalusNavDisplay(
     },
 )
 ```
+
+### 快捷重载：零样板 `OpalusNavDisplay`（推荐业务首选）
+
+`opalus-ui-adapter-nav3` 提供官方快捷重载，将业务侧反复手写的 4 块胶水代码收口进同一声明：
+
+1. **省掉手动拼 `NavEntry`**：通过 `contentKey`、`entryMetadata` 和尾随 `content: @Composable (T) -> Unit` 自动封装 `NavEntry`。
+2. **默认自带 `opalusSwipeBack()`**：只要有效手势开启且 `gestureMode` 允许 Opalus 手势（`Hybrid` / `OpalusOnly`），自动附加 `.opalusSwipeBack()`（可通过 `attachSwipeBack = false` 关闭以便自定义参数）。
+3. **统一返回拦截守卫 `onDismissRequest`**：同时收口系统返回 `onBack` 与侧滑提交 `OpalusBackGestureEvent.WillCommit`（自动调用 `event.cancel()` 后交由同一回调决定是否执行 `proceed()`），无需把未保存弹窗逻辑写两遍。
+4. **嵌套宿主自动感知遮挡**：`disableGesturesWhenCovered = true`（默认）自动读取 `LocalOpalusAboveTransition.current == null` 与 `gesturesEnabled` 做逻辑与，多层嵌套 `OpalusNavDisplay` 时不会出现下层误触侧滑。
+
+```kotlin
+OpalusNavDisplay(
+    backStack = backStack,
+    onBack = { if (backStack.size > 1) backStack.removeLast() },
+    onDismissRequest = { top, proceed ->
+        if (top is Route.Editor && hasUnsavedChanges) {
+            showDiscardDialog = true
+        } else {
+            proceed()
+        }
+    },
+    contentKey = { it.key },
+    entryMetadata = { route ->
+        if (route is Route.Detail) OpalusNav3Metadata.zoom(sourceId = route.sourceId)
+        else emptyMap()
+    },
+) { route ->
+    when (route) {
+        Route.Home -> HomeScreen()
+        is Route.Detail -> DetailScreen(route)
+        is Route.Editor -> EditorScreen(route)
+    }
+}
+```
+
+新增快捷参数说明：
+
+参数 | 类型 | 默认值 | 说明
+---|---|---|---
+`attachSwipeBack` | `Boolean` | `true` | 当手势启用且 `gestureMode` 允许 Opalus 手势时，自动在宿主 `modifier` 上附加 `.opalusSwipeBack()`。
+`disableGesturesWhenCovered` | `Boolean` | `true` | 自动读取 `LocalOpalusAboveTransition.current == null`，在嵌套宿主被上层页面覆盖时自动禁用本层手势。
+`onDismissRequest` | `((top: T, proceed: () -> Unit) -> Unit)?` | `null` | 统一拦截系统返回与 `WillCommit` 侧滑提交；确认放行时调用 `proceed()`。
+`contentKey` | `(T) -> Any` | `{ it }` | 映射每个路由对应的 `NavEntry.contentKey`。
+`entryMetadata` | `(T) -> Map<String, Any>` | `{ emptyMap() }` | 按路由返回 `NavEntry.metadata`（如 `OpalusNav3Metadata.zoom(...)`）。
+`content` | `@Composable (T) -> Unit` | 必填 | 尾随页面内容渲染 lambda，自动包裹为 `NavEntry`。
 
 ## 5. 核心 API 与完整参数表
 

@@ -242,6 +242,32 @@ OpalusNavDisplay(
 )
 ```
 
+### 단축 오버로드: 보일러플레이트 없는 `OpalusNavDisplay`
+
+`opalus-ui-adapter-nav3`는 반복되는 4가지 연결 코드를 하나로 통합한 공식 단축 오버로드를 제공합니다.
+
+1. **`NavEntry` 자동 래핑**: `contentKey`, `entryMetadata` 및 후행 `content: @Composable (T) -> Unit`으로 `NavEntry`를 자동 생성합니다.
+2. **`opalusSwipeBack()` 자동 부착**: `attachSwipeBack = true`(기본값)이고 Opalus 제스처가 활성화된 경우 자동으로 `.opalusSwipeBack()`을 적용합니다.
+3. **통합 이탈 가드 `onDismissRequest`**: 시스템 뒤로 가기와 스와이프 커밋(`WillCommit`, 자동 `event.cancel()`)을 단일 `(top: T, proceed: () -> Unit)` 콜백으로 통합합니다.
+4. **중첩 호스트 가림 자동 감지**: `disableGesturesWhenCovered = true`(기본값)일 때 `LocalOpalusAboveTransition.current == null`을 자동으로 결합해 상위 페이지에 가려진 하위 호스트의 제스처를 비활성화합니다.
+
+```kotlin
+OpalusNavDisplay(
+    backStack = backStack,
+    onBack = { if (backStack.size > 1) backStack.removeLast() },
+    onDismissRequest = { top, proceed ->
+        if (top is Route.Editor && hasUnsavedChanges) showDiscardDialog = true
+        else proceed()
+    },
+    contentKey = { it.key },
+) { route ->
+    when (route) {
+        Route.Home -> HomeScreen()
+        is Route.Editor -> EditorScreen(route)
+    }
+}
+```
+
 ## 5. 핵심 API 및 전체 매개변수
 
 ### `OpalusTransitionHost` (`opalus-ui-core` · `io.github.opalusui.opalus.ui.navigation`)

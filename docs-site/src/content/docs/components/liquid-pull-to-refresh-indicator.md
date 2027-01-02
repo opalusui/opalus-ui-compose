@@ -1,5 +1,5 @@
 ---
-title: LiquidPullToRefreshIndicator
+title: "LiquidPullToRefreshIndicator"
 ---
 
 <p class="opalus-page-badges"><span class="opalus-tag opalus-tag-ext">Opalus Extension</span></p>
@@ -35,7 +35,7 @@ LiquidPullToRefreshIndicator(
 
 ### LiquidPullToRefreshIndicator
 
-<p><code class="notranslate" translate="no">LiquidPullToRefreshIndicator</code> renders a stretchy glass droplet that rotates its arrow as <code class="notranslate" translate="no">pullProgress</code> grows and switches to a circular spinner while <code class="notranslate" translate="no">isRefreshing = true</code>. Crossing <code class="notranslate" translate="no">pullProgress &gt;= 1f</code> automatically fires a crisp <code class="notranslate" translate="no">Light</code> (<code class="notranslate" translate="no">0.85f</code>) haptic once.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidPullToRefreshIndicator</code> renders a stretchy glass droplet that rotates its arrow as <code class="notranslate" translate="no" dir="ltr">pullProgress</code> grows and switches to a circular spinner while <code class="notranslate" translate="no" dir="ltr">isRefreshing = true</code>. Crossing <code class="notranslate" translate="no" dir="ltr">pullProgress &gt;= 1f</code> automatically fires a crisp <code class="notranslate" translate="no" dir="ltr">Light</code> (<code class="notranslate" translate="no" dir="ltr">0.85f</code>) haptic once.</p>
 
 [LiquidFeedbackExtras.kt:313](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidFeedbackExtras.kt#L313)
 
@@ -51,10 +51,10 @@ fun LiquidPullToRefreshIndicator(
 
 Parameter | Type | Default | Description
 ---|---|---|---
-<code class="notranslate" translate="no">pullProgress</code> | <code class="notranslate" translate="no">Float</code> | Required | How far the user has pulled toward refresh.
-<code class="notranslate" translate="no">isRefreshing</code> | <code class="notranslate" translate="no">Boolean</code> | Required | Shows the refresh animation while work is in progress.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | Controls layout, appearance, and input handling.
-<code class="notranslate" translate="no">backdrop</code> | <code class="notranslate" translate="no">Backdrop</code> | <code class="notranslate" translate="no"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
+<code class="notranslate" translate="no" dir="ltr">pullProgress</code> | <code class="notranslate" translate="no" dir="ltr">Float</code> | Required | How far the user has pulled toward refresh.
+<code class="notranslate" translate="no" dir="ltr">isRefreshing</code> | <code class="notranslate" translate="no" dir="ltr">Boolean</code> | Required | Shows the refresh animation while work is in progress.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | Controls layout, appearance, and input handling.
+<code class="notranslate" translate="no" dir="ltr">backdrop</code> | <code class="notranslate" translate="no" dir="ltr">Backdrop</code> | <code class="notranslate" translate="no" dir="ltr"><a href="#localliquidbackdrop">LocalLiquidBackdrop</a>.<wbr>current</code> | Provides the background sampled for glass effects.
 
 ## Related types & defaults
 

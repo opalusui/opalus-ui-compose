@@ -19,8 +19,8 @@
 
 <p align="center">
   <a href="https://opalusui.github.io/opalus-ui-compose/ko/"><img src="https://img.shields.io/badge/Docs-공식%20문서-4285F4?style=flat-square" alt="공식 문서" /></a>
-  <a href="https://central.sonatype.com/artifact/io.github.opalusui/opalus-ui-liquid"><img src="https://img.shields.io/badge/Maven%20Central-0.5.0-007ec6?style=flat-square" alt="Maven Central 0.5.0" /></a>
-  <a href="https://github.com/opalusui/opalus-ui-compose/releases"><img src="https://img.shields.io/badge/Release-v0.5.0-2ea44f?style=flat-square" alt="GitHub Release" /></a>
+  <a href="https://central.sonatype.com/artifact/io.github.opalusui/opalus-ui-liquid"><img src="https://img.shields.io/badge/Maven%20Central-0.6.0-007ec6?style=flat-square" alt="Maven Central 0.6.0" /></a>
+  <a href="https://github.com/opalusui/opalus-ui-compose/releases"><img src="https://img.shields.io/badge/Release-v0.6.0-2ea44f?style=flat-square" alt="GitHub Release" /></a>
   <img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square" alt="Kotlin 2.5.0" />
   <img src="https://img.shields.io/badge/Compose%20Multiplatform-1.13.0-4285F4?style=flat-square" alt="Compose Multiplatform 1.13.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" /></a>
@@ -93,7 +93,7 @@
 
 ```toml
 [versions]
-opalusUi = "0.5.0"
+opalusUi = "0.6.0"
 
 [libraries]
 opalus-ui-core = { module = "io.github.opalusui:opalus-ui-core", version.ref = "opalusUi" }
@@ -116,8 +116,8 @@ kotlin {
 또는 직접 의존성 좌표 사용:
 
 ```kotlin
-implementation("io.github.opalusui:opalus-ui-core:0.5.0")
-implementation("io.github.opalusui:opalus-ui-liquid:0.5.0")
+implementation("io.github.opalusui:opalus-ui-core:0.6.0")
+implementation("io.github.opalusui:opalus-ui-liquid:0.6.0")
 ```
 
 ---

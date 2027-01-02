@@ -49,7 +49,7 @@ fun LiquidNavigationBar(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    titleMode: LiquidNavigationTitleMode = LiquidNavigationTitleMode.Inline,
+    titleDisplayMode: LiquidNavigationTitleMode = LiquidNavigationTitleMode.Inline,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
     surfaceStyle: LiquidGlassStyle? = null,
@@ -85,7 +85,7 @@ fun LiquidNavigationBar(
                     }
                 }
 
-                if (titleMode == LiquidNavigationTitleMode.Inline) {
+                if (titleDisplayMode == LiquidNavigationTitleMode.Inline) {
                     Column(
                         modifier = Modifier.align(Alignment.Center),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -119,7 +119,7 @@ fun LiquidNavigationBar(
             }
         }
 
-        if (titleMode == LiquidNavigationTitleMode.Large) {
+        if (titleDisplayMode == LiquidNavigationTitleMode.Large) {
             Column(modifier = Modifier.padding(horizontal = 8.dp)) {
                 Text(
                     text = title,

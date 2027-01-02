@@ -76,6 +76,50 @@ internal fun normalizeProgress(progress: Float?): Float? = progress?.coerceIn(0f
  * determinate (`progress != null`) and indeterminate (`progress == null`) states,
  * full RGB `tint`, and an optional floating Liquid Glass platter (`inGlassPlatter`).
  */
+/**
+ * Determinate progress overload aligned with SwiftUI `ProgressView(value:total:)`.
+ */
+@Composable
+fun LiquidProgressView(
+    value: Float,
+    total: Float,
+    modifier: Modifier = Modifier,
+    style: LiquidProgressStyle = LiquidProgressStyle.Linear,
+    tint: Color = Color.Unspecified,
+    colors: LiquidProgressColors = LiquidProgressDefaults.colors(
+        tint = if (tint != Color.Unspecified) tint else LocalLiquidColorScheme.current.accent
+    ),
+    trackHeight: Dp = 6.dp,
+    circularSize: Dp = 36.dp,
+    strokeWidth: Dp = 3.5.dp,
+    inGlassPlatter: Boolean = false,
+    surfaceStyle: LiquidGlassStyle? = null,
+    label: (@Composable () -> Unit)? = null,
+    currentValueLabel: (@Composable () -> Unit)? = null,
+    backdrop: Backdrop = LocalLiquidBackdrop.current
+) {
+    val fraction = if (total > 0f && value.isFinite() && total.isFinite()) {
+        (value / total).coerceIn(0f, 1f)
+    } else {
+        0f
+    }
+    LiquidProgressView(
+        progress = fraction,
+        modifier = modifier,
+        style = style,
+        tint = tint,
+        colors = colors,
+        trackHeight = trackHeight,
+        circularSize = circularSize,
+        strokeWidth = strokeWidth,
+        inGlassPlatter = inGlassPlatter,
+        surfaceStyle = surfaceStyle,
+        label = label,
+        currentValueLabel = currentValueLabel,
+        backdrop = backdrop
+    )
+}
+
 @Composable
 fun LiquidProgressView(
     progress: Float? = null,
@@ -95,21 +139,25 @@ fun LiquidProgressView(
     backdrop: Backdrop = LocalLiquidBackdrop.current
 ) {
     val normalized = normalizeProgress(progress)
-    val animatedProgress by animateFloatAsState(
+    val animatedProgressState = animateFloatAsState(
         targetValue = normalized ?: 0f,
         animationSpec = spring(dampingRatio = 0.85f, stiffness = 320f, visibilityThreshold = 0.001f),
         label = "LiquidProgressValue"
     )
-    val infiniteTransition = rememberInfiniteTransition(label = "LiquidProgressIndeterminate")
-    val indeterminatePhase by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1250, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "LiquidProgressPhase"
-    )
+    val indeterminatePhaseState = if (normalized == null) {
+        val infiniteTransition = rememberInfiniteTransition(label = "LiquidProgressIndeterminate")
+        infiniteTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1250, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "LiquidProgressPhase"
+        )
+    } else {
+        null
+    }
 
     val semanticsMod = Modifier.semantics {
         progressBarRangeInfo = if (normalized != null) {
@@ -133,7 +181,7 @@ fun LiquidProgressView(
                         cornerRadius = corner
                     )
                     if (normalized != null) {
-                        val fillW = (size.width * animatedProgress.coerceIn(0f, 1f))
+                        val fillW = (size.width * animatedProgressState.value.coerceIn(0f, 1f))
                         if (fillW > 0.5f) {
                             drawRoundRect(
                                 brush = Brush.horizontalGradient(
@@ -146,7 +194,8 @@ fun LiquidProgressView(
                         }
                     } else {
                         val segW = size.width * 0.34f
-                        val startX = -segW + (size.width + segW) * indeterminatePhase
+                        val phase = indeterminatePhaseState?.value ?: 0f
+                        val startX = -segW + (size.width + segW) * phase
                         val clampedStart = startX.coerceIn(0f, size.width)
                         val clampedEnd = (startX + segW).coerceIn(0f, size.width)
                         val drawW = (clampedEnd - clampedStart).coerceAtLeast(0f)
@@ -186,7 +235,7 @@ fun LiquidProgressView(
                         style = Stroke(width = strokePx, cap = StrokeCap.Round)
                     )
                     if (normalized != null) {
-                        val sweep = 360f * animatedProgress.coerceIn(0f, 1f)
+                        val sweep = 360f * animatedProgressState.value.coerceIn(0f, 1f)
                         if (sweep > 0.5f) {
                             drawArc(
                                 color = colors.indicatorColor,
@@ -199,7 +248,7 @@ fun LiquidProgressView(
                             )
                         }
                     } else {
-                        val startAngle = indeterminatePhase * 360f - 90f
+                        val startAngle = (indeterminatePhaseState?.value ?: 0f) * 360f - 90f
                         drawArc(
                             color = colors.indicatorColor,
                             startAngle = startAngle,

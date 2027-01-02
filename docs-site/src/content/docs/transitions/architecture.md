@@ -242,6 +242,51 @@ OpalusNavDisplay(
 )
 ```
 
+### Ergonomic Overload: Zero-Boilerplate `OpalusNavDisplay` (Recommended)
+
+`opalus-ui-adapter-nav3` ships an ergonomic overload that consolidates 4 repetitive glue blocks into a single declaration:
+
+1. **Auto-wrapped `NavEntry`**: Replace manual `entryProvider` wiring with `contentKey`, `entryMetadata`, and a trailing `content: @Composable (T) -> Unit`.
+2. **Built-in `opalusSwipeBack()`**: Automatically attaches `.opalusSwipeBack()` whenever effective gestures are enabled and `gestureMode` allows Opalus gestures (`Hybrid` / `OpalusOnly`); set `attachSwipeBack = false` to customize modifier parameters manually.
+3. **Unified dismiss guard (`onDismissRequest`)**: Routes both system back (`onBack`) and interactive swipe commits (`OpalusBackGestureEvent.WillCommit`, auto-calling `event.cancel()`) through one `(top: T, proceed: () -> Unit)` callback.
+4. **Nested host occlusion awareness**: `disableGesturesWhenCovered = true` (default) automatically ANDs `gesturesEnabled` with `LocalOpalusAboveTransition.current == null`, preventing covered nested hosts from intercepting swipes.
+
+```kotlin
+OpalusNavDisplay(
+    backStack = backStack,
+    onBack = { if (backStack.size > 1) backStack.removeLast() },
+    onDismissRequest = { top, proceed ->
+        if (top is Route.Editor && hasUnsavedChanges) {
+            showDiscardDialog = true
+        } else {
+            proceed()
+        }
+    },
+    contentKey = { it.key },
+    entryMetadata = { route ->
+        if (route is Route.Detail) OpalusNav3Metadata.zoom(sourceId = route.sourceId)
+        else emptyMap()
+    },
+) { route ->
+    when (route) {
+        Route.Home -> HomeScreen()
+        is Route.Detail -> DetailScreen(route)
+        is Route.Editor -> EditorScreen(route)
+    }
+}
+```
+
+Additional shortcut parameters:
+
+Parameter | Type | Default | Description
+---|---|---|---
+`attachSwipeBack` | `Boolean` | `true` | Auto-attaches `.opalusSwipeBack()` when gestures are enabled and `gestureMode` allows Opalus gestures.
+`disableGesturesWhenCovered` | `Boolean` | `true` | Auto-disables gestures when `LocalOpalusAboveTransition.current != null` in nested hosts.
+`onDismissRequest` | `((top: T, proceed: () -> Unit) -> Unit)?` | `null` | Unified guard for both system back and swipe-back `WillCommit`; call `proceed()` to confirm pop.
+`contentKey` | `(T) -> Any` | `{ it }` | Maps each route to `NavEntry.contentKey`.
+`entryMetadata` | `(T) -> Map<String, Any>` | `{ emptyMap() }` | Provides per-route `NavEntry.metadata` (e.g., `OpalusNav3Metadata.zoom(...)`).
+`content` | `@Composable (T) -> Unit` | Required | Trailing screen composable automatically wrapped into `NavEntry`.
+
 ## 5. Complete API Reference
 
 ### `OpalusTransitionHost` (`opalus-ui-core` · `io.github.opalusui.opalus.ui.navigation`)

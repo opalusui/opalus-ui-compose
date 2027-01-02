@@ -20,12 +20,14 @@ open class SurfaceController {
     internal val mutex = Mutex()
 
     suspend fun clear() {
-        mutex.withLock {
+        val pending = mutex.withLock {
+            val states = surfaceStates.values.toList()
             surfaceOrder.clear()
             surfaceRegistry.clear()
             surfaceStates.clear()
+            states
         }
-        
+        pending.forEach { it.resolve(null) }
     }
 
     fun getSurface(id: String): Surface<Any?>? {
@@ -33,12 +35,12 @@ open class SurfaceController {
     }
 
     suspend fun removeSurface(id: String) {
-        mutex.withLock {
+        val removed = mutex.withLock {
             surfaceRegistry.remove(id)
-            surfaceStates.remove(id)
             surfaceOrder.remove(id)
+            surfaceStates.remove(id)
         }
-        
+        removed?.resolve(null)
     }
 
     suspend fun hideAll() {
@@ -57,9 +59,10 @@ open class SurfaceController {
 
         if (surfaceStates.containsKey(surface.id)) {
             mutex.withLock {
-                surfaceStates[surface.id]?.visible = true
+                surfaceStates[surface.id]?.let { current ->
+                    surfaceStates[surface.id] = current.copy(visible = true)
+                }
             }
-          
             return null
         }
         val deferred = CompletableDeferred<T?>()

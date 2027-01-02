@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -37,7 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
@@ -91,24 +92,36 @@ fun LiquidSwipeActionsRow(
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val haptics = LocalLiquidHapticsController.current
-    val maxLeadPx = with(density) { (actionWidth * leadingActions.size + 8.dp).toPx() }
-    val maxTrailPx = with(density) { (actionWidth * trailingActions.size + 8.dp).toPx() }
+    val pillWidth = (actionWidth - 4.dp).coerceAtLeast(48.dp)
+    val pillGap = 6.dp
+    val edgePadding = 6.dp
+    val maxLeadPx = with(density) {
+        if (leadingActions.isEmpty()) 0f
+        else (pillWidth * leadingActions.size + pillGap * (leadingActions.size - 1) + edgePadding * 2).toPx()
+    }
+    val maxTrailPx = with(density) {
+        if (trailingActions.isEmpty()) 0f
+        else (pillWidth * trailingActions.size + pillGap * (trailingActions.size - 1) + edgePadding * 2).toPx()
+    }
     val offsetX = remember { Animatable(0f) }
     var thresholdFiredSide by remember { mutableIntStateOf(0) }
+    val leadProgress = if (maxLeadPx > 0f) (offsetX.value / maxLeadPx).coerceIn(0f, 1f) else 0f
+    val trailProgress = if (maxTrailPx > 0f) (-offsetX.value / maxTrailPx).coerceIn(0f, 1f) else 0f
 
-    Box(modifier = modifier.fillMaxWidth()) {
+    Box(modifier = modifier.fillMaxWidth().clipToBounds()) {
         if (leadingActions.isNotEmpty() && offsetX.value > 1f) {
             Row(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
-                    .padding(start = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    .padding(start = edgePadding),
+                horizontalArrangement = Arrangement.spacedBy(pillGap),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 leadingActions.forEach { action ->
                     SwipeActionPill(
                         action = action,
-                        width = actionWidth,
+                        width = pillWidth,
+                        revealProgress = leadProgress,
                         onInvoke = {
                             haptics.perform(LiquidHapticSource.SwipeActionInvoke, LiquidSensoryFeedback.Impact)
                             action.onClick()
@@ -123,14 +136,15 @@ fun LiquidSwipeActionsRow(
             Row(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
-                    .padding(end = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    .padding(end = edgePadding),
+                horizontalArrangement = Arrangement.spacedBy(pillGap),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 trailingActions.forEach { action ->
                     SwipeActionPill(
                         action = action,
-                        width = actionWidth,
+                        width = pillWidth,
+                        revealProgress = trailProgress,
                         onInvoke = {
                             haptics.perform(LiquidHapticSource.SwipeActionInvoke, LiquidSensoryFeedback.Impact)
                             action.onClick()
@@ -174,13 +188,14 @@ fun LiquidSwipeActionsRow(
                         val next = (offsetX.value + dragAmount).coerceIn(minX, maxX)
                         val leadThreshold = maxLeadPx * 0.42f
                         val trailThreshold = maxTrailPx * 0.42f
+                        val activeMaxPx = if (next >= 0f) maxLeadPx else maxTrailPx
                         if (leadingActions.isNotEmpty() && next > leadThreshold && thresholdFiredSide != 1) {
                             thresholdFiredSide = 1
                             haptics.perform(LiquidHapticSource.SwipeActionThreshold, LiquidSensoryFeedback.Impact)
                         } else if (trailingActions.isNotEmpty() && next < -trailThreshold && thresholdFiredSide != -1) {
                             thresholdFiredSide = -1
                             haptics.perform(LiquidHapticSource.SwipeActionThreshold, LiquidSensoryFeedback.Impact)
-                        } else if (kotlin.math.abs(next) < minOf(maxLeadPx, maxTrailPx) * 0.25f) {
+                        } else if (activeMaxPx > 0f && kotlin.math.abs(next) < activeMaxPx * 0.25f) {
                             thresholdFiredSide = 0
                         }
                         scope.launch { offsetX.snapTo(next) }
@@ -196,13 +211,21 @@ fun LiquidSwipeActionsRow(
 private fun SwipeActionPill(
     action: LiquidSwipeAction,
     width: Dp,
+    revealProgress: Float,
     onInvoke: () -> Unit
 ) {
     val fg = if (action.tint.luminance() > 0.62f) Color.Black.copy(alpha = 0.88f) else Color.White
+    val pillAlpha = (revealProgress * 1.4f).coerceIn(0f, 1f)
+    val pillScale = 0.84f + 0.16f * revealProgress
     Box(
         modifier = Modifier
-            .width(width - 4.dp)
+            .width(width)
             .height(42.dp)
+            .graphicsLayer {
+                alpha = pillAlpha
+                scaleX = pillScale
+                scaleY = pillScale
+            }
             .clip(Capsule())
             .background(action.tint)
             .clickable(onClick = onInvoke),
@@ -232,13 +255,14 @@ private fun SwipeActionPill(
  */
 @Composable
 fun LiquidInspector(
-    visible: Boolean,
+    isPresented: Boolean,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     title: String = "Inspector",
     width: Dp = 264.dp,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null,
+    titleContent: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val isDark = LiquidTheme.isDark
@@ -246,7 +270,7 @@ fun LiquidInspector(
     val accessibility = LocalLiquidAccessibility.current
 
     AnimatedVisibility(
-        visible = visible,
+        visible = isPresented,
         enter = expandHorizontally(
             animationSpec = spring(dampingRatio = 0.86f, stiffness = 360f),
             expandFrom = Alignment.Start
@@ -276,12 +300,16 @@ fun LiquidInspector(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(
-                        text = title,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = scheme.onGlass
-                    )
+                    if (titleContent != null) {
+                        titleContent()
+                    } else {
+                        Text(
+                            text = title,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = scheme.onGlass
+                        )
+                    }
                     LiquidIconButton(
                         onClick = onDismissRequest,
                         style = if (surfaceStyle?.variant == LiquidGlassVariant.Solid) {
@@ -331,6 +359,55 @@ fun <T> LiquidTable(
     onRowClick: ((index: Int, item: T) -> Unit)? = null,
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null
+) {
+    LiquidTableImpl(
+        rows = rows,
+        columns = columns,
+        selectedIndices = selectedIndex?.let { setOf(it) } ?: emptySet(),
+        onRowClick = onRowClick,
+        modifier = modifier,
+        backdrop = backdrop,
+        surfaceStyle = surfaceStyle
+    )
+}
+
+/**
+ * Multi-selection overload of [LiquidTable] aligned with SwiftUI `Table(selection: Set<ID>)`.
+ * Tapping a row toggles its original index in [selectedIndices] and emits the updated set via [onSelectionChange].
+ */
+@Composable
+fun <T> LiquidTable(
+    rows: List<T>,
+    columns: List<LiquidTableColumn<T>>,
+    selectedIndices: Set<Int>,
+    onSelectionChange: (Set<Int>) -> Unit,
+    modifier: Modifier = Modifier,
+    backdrop: Backdrop = LocalLiquidBackdrop.current,
+    surfaceStyle: LiquidGlassStyle? = null
+) {
+    LiquidTableImpl(
+        rows = rows,
+        columns = columns,
+        selectedIndices = selectedIndices,
+        onRowClick = { index, _ ->
+            val next = if (index in selectedIndices) selectedIndices - index else selectedIndices + index
+            onSelectionChange(next)
+        },
+        modifier = modifier,
+        backdrop = backdrop,
+        surfaceStyle = surfaceStyle
+    )
+}
+
+@Composable
+private fun <T> LiquidTableImpl(
+    rows: List<T>,
+    columns: List<LiquidTableColumn<T>>,
+    selectedIndices: Set<Int>,
+    onRowClick: ((index: Int, item: T) -> Unit)?,
+    modifier: Modifier,
+    backdrop: Backdrop,
+    surfaceStyle: LiquidGlassStyle?
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
@@ -436,7 +513,7 @@ fun <T> LiquidTable(
                             .background(dividerColor)
                     )
                 }
-                val isSelected = selectedIndex == origIdx
+                val isSelected = origIdx in selectedIndices
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

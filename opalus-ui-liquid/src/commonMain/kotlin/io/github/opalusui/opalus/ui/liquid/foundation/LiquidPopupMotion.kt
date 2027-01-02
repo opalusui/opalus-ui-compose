@@ -27,7 +27,7 @@ import kotlin.math.pow
 import kotlin.math.sign
 
 /**
- * Multi-spring liquid popup choreography modeled after iOS 26/27 & `feice11/mochi-compose`:
+ * Coordinated multi-spring popup morph choreography designed for Opalus Liquid Glass surfaces:
  * - **Tray** expands with a crisp underdamped spring (`dampingRatio = 0.78f, stiffness = 400f`)
  *   and retracts cleanly onto the trigger (`0.88f / 340f`) or softly into its edge (`0.82f / 240f`).
  * - **Corner radius** starts as a capsule/droplet and tightens into the card corner radius on an
@@ -38,57 +38,57 @@ import kotlin.math.sign
  *   (`peak = 72ms`), preserving velocity when interrupted mid-flight.
  */
 object LiquidPopupMotionDefaults {
-    internal val TrayOpenSpring = spring<Float>(
+    internal val PlatterExpandSpring = spring<Float>(
         dampingRatio = 0.78f,
         stiffness = 400f,
         visibilityThreshold = 0.001f
     )
-    internal val TrayCloseMorphSpring = spring<Float>(
+    internal val PlatterRetractMorphSpring = spring<Float>(
         dampingRatio = 0.88f,
         stiffness = 340f,
         visibilityThreshold = 0.002f
     )
-    internal val TrayCloseDetachSpring = spring<Float>(
+    internal val PlatterRetractDetachSpring = spring<Float>(
         dampingRatio = 0.82f,
         stiffness = 240f,
         visibilityThreshold = 0.002f
     )
-    internal val OpenEffectsSpring = spring<Float>(
+    internal val ContentRevealSpring = spring<Float>(
         dampingRatio = 0.86f,
         stiffness = 360f,
         visibilityThreshold = 0.002f
     )
-    internal val CornerOpenSpring = spring<Float>(
+    internal val CornerMorphSpring = spring<Float>(
         dampingRatio = 0.96f,
         stiffness = 380f,
         visibilityThreshold = 0.003f
     )
-    internal val QuickContentOutSpring = spring<Float>(
+    internal val ContentDismissSpring = spring<Float>(
         dampingRatio = 1f,
         stiffness = 1540f,
         visibilityThreshold = 0.005f
     )
 
-    internal const val OpenDipPeakSeconds = 0.098f
-    internal const val OpenDipSharpness = 3.3f
-    internal const val CloseDipPeakSeconds = 0.072f
-    internal const val CloseDipSharpness = 2.4f
+    internal const val ExpandImpulsePeakSec = 0.098f
+    internal const val ExpandImpulseExponent = 3.3f
+    internal const val CollapseImpulsePeakSec = 0.072f
+    internal const val CollapseImpulseExponent = 2.4f
 
-    internal val OpenDipSpec = spring<Float>(
+    internal val ExpandImpulseSpring = spring<Float>(
         dampingRatio = 1f,
-        stiffness = 1f / (OpenDipPeakSeconds * OpenDipPeakSeconds),
+        stiffness = 1f / (ExpandImpulsePeakSec * ExpandImpulsePeakSec),
         visibilityThreshold = 0.01f
     )
-    internal val CloseDipSpec = spring<Float>(
+    internal val CollapseImpulseSpring = spring<Float>(
         dampingRatio = 1f,
-        stiffness = 1f / (CloseDipPeakSeconds * CloseDipPeakSeconds),
+        stiffness = 1f / (CollapseImpulsePeakSec * CollapseImpulsePeakSec),
         visibilityThreshold = 0.01f
     )
 }
 
 /**
- * Per-frame geometry and handoff values computed by [LiquidPopupMotionState.computeFrame],
- * following `feice11/mochi-compose` (`DropdownGeometry.kt`, `DetachedMorph.kt`).
+ * Per-frame platter geometry, opacity handoff, and content reveal snapshot computed by
+ * [LiquidPopupMotionState.computeFrame] for both trigger-attached and edge-anchored popups.
  */
 @Immutable
 data class LiquidPopupFrame(
@@ -107,10 +107,10 @@ internal fun liquidSmoothstep(edge0: Float, edge1: Float, x: Float): Float {
 }
 
 /**
- * Computes a compact seed rect nestled inside the edge of [anchor] facing [target],
- * matching `anchorEdgeSeed` in `feice11/mochi-compose/basic/menu/DetachedMorph.kt`.
+ * Computes a compact origin rectangle tucked against the edge of [anchor] that faces [target],
+ * allowing detached popups to grow outward smoothly without moving the trigger itself.
  */
-internal fun anchorEdgeSeed(anchor: Rect, target: Rect, density: Float): Rect {
+internal fun computePopupOriginRect(anchor: Rect, target: Rect, density: Float): Rect {
     val s = min(36f * density, min(anchor.width, anchor.height)).coerceAtLeast(1f)
     val half = s * 0.5f
     val dx = target.center.x - anchor.center.x
@@ -165,11 +165,11 @@ class LiquidPopupMotionState(initialExpanded: Boolean) {
 
     /** Liquid dip impulse on open (`0f..1f`). */
     val openingDip: Float
-        get() = openImpulse.value.coerceIn(0f, 1f).pow(LiquidPopupMotionDefaults.OpenDipSharpness)
+        get() = openImpulse.value.coerceIn(0f, 1f).pow(LiquidPopupMotionDefaults.ExpandImpulseExponent)
 
     /** Liquid recoil dip impulse on close (`0f..1f`). */
     val closingDip: Float
-        get() = closeImpulse.value.coerceIn(0f, 1f).pow(LiquidPopupMotionDefaults.CloseDipSharpness)
+        get() = closeImpulse.value.coerceIn(0f, 1f).pow(LiquidPopupMotionDefaults.CollapseImpulseExponent)
 
     /** Keeps the popup host mounted until both tray geometry and content fade finish. */
     val isMounted: Boolean get() = spatial.value > 0.006f || effects.value > 0.006f
@@ -178,7 +178,7 @@ class LiquidPopupMotionState(initialExpanded: Boolean) {
      * Computes one frame of popup morph choreography in stage coordinates.
      * - When [morphFromTrigger] is `true`, the platter arcs out directly from [anchor] (horizontal
      *   leads, vertical follows) with a complementary `0..0.28` trigger/surface handoff crossfade.
-     * - When [morphFromTrigger] is `false`, the platter grows from an [anchorEdgeSeed] nestled
+     * - When [morphFromTrigger] is `false`, the platter grows from a [computePopupOriginRect] tucked
      *   inside the edge of [anchor] facing [target], keeping the trigger completely stationary.
      */
     fun computeFrame(
@@ -190,7 +190,7 @@ class LiquidPopupMotionState(initialExpanded: Boolean) {
         val pg = spatialProgress.coerceAtLeast(0f)
         val clamped = pg.coerceAtMost(1f)
         val safeDensity = density.coerceAtLeast(1e-3f)
-        val startRect = if (morphFromTrigger) anchor else anchorEdgeSeed(anchor, target, safeDensity)
+        val startRect = if (morphFromTrigger) anchor else computePopupOriginRect(anchor, target, safeDensity)
 
         val dx = target.center.x - startRect.center.x
         val dy = target.center.y - startRect.center.y
@@ -288,9 +288,9 @@ fun rememberLiquidPopupMotion(
         val remaining = abs(end - state.spatial.value).coerceAtMost(1f)
         val e = E.toFloat()
         val closeSpatial = if (morphFromTrigger) {
-            LiquidPopupMotionDefaults.TrayCloseMorphSpring
+            LiquidPopupMotionDefaults.PlatterRetractMorphSpring
         } else {
-            LiquidPopupMotionDefaults.TrayCloseDetachSpring
+            LiquidPopupMotionDefaults.PlatterRetractDetachSpring
         }
 
         coroutineScope {
@@ -298,15 +298,15 @@ fun rememberLiquidPopupMotion(
                 if (expanded) {
                     val kick = max(
                         state.openImpulse.velocity,
-                        (e / LiquidPopupMotionDefaults.OpenDipPeakSeconds) * remaining * (1f - state.openImpulse.value)
+                        (e / LiquidPopupMotionDefaults.ExpandImpulsePeakSec) * remaining * (1f - state.openImpulse.value)
                     )
-                    state.openImpulse.animateTo(0f, LiquidPopupMotionDefaults.OpenDipSpec, initialVelocity = kick)
+                    state.openImpulse.animateTo(0f, LiquidPopupMotionDefaults.ExpandImpulseSpring, initialVelocity = kick)
                 } else {
                     val kick = max(
                         state.closeImpulse.velocity,
-                        (e / LiquidPopupMotionDefaults.CloseDipPeakSeconds) * remaining * (1f - state.closeImpulse.value)
+                        (e / LiquidPopupMotionDefaults.CollapseImpulsePeakSec) * remaining * (1f - state.closeImpulse.value)
                     )
-                    state.closeImpulse.animateTo(0f, LiquidPopupMotionDefaults.CloseDipSpec, initialVelocity = kick)
+                    state.closeImpulse.animateTo(0f, LiquidPopupMotionDefaults.CollapseImpulseSpring, initialVelocity = kick)
                 }
             }
 
@@ -320,7 +320,7 @@ fun rememberLiquidPopupMotion(
                     state.corners.animateTo(
                         targetValue = end,
                         animationSpec = if (expanded) {
-                            LiquidPopupMotionDefaults.CornerOpenSpring
+                            LiquidPopupMotionDefaults.CornerMorphSpring
                         } else {
                             closeSpatial
                         }
@@ -332,9 +332,9 @@ fun rememberLiquidPopupMotion(
                 state.effects.animateTo(
                     targetValue = end,
                     animationSpec = if (expanded) {
-                        LiquidPopupMotionDefaults.OpenEffectsSpring
+                        LiquidPopupMotionDefaults.ContentRevealSpring
                     } else {
-                        LiquidPopupMotionDefaults.QuickContentOutSpring
+                        LiquidPopupMotionDefaults.ContentDismissSpring
                     }
                 )
             }
@@ -342,7 +342,7 @@ fun rememberLiquidPopupMotion(
             state.spatial.animateTo(
                 targetValue = end,
                 animationSpec = if (expanded) {
-                    LiquidPopupMotionDefaults.TrayOpenSpring
+                    LiquidPopupMotionDefaults.PlatterExpandSpring
                 } else {
                     closeSpatial
                 }

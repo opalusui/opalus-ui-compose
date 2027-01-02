@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -130,44 +129,50 @@ enum class LiquidColorPickerStyle {
     Inline
 }
 
-/**
- * Customizable Composable label slots for [LiquidColorPicker], [LiquidColorPickerContent],
- * and [SurfaceController.showLiquidColorPicker]. Defaults match English iOS labels.
- */
-@Immutable
-data class LiquidColorPickerLabels(
-    val gridTab: @Composable () -> Unit = { DefaultColorPickerTabText("Grid") },
-    val spectrumTab: @Composable () -> Unit = { DefaultColorPickerTabText("Spectrum") },
-    val slidersTab: @Composable () -> Unit = { DefaultColorPickerTabText("Sliders") },
-    val brightnessLabel: @Composable () -> Unit = { DefaultColorChannelLabel("Brightness") },
-    val redLabel: @Composable () -> Unit = { DefaultColorChannelLabel("R") },
-    val greenLabel: @Composable () -> Unit = { DefaultColorChannelLabel("G") },
-    val blueLabel: @Composable () -> Unit = { DefaultColorChannelLabel("B") },
-    val alphaLabel: @Composable () -> Unit = { DefaultColorChannelLabel("A") }
-) {
-    companion object {
-        val Default = LiquidColorPickerLabels()
-    }
+/** Tab mode inside [LiquidColorPickerContent]. */
+enum class LiquidColorPickerMode {
+    Grid,
+    Spectrum,
+    Sliders
+}
+
+/** Channel slider identifier inside [LiquidColorPickerContent]. */
+enum class LiquidColorChannel {
+    Brightness,
+    Red,
+    Green,
+    Blue,
+    Alpha
 }
 
 @Composable
-private fun DefaultColorPickerTabText(text: String) {
+private fun DefaultColorPickerTabLabel(mode: LiquidColorPickerMode, selected: Boolean) {
     Text(
-        text = text,
+        text = when (mode) {
+            LiquidColorPickerMode.Grid -> "Grid"
+            LiquidColorPickerMode.Spectrum -> "Spectrum"
+            LiquidColorPickerMode.Sliders -> "Sliders"
+        },
         fontSize = 13.sp,
-        fontWeight = FontWeight.Medium,
-        maxLines = 1,
-        softWrap = false
+        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+        maxLines = 1
     )
 }
 
 @Composable
-private fun DefaultColorChannelLabel(text: String) {
+private fun DefaultColorChannelLabel(channel: LiquidColorChannel) {
+    val scheme = LocalLiquidColorScheme.current
     Text(
-        text = text,
+        text = when (channel) {
+            LiquidColorChannel.Brightness -> "Brightness"
+            LiquidColorChannel.Red -> "R"
+            LiquidColorChannel.Green -> "G"
+            LiquidColorChannel.Blue -> "B"
+            LiquidColorChannel.Alpha -> "A"
+        },
         fontSize = 12.sp,
         fontWeight = FontWeight.SemiBold,
-        color = LocalLiquidColorScheme.current.onGlassSecondary,
+        color = scheme.onGlassSecondary,
         modifier = Modifier.padding(end = 2.dp)
     )
 }
@@ -178,7 +183,7 @@ fun LiquidColorPicker(
     onColorChange: (Color) -> Unit,
     modifier: Modifier = Modifier,
     label: String? = null,
-    supportsAlpha: Boolean = true,
+    supportsOpacity: Boolean = true,
     presets: List<Color> = LiquidColorPresets,
     popoverEdge: LiquidPopoverEdge = LiquidPopoverEdge.Bottom,
     popoverOffset: DpOffset = DpOffset.Zero,
@@ -186,7 +191,12 @@ fun LiquidColorPicker(
     backdrop: Backdrop = LocalLiquidBackdrop.current,
     surfaceStyle: LiquidGlassStyle? = null,
     style: LiquidColorPickerStyle = LiquidColorPickerStyle.Compact,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    tabLabel: @Composable (mode: LiquidColorPickerMode, selected: Boolean) -> Unit = { mode, selected ->
+        DefaultColorPickerTabLabel(mode, selected)
+    },
+    channelLabel: @Composable (channel: LiquidColorChannel) -> Unit = { channel ->
+        DefaultColorChannelLabel(channel)
+    }
 ) {
     val isDark = LiquidTheme.isDark
     val scheme = LocalLiquidColorScheme.current
@@ -208,9 +218,10 @@ fun LiquidColorPicker(
                 selectedColor = selectedColor,
                 onColorChange = onColorChange,
                 modifier = Modifier.padding(14.dp),
-                supportsAlpha = supportsAlpha,
+                supportsOpacity = supportsOpacity,
                 presets = presets,
-                labels = labels
+                tabLabel = tabLabel,
+                channelLabel = channelLabel
             )
         }
         return
@@ -272,9 +283,10 @@ fun LiquidColorPicker(
             LiquidColorPickerContent(
                 selectedColor = selectedColor,
                 onColorChange = onColorChange,
-                supportsAlpha = supportsAlpha,
+                supportsOpacity = supportsOpacity,
                 presets = presets,
-                labels = labels
+                tabLabel = tabLabel,
+                channelLabel = channelLabel
             )
         }
     }
@@ -291,9 +303,14 @@ fun LiquidColorPickerContent(
     selectedColor: Color,
     onColorChange: (Color) -> Unit,
     modifier: Modifier = Modifier,
-    supportsAlpha: Boolean = true,
+    supportsOpacity: Boolean = true,
     presets: List<Color> = LiquidColorPresets,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    tabLabel: @Composable (mode: LiquidColorPickerMode, selected: Boolean) -> Unit = { mode, selected ->
+        DefaultColorPickerTabLabel(mode, selected)
+    },
+    channelLabel: @Composable (channel: LiquidColorChannel) -> Unit = { channel ->
+        DefaultColorChannelLabel(channel)
+    }
 ) {
     val scheme = LocalLiquidColorScheme.current
     val haptics = LocalLiquidHapticsController.current
@@ -318,17 +335,12 @@ fun LiquidColorPickerContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         LiquidSegmentedControl(
-            items = listOf(0, 1, 2),
+            items = LiquidColorPickerMode.entries,
             selectedIndex = tabIndex,
             onSelectedIndexChange = { idx, _ -> tabIndex = idx },
-            modifier = Modifier.fillMaxWidth()
-        ) { idx, _, _ ->
-            when (idx) {
-                0 -> labels.gridTab()
-                1 -> labels.spectrumTab()
-                else -> labels.slidersTab()
-            }
-        }
+            modifier = Modifier.fillMaxWidth(),
+            itemContent = { _, mode, selected -> tabLabel(mode, selected) }
+        )
 
         when (tabIndex) {
             0 -> {
@@ -424,7 +436,7 @@ fun LiquidColorPickerContent(
                     }
 
                     ColorChannelSlider(
-                        label = labels.brightnessLabel,
+                        label = { channelLabel(LiquidColorChannel.Brightness) },
                         value = localVal,
                         onValueChange = { nextV ->
                             localVal = nextV
@@ -440,26 +452,26 @@ fun LiquidColorPickerContent(
             else -> {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     ColorChannelSlider(
-                        label = labels.redLabel,
+                        label = { channelLabel(LiquidColorChannel.Red) },
                         value = selectedColor.red,
                         onValueChange = { onColorChange(selectedColor.copy(red = it)) },
                         tint = Color(0xFFFF3B30)
                     )
                     ColorChannelSlider(
-                        label = labels.greenLabel,
+                        label = { channelLabel(LiquidColorChannel.Green) },
                         value = selectedColor.green,
                         onValueChange = { onColorChange(selectedColor.copy(green = it)) },
                         tint = Color(0xFF34C759)
                     )
                     ColorChannelSlider(
-                        label = labels.blueLabel,
+                        label = { channelLabel(LiquidColorChannel.Blue) },
                         value = selectedColor.blue,
                         onValueChange = { onColorChange(selectedColor.copy(blue = it)) },
                         tint = Color(0xFF007AFF)
                     )
-                    if (supportsAlpha) {
+                    if (supportsOpacity) {
                         ColorChannelSlider(
-                            label = labels.alphaLabel,
+                            label = { channelLabel(LiquidColorChannel.Alpha) },
                             value = selectedColor.alpha,
                             onValueChange = { onColorChange(selectedColor.copy(alpha = it)) },
                             tint = scheme.onGlassSecondary
@@ -502,16 +514,22 @@ suspend fun SurfaceController.showLiquidColorPicker(
     horizontalAlignment: Alignment.Horizontal? = null,
     alignment: Alignment = Alignment.Center,
     popupOffset: DpOffset = DpOffset.Zero,
-    supportsAlpha: Boolean = true,
+    supportsOpacity: Boolean = true,
     presets: List<Color> = LiquidColorPresets,
     confirmTitle: String = "Done",
+    confirmContent: (@Composable () -> Unit)? = null,
+    tabLabel: @Composable (mode: LiquidColorPickerMode, selected: Boolean) -> Unit = { mode, selected ->
+        DefaultColorPickerTabLabel(mode, selected)
+    },
+    channelLabel: @Composable (channel: LiquidColorChannel) -> Unit = { channel ->
+        DefaultColorChannelLabel(channel)
+    },
     onColorChange: ((Color) -> Unit)? = null,
     isDark: Boolean? = null,
     colorScheme: LiquidColorScheme? = null,
     accessibility: LiquidAccessibility = LiquidAccessibility(),
     surfaceStyle: LiquidGlassStyle? = null,
-    backdrop: Backdrop? = null,
-    labels: LiquidColorPickerLabels = LiquidColorPickerLabels.Default
+    backdrop: Backdrop? = null
 ): Color? = showLiquidPopover<Color>(
     anchor = anchor,
     edge = edge,
@@ -537,9 +555,10 @@ suspend fun SurfaceController.showLiquidColorPicker(
             current = next
             onColorChange?.invoke(next)
         },
-        supportsAlpha = supportsAlpha,
+        supportsOpacity = supportsOpacity,
         presets = presets,
-        labels = labels
+        tabLabel = tabLabel,
+        channelLabel = channelLabel
     )
     LiquidButton(
         onClick = { dismiss(current) },
@@ -547,7 +566,11 @@ suspend fun SurfaceController.showLiquidColorPicker(
         size = LiquidButtonSize.Small,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Text(confirmTitle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        if (confirmContent != null) {
+            confirmContent()
+        } else {
+            Text(confirmTitle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        }
     }
 }
 
@@ -564,9 +587,7 @@ private fun ColorChannelSlider(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Box(contentAlignment = Alignment.CenterStart) {
-            label()
-        }
+        label()
         LiquidSlider(
             value = value,
             onValueChange = onValueChange,

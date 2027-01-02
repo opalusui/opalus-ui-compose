@@ -32,11 +32,11 @@ internal suspend fun <T : Any> runEnterAnimation(
     if (t.effect == OpalusPageTransition.Effect.IosZoom) {
         val start = layer.zoomFlightValue.toDouble().coerceIn(0.0, 1.0)
         val grab = layer.zoomGrab
-        val sim = OpalusSpringSimulation(
+        val sim = OpalusDampedSpringSolver(
             params = OpalusSpringPresets.ZoomPush,
             start = start,
-            end = 1.0,
-            velocity = layer.zoomFlightVelocity.toDouble(),
+            target = 1.0,
+            initialVelocity = layer.zoomFlightVelocity.toDouble(),
         )
         layer.isZoomPushing = true
         var lastNanos = -1L
@@ -55,12 +55,12 @@ internal suspend fun <T : Any> runEnterAnimation(
                     }
                     lastNanos = nanos
                     frameIdx++
-                    val x = sim.x(elapsedSec)
-                    val dx = sim.dx(elapsedSec)
+                    val x = sim.positionAt(elapsedSec)
+                    val dx = sim.velocityAt(elapsedSec)
                     curVal = x.toFloat().coerceIn(0f, 1f)
                     layer.zoomFlightValue = curVal
                     layer.zoomFlightVelocity = dx.toFloat()
-                    done = sim.isDone(elapsedSec)
+                    done = sim.isSettled(elapsedSec)
                 }
                 layer.progress.snapTo(curVal)
                 if (!layer.coveredGestureHeld) {
@@ -156,8 +156,8 @@ internal suspend fun <T : Any> runExitAnimation(
         val spring = if (layer.zoomDeparture?.toSource == true || (layer.zoomGrab != null && layer.capturedAnchor != null)) {
             OpalusSpringPresets.zoomLandingFor(t.zoomOptions.dismissPhysics, 0f)
         } else OpalusSpringPresets.ZoomPush
-        val cardSim = OpalusSpringSimulation(spring, start, 0.0, 0.0)
-        val covSim = OpalusSpringSimulation(OpalusSpringPresets.ZoomCoveredReturn, startRecede, 0.0, 0.0)
+        val cardSim = OpalusDampedSpringSolver(spring, start, 0.0, 0.0)
+        val covSim = OpalusDampedSpringSolver(OpalusSpringPresets.ZoomCoveredReturn, startRecede, 0.0, 0.0)
         var startNanos = -1L
         var cardDone = false
         while (true) {
@@ -169,11 +169,11 @@ internal suspend fun <T : Any> runExitAnimation(
                 if (startNanos < 0L) startNanos = nanos
                 val elapsed = (nanos - startNanos) / 1_000_000_000.0 / s
                 if (!cardDone) {
-                    curCard = cardSim.x(elapsed).toFloat().coerceIn(0f, 1f)
+                    curCard = cardSim.positionAt(elapsed).toFloat().coerceIn(0f, 1f)
                     layer.zoomFlightValue = curCard
-                    layer.zoomFlightVelocity = cardSim.dx(elapsed).toFloat()
+                    layer.zoomFlightVelocity = cardSim.velocityAt(elapsed).toFloat()
                     layer.fallbackAlpha = initialAlpha * fallbackFade(elapsed, t.durationMillis)
-                    if (cardSim.isDone(elapsed) && (layer.capturedAnchor != null || layer.fallbackAlpha <= 0f)) {
+                    if (cardSim.isSettled(elapsed) && (layer.capturedAnchor != null || layer.fallbackAlpha <= 0f)) {
                         cardDone = true
                         layer.zoomCardLanded = true
                         layer.zoomFlightValue = 0f
@@ -182,8 +182,8 @@ internal suspend fun <T : Any> runExitAnimation(
                         layer.hiddenSourceId = null
                     }
                 }
-                curCov = covSim.x(elapsed).toFloat().coerceIn(0f, 1f)
-                covDone = covSim.isDone(elapsed)
+                curCov = covSim.positionAt(elapsed).toFloat().coerceIn(0f, 1f)
+                covDone = covSim.isSettled(elapsed)
             }
             if (!cardDone) layer.progress.snapTo(curCard) else layer.progress.snapTo(0f)
             layer.coveredRecede.snapTo(curCov)

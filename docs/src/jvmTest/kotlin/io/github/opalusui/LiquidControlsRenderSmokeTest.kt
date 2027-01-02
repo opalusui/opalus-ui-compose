@@ -1034,7 +1034,7 @@ class LiquidControlsRenderSmokeTest {
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 LiquidAlert(
-                                    visible = true,
+                                    isPresented = true,
                                     onDismissRequest = {},
                                     title = "Confirm",
                                     message = "Continue?",
@@ -1043,11 +1043,11 @@ class LiquidControlsRenderSmokeTest {
                                         LiquidAlertAction("OK", role = LiquidButtonRole.Confirm) {}
                                     )
                                 )
-                                LiquidSheet(visible = true, onDismissRequest = {}, title = "Inspector", modifier = Modifier.width(220.dp)) {
+                                LiquidSheet(isPresented = true, onDismissRequest = {}, title = "Inspector", modifier = Modifier.width(220.dp)) {
                                     Text("Sheet content")
                                 }
                                 LiquidConfirmationDialog(
-                                    visible = true,
+                                    isPresented = true,
                                     onDismissRequest = {},
                                     title = "Export",
                                     actions = listOf(LiquidAlertAction("PDF") {})

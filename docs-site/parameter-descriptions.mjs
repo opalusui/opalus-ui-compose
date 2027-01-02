@@ -28,18 +28,6 @@ const descriptions = {
   autoFlip: 'Allows the popup to switch sides when space is limited.|空间不足时允许弹层翻转到另一侧。|空きが足りない場合に反対側へ表示します。|공간이 부족하면 반대편에 표시합니다.',
   backdrop: 'Provides the background sampled for glass effects.|提供玻璃效果采样的背景。|ガラス効果で参照する背景。|유리 효과에 사용할 배경입니다.',
   surfaceStyle: 'Overrides the glass surface appearance.|覆盖玻璃表面的默认外观。|ガラス面の外観を上書きします。|유리 표면의 기본 모양을 재정의합니다.',
-  labels: 'Customizable Composable label slots (defaults to English system labels).|可自定义替换的 Composable 文案插槽（默认使用英文系统文案）。|差し替え可能な Composable ラベルスロット（既定は英語）。|교체 가능한 Composable 레이블 슬롯(기본값은 영어).',
-  monthHeader: 'Composable rendering the year/month header in the calendar.|自定义日历顶部的年月标题 Composable。|カレンダー上部の年月ヘッダー用 Composable。|달력 상단의 연/월 헤더 Composable입니다.',
-  weekdayHeader: 'Composable rendering each weekday header (0 = Sunday .. 6 = Saturday).|自定义星期栏标题 Composable（0 = 周日 .. 6 = 周六）。|曜日ヘッダー用 Composable（0 = 日 .. 6 = 土）。|요일 헤더 Composable(0 = 일 .. 6 = 토)입니다.',
-  timeLabel: 'Composable rendering the time row label.|自定义时间行左侧标签 Composable。|時刻行のラベル用 Composable。|시간 행 레이블 Composable입니다.',
-  gridTab: 'Composable label for the Grid tab.|网格标签页的 Composable 标题。|グリッドタブ用 Composable。|격자 탭 Composable입니다.',
-  spectrumTab: 'Composable label for the Spectrum tab.|光谱标签页的 Composable 标题。|スペクトルタブ用 Composable。|스펙트럼 탭 Composable입니다.',
-  slidersTab: 'Composable label for the Sliders tab.|滑块标签页的 Composable 标题。|スライダタブ用 Composable。|슬라이더 탭 Composable입니다.',
-  brightnessLabel: 'Composable label for the brightness slider in Spectrum mode.|光谱模式中亮度滑块的 Composable 标签。|スペクトルモードの明度スライダ用 Composable。|스펙트럼 모드의 밝기 슬라이더 Composable입니다.',
-  redLabel: 'Composable label for the red channel slider.|红色通道滑块的 Composable 标签。|赤チャンネルスライダ用 Composable。|빨강 채널 슬라이더 Composable입니다.',
-  greenLabel: 'Composable label for the green channel slider.|绿色通道滑块的 Composable 标签。|緑チャンネルスライダ用 Composable。|초록 채널 슬라이더 Composable입니다.',
-  blueLabel: 'Composable label for the blue channel slider.|蓝色通道滑块的 Composable 标签。|青チャンネルスライダ用 Composable。|파랑 채널 슬라이더 Composable입니다.',
-  alphaLabel: 'Composable label for the opacity/alpha channel slider.|透明度通道滑块的 Composable 标签。|不透明度スライダ用 Composable。|투명도 슬라이더 Composable입니다.',
   year: 'Calendar year used for date calculations.',
   month: 'Month number, from 1 to 12.',
   day: 'Day of the month, starting at 1.',
@@ -184,6 +172,11 @@ const descriptions = {
   sidebarFooter: 'Content below the navigation entries.',
   initialSidebarVisible: 'Sets sidebar visibility on first display.',
   detail: 'Content for the selected entry.',
+  titleDisplayMode: 'Navigation bar title display mode (Inline or Large).|导航栏标题显示模式（Inline 内联或 Large 大标题）。|ナビゲーションバータイトルの表示モード（Inline または Large）。|내비게이션 바 제목 표시 모드(Inline 또는 Large).',
+  selectedIndices: 'Set of currently selected row indices for multi-selection.|多选模式下当前选中的行索引集合。|複数選択時に現在選択されている行インデックスの集合。|다중 선택 시 현재 선택된 행 인덱스 집합.',
+  onSelectedIndicesChange: 'Called when the set of selected row indices changes.|选中行索引集合发生变化时触发的回调。|選択中の行インデックス集合が変更されたときに呼ばれます。|선택된 행 인덱스 집합이 변경될 때 호출됩니다.',
+  onSelectionChange: 'Called when the selection set changes.|选区集合变化时触发的回调。|選択セットが変更されたときに呼ばれます。|선택 집합이 변경될 때 호출됩니다.',
+  total: 'Maximum total value for progress calculation (defaults to 1f).|用于计算进度的总目标值（默认 1f）。|進捗計算の最大合計値（既定値 1f）。|진행률 계산을 위한 전체 목표값(기본값 1f).',
   section: 'Groups entries under a heading.',
   badge: 'Supplementary marker beside the item.',
   pageCount: 'Total number of pages represented.',
@@ -232,6 +225,31 @@ const descriptions = {
   errorText: 'Validation message shown with the input.',
   allowRevealToggle: 'Allows switching between masked and visible text.',
   revealToggle: 'Custom composable replacing the default Show/Hide reveal toggle button.',
+  tabLabel: 'Custom composable for each color picker mode tab (Grid, Spectrum, Sliders).|自定义颜色选择器模式标签（网格/光谱/滑块）的 Composable 插槽。|カラーピッカーのモードタブ（Grid・Spectrum・Sliders）をカスタマイズする Composable。|색상 선택기 모드 탭(Grid, Spectrum, Sliders)을 커스터마이징하는 Composable 슬롯.',
+  channelLabel: 'Custom composable for color channel slider labels (Brightness, R, G, B, A).|自定义颜色通道滑块标签（亮度、R、G、B、A）的 Composable 插槽。|カラーチャンネルスライダー（明度・R・G・B・A）のラベル用 Composable。|색상 채널 슬라이더(밝기, R, G, B, A) 라벨용 Composable 슬롯.',
+  confirmContent: 'Custom composable replacing the default confirm button text.|自定义确认按钮内容的 Composable 插槽，覆盖默认确认文案。|デフォルトの確認ボタンテキストを置き換えるカスタム Composable。|기본 확인 버튼 텍스트를 대체하는 커스텀 Composable 슬롯.',
+  monthYearHeader: 'Custom composable rendering the calendar month and year header.|自定义日历年月标题栏的 Composable 插槽。|カレンダーの年月ヘッダーを描画するカスタム Composable。|달력의 연/월 헤더를 렌더링하는 커스텀 Composable 슬롯.',
+  weekdayHeader: 'Custom composable rendering each weekday column header (0 = Sunday .. 6 = Saturday).|自定义星期列标题（0 = 周日 .. 6 = 周六）的 Composable 插槽。|曜日ヘッダー（0 = 日曜 .. 6 = 土曜）を描画するカスタム Composable。|요일 헤더(0 = 일요일 .. 6 = 토요일)를 렌더링하는 커스텀 Composable 슬롯.',
+  timeLabel: 'Custom composable replacing the default "Time" row label.|自定义时间行标题的 Composable 插槽，覆盖默认 "Time" 文案。|デフォルトの「Time」ラベルを置き換えるカスタム Composable。|기본 "Time" 라벨을 대체하는 커스텀 Composable 슬롯.',
+  backButtonContent: 'Custom composable for the submenu back navigation row.|自定义子菜单返回导航按钮内容的 Composable 插槽。|サブメニューの戻る行をカスタマイズする Composable。|서브메뉴 뒤로가기 행을 커스터마이징하는 Composable 슬롯.',
+  doneButtonContent: 'Custom composable replacing the default menu header "Done" dismiss control.|自定义菜单顶部关闭按钮（默认 "Done"）的 Composable 插槽。|メニューヘッダーの「Done」ボタンを置き換えるカスタム Composable。|메뉴 헤더의 기본 "Done" 닫기 버튼을 대체하는 커스텀 Composable 슬롯.',
+  cancelContent: 'Custom composable replacing the default Cancel button text.|自定义取消按钮内容（支持文字或图标）的 Composable 插槽。|デフォルトのキャンセルボタンを置き換えるカスタム Composable。|기본 취소 버튼 콘텐츠를 대체하는 커스텀 Composable 슬롯.',
+  suggestionTokenBadge: 'Custom composable replacing the default "+ Token" badge on token suggestions.|自定义搜索建议中令牌提示徽章（默认 "+ Token"）的 Composable 插槽。|検索候補の「+ Token」バッジを置き換えるカスタム Composable。|검색 제안의 기본 "+ Token" 배지를 대체하는 커스텀 Composable 슬롯.',
+  titleContent: 'Custom composable replacing the default title text.|自定义标题内容的 Composable 插槽，覆盖默认标题文本。|デフォルトのタイトルテキストを置き換えるカスタム Composable。|기본 제목 텍스트를 대체하는 커스텀 Composable 슬롯.',
+  descriptionContent: 'Custom composable replacing the default description text.|自定义描述内容的 Composable 插槽，覆盖默认描述文本。|デフォルトの説明テキストを置き換えるカスタム Composable。|기본 설명 텍스트를 대체하는 커스텀 Composable 슬롯.',
+  actionContent: 'Custom composable replacing the default primary action button text.|自定义主操作按钮内容的 Composable 插槽。|プライマリアクションボタンの内容を置き換えるカスタム Composable。|기본 액션 버튼 콘텐츠를 대체하는 커스텀 Composable 슬롯.',
+  closeButtonContent: 'Custom composable replacing the default close button icon.|自定义关闭按钮内容的 Composable 插槽。|閉じるボタンのアイコンを置き換えるカスタム Composable。|닫기 버튼 아이콘을 대체하는 커스텀 Composable 슬롯.',
+  menuContent: 'Custom declarative menu content receiving a dismiss callback.|自定义声明式菜单内容插槽，接收用于关闭菜单的 dismiss 回调。|メニューを閉じる dismiss コールバックを受け取るカスタムメニューコンテンツ。|메뉴를 닫는 dismiss 콜백을 받는 커스텀 메뉴 콘텐츠 슬롯.',
+  selectedItem: 'Currently selected item value.|当前选中的选项值。|現在選択されている項目値。|현재 선택된 항목 값.',
+  onSelectedItemChange: 'Called when the user selects a new item value.|用户选择新选项值时触发的回调。|新しい項目値が選択されたときに呼ばれます。|사용자가 새 항목 값을 선택할 때 호출됩니다.',
+  supportsOpacity: 'Enables opacity (alpha) adjustment.|是否启用不透明度（Alpha）调节。|不透明度（アルファ）調整を有効にします。|불투명도(알파) 조정을 활성화합니다.',
+  borderShape: 'Button border geometry aligned with SwiftUI buttonBorderShape.|对齐 SwiftUI buttonBorderShape 的按钮边框几何形状。|SwiftUI の buttonBorderShape に準拠したボタン枠の形状。|SwiftUI buttonBorderShape에 맞춘 버튼 테두리 모양.',
+  repeatBehavior: 'Enables press-and-hold auto-repeat behavior.|是否启用长按连续触发行为。|長押しによる自動リピート動作を有効にします。|길게 누르기 자동 반복 동작을 활성화합니다.',
+  detents: 'Supported sheet height detents for drag-to-resize.|支持拖拽切换高度的面板停靠档位集合。|ドラッグで高さ切り替え可能なシートのデテント一覧。|드래그로 높이를 전환할 수 있는 시트 디텐트 목록.',
+  onDetentChange: 'Called when the user drags the sheet to a new detent.|用户拖拽切换面板停靠档位时触发的回调。|シートのデテントが変更されたときに呼ばれます。|시트의 디텐트가 변경될 때 호출됩니다.',
+  onItemSelected: 'Called when a sidebar item is selected.|选中侧边栏条目时触发的回调。|サイドバー項目が選択されたときに呼ばれます。|사이드바 항목이 선택될 때 호출됩니다.',
+  sidebar: 'Sidebar column composable content.|侧边栏区域的可组合内容。|サイドバーカラムの Composable コンテンツ。|사이드바 열의 Composable 콘텐츠.',
+  detail: 'Detail pane composable content.|详情面板区域的可组合内容。|詳細ペインの Composable コンテンツ。|세부 정보 창의 Composable 콘텐츠.',
   onShare: 'Handles the request to share content.',
   detent: 'Sets the resting height of the sheet.',
   showDragIndicator: 'Shows the sheet drag handle.',
@@ -806,7 +824,1959 @@ const localized = {
   zIndex: '图层绘制顺序|重なり順|그리기 순서',
 };
 
+const localizedFrHe = {
+  "onPaste": [
+    "Exécuté lorsque l’utilisateur active Coller.",
+    "מופעל כאשר המשתמש מבצע הדבקה."
+  ],
+  "onIncrement": [
+    "Exécuté lorsque l’utilisateur augmente la valeur.",
+    "מופעל כאשר המשתמש מגדיל את הערך."
+  ],
+  "onDecrement": [
+    "Exécuté lorsque l’utilisateur diminue la valeur.",
+    "מופעל כאשר המשתמש מקטין את הערך."
+  ],
+  "smoothnessScale": [
+    "Ajuste la douceur du pont entre les formes.",
+    "קובע את חלקות הגשר בין הצורות."
+  ],
+  "maxPullOffsetDp": [
+    "Limite la distance de suivi au glisser (en dp).",
+    "מגביל את מרחק המשיכה בגרירה (ב-dp)."
+  ],
+  "maxStretchRatio": [
+    "Plafonne la déformation par rapport à la taille initiale.",
+    "מגביל את המתיחה ביחס לגודל המקורי."
+  ],
+  "initialEvents": [
+    "Gestionnaires d’événements enregistrés à la création de l’état.",
+    "מטפלי אירועים הנרשמים בעת יצירת המצב."
+  ],
+  "refractionAmount": [
+    "Intensité de distorsion de l’arrière-plan par le verre.",
+    "עוצמת עיוות הרקע דרך הזכוכית."
+  ],
+  "refractionHeight": [
+    "Profondeur du bord réfractif du verre.",
+    "עומק שפת השבירה של הזכוכית."
+  ],
+  "blurRadius": [
+    "Rayon de flou appliqué à l’arrière-plan.",
+    "רדיוס הטשטוש של הרקע."
+  ],
+  "shadowOffsetY": [
+    "Décalage vertical de l’ombre.",
+    "היסט אנכי של הצל."
+  ],
+  "indicatorShadowOffsetY": [
+    "Décalage vertical de l’ombre de l’indicateur.",
+    "היסט אנכי של צל המחוון."
+  ],
+  "activeTrackScaleY": [
+    "Échelle verticale de la piste active.",
+    "קנה מידה אנכי של המסילה הפעילה."
+  ],
+  "platterActiveScaleX": [
+    "Échelle horizontale du plateau actif.",
+    "קנה מידה אופקי של המשטח הפעיל."
+  ],
+  "platterActiveScaleY": [
+    "Échelle verticale du plateau actif.",
+    "קנה מידה אנכי של המשטח הפעיל."
+  ],
+  "date": [
+    "Date actuellement sélectionnée.",
+    "התאריך שנבחר כעת."
+  ],
+  "onDateChange": [
+    "Reçoit la nouvelle date sélectionnée.",
+    "מקבל את התאריך החדש בעת בחירה."
+  ],
+  "time": [
+    "Heure affichée lorsque la sélection d’heure est activée.",
+    "השעה המוצגת כאשר בחירת שעה פעילה."
+  ],
+  "onTimeChange": [
+    "Reçoit les changements d’heure ou de minute.",
+    "מקבל שינויים בשעה או בדקות."
+  ],
+  "modifier": [
+    "Contrôle la mise en page, l’apparence et les interactions.",
+    "שולט בפריסה, במראה ובקלט."
+  ],
+  "label": [
+    "Libellé affiché avec le contrôle.",
+    "תווית המוצגת לצד הפקד."
+  ],
+  "style": [
+    "Sélectionne le style d’affichage du contrôle.",
+    "בוחר את סגנון התצוגה של הפקד."
+  ],
+  "components": [
+    "Affiche la date, l’heure ou les deux.",
+    "מציג תאריך, שעה או את שניהם."
+  ],
+  "popoverEdge": [
+    "Côté préféré du déclencheur pour la fenêtre contextuelle.",
+    "הצד המועדף לפתיחת החלונית הקופצת."
+  ],
+  "popoverOffset": [
+    "Décalage de la fenêtre contextuelle par rapport à son ancre.",
+    "היסט החלונית הקופצת ביחס לעוגן."
+  ],
+  "autoFlip": [
+    "Autorise le retournement si l’espace est insuffisant.",
+    "מאפשר היפוך לצד הנגדי כשאין מספיק מקום."
+  ],
+  "backdrop": [
+    "Arrière-plan échantillonné pour les effets de verre.",
+    "הרקע שנדגם עבור אפקטי הזכוכית."
+  ],
+  "surfaceStyle": [
+    "Remplace l’apparence par défaut de la surface en verre.",
+    "עוקף את מראה משטח הזכוכית כברירת מחדל."
+  ],
+  "year": [
+    "Année calendaire.",
+    "שנה קלנדרית."
+  ],
+  "month": [
+    "Numéro du mois (1 à 12).",
+    "מספר החודש (1 עד 12)."
+  ],
+  "day": [
+    "Jour du mois (à partir de 1).",
+    "יום בחודש (החל מ-1)."
+  ],
+  "delta": [
+    "Nombre de mois à avancer ou reculer.",
+    "מספר חודשים להתקדמות או חזרה."
+  ],
+  "hour": [
+    "Heure au format 24 heures.",
+    "שעה בפורמט 24 שעות."
+  ],
+  "minute": [
+    "Minutes de l’heure.",
+    "דקות בשעה."
+  ],
+  "visible": [
+    "Contrôle l’affichage du composant.",
+    "שולט בהצגת הרכיב."
+  ],
+  "onDismissRequest": [
+    "Gère la demande de fermeture.",
+    "מטפל בבקשה לסגירת הרכיב."
+  ],
+  "title": [
+    "Titre principal ou libellé de l’élément.",
+    "כותרת ראשית או תווית הפריט."
+  ],
+  "message": [
+    "Message présenté à l’utilisateur.",
+    "הודעה המוצגת למשתמש."
+  ],
+  "icon": [
+    "Icône affichée avec le contenu.",
+    "סמל המוצג לצד התוכן."
+  ],
+  "actions": [
+    "Actions disponibles pour l’utilisateur.",
+    "פעולות הזמינות למשתמש."
+  ],
+  "tint": [
+    "Couleur d’accentuation appliquée au contrôle.",
+    "צבע הדגשה המוחל על הפקד."
+  ],
+  "role": [
+    "Rôle sémantique utilisé pour styliser l’action.",
+    "תפקיד סמנטי לעיצוב הפעולה."
+  ],
+  "prominent": [
+    "Met en avant l’action principale.",
+    "מדגיש את הפעולה הראשית."
+  ],
+  "onClick": [
+    "Exécuté lors du clic sur l’élément.",
+    "מופעל בעת לחיצה על הפריט."
+  ],
+  "isDark": [
+    "Sélectionne les valeurs par défaut du thème sombre ou clair.",
+    "בוחר ברירות מחדל למצב כהה או בהיר."
+  ],
+  "count": [
+    "Nombre affiché dans le badge.",
+    "המספר המוצג בתג."
+  ],
+  "text": [
+    "Texte affiché par le composant.",
+    "הטקסט המוצג ברכיב."
+  ],
+  "maxCount": [
+    "Nombre maximal affiché avant le suffixe de dépassement.",
+    "המספר המרבי המוצג לפני סימון גלישה."
+  ],
+  "enabled": [
+    "Autorise l’interaction utilisateur lorsqu’il vaut true.",
+    "מאפשר אינטראקציה כאשר הערך הוא true."
+  ],
+  "size": [
+    "Sélectionne la taille du contrôle.",
+    "בוחר את גודל הפקד."
+  ],
+  "borderShape": [
+    "Forme géométrique de la bordure du bouton.",
+    "צורת המסגרת של הכפתור."
+  ],
+  "repeatBehavior": [
+    "Active la répétition automatique lors d’un appui maintenu.",
+    "מפעיל חזרה אוטומטית בלחיצה ממושכת."
+  ],
+  "shape": [
+    "Définit le contour de la surface.",
+    "מגדיר את קו המתאר של המשטח."
+  ],
+  "shapes": [
+    "Définit les contours du conteneur et de l’indicateur.",
+    "מגדיר את צורות המכל והמחוון."
+  ],
+  "colors": [
+    "Palette de couleurs des différents états visuels.",
+    "ערכת הצבעים למצבים החזותיים השונים."
+  ],
+  "dimensions": [
+    "Tailles, espacements et marges internes.",
+    "מידות, ריווחים ושוליים פנימיים."
+  ],
+  "optics": [
+    "Paramètres optiques et d’éclairage du verre.",
+    "הגדרות אופטיקה ותאורה של הזכוכית."
+  ],
+  "physics": [
+    "Paramètres de mouvement et de ressort.",
+    "הגדרות תנועה וקפיץ."
+  ],
+  "content": [
+    "Contenu composable affiché dans le composant.",
+    "תוכן Composable המוצג בתוך הרכיב."
+  ],
+  "cornerRadius": [
+    "Rayon d’arrondi des coins.",
+    "רדיוס עיגול הפינות."
+  ],
+  "glassSurface": [
+    "Style de verre pour le bouton standard.",
+    "סגנון זכוכית לכפתור רגיל."
+  ],
+  "prominentSurface": [
+    "Style de surface pour les actions mises en avant.",
+    "סגנון משטח לפעולות מודגשות."
+  ],
+  "secondarySurface": [
+    "Style de surface pour les actions secondaires.",
+    "סגנון משטח לפעולות משניות."
+  ],
+  "clearSurface": [
+    "Style de surface pour les boutons transparents.",
+    "סגנון משטח לכפתורים שקופים."
+  ],
+  "tintedSurface": [
+    "Style de surface pour les boutons teintés.",
+    "סגנון משטח לכפתורים צבועים."
+  ],
+  "contentPadding": [
+    "Marge interne autour du contenu.",
+    "ריפוד פנימי סביב התוכן."
+  ],
+  "spacing": [
+    "Espacement entre éléments adjacents.",
+    "מרווח בין רכיבים סמוכים."
+  ],
+  "dragDeformationEnabled": [
+    "Autorise la déformation de la forme au glisser.",
+    "מאפשר עיוות צורה בעת גרירה."
+  ],
+  "deformationFactor": [
+    "Intensité de déformation lors de l’interaction.",
+    "מקדם העיוות בזמן אינטראקציה."
+  ],
+  "glowFactor": [
+    "Intensité de la lueur.",
+    "עוצמת הזוהר."
+  ],
+  "selected": [
+    "Indique si l’élément est sélectionné.",
+    "מסמן אם הפריט נבחר."
+  ],
+  "leadingContent": [
+    "Contenu placé au début.",
+    "תוכן בתחילת השורה."
+  ],
+  "trailingContent": [
+    "Contenu placé à la fin.",
+    "תוכן בסוף השורה."
+  ],
+  "selectedColor": [
+    "Couleur actuellement sélectionnée.",
+    "הצבע הנבחר כעת."
+  ],
+  "onColorChange": [
+    "Reçoit la nouvelle couleur sélectionnée.",
+    "מקבל את הצבע החדש שנבחר."
+  ],
+  "supportsAlpha": [
+    "Active le réglage de l’opacité.",
+    "מאפשר התאמת שקיפות."
+  ],
+  "presets": [
+    "Couleurs prédéfinies pour sélection rapide.",
+    "צבעים מוגדרים מראש לבחירה מהירה."
+  ],
+  "cancelTitle": [
+    "Texte du bouton d’annulation.",
+    "טקסט כפתור הביטול."
+  ],
+  "description": [
+    "Texte explicatif sous le titre.",
+    "תיאור משני מתחת לכותרת."
+  ],
+  "actionTitle": [
+    "Libellé de l’action optionnelle.",
+    "תווית כפתור הפעולה האופציונלי."
+  ],
+  "onAction": [
+    "Exécuté lors de l’activation de l’action.",
+    "מופעל בעת הפעלת הפעולה."
+  ],
+  "header": [
+    "Contenu affiché au-dessus des éléments.",
+    "תוכן עליון מעל הפריטים."
+  ],
+  "footer": [
+    "Contenu affiché sous les éléments.",
+    "תוכן תחתון מתחת לפריטים."
+  ],
+  "popupOffset": [
+    "Décalage du menu par rapport à son ancre.",
+    "היסט החלונית ביחס לעוגן."
+  ],
+  "subtitle": [
+    "Texte secondaire sous le titre.",
+    "כותרת משנה מתחת לכותרת."
+  ],
+  "leadingIcon": [
+    "Icône avant le texte.",
+    "סמל לפני הטקסט."
+  ],
+  "trailingIcon": [
+    "Icône après le texte.",
+    "סמל אחרי הטקסט."
+  ],
+  "expanded": [
+    "Indique si le contenu est déplié.",
+    "קובע אם התוכן פתוח."
+  ],
+  "onExpandedChange": [
+    "Reçoit l’état déplié ou replié demandé.",
+    "מקבל את מצב הפתיחה או הסגירה המבוקש."
+  ],
+  "leading": [
+    "Contenu au début de la ligne.",
+    "תוכן בתחילת השורה."
+  ],
+  "trailing": [
+    "Contenu à la fin de la ligne.",
+    "תוכן בסוף השורה."
+  ],
+  "isEditing": [
+    "Indique si le mode édition est actif.",
+    "מציין אם מצב העריכה פעיל."
+  ],
+  "onToggle": [
+    "Demande le basculement entre édition et lecture.",
+    "מבקש מעבר בין עריכה לתצוגה."
+  ],
+  "items": [
+    "Entrées affichées dans l’ordre.",
+    "רשימת הפריטים המוצגים לפי סדר."
+  ],
+  "titleMode": [
+    "Contrôle le mode d’affichage du titre.",
+    "קובע את אופן הצגת הכותרת."
+  ],
+  "id": [
+    "Identifiant unique de l’élément.",
+    "מזהה ייחודי של הפריט."
+  ],
+  "destructive": [
+    "Marque une action destructive.",
+    "מסמן פעולה הרסנית."
+  ],
+  "badgeCount": [
+    "Nombre affiché dans le badge de l’élément.",
+    "מספר המוצג בתג הפריט."
+  ],
+  "value": [
+    "Valeur actuelle affichée par le contrôle.",
+    "הערך הנוכחי המוצג בפקד."
+  ],
+  "valueRange": [
+    "Bornes minimale et maximale autorisées.",
+    "טווח הערכים המותר."
+  ],
+  "gradientColors": [
+    "Couleurs ordonnées du dégradé.",
+    "צבעי מעבר הצבע לפי סדר."
+  ],
+  "inGlassPlatter": [
+    "Enveloppe le contrôle dans un plateau de verre.",
+    "עוטף את הפקד בתוך משטח זכוכית."
+  ],
+  "currentValueLabel": [
+    "Affiche la valeur courante.",
+    "מציג את תווית הערך הנוכחי."
+  ],
+  "minimumValueLabel": [
+    "Libellé de la borne minimale.",
+    "תווית הערך המינימלי."
+  ],
+  "maximumValueLabel": [
+    "Libellé de la borne maximale.",
+    "תווית הערך המקסימלי."
+  ],
+  "accessibility": [
+    "Paramètres d’accessibilité de la surface.",
+    "הגדרות נגישות למשטח."
+  ],
+  "contentAlignment": [
+    "Alignement du contenu dans le conteneur.",
+    "יישור התוכן בתוך המכל."
+  ],
+  "scaleObserver": [
+    "Observe les variations d’échelle rendue.",
+    "מאזין לשינויים בקנה המידה."
+  ],
+  "overlayModifier": [
+    "Modificateur appliqué à la couche de superposition.",
+    "Modifier המוחל על שכבת העל."
+  ],
+  "surfaceModifier": [
+    "Modificateur appliqué à la couche de surface.",
+    "Modifier המוחל על שכבת המשטח."
+  ],
+  "isolateBackdrop": [
+    "Isole l’échantillonnage d’arrière-plan des surfaces voisines.",
+    "מפריד את דגימת הרקע ממשטחים סמוכים."
+  ],
+  "onMetaballManagedChanged": [
+    "Signale un changement de gestion métaballe.",
+    "מדווח על שינוי בניהול המטאבול."
+  ],
+  "isMetaballManaged": [
+    "Indique si le conteneur métaballe gère cette surface.",
+    "מציין אם מכל המטאבול מנהל משטח זה."
+  ],
+  "drawShadow": [
+    "Active le dessin de l’ombre portée.",
+    "מפעיל ציור צל חיצוני."
+  ],
+  "variant": [
+    "Variante de rendu du verre.",
+    "גרסת עיבוד הזכוכית."
+  ],
+  "interactive": [
+    "Active les réponses visuelles à l’interaction.",
+    "מפעיל תגובות חזותיות לאינטראקציה."
+  ],
+  "dimmingScrim": [
+    "Voile d’assombrissement de l’arrière-plan.",
+    "שכבת הצללה להכהיית הרקע."
+  ],
+  "solidFallbackColor": [
+    "Couleur opaque de repli si le verre est indisponible.",
+    "צבע מילוי אטום כאשר זכוכית אינה זמינה."
+  ],
+  "depthEffect": [
+    "Intensité de l’effet de profondeur du verre.",
+    "שולט בעומק האופטי של הזכוכית."
+  ],
+  "chromaticAberration": [
+    "Séparation chromatique sur les bords réfractés.",
+    "סטייה כרומטית בשולי השבירה."
+  ],
+  "adaptiveLuminance": [
+    "Adapte la luminosité à l’arrière-plan échantillonné.",
+    "מתאים בהירות לפי הרקע שנדגם."
+  ],
+  "onOpen": [
+    "Gère l’ouverture du lien.",
+    "מטפל בפתיחת הקישור."
+  ],
+  "rows": [
+    "Données affichées sous forme de lignes.",
+    "נתוני השורות המוצגות."
+  ],
+  "centerRows": [
+    "Centre le contenu des lignes.",
+    "ממרכז את תוכן השורות."
+  ],
+  "innerHeader": [
+    "En-tête interne de la liste.",
+    "כותרת פנימית בתוך הרשימה."
+  ],
+  "valueText": [
+    "Valeur secondaire affichée à côté du libellé.",
+    "טקסט ערך משני לצד התווית."
+  ],
+  "showChevron": [
+    "Affiche un chevron de navigation.",
+    "מציג חץ ניווט."
+  ],
+  "leadingActions": [
+    "Actions révélées par balayage au début de la ligne.",
+    "פעולות החלקה בתחילת השורה."
+  ],
+  "trailingActions": [
+    "Actions révélées par balayage à la fin de la ligne.",
+    "פעולות החלקה בסוף השורה."
+  ],
+  "menuOrder": [
+    "Ordre d’affichage des entrées du menu.",
+    "סדר הפריטים בתפריט."
+  ],
+  "dismissBehavior": [
+    "Contrôle quand le menu se ferme.",
+    "קובע מתי התפריט נסגר."
+  ],
+  "primaryAction": [
+    "Action déclenchée par un clic direct.",
+    "פעולה המופעלת בלחיצה ישירה."
+  ],
+  "triggerStyle": [
+    "Style du bouton déclencheur.",
+    "סגנון כפתור הטריגר."
+  ],
+  "triggerSize": [
+    "Taille du bouton déclencheur.",
+    "גודל כפתור הטריגר."
+  ],
+  "triggerRole": [
+    "Rôle sémantique du bouton déclencheur.",
+    "תפקיד סמנטי של כפתור הטריגר."
+  ],
+  "morphFromTrigger": [
+    "Anime l’ouverture par morphing depuis le déclencheur.",
+    "מנפיש פתיחה במורפינג מכפתור הטריגר."
+  ],
+  "anchor": [
+    "Point d’ancrage de la fenêtre contextuelle.",
+    "נקודת העיגון למיקום החלונית."
+  ],
+  "trigger": [
+    "Contenu qui ouvre la fenêtre contextuelle.",
+    "התוכן הפותח את החלונית."
+  ],
+  "flowProgress": [
+    "Progression de la transition du menu.",
+    "התקדמות מעבר התפריט."
+  ],
+  "trailingLabel": [
+    "Libellé complémentaire en fin d’élément.",
+    "תווית נוספת בסוף הפריט."
+  ],
+  "sectionHeader": [
+    "Titre d’un groupe d’éléments.",
+    "כותרת לקבוצת פריטים."
+  ],
+  "subItems": [
+    "Entrées du sous-menu imbriqué.",
+    "פריטי תת-התפריט."
+  ],
+  "dismissOnClick": [
+    "Ferme le menu après activation.",
+    "סוגר את התפריט לאחר לחיצה."
+  ],
+  "originX": [
+    "Pivot horizontal de la transition.",
+    "ציר אופקי לנקודת ההנפשה."
+  ],
+  "originY": [
+    "Pivot vertical de la transition.",
+    "ציר אנכי לנקודת ההנפשה."
+  ],
+  "state": [
+    "État conservé entre les recompositions.",
+    "מצב הנשמר בין הרכבות מחדש."
+  ],
+  "key": [
+    "Identifiant stable de la forme.",
+    "מזהה יציב לצורה."
+  ],
+  "unionId": [
+    "Regroupe les formes pouvant fusionner.",
+    "מזהה קבוצה לצורות שיכולות להתמזג."
+  ],
+  "zIndex": [
+    "Ordre d’empilement du dessin.",
+    "סדר ציור השכבות."
+  ],
+  "offset": [
+    "Décalage par rapport à la position de mise en page.",
+    "היסט ביחס למיקום הפריסה."
+  ],
+  "scale": [
+    "Facteur d’échelle de la forme.",
+    "קנה מידה של הצורה."
+  ],
+  "alpha": [
+    "Opacité de transparent à opaque.",
+    "שקיפות מ-0 עד 1."
+  ],
+  "animationScope": [
+    "Portée de coroutine pour les animations.",
+    "CoroutineScope להרצת אנימציות."
+  ],
+  "keyA": [
+    "Identifiant de la première forme de la paire.",
+    "מזהה הצורה הראשונה בזוג."
+  ],
+  "keyB": [
+    "Identifiant de la seconde forme de la paire.",
+    "מזהה הצורה השנייה בזוג."
+  ],
+  "events": [
+    "Gestionnaires des événements de fusion et séparation.",
+    "מטפלי אירועי מיזוג והפרדה."
+  ],
+  "highlightAngleDegrees": [
+    "Direction du reflet spéculaire en degrés.",
+    "זווית ההברקה במעלות."
+  ],
+  "highlightFalloff": [
+    "Rapidité d’atténuation du reflet.",
+    "קצב דעיכת ההברקה."
+  ],
+  "bridgeStrength": [
+    "Force du pont de fusion entre formes proches.",
+    "עוצמת הגשר בין צורות סמוכות."
+  ],
+  "overlapDamping": [
+    "Amortit la déformation lors du chevauchement.",
+    "מרסן עיוות בזמן חפיפה."
+  ],
+  "mergeEventThreshold": [
+    "Seuil déclenchant l’événement de fusion.",
+    "סף לדיווח על אירוע מיזוג."
+  ],
+  "velocityStretchFactor": [
+    "Étirement proportionnel à la vitesse.",
+    "מקדם מתיחה לפי מהירות."
+  ],
+  "maxVelocityStretch": [
+    "Plafonne l’étirement dû au mouvement.",
+    "מגביל את המתיחה המרבית בתנועה."
+  ],
+  "onMerged": [
+    "Appelé lorsque deux formes fusionnent.",
+    "מדווח כאשר שתי צורות מתמזגות."
+  ],
+  "onSeparated": [
+    "Appelé lorsque deux formes se séparent.",
+    "מדווח כאשר שתי צורות נפרדות."
+  ],
+  "sidebarItems": [
+    "Entrées de la barre latérale de navigation.",
+    "פריטי סרגל הצד."
+  ],
+  "selectedId": [
+    "Identifiant de l’élément sélectionné.",
+    "מזהה הפריט הנבחר כעת."
+  ],
+  "onSelect": [
+    "Reçoit l’identifiant de l’élément choisi.",
+    "מקבל את מזהה הפריט שנבחר."
+  ],
+  "sidebarHeader": [
+    "Contenu en haut de la barre latérale.",
+    "תוכן עליון בסרגל הצד."
+  ],
+  "sidebarFooter": [
+    "Contenu en bas de la barre latérale.",
+    "תוכן תחתון בסרגל הצד."
+  ],
+  "initialSidebarVisible": [
+    "Visibilité initiale de la barre latérale.",
+    "האם להציג את סרגל הצד בפתיחה."
+  ],
+  "detail": [
+    "Contenu composable du volet de détail.",
+    "תוכן Composable של חלונית הפרטים."
+  ],
+  "titleDisplayMode": [
+    "Mode d’affichage du titre (Inline ou Large).",
+    "מצב תצוגת הכותרת (Inline או Large)."
+  ],
+  "selectedIndices": [
+    "Ensemble des indices de lignes sélectionnées.",
+    "קבוצת האינדקסים של השורות הנבחרות."
+  ],
+  "onSelectedIndicesChange": [
+    "Appelé lorsque la sélection de lignes change.",
+    "מופעל בעת שינוי קבוצת השורות הנבחרות."
+  ],
+  "onSelectionChange": [
+    "Appelé lorsque la sélection change.",
+    "מופעל בעת שינוי הבחירה."
+  ],
+  "total": [
+    "Valeur totale cible pour calculer la progression (1f par défaut).",
+    "ערך יעד כולל לחישוב ההתקדמות (ברירת מחדל 1f)."
+  ],
+  "section": [
+    "Regroupe les entrées sous un titre de section.",
+    "מקבץ פריטים תחת כותרת מקטע."
+  ],
+  "badge": [
+    "Badge complémentaire affiché à côté de l’élément.",
+    "תג משלים לצד הפריט."
+  ],
+  "pageCount": [
+    "Nombre total de pages.",
+    "מספר העמודים הכולל."
+  ],
+  "currentPage": [
+    "Indice de la page actuellement visible.",
+    "אינדקס העמוד המוצג כעת."
+  ],
+  "onPageSelected": [
+    "Reçoit l’indice de page demandé.",
+    "מקבל את אינדקס העמוד המבוקש."
+  ],
+  "selectedIndex": [
+    "Indice de l’élément sélectionné.",
+    "אינדקס הפריט הנבחר."
+  ],
+  "onSelectedIndexChange": [
+    "Reçoit le nouvel indice sélectionné.",
+    "מקבל את האינדקס החדש שנבחר."
+  ],
+  "itemLabel": [
+    "Convertit chaque entrée en libellé affiché.",
+    "ממיר כל פריט לתווית תצוגה."
+  ],
+  "wheelVisibleCount": [
+    "Nombre de lignes visibles dans la roue.",
+    "מספר השורות הגלויות בגלגל."
+  ],
+  "solidSurface": [
+    "Utilise un remplissage de conteneur opaque.",
+    "משתמש ברקע אטום למכל."
+  ],
+  "onSegmentCrossed": [
+    "Appelé lors du passage sur un autre segment.",
+    "מדווח על מעבר למקטע אחר בגרירה."
+  ],
+  "itemContent": [
+    "Affiche le contenu d’un élément individuel.",
+    "מציג את התוכן של פריט בודד."
+  ],
+  "platterBlur": [
+    "Flou d’arrière-plan du conteneur de verre.",
+    "עוצמת טשטוש הרקע של משטח הזכוכית."
+  ],
+  "containerShape": [
+    "Contour du conteneur externe.",
+    "צורת קו המתאר של המכל החיצוני."
+  ],
+  "indicatorShape": [
+    "Contour de l’indicateur de sélection.",
+    "צורת מחוון הבחירה."
+  ],
+  "edge": [
+    "Côté préféré pour la fenêtre contextuelle.",
+    "הצד המועדף לפתיחת החלונית."
+  ],
+  "horizontalAlignment": [
+    "Alignement horizontal par rapport au déclencheur.",
+    "יישור אופקי ביחס לטריגר."
+  ],
+  "alignment": [
+    "Alignement par rapport à l’ancre.",
+    "יישור ביחס לעוגן."
+  ],
+  "colorScheme": [
+    "Palette de couleurs du thème.",
+    "ערכת צבעי התמה."
+  ],
+  "progress": [
+    "Fraction d’avancement (0f..1f ou null).",
+    "חלק ההתקדמות שהושלם (0f..1f או null)."
+  ],
+  "pullProgress": [
+    "Progression du geste tirer-pour-actualiser.",
+    "התקדמות המשיכה לרענון."
+  ],
+  "isRefreshing": [
+    "Affiche l’animation d’actualisation en cours.",
+    "מציג את אנימציית הרענון הפעילה."
+  ],
+  "query": [
+    "Texte de recherche actuel.",
+    "טקסט החיפוש הנוכחי."
+  ],
+  "onQueryChange": [
+    "Reçoit le texte de recherche modifié.",
+    "מקבל את טקסט החיפוש המעודכן."
+  ],
+  "placeholder": [
+    "Texte indicatif lorsque le champ est vide.",
+    "טקסט מציין מקום כשהשדה ריק."
+  ],
+  "isPresented": [
+    "Contrôle si la vue est présentée.",
+    "שולט בהצגת הרכיב."
+  ],
+  "onPresentedChange": [
+    "Reçoit le nouvel état de présentation demandé.",
+    "מקבל את מצב התצוגה המבוקש."
+  ],
+  "showCancelButton": [
+    "Affiche le bouton d’annulation.",
+    "מציג כפתור ביטול."
+  ],
+  "cancelText": [
+    "Libellé du bouton d’annulation.",
+    "טקסט כפתור הביטול."
+  ],
+  "cancelPosition": [
+    "Position du bouton d’annulation (End ou Start).",
+    "מיקום כפתור הביטול (End או Start)."
+  ],
+  "tokens": [
+    "Termes de recherche affichés en jetons.",
+    "אסימוני חיפוש פעילים."
+  ],
+  "onTokenRemove": [
+    "Gère la suppression d’un jeton de recherche.",
+    "מטפל בהסרת אסימון חיפוש."
+  ],
+  "scopes": [
+    "Catégories de recherche disponibles.",
+    "תחומי החיפוש הזמינים."
+  ],
+  "selectedScopeIndex": [
+    "Indice de la catégorie de recherche active.",
+    "אינדקס תחום החיפוש הנבחר."
+  ],
+  "onScopeSelected": [
+    "Reçoit la catégorie de recherche choisie.",
+    "מקבל את תחום החיפוש שנבחר."
+  ],
+  "scopeActivation": [
+    "Détermine quand la barre de portées apparaît.",
+    "קובע מתי מוצג סרגל התחומים."
+  ],
+  "suggestions": [
+    "Suggestions d’autocomplétion proposées.",
+    "רשימת הצעות ההשלמה."
+  ],
+  "onSuggestionSelected": [
+    "Gère la sélection d’une suggestion.",
+    "מטפל בבחירת הצעת חיפוש."
+  ],
+  "onVoiceClick": [
+    "Démarre la saisie vocale.",
+    "מפעיל את פעולת הקלט הקולי."
+  ],
+  "onSubmit": [
+    "Gère la validation de la recherche.",
+    "מטפל בשליחת החיפוש."
+  ],
+  "onFocusChanged": [
+    "Signale le gain ou la perte de focus.",
+    "מדווח על קבלת או איבוד מיקוד."
+  ],
+  "onCancel": [
+    "Gère l’annulation de la recherche.",
+    "מטפל בביטול החיפוש."
+  ],
+  "completionText": [
+    "Texte utilisé pour compléter la requête.",
+    "טקסט להשלמת שאילתת החיפוש."
+  ],
+  "token": [
+    "Jeton associé à la suggestion.",
+    "אסימון המשויך להצעה."
+  ],
+  "onValueChange": [
+    "Reçoit la nouvelle valeur proposée.",
+    "מקבל את הערך החדש המוצע."
+  ],
+  "errorText": [
+    "Message d’erreur de validation affiché sous le champ.",
+    "הודעת שגיאת אימות המוצגת לצד השדה."
+  ],
+  "allowRevealToggle": [
+    "Autorise l’affichage temporaire du mot de passe.",
+    "מאפשר הצגה זמנית של הסיסמה."
+  ],
+  "revealToggle": [
+    "Slot composable personnalisé remplaçant le bouton Afficher/Masquer.",
+    "חריץ Composable מותאם המחליף את כפתור ההצגה/הסתרה."
+  ],
+  "tabLabel": [
+    "Slot composable pour chaque onglet du sélecteur de couleur (Grille, Spectre, Curseurs).",
+    "חריץ Composable לתווית כל לשונית בבורר הצבעים (רשת, ספקטרום, מחוונים)."
+  ],
+  "channelLabel": [
+    "Slot composable pour les libellés des canaux couleur (Luminosité, R, G, B, A).",
+    "חריץ Composable לתוויות ערוצי הצבע (בהירות, R, G, B, A)."
+  ],
+  "confirmContent": [
+    "Slot composable remplaçant le texte du bouton de confirmation.",
+    "חריץ Composable המחליף את תוכן כפתור האישור."
+  ],
+  "monthYearHeader": [
+    "Slot composable affichant l’en-tête mois et année du calendrier.",
+    "חריץ Composable לכותרת החודש והשנה בלוח השנה."
+  ],
+  "weekdayHeader": [
+    "Slot composable pour chaque en-tête de jour de la semaine (0 = dimanche .. 6 = samedi).",
+    "חריץ Composable לכותרת כל יום בשבוע (0 = ראשון .. 6 = שבת)."
+  ],
+  "timeLabel": [
+    "Slot composable remplaçant le libellé par défaut « Time ».",
+    "חריץ Composable המחליף את התווית ברירת המחדל \"Time\"."
+  ],
+  "backButtonContent": [
+    "Slot composable pour le bouton de retour des sous-menus.",
+    "חריץ Composable לכפתור החזרה מתת-תפריט."
+  ],
+  "doneButtonContent": [
+    "Slot composable remplaçant le bouton « Done » de l’en-tête du menu.",
+    "חריץ Composable המחליף את כפתור הסגירה \"Done\" בראש התפריט."
+  ],
+  "cancelContent": [
+    "Slot composable personnalisant le contenu du bouton Annuler (texte ou icône).",
+    "חריץ Composable להתאמת תוכן כפתור הביטול (טקסט או סמל)."
+  ],
+  "suggestionTokenBadge": [
+    "Slot composable remplaçant le badge « + Token » des suggestions.",
+    "חריץ Composable המחליף את תג \"+ Token\" בהצעות החיפוש."
+  ],
+  "titleContent": [
+    "Slot composable remplaçant le texte du titre par défaut.",
+    "חריץ Composable המחליף את טקסט הכותרת כברירת מחדל."
+  ],
+  "descriptionContent": [
+    "Slot composable remplaçant le texte de description par défaut.",
+    "חריץ Composable המחליף את טקסט התיאור כברירת מחדל."
+  ],
+  "actionContent": [
+    "Slot composable remplaçant le contenu du bouton d’action principal.",
+    "חריץ Composable המחליף את תוכן כפתור הפעולה הראשי."
+  ],
+  "closeButtonContent": [
+    "Slot composable remplaçant l’icône du bouton de fermeture.",
+    "חריץ Composable המחליף את סמל כפתור הסגירה."
+  ],
+  "menuContent": [
+    "Contenu déclaratif personnalisé du menu recevant le rappel dismiss.",
+    "תוכן תפריט דקלרטיבי מותאם המקבל פונקציית dismiss לסגירה."
+  ],
+  "selectedItem": [
+    "Valeur de l’élément actuellement sélectionné.",
+    "ערך הפריט הנבחר כעת."
+  ],
+  "onSelectedItemChange": [
+    "Appelé lorsqu’une nouvelle valeur est sélectionnée.",
+    "מופעל כאשר נבחר ערך חדש."
+  ],
+  "supportsOpacity": [
+    "Active le réglage de l’opacité (alpha).",
+    "מאפשר כוונון אטימות (Alpha)."
+  ],
+  "detents": [
+    "Ensemble des hauteurs d’accroche prises en charge au glisser.",
+    "קבוצת נקודות הגובה הנתמכות בגרירת הגיליון."
+  ],
+  "onDetentChange": [
+    "Appelé lorsque l’utilisateur glisse la feuille vers un autre cran.",
+    "מופעל בעת גרירת הגיליון לנקודת גובה חדשה."
+  ],
+  "onItemSelected": [
+    "Appelé lorsqu’un élément de la barre latérale est sélectionné.",
+    "מופעל בעת בחירת פריט בסרגל הצד."
+  ],
+  "sidebar": [
+    "Contenu composable de la colonne latérale.",
+    "תוכן Composable של עמודת סרגל הצד."
+  ],
+  "onShare": [
+    "Gère la demande de partage.",
+    "מטפל בבקשת השיתוף."
+  ],
+  "detent": [
+    "Hauteur de repos de la feuille.",
+    "גובה המנוחה של הגיליון."
+  ],
+  "showDragIndicator": [
+    "Affiche la poignée de glissement supérieure.",
+    "מציג את ידית הגרירה העליונה."
+  ],
+  "steps": [
+    "Nombre de crans intermédiaires (0 pour un curseur continu).",
+    "מספר שנתות ביניים (0 לקלט רציף)."
+  ],
+  "onEditingChanged": [
+    "Signale le début ou la fin de l’édition.",
+    "מדווח על תחילת או סיום העריכה."
+  ],
+  "onValueChangeFinished": [
+    "Exécuté une fois l’ajustement de la valeur terminé.",
+    "מופעל לאחר סיום שינוי הערך."
+  ],
+  "onStepCrossed": [
+    "Signale le franchissement d’un cran discret.",
+    "מדווח על חציית שנתה בדידה."
+  ],
+  "onBoundaryReached": [
+    "Signale l’atteinte d’une borne de plage.",
+    "מדווח על הגעה לקצה הטווח."
+  ],
+  "tickTopGap": [
+    "Espace au-dessus des graduations.",
+    "מרווח מעל השנתות."
+  ],
+  "maxOverhang": [
+    "Distance maximale de dépassement hors de la piste.",
+    "מרחק גלישה מרבי מעבר לקצות המסילה."
+  ],
+  "velocityHorizontalFactor": [
+    "Facteur de déformation horizontale lié à la vitesse.",
+    "מקדם עיוות אופקי לפי מהירות."
+  ],
+  "velocityVerticalFactor": [
+    "Facteur de déformation verticale lié à la vitesse.",
+    "מקדם עיוות אנכי לפי מהירות."
+  ],
+  "step": [
+    "Incrément ajouté ou soustrait à chaque action.",
+    "הערך המתווסף או מופחת בכל צעד."
+  ],
+  "wraps": [
+    "Revient à la borne opposée en fin de plage.",
+    "חוזר לקצה הנגדי בהגעה לגבול."
+  ],
+  "autoRepeat": [
+    "Répète l’action tant que le bouton reste maintenu.",
+    "חוזר על הפעולה בלחיצה ממושכת."
+  ],
+  "initialRepeatDelayMs": [
+    "Délai initial avant répétition (en ms).",
+    "השהיה ראשונית לפני חזרה (במילישניות)."
+  ],
+  "repeatIntervalMs": [
+    "Intervalle entre répétitions (en ms).",
+    "מרווח בין חזרות (במילישניות)."
+  ],
+  "fastRepeatIntervalMs": [
+    "Intervalle accéléré entre répétitions (en ms).",
+    "מרווח מואץ בין חזרות (במילישניות)."
+  ],
+  "fastRepeatThreshold": [
+    "Seuil d’accélération de la répétition.",
+    "סף המעבר לחזרה מואצת."
+  ],
+  "buttonPhysics": [
+    "Paramètres de mouvement des boutons du sélecteur pas à pas.",
+    "הגדרות תנועה לכפתורי בורר הצעדים."
+  ],
+  "selectedTabIndex": [
+    "Indice de l’onglet actif.",
+    "אינדקס הלשונית הפעילה."
+  ],
+  "onTabSelected": [
+    "Reçoit l’indice de l’onglet choisi.",
+    "מקבל את אינדקס הלשונית שנבחרה."
+  ],
+  "inactiveItem": [
+    "Contenu d’un onglet au repos.",
+    "תצוגת לשונית במצב מנוחה."
+  ],
+  "activeItem": [
+    "Contenu d’un onglet actif.",
+    "תצוגת לשונית במצב פעיל."
+  ],
+  "barShape": [
+    "Contour de la barre d’onglets.",
+    "צורת קו המתאר של סרגל הלשוניות."
+  ],
+  "inactiveIndicatorShape": [
+    "Contour de l’indicateur au repos.",
+    "צורת המחוון במצב מנוחה."
+  ],
+  "activeIndicatorShape": [
+    "Contour de l’indicateur pendant l’interaction.",
+    "צורת המחוון בזמן אינטראקציה."
+  ],
+  "inactive": [
+    "Contenu ou apparence au repos.",
+    "תוכן או מראה במצב מנוחה."
+  ],
+  "active": [
+    "Contenu ou apparence pendant l’interaction.",
+    "תוכן או מראה במצב פעיל."
+  ],
+  "initialIndex": [
+    "Onglet sélectionné à l’initialisation.",
+    "אינדקס הלשונית הנבחרת באתחול."
+  ],
+  "tabsCount": [
+    "Nombre total d’onglets.",
+    "מספר הלשוניות הכולל."
+  ],
+  "newPhysics": [
+    "Remplace les paramètres de mouvement.",
+    "מחליף את הגדרות התנועה."
+  ],
+  "newEvents": [
+    "Remplace les gestionnaires d’événements.",
+    "מחליף את מטפלי האירועים."
+  ],
+  "maxOverhangPx": [
+    "Dépassement maximal au-delà du bord (en pixels).",
+    "מרחק גלישה מרבי מעבר לקצה (בפיקסלים)."
+  ],
+  "overhangCushionPx": [
+    "Distance d’amortissement de bord (en pixels).",
+    "מרחק ריפוד בקצה (בפיקסלים)."
+  ],
+  "x": [
+    "Coordonnée horizontale utilisée pour le test de contact.",
+    "קואורדינטת X לבדיקת פגיעה בלשונית."
+  ],
+  "padHorizontalPx": [
+    "Marge interne horizontale (en pixels).",
+    "ריפוד אופקי פנימי (בפיקסלים)."
+  ],
+  "isLtr": [
+    "Indique un ordre des onglets de gauche à droite.",
+    "קובע אם סדר הלשוניות הוא משמאל לימין."
+  ],
+  "lastX": [
+    "Position horizontale précédente du pointeur.",
+    "מיקום ה-X הקודם של המצביע."
+  ],
+  "index": [
+    "Indice de l’onglet cible.",
+    "אינדקס הפריט המבוקש."
+  ],
+  "overhangResistance": [
+    "Résistance au glisser au-delà d’un bord.",
+    "התנגדות לגרירה מעבר לקצה."
+  ],
+  "overhangBounceAmplitude": [
+    "Amplitude du rebond au bord.",
+    "עוצמת הקפיצה חזרה מהקצה."
+  ],
+  "overhangCushion": [
+    "Distance sur laquelle s’applique la résistance de bord.",
+    "טווח החלת ההתנגדות בקצה."
+  ],
+  "maxVelocityCoerce": [
+    "Vitesse maximale prise en compte par l’animation.",
+    "מהירות מרבית המותרת באנימציה."
+  ],
+  "dragVisibilityThreshold": [
+    "Seuil de convergence de l’animation de glisser.",
+    "סף סיום לאנימציית הגרירה."
+  ],
+  "dockingInertiaFactor": [
+    "Influence de l’inertie lors de l’accostage.",
+    "מקדם אינרציה בעת העגינה."
+  ],
+  "dropletElasticity": [
+    "Souplesse d’étirement de la gouttelette mobile.",
+    "גמישות המתיחה של הטיפה הנעה."
+  ],
+  "dockingShrinkThreshold": [
+    "Seuil de rétraction de l’indicateur à l’arrêt.",
+    "סף התכווצות המחוון בעת ההתייצבות."
+  ],
+  "platterActivationDurationMillis": [
+    "Durée d’activation du plateau (en ms).",
+    "משך אנימציית הפעלת המשטח (במילישניות)."
+  ],
+  "columns": [
+    "Définitions des colonnes du tableau.",
+    "הגדרות העמודות של הטבלה."
+  ],
+  "onRowClick": [
+    "Gère le clic sur une ligne.",
+    "מטפל בלחיצה על שורה."
+  ],
+  "weight": [
+    "Poids relatif de largeur de colonne.",
+    "משקל רוחב יחסי של העמודה."
+  ],
+  "sortKey": [
+    "Extrait la valeur utilisée pour le tri.",
+    "מחלץ את הערך המשמש למיון."
+  ],
+  "cell": [
+    "Affiche la cellule de la colonne pour chaque ligne.",
+    "מציג את תא העמודה לכל שורה."
+  ],
+  "readOnly": [
+    "Autorise la lecture sans modification.",
+    "קריאה בלבד ללא עריכה."
+  ],
+  "characterLimit": [
+    "Nombre maximal de caractères autorisés.",
+    "מגבלת התווים המרבית."
+  ],
+  "textStyle": [
+    "Style typographique du texte éditable.",
+    "סגנון הטיפוגרפיה של הטקסט."
+  ],
+  "singleLine": [
+    "Limite la saisie à une seule ligne.",
+    "מגביל את הקלט לשורה אחת."
+  ],
+  "maxLines": [
+    "Nombre maximal de lignes visibles.",
+    "מספר השורות הגלויות המרבי."
+  ],
+  "showClearButton": [
+    "Affiche un bouton pour effacer le champ.",
+    "מציג כפתור לניקוי השדה."
+  ],
+  "outputTransformation": [
+    "Formate le texte affiché sans modifier la valeur stockée.",
+    "מעצב את הטקסט המוצג בלי לשנות את הערך השמור."
+  ],
+  "keyboardOptions": [
+    "Configure le clavier et sa touche d’action.",
+    "מגדיר את סוג המקלדת ומקש הפעולה."
+  ],
+  "onDismiss": [
+    "Gère la fermeture de la carte conseil.",
+    "מטפל בסגירת כרטיס הטיפ."
+  ],
+  "tone": [
+    "Style visuel sémantique de la notification.",
+    "סגנון סמנטי של ההודעה."
+  ],
+  "autoDismissMillis": [
+    "Délai avant fermeture automatique (en ms).",
+    "זמן המתנה לפני סגירה אוטומטית (במילישניות)."
+  ],
+  "checked": [
+    "État activé ou désactivé actuel.",
+    "מצב המתג הנוכחי (מופעל/כבוי)."
+  ],
+  "onCheckedChange": [
+    "Reçoit le nouvel état demandé de l’interrupteur.",
+    "מקבל את מצב המתג המבוקש."
+  ],
+  "onThresholdCrossed": [
+    "Signale le franchissement du seuil de bascule.",
+    "מדווח על חציית סף ההחלפה."
+  ],
+  "dragThresholdPx": [
+    "Distance de glisser (en px) pour déclencher la bascule.",
+    "מרחק גרירה (בפיקסלים) להפעלת ההחלפה."
+  ],
+  "overhangLimit": [
+    "Limite de déplacement au-delà de la piste.",
+    "מגבלת תנועה מעבר למסילה."
+  ],
+  "animateCorners": [
+    "Anime séparément le rayon des coins pendant le morphing.",
+    "מנפיש בנפרד את רדיוס הפינות במהלך המורפינג."
+  ],
+  "prewarmShaders": [
+    "Exécute automatiquement le préchauffage en 3 étapes LiquidGlassPrewarm.",
+    "מריץ אוטומטית את החימום המוקדם LiquidGlassPrewarm פעם אחת לתהליך."
+  ],
+  "hapticsPolicy": [
+    "Configure le routage haptique natif iOS Taptic Engine et Android.",
+    "מגדיר את מדיניות ההפטיקה הטבעית ב-iOS ובאנדרואיד."
+  ],
+  "controlSize": [
+    "Taille par défaut appliquée aux composants enfants.",
+    "גודל הפקד כברירת מחדל לרכיבי בן."
+  ],
+  "fontFamily": [
+    "Famille de police par défaut des composants Liquid.",
+    "משפחת הגופנים כברירת מחדל לרכיבי Liquid."
+  ],
+  "glassOpticsOverride": [
+    "Surcharge globale de réfraction, flou et reflets.",
+    "עקיפה גלובלית של פרמטרי האופטיקה של הזכוכית."
+  ],
+  "onSensoryFeedback": [
+    "Rappel invoqué lorsqu’un composant émet un retour sensoriel.",
+    "פונקציית קריאה חוזרת בעת הפעלת משוב חושי."
+  ],
+  "renderQuality": [
+    "Préréglage de qualité de rendu (Liquid, Frosted ou Solid).",
+    "רמת איכות העיבוד (Liquid, Frosted או Solid)."
+  ],
+  "initialValue": [
+    "Valeur initiale de l’animation.",
+    "ערך התחלתי של האנימציה."
+  ],
+  "initialValueRange": [
+    "Plage initiale autorisée pour la valeur animée.",
+    "טווח הערכים ההתחלתי המותר לאנימציה."
+  ],
+  "visibilityThreshold": [
+    "Seuil minimal de convergence de l’animation.",
+    "סף מינימלי להתכנסות האנימציה."
+  ],
+  "initialScale": [
+    "Échelle initiale au repos.",
+    "קנה מידה התחלתי במנוחה."
+  ],
+  "pressedScaleX": [
+    "Échelle horizontale pendant l’appui.",
+    "קנה מידה אופקי בעת לחיצה."
+  ],
+  "pressedScaleY": [
+    "Échelle verticale pendant l’appui.",
+    "קנה מידה אנכי בעת לחיצה."
+  ],
+  "onDragStarted": [
+    "Appelé au début d’un geste de glisser.",
+    "מופעל בתחילת מחוות גרירה."
+  ],
+  "onDragStopped": [
+    "Appelé à la fin d’un geste de glisser.",
+    "מופעל בסיום מחוות גרירה."
+  ],
+  "onDrag": [
+    "Appelé à chaque mise à jour du glisser.",
+    "מופעל בכל עדכון של תנועת הגרירה."
+  ],
+  "onAnimationSettled": [
+    "Appelé une fois l’animation à ressort stabilisée.",
+    "מופעל לאחר התייצבות אנימציית הקפיץ."
+  ],
+  "surface": [
+    "Descripteur de surface à présenter dans SurfaceHost.",
+    "מתאר המשטח להצגה במחסנית SurfaceHost."
+  ],
+  "accent": [
+    "Couleur d’accentuation principale du thème.",
+    "צבע ההדגשה הראשי של ערכת הנושא."
+  ],
+  "success": [
+    "Couleur sémantique pour les états de succès.",
+    "צבע סמנטי למצבי הצלחה."
+  ],
+  "glassClearSurface": [
+    "Couleur de fond des surfaces de verre clair.",
+    "צבע מילוי למשטחי זכוכית שקופה."
+  ],
+  "glassProminentSurface": [
+    "Couleur de surface pour le verre mis en avant.",
+    "צבע משטח לזכוכית מודגשת."
+  ],
+  "glassSolidFallback": [
+    "Couleur opaque de repli en mode Solid ou transparence réduite.",
+    "צבע אטום חלופי במצב Solid או שקיפות מופחתת."
+  ],
+  "glassBorder": [
+    "Couleur de bordure fine des surfaces en verre.",
+    "צבע המסגרת הדקה של משטחי הזכוכית."
+  ],
+  "glassHighlight": [
+    "Couleur du reflet spéculaire sur les bords.",
+    "צבע ההברקה בשולי הזכוכית."
+  ],
+  "onGlass": [
+    "Couleur principale du contenu sur surface de verre.",
+    "צבע תוכן ראשי על גבי משטח זכוכית."
+  ],
+  "onGlassSecondary": [
+    "Couleur secondaire du contenu sur surface de verre.",
+    "צבע תוכן משני על גבי משטח זכוכית."
+  ],
+  "onProminent": [
+    "Couleur du contenu sur surface accentuée.",
+    "צבע התוכן על גבי משטח מודגש."
+  ],
+  "controlTrack": [
+    "Couleur de fond des pistes de contrôles.",
+    "צבע רקע למסילות פקדים."
+  ],
+  "controlTrackBorder": [
+    "Couleur de bordure des pistes de contrôles.",
+    "צבע מסגרת למסילות פקדים."
+  ],
+  "controlThumb": [
+    "Couleur de remplissage des curseurs mobiles.",
+    "צבע מילוי לידיות פקדים נגררות."
+  ],
+  "reduceTransparency": [
+    "Remplace la translucidité par des surfaces opaques accessibles.",
+    "מחליף שקיפות במשטחים אטומים לנגישות."
+  ],
+  "increaseContrast": [
+    "Renforce le contraste des bordures et du contenu.",
+    "מגביר את ניגודיות המסגרות והטקסט."
+  ],
+  "initialColor": [
+    "Couleur initiale à l’ouverture du sélecteur.",
+    "צבע התחלתי בעת פתיחת הבורר."
+  ],
+  "initialDate": [
+    "Date initiale à l’ouverture du sélecteur.",
+    "תאריך התחלתי בעת פתיחת הבורר."
+  ],
+  "initialTime": [
+    "Heure initiale lorsque la sélection d’heure est activée.",
+    "שעה התחלתית כאשר בחירת שעה פעילה."
+  ],
+  "confirmTitle": [
+    "Libellé du bouton de confirmation.",
+    "תווית כפתור האישור."
+  ],
+  "visibleCount": [
+    "Nombre de lignes visibles dans la roue.",
+    "מספר השורות הגלויות בגלגל."
+  ],
+  "itemHeight": [
+    "Hauteur de chaque ligne dans la roue.",
+    "גובה כל שורה בגלגל."
+  ],
+  "accentColor": [
+    "Couleur d’accentuation.",
+    "צבע הדגשה."
+  ],
+  "actionWidth": [
+    "Largeur du bouton d’action.",
+    "רוחב כפתור הפעולה."
+  ],
+  "activeItemColor": [
+    "Couleur de l’élément actif.",
+    "צבע הפריט הפעיל."
+  ],
+  "activeItemScale": [
+    "Échelle de l’élément actif.",
+    "קנה מידה של הפריט הפעיל."
+  ],
+  "activeTrackColor": [
+    "Couleur de la piste active.",
+    "צבע המסילה הפעילה."
+  ],
+  "borderColor": [
+    "Couleur de la bordure.",
+    "צבע המסגרת."
+  ],
+  "borderWidth": [
+    "Épaisseur de la bordure.",
+    "עובי המסגרת."
+  ],
+  "checkedTrackColor": [
+    "Couleur de la piste en état activé.",
+    "צבע המסילה במצב מופעל."
+  ],
+  "chromaticAberrationAmount": [
+    "Intensité de l’aberration chromatique.",
+    "עוצמת הסטייה הכרומטית."
+  ],
+  "circularSize": [
+    "Diamètre de l’indicateur circulaire.",
+    "גודל המחוון העגול."
+  ],
+  "containerBorderColor": [
+    "Couleur de bordure du conteneur.",
+    "צבע מסגרת המכל."
+  ],
+  "containerColor": [
+    "Couleur de fond du conteneur.",
+    "צבע רקע המכל."
+  ],
+  "containerHeight": [
+    "Hauteur du conteneur.",
+    "גובה המכל."
+  ],
+  "contentColor": [
+    "Couleur du contenu.",
+    "צבע התוכן."
+  ],
+  "dividerColor": [
+    "Couleur du séparateur.",
+    "צבע קו ההפרדה."
+  ],
+  "dividerHeight": [
+    "Hauteur du séparateur.",
+    "גובה קו ההפרדה."
+  ],
+  "dividerHorizontalPadding": [
+    "Marge horizontale du séparateur.",
+    "ריפוד אופקי של קו ההפרדה."
+  ],
+  "dividerThickness": [
+    "Épaisseur du séparateur.",
+    "עובי קו ההפרדה."
+  ],
+  "dockingDampingRatio": [
+    "Amortissement du ressort d’accostage.",
+    "מקדם ריסון קפיץ העגינה."
+  ],
+  "dockingStiffness": [
+    "Raideur du ressort d’accostage.",
+    "קשיחות קפיץ העגינה."
+  ],
+  "dragDampingRatio": [
+    "Amortissement du ressort de glisser.",
+    "מקדם ריסון קפיץ הגרירה."
+  ],
+  "dragStiffness": [
+    "Raideur du ressort de glisser.",
+    "קשיחות קפיץ הגרירה."
+  ],
+  "expandedWidth": [
+    "Largeur à l’état déployé.",
+    "רוחב במצב מורחב."
+  ],
+  "growDampingRatio": [
+    "Amortissement du ressort d’agrandissement.",
+    "מקדם ריסון קפיץ ההגדלה."
+  ],
+  "growStiffness": [
+    "Raideur du ressort d’agrandissement.",
+    "קשיחות קפיץ ההגדלה."
+  ],
+  "height": [
+    "Hauteur.",
+    "גובה."
+  ],
+  "highlightAlpha": [
+    "Opacité du reflet spéculaire.",
+    "שקיפות ההברקה."
+  ],
+  "highlightColor": [
+    "Couleur du reflet spéculaire.",
+    "צבע ההברקה."
+  ],
+  "highlightSheenAlpha": [
+    "Opacité de l’éclat spéculaire.",
+    "שקיפות הברק המשני."
+  ],
+  "highlightWidth": [
+    "Largeur du reflet de bord.",
+    "רוחב ההברקה."
+  ],
+  "horizontalPadding": [
+    "Marge interne horizontale.",
+    "ריפוד אופקי."
+  ],
+  "iconSize": [
+    "Taille de l’icône.",
+    "גודל הסמל."
+  ],
+  "iconStrokeWidth": [
+    "Épaisseur de trait de l’icône.",
+    "עובי קו הסמל."
+  ],
+  "inactiveItemColor": [
+    "Couleur de l’élément inactif.",
+    "צבע הפריט הלא פעיל."
+  ],
+  "inactiveTrackColor": [
+    "Couleur de la piste inactive.",
+    "צבע המסילה הלא פעילה."
+  ],
+  "indicatorActiveHeightScale": [
+    "Échelle de hauteur de l’indicateur actif.",
+    "קנה מידה לגובה המחוון הפעיל."
+  ],
+  "indicatorActiveScale": [
+    "Échelle globale de l’indicateur actif.",
+    "קנה מידה של המחוון הפעיל."
+  ],
+  "indicatorActiveTint": [
+    "Teinte de l’indicateur actif.",
+    "גוון המחוון הפעיל."
+  ],
+  "indicatorActiveWidthScale": [
+    "Échelle de largeur de l’indicateur actif.",
+    "קנה מידה לרוחב המחוון הפעיל."
+  ],
+  "indicatorBorderColor": [
+    "Couleur de bordure de l’indicateur.",
+    "צבע מסגרת המחוון."
+  ],
+  "indicatorBorderWidth": [
+    "Épaisseur de bordure de l’indicateur.",
+    "עובי מסגרת המחוון."
+  ],
+  "indicatorColor": [
+    "Couleur de l’indicateur.",
+    "צבע המחוון."
+  ],
+  "indicatorHighlightAlpha": [
+    "Opacité du reflet de l’indicateur.",
+    "שקיפות הברקת המחוון."
+  ],
+  "indicatorIdleColor": [
+    "Couleur de l’indicateur au repos.",
+    "צבע המחוון במנוחה."
+  ],
+  "indicatorIdleHeight": [
+    "Hauteur de l’indicateur au repos.",
+    "גובה המחוון במנוחה."
+  ],
+  "indicatorInnerShadowAlpha": [
+    "Opacité de l’ombre interne de l’indicateur.",
+    "שקיפות הצל הפנימי של המחוון."
+  ],
+  "indicatorInnerShadowRadius": [
+    "Rayon de l’ombre interne de l’indicateur.",
+    "רדיוס הצל הפנימי של המחוון."
+  ],
+  "indicatorRefractionAmount": [
+    "Intensité de réfraction de l’indicateur.",
+    "עוצמת השבירה של המחוון."
+  ],
+  "indicatorRefractionHeightMax": [
+    "Hauteur de réfraction maximale de l’indicateur.",
+    "גובה שבירה מרבי של המחוון."
+  ],
+  "indicatorRefractionHeightMin": [
+    "Hauteur de réfraction minimale de l’indicateur.",
+    "גובה שבירה מזערי של המחוון."
+  ],
+  "indicatorShadowAlpha": [
+    "Opacité de l’ombre de l’indicateur.",
+    "שקיפות צל המחוון."
+  ],
+  "indicatorShadowRadius": [
+    "Rayon de l’ombre de l’indicateur.",
+    "רדיוס צל המחוון."
+  ],
+  "initialColors": [
+    "Palette de couleurs initiale.",
+    "ערכת צבעים התחלתית."
+  ],
+  "initialOptics": [
+    "Paramètres optiques initiaux.",
+    "הגדרות אופטיקה התחלתיות."
+  ],
+  "initialPhysics": [
+    "Paramètres physiques initiaux.",
+    "הגדרות פיזיקה התחלתיות."
+  ],
+  "initialSpacing": [
+    "Espacement initial.",
+    "ריווח התחלתי."
+  ],
+  "innerShadowAlpha": [
+    "Opacité de l’ombre interne.",
+    "שקיפות הצל הפנימי."
+  ],
+  "innerShadowColor": [
+    "Couleur de l’ombre interne.",
+    "צבע הצל הפנימי."
+  ],
+  "innerShadowRadius": [
+    "Rayon de l’ombre interne.",
+    "רדיוס הצל הפנימי."
+  ],
+  "itemActiveScale": [
+    "Échelle de l’élément pendant l’appui.",
+    "קנה מידה של הפריט במצב פעיל."
+  ],
+  "itemHorizontalPadding": [
+    "Marge interne horizontale de l’élément.",
+    "ריפוד אופקי של הפריט."
+  ],
+  "itemSpacing": [
+    "Espacement entre éléments.",
+    "מרווח בין פריטים."
+  ],
+  "maxHeight": [
+    "Hauteur maximale.",
+    "גובה מרבי."
+  ],
+  "maxWidth": [
+    "Largeur maximale.",
+    "רוחב מרבי."
+  ],
+  "menuWidth": [
+    "Largeur du menu.",
+    "רוחב התפריט."
+  ],
+  "minHeight": [
+    "Hauteur minimale.",
+    "גובה מזערי."
+  ],
+  "minWidth": [
+    "Largeur minimale.",
+    "רוחב מזערי."
+  ],
+  "onBoundaryPull": [
+    "Appelé lors d’une traction au-delà de la borne.",
+    "מופעל בעת משיכה מעבר לגבול."
+  ],
+  "onDockingSettled": [
+    "Appelé une fois l’accostage terminé.",
+    "מופעל לאחר השלמת העגינה."
+  ],
+  "onDockingStarted": [
+    "Appelé au début de l’accostage.",
+    "מופעל בתחילת העגינה."
+  ],
+  "onDropletActivated": [
+    "Appelé à l’activation de la gouttelette.",
+    "מופעל בעת הפעלת הטיפה."
+  ],
+  "onDropletDeactivated": [
+    "Appelé à la désactivation de la gouttelette.",
+    "מופעל בעת כיבוי הטיפה."
+  ],
+  "onMaxOverhangReached": [
+    "Appelé lorsque le dépassement maximal est atteint.",
+    "מופעל בהגעה לגלישה המרבית."
+  ],
+  "onSlotHovered": [
+    "Appelé lors du survol d’un emplacement.",
+    "מופעל בעת ריחוף מעל מיקום."
+  ],
+  "onTabCrossed": [
+    "Appelé lors du franchissement d’un onglet.",
+    "מופעל בעת חציית לשונית."
+  ],
+  "overhangReturnDampingRatio": [
+    "Amortissement du retour après dépassement.",
+    "מקדם ריסון חזרה מגלישה."
+  ],
+  "overhangReturnStiffness": [
+    "Raideur du ressort de retour après dépassement.",
+    "קשיחות קפיץ החזרה מגלישה."
+  ],
+  "overhangSettlingDampingRatio": [
+    "Amortissement de stabilisation après dépassement.",
+    "מקדם ריסון התייצבות מגלישה."
+  ],
+  "overhangSettlingStiffness": [
+    "Raideur de stabilisation après dépassement.",
+    "קשיחות קפיץ ההתייצבות מגלישה."
+  ],
+  "platterBorderColor": [
+    "Couleur de bordure du plateau de verre.",
+    "צבע מסגרת משטח הזכוכית."
+  ],
+  "platterColor": [
+    "Couleur du plateau de verre.",
+    "צבע משטח הזכוכית."
+  ],
+  "platterHeight": [
+    "Hauteur du plateau de verre.",
+    "גובה משטח הזכוכית."
+  ],
+  "platterHighlightAlpha": [
+    "Opacité du reflet du plateau de verre.",
+    "שקיפות ההברקה של משטח הזכוכית."
+  ],
+  "platterRefractionAmount": [
+    "Intensité de réfraction du plateau de verre.",
+    "עוצמת השבירה של משטח הזכוכית."
+  ],
+  "platterRefractionHeight": [
+    "Hauteur de réfraction du plateau de verre.",
+    "גובה השבירה של משטח הזכוכית."
+  ],
+  "pressDampingRatio": [
+    "Amortissement du ressort d’appui.",
+    "מקדם ריסון קפיץ הלחיצה."
+  ],
+  "pressStiffness": [
+    "Raideur du ressort d’appui.",
+    "קשיחות קפיץ הלחיצה."
+  ],
+  "pressedScale": [
+    "Échelle appliquée lors de l’appui.",
+    "קנה מידה בזמן לחיצה."
+  ],
+  "prominentBorderColor": [
+    "Couleur de bordure du bouton mis en avant.",
+    "צבע מסגרת כפתור מודגש."
+  ],
+  "prominentContentColor": [
+    "Couleur de contenu du bouton mis en avant.",
+    "צבע תוכן כפתור מודגש."
+  ],
+  "refractionHeightMax": [
+    "Hauteur de réfraction maximale.",
+    "גובה שבירה מרבי."
+  ],
+  "refractionHeightMin": [
+    "Hauteur de réfraction minimale.",
+    "גובה שבירה מזערי."
+  ],
+  "releaseDampingRatio": [
+    "Amortissement du ressort de relâchement.",
+    "מקדם ריסון קפיץ השחרור."
+  ],
+  "releaseStiffness": [
+    "Raideur du ressort de relâchement.",
+    "קשיחות קפיץ השחרור."
+  ],
+  "selectedActiveTint": [
+    "Teinte active de l’élément sélectionné.",
+    "גוון פעיל של הפריט הנבחר."
+  ],
+  "selectedBorderColor": [
+    "Couleur de bordure de l’élément sélectionné.",
+    "צבע מסגרת הפריט הנבחר."
+  ],
+  "selectedContentColor": [
+    "Couleur de contenu de l’élément sélectionné.",
+    "צבע תוכן הפריט הנבחר."
+  ],
+  "selectedPillColor": [
+    "Couleur de la capsule sélectionnée.",
+    "צבע הגלולה הנבחרת."
+  ],
+  "shadowAlpha": [
+    "Opacité de l’ombre.",
+    "שקיפות הצל."
+  ],
+  "shadowColor": [
+    "Couleur de l’ombre.",
+    "צבע הצל."
+  ],
+  "shadowRadius": [
+    "Rayon de flou de l’ombre.",
+    "רדיוס הצל."
+  ],
+  "shrinkDampingRatio": [
+    "Amortissement du ressort de rétraction.",
+    "מקדם ריסון קפיץ ההתכווצות."
+  ],
+  "shrinkStiffness": [
+    "Raideur du ressort de rétraction.",
+    "קשיחות קפיץ ההתכווצות."
+  ],
+  "sidebarWidth": [
+    "Largeur de la barre latérale.",
+    "רוחב סרגל הצד."
+  ],
+  "slideDampingRatio": [
+    "Amortissement du ressort de glissement.",
+    "מקדם ריסון קפיץ ההחלקה."
+  ],
+  "slideStiffness": [
+    "Raideur du ressort de glissement.",
+    "קשיחות קפיץ ההחלקה."
+  ],
+  "strokeWidth": [
+    "Épaisseur du trait.",
+    "עובי הקו."
+  ],
+  "surfaceAlpha": [
+    "Opacité de la surface.",
+    "שקיפות המשטח."
+  ],
+  "surfaceColor": [
+    "Couleur de la surface.",
+    "צבע המשטח."
+  ],
+  "tabWidth": [
+    "Largeur d’un onglet.",
+    "רוחב הלשונית."
+  ],
+  "thumbActiveHeightScale": [
+    "Échelle de hauteur du curseur actif.",
+    "קנה מידה לגובה הידית הפעילה."
+  ],
+  "thumbActiveTint": [
+    "Teinte du curseur actif.",
+    "גוון הידית הפעילה."
+  ],
+  "thumbActiveWidthScale": [
+    "Échelle de largeur du curseur actif.",
+    "קנה מידה לרוחב הידית הפעילה."
+  ],
+  "thumbBorderColor": [
+    "Couleur de bordure du curseur.",
+    "צבע מסגרת הידית."
+  ],
+  "thumbColor": [
+    "Couleur du curseur.",
+    "צבע הידית."
+  ],
+  "thumbIdleHeight": [
+    "Hauteur du curseur au repos.",
+    "גובה הידית במנוחה."
+  ],
+  "thumbIdleWidth": [
+    "Largeur du curseur au repos.",
+    "רוחב הידית במנוחה."
+  ],
+  "thumbPadding": [
+    "Marge interne du curseur.",
+    "ריפוד הידית."
+  ],
+  "tickColor": [
+    "Couleur des graduations.",
+    "צבע השנתות."
+  ],
+  "tintedContentColor": [
+    "Couleur de contenu du bouton teinté.",
+    "צבע תוכן של כפתור צבוע."
+  ],
+  "totalWidth": [
+    "Largeur totale.",
+    "רוחב כולל."
+  ],
+  "trackBorderColor": [
+    "Couleur de bordure de la piste.",
+    "צבע מסגרת המסילה."
+  ],
+  "trackColor": [
+    "Couleur de la piste.",
+    "צבע המסילה."
+  ],
+  "trackHeight": [
+    "Hauteur de la piste.",
+    "גובה המסילה."
+  ],
+  "triggerSurfaceColor": [
+    "Couleur de surface du bouton déclencheur.",
+    "צבע משטח כפתור הטריגר."
+  ],
+  "uncheckedTrackColor": [
+    "Couleur de la piste en état désactivé.",
+    "צבע המסילה במצב כבוי."
+  ],
+  "unselectedContentColor": [
+    "Couleur de contenu des éléments non sélectionnés.",
+    "צבע תוכן לפריטים לא נבחרים."
+  ],
+  "wheelItemHeight": [
+    "Hauteur d’un élément dans la roue.",
+    "גובה פריט בגלגל."
+  ],
+  "width": [
+    "Largeur.",
+    "רוחב."
+  ]
+};
+
 export function parameterDescription(name, language, detail) {
+  if (language === 4 || language === 5) {
+    const text = localizedFrHe[name]?.[language - 4];
+    if (!text) throw Error(`Missing parameter translation: ${name} (${language})`);
+    return text;
+  }
   const entry = descriptions[name]?.split('|');
   if (language) {
     const text = entry?.[language] || localized[name]?.split('|')[language - 1];

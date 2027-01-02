@@ -1,5 +1,5 @@
 ---
-title: テキストと検索概要
+title: "テキストと検索概要"
 ---
 
 <!-- generated overview by generate-api.mjs -->

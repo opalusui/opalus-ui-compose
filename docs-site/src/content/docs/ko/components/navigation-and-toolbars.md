@@ -1,5 +1,5 @@
 ---
-title: 탐색 및 도구 막대 개요
+title: "탐색 및 도구 막대 개요"
 ---
 
 <!-- generated overview by generate-api.mjs -->

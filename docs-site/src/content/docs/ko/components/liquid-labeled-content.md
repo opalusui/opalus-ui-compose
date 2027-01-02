@@ -1,5 +1,5 @@
 ---
-title: 레이블 콘텐츠 (LiquidLabeledContent)
+title: "레이블 콘텐츠 (LiquidLabeledContent)"
 ---
 
 `LiquidLabeledContent`는 SwiftUI `LabeledContent`에 대응하며 왼쪽 레이블과 오른쪽 값 또는 커스텀 슬롯을 깔끔하게 정렬합니다.
@@ -34,7 +34,7 @@ LiquidLabeledContent(
 
 ### LiquidLabeledContent
 
-<p><code class="notranslate" translate="no">LiquidLabeledContent</code>는 SwiftUI <code class="notranslate" translate="no">LabeledContent</code>에 대응하며 왼쪽 레이블과 오른쪽 값 또는 커스텀 슬롯을 깔끔하게 정렬합니다.</p>
+<p><code class="notranslate" translate="no" dir="ltr">LiquidLabeledContent</code>는 SwiftUI <code class="notranslate" translate="no" dir="ltr">LabeledContent</code>에 대응하며 왼쪽 레이블과 오른쪽 값 또는 커스텀 슬롯을 깔끔하게 정렬합니다.</p>
 
 [LiquidStructureContainers.kt:174](https://github.com/opalusui/opalus-ui-compose/blob/main/opalus-ui-liquid/src/commonMain/kotlin/io/github/opalusui/opalus/ui/liquid/controls/LiquidStructureContainers.kt#L174)
 
@@ -51,8 +51,8 @@ fun LiquidLabeledContent(
 
 매개변수 | 타입 | 기본값 | 설명
 ---|---|---|---
-<code class="notranslate" translate="no">label</code> | <code class="notranslate" translate="no">String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
-<code class="notranslate" translate="no">modifier</code> | <code class="notranslate" translate="no">Modifier</code> | <code class="notranslate" translate="no">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
-<code class="notranslate" translate="no">subtitle</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 부제목
-<code class="notranslate" translate="no">value</code> | <code class="notranslate" translate="no">String?</code> | <code class="notranslate" translate="no">null</code> | 현재 표시 값
-<code class="notranslate" translate="no">trailing</code> | <code class="notranslate" translate="no">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no">null</code> | 끝부분 콘텐츠
+<code class="notranslate" translate="no" dir="ltr">label</code> | <code class="notranslate" translate="no" dir="ltr">String</code> | 필수 | 컨트롤 옆에 표시할 레이블입니다.
+<code class="notranslate" translate="no" dir="ltr">modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | <code class="notranslate" translate="no" dir="ltr">Modifier</code> | 레이아웃, 모양 및 입력 처리를 설정합니다.
+<code class="notranslate" translate="no" dir="ltr">subtitle</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 부제목
+<code class="notranslate" translate="no" dir="ltr">value</code> | <code class="notranslate" translate="no" dir="ltr">String?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 현재 표시 값
+<code class="notranslate" translate="no" dir="ltr">trailing</code> | <code class="notranslate" translate="no" dir="ltr">(<wbr>@Composable (<wbr>) -&gt; <wbr>Unit)?</code> | <code class="notranslate" translate="no" dir="ltr">null</code> | 끝부분 콘텐츠
