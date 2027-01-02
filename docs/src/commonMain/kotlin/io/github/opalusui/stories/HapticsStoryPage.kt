@@ -236,7 +236,7 @@ LiquidTheme(hapticsPolicy = customPolicy) {
                 ParamItem("(effect, trigger)", "Overload 1", "—", "Plays a fixed `LiquidHapticEffect` whenever `trigger` changes."),
                 ParamItem("(effect, trigger, condition)", "Overload 2", "—", "Plays `effect` only when `condition(oldValue, newValue)` returns `true`."),
                 ParamItem("(trigger) { old, new -> effect? }", "Overload 3", "—", "Dynamically computes a `LiquidHapticEffect?` from state transition (`null` or `None` stays silent)."),
-                ParamItem("ProvideLiquidHaptics / LiquidHapticsDisabled", "Composables", "—", "Overrides `LiquidHapticsPolicy` for a subtree while preserving `onSensoryFeedback`.")
+                ParamItem("ProvideLiquidHaptics / LiquidHapticsDisabled", "Composables", "—", "Overrides `LiquidHapticsPolicy` for a subtree.")
             ),
             codeExample = """
 LiquidButton(onClick = { count++ }) { Text("Count: ${'$'}count") }

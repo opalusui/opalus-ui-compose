@@ -93,7 +93,6 @@ fun LiquidThemeStoryPage(isDarkTheme: Boolean) {
                 colorScheme = LiquidTheme.colorScheme,
                 accessibility = LiquidTheme.accessibility,
                 controlSize = sizes[controlSizeIdx],
-                onSensoryFeedback = { fb -> lastFeedback = "SensoryFeedback.${fb.name}" },
                 backdrop = env.backdrop
             ) {
                 FlowRow(
@@ -101,8 +100,15 @@ fun LiquidThemeStoryPage(isDarkTheme: Boolean) {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     itemVerticalAlignment = Alignment.CenterVertically
                 ) {
-                    LiquidButton(onClick = {}, style = LiquidButtonStyle.Glass) { Text("Inherits ${sizes[controlSizeIdx].name}") }
-                    LiquidButton(onClick = {}, style = LiquidButtonStyle.GlassProminent, tint = env.accent) { Text("Primary Action") }
+                    LiquidButton(
+                        onClick = { lastFeedback = "LiquidControlSize.${sizes[controlSizeIdx].name} · Glass" },
+                        style = LiquidButtonStyle.Glass
+                    ) { Text("Inherits ${sizes[controlSizeIdx].name}") }
+                    LiquidButton(
+                        onClick = { lastFeedback = "LiquidControlSize.${sizes[controlSizeIdx].name} · GlassProminent" },
+                        style = LiquidButtonStyle.GlassProminent,
+                        tint = env.accent
+                    ) { Text("Primary Action") }
                 }
             }
         }
@@ -110,14 +116,13 @@ fun LiquidThemeStoryPage(isDarkTheme: Boolean) {
         M3ClassDocCard(
             className = "LiquidTheme",
             kind = "Composable",
-            signature = "fun LiquidTheme(isDark, colorScheme, accessibility, controlSize, fontFamily, glassOpticsOverride, onSensoryFeedback, backdrop, renderQuality, prewarmShaders, hapticsPolicy, content)",
-            description = "Provides `LocalLiquidColorScheme`, `LocalLiquidAccessibility`, `LocalLiquidControlSize`, `LocalLiquidHapticsPolicy`, `LocalLiquidHapticsController`, `LocalLiquidSensoryFeedback`, and `LocalLiquidBackdrop` to the entire subtree.",
+            signature = "fun LiquidTheme(isDark, colorScheme, accessibility, controlSize, fontFamily, glassOpticsOverride, backdrop, renderQuality, prewarmShaders, hapticsPolicy, content)",
+            description = "Provides `LocalLiquidColorScheme`, `LocalLiquidAccessibility`, `LocalLiquidControlSize`, `LocalLiquidHapticsPolicy`, `LocalLiquidHapticsController`, and `LocalLiquidBackdrop` to the entire subtree.",
             parameters = listOf(
                 ParamItem("isDark", "Boolean", "isSystemInDarkTheme()", "Switches between light and dark iOS 26 glass optical palettes."),
                 ParamItem("colorScheme", "LiquidColorScheme", "LiquidColorSchemeDefaults.light/dark()", "Accent, destructive, success, surface, border, and foreground tokens."),
                 ParamItem("accessibility", "LiquidAccessibility", "LiquidAccessibility()", "Enables `reduceTransparency` opaque fallbacks and `increaseContrast` borders."),
                 ParamItem("controlSize", "LiquidControlSize", "Regular", "Mini, Small, Regular, Large, or ExtraLarge subtree scale tier."),
-                ParamItem("onSensoryFeedback", "(LiquidSensoryFeedback) -> Unit", "{}", "Global legacy haptic hook triggered by controls alongside the native platform engine."),
                 ParamItem("backdrop", "Backdrop?", "null", "Optional shared Kyant Backdrop; usually provided automatically by `LiquidBackdropBox`."),
                 ParamItem("renderQuality", "LiquidRenderQuality", "Inherited (Liquid)", "Liquid: refraction and fusion. Frosted: half-resolution blur without refraction or fusion, with a translucent fallback. Solid: opaque fills without background sampling. All three keep gesture animations."),
                 ParamItem("prewarmShaders", "Boolean", "true", "Automatically runs the zero-footprint 3-stage `LiquidGlassPrewarm` once per process."),
@@ -131,8 +136,7 @@ LiquidTheme(
     renderQuality = LiquidRenderQuality.Frosted,
     hapticsPolicy = LiquidHapticsPolicy.AppleNative.withOverrides(
         LiquidHapticSource.Button to LiquidHapticEffect.impact(LiquidImpactFlexibility.Soft, 0.55f)
-    ),
-    onSensoryFeedback = { feedback -> logHapticEvent(feedback) }
+    )
 ) {
     LiquidBackdropBox(background = { MyWallpaper() }) {
         // All child Liquid controls auto-sample the live backdrop and fire native haptics
